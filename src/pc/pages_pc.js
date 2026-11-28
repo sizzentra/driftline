@@ -181,8 +181,17 @@ pageDone('cooler',function ckRows(P){ if(!P.querySelector('.ck-head')) return;
     for(const b of acts.querySelectorAll('button')){ const k=b.classList.contains('tp-keep')?'keep':b.dataset.act==='totank'?'totank':b.dataset.act==='sell'?'sell':b.dataset.act==='inspect'?'inspect':'scrap', word={keep:'Keep',totank:'Display',sell:'Sell',scrap:'Scrap',inspect:'Inspect'}[k];
       if(!b.title) b.title={keep:'',totank:'',sell:'Sell this fish',scrap:'Scrap it for Nibbles',inspect:'See its full card'}[k]; b.classList.add('ck-a'); b.innerHTML=ckSvg(k)+`<span>${word}</span>`; } }
   /* chips that do not fit the line give way to one that counts them; the full list is the line's tooltip and the fish's Inspect card */
-  for(const bs of P.querySelectorAll('.ck-bs')){ const chips=[...bs.querySelectorAll('i')], w=bs.clientWidth; if(!chips.length||chips[chips.length-1].offsetLeft+chips[chips.length-1].offsetWidth<=w) continue;
-    let keep=chips.length; while(keep>1&&chips[keep-1].offsetLeft+chips[keep-1].offsetWidth>w-50) keep--; for(const c of chips.slice(keep)) c.remove(); const ins=bs.parentNode.querySelector('[data-act="inspect"]'); bs.insertAdjacentHTML('beforeend','<button type="button" class="more" data-act="inspect" data-k="cooler" data-i="'+(ins?ins.dataset.i:'')+'" title="See every bonus on its card">+'+(chips.length-keep)+' more</button>'); } /* the chip that says something is hidden is the way to see it: it opens the fish's Inspect card */ });
+  /* chips that do not fit the line give way to one that counts them; the full list is the line's tooltip and the fish's Inspect card. The fit is done
+     now and once more when the page has settled: in a small window the cards had not taken their width yet, so one chip and "+4 more" showed on a
+     line with room for all five (seen at 1024 by 640, 2026-11-28) */
+  const lines=[...P.querySelectorAll('.ck-bs')].map(bs=>({bs, chips:[...bs.querySelectorAll('i')]}));
+  const fit=()=>{ for(const {bs,chips} of lines){ if(!bs.isConnected||!chips.length) continue; const old=bs.querySelector('.more'); if(old) old.remove(); for(const c of chips) bs.appendChild(c);
+      const w=bs.clientWidth, last=chips[chips.length-1]; if(!w||last.offsetLeft+last.offsetWidth<=w) continue;
+      let keep=chips.length; while(keep>1&&chips[keep-1].offsetLeft+chips[keep-1].offsetWidth>w-64) keep--; for(const c of chips.slice(keep)) c.remove(); const ins=bs.parentNode.querySelector('[data-act="inspect"]');
+      bs.insertAdjacentHTML('beforeend','<button type="button" class="more" data-act="inspect" data-k="cooler" data-i="'+(ins?ins.dataset.i:'')+'" title="See every bonus on its card">+'+(chips.length-keep)+' more</button>'); } }; /* the chip that says something is hidden is the way to see it: it opens the fish's Inspect card */
+  /* the panel is still narrow while the menu opens (602 px measured in a 1024 window that ends at 980), so the fit runs again whenever the panel's width has changed: after its opening movement, after a window resize, and twice by the clock for a browser that reports neither */
+  let lastW=0; const refit=()=>{ if(!lines.length||!lines[0].bs.isConnected){ P.removeEventListener('transitionend',refit); P.removeEventListener('animationend',refit); removeEventListener('resize',refit); return; } const w=lines[0].bs.clientWidth; if(w!==lastW){ lastW=w; fit(); } };
+  refit(); P.addEventListener('transitionend',refit); P.addEventListener('animationend',refit); addEventListener('resize',refit); requestAnimationFrame(refit); setTimeout(refit,350); setTimeout(refit,1000); });
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .pg08-body .list > .fishrow{display:grid!important;grid-template-columns:40px 96px minmax(0,1fr) 118px auto!important;grid-template-rows:auto auto!important;justify-items:stretch;column-gap:14px;row-gap:5px;align-items:center;padding:10px 14px;min-height:0}
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .fishrow > .ck-lock{grid-column:1;grid-row:1 / 3}
@@ -190,7 +199,7 @@ body.pch-on #menuov #panel[data-pg-tab="cooler"] .fishrow > canvas{grid-column:2
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .fishrow > .nm{grid-column:3;grid-row:1;justify-self:stretch;text-align:left;margin:0}
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .fishrow > .val{grid-column:4;grid-row:1}
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .fishrow > .acts{grid-column:5;grid-row:1}
-body.pch-on #menuov #panel[data-pg-tab="cooler"] .ck-bs{grid-column:3 / -1;grid-row:2;position:relative;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:24px;overflow:hidden;white-space:nowrap;font-size:13px}
+body.pch-on #menuov #panel[data-pg-tab="cooler"] .ck-bs{grid-column:3 / span 3;grid-row:2;position:relative;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:24px;overflow:hidden;white-space:nowrap;font-size:13px}
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .ck-bs .ck-bl{flex:0 0 auto;display:grid;place-items:center;color:#97abc2}
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .ck-bs .ck-bl svg{width:17px;height:17px}
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .ck-bs i{flex:0 0 auto;font-style:normal;line-height:1.2;padding:2px 9px;border-radius:999px;background:#0a1424;border:1px solid var(--rc,#7fe3c4);color:#e6efe8}
@@ -211,4 +220,30 @@ body.pch-on #menuov #panel[data-pg-tab="cooler"] .ck-lock{flex:0 0 40px;width:40
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .ck-lock[aria-pressed="true"]{color:#1d1300;border-color:#ffd36a;background:linear-gradient(180deg,#ffe08a,#f3b94e)}
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .ck-lock:focus-visible{outline:3px solid #7fe3c4;outline-offset:2px}
 body.pch-on #menuov #panel[data-pg-tab="cooler"] .sellf.lab .fld-title{width:auto}
+/* smaller PC windows (looked at 1440 by 900 and 1024 by 640 on 2026-11-28): the band and the control row were sized for full screen, so their buttons stacked and one fish was left on screen */
+@media (max-width:1500px){
+body.pch-on #menuov #panel .ck-head{gap:16px;padding:12px 16px;margin-bottom:10px}
+body.pch-on #menuov #panel .ck-ti h3{font-size:28px}
+body.pch-on #menuov #panel .ck-ti p{font-size:13.5px;max-width:300px}
+body.pch-on #menuov #panel .ck-cap{flex:0 1 230px;padding:9px 13px}
+body.pch-on #menuov #panel .ck-cap b{font-size:19px}
+body.pch-on #menuov #panel .ck-acts{flex-wrap:nowrap;gap:8px}
+body.pch-on #menuov #panel .ck-acts .btn{min-height:44px!important;font-size:14.5px!important;padding:0 14px!important}
+body.pch-on #menuov #panel[data-pg-tab="cooler"] .sellf.lab{gap:8px 14px;padding:10px 14px}
+body.pch-on #menuov #panel[data-pg-tab="cooler"] .sellf.lab .fld-title{font-size:16px;margin-right:4px}
+body.pch-on #menuov #panel[data-pg-tab="cooler"] .sellf.lab select{min-width:150px}
+body.pch-on #menuov #panel[data-pg-tab="cooler"] .sellf.lab input{width:110px}
+body.pch-on #menuov #panel[data-pg-tab="cooler"] .sellf.lab .ck-monger span.meta{display:none} /* the water's name gives way first, so Sort by stays on the row */
+body.pch-on #menuov #panel[data-pg-tab="cooler"] .sellf.lab .ck-monger{padding:5px 10px!important}
+body.pch-on #menuov #panel[data-pg-tab="cooler"] .sellf.lab .ck-sort select{min-width:120px}
+}
+@media (max-width:1100px){
+body.pch-on #menuov #panel .ck-ti p{display:none}
+body.pch-on #menuov #panel .ck-cap{flex:0 1 170px}
+body.pch-on #menuov #panel .ck-acts .btn{min-height:40px!important;font-size:13px!important;padding:0 10px!important}
+body.pch-on #menuov #panel[data-pg-tab="cooler"] .sellf.lab .fld-title{flex:0 0 100%}
+body.pch-on #menuov #panel[data-pg-tab="cooler"] .sellf.lab .ck-monger .meta{display:none}
+}
+/* the Aquarium header on PC: the Nibble strip is a row of its own under the title, the boosts and the earnings. As a plain grid child it sat in the first column, made that column as wide as the strip and squeezed the boosts into a tall stack (seen 2026-11-28 with eleven boosts) */
+body.pc-fhd #panel .aqh > .nibstrip{grid-column:1 / -1;margin:0}
 </style>`);

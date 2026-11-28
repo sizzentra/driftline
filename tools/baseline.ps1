@@ -6,10 +6,15 @@
 # The agreed set belongs to this PC's browser version: after a browser update, make it again from an unchanged build before trusting it.
 # A save that differs is run a second time: a real change differs both times; a one-off wobble (about 1 run in 15 when measured, a
 # timed pop-up or a busy PC) passes the second time and is reported as a wobble. -Make runs twice and refuses if its two runs differ.
-param([switch]$Make, [switch]$Check, [string[]]$Saves = @('new','mid','heavy'), [int]$TimeoutMin = 15)
+# -Untouched phones | pc (director, 2026-11-28: "I am tired of pc ui changes breaking mobile"): for a change meant for one side only. Every screen that
+# changed on the other side is listed under CROSSED and the run ends with exit code 2, whatever else changed. A PC change is proven with
+# "-Check -Untouched phones", a phone change with "-Check -Untouched pc"; -Make refuses while the other side differs from the agreed set.
+param([switch]$Make, [switch]$Check, [string[]]$Saves = @('new','mid','heavy'), [int]$TimeoutMin = 15, [ValidateSet('','phones','pc')][string]$Untouched = '')
+$crossRx = if ($Untouched -eq 'phones') { '^(android|ios)\b' } elseif ($Untouched -eq 'pc') { '^pc\b' } else { $null }; $crossed = 0
 . (Join-Path $PSScriptRoot 'headless.ps1')
 $Saves = @($Saves | ForEach-Object { $_ -split ',' } | Where-Object { $_ })   # "new,mid" arrives as one word when the script is started with -File
 if (-not $Make -and -not $Check) { $Check = $true }
+if ($Make -and $Untouched) { Write-Output "FAIL  -Make stores a new agreed set; prove the one-sided change first with -Check -Untouched $Untouched"; exit 1 }
 # drawn without the graphics card: the card gives slightly different pixels from run to run, plain software drawing gives the same ones every time (measured 2026-11-26)
 $script:ExtraArgs = @('--disable-gpu')
 $store = Join-Path $PSScriptRoot 'baseline'; New-Item -ItemType Directory -Force $store | Out-Null
@@ -50,10 +55,12 @@ if ($Make) {
     foreach ($s in $again) {
       if ($second[$s] -is [string]) { Write-Output "FAIL  $s : $($second[$s])"; $bad++; continue }
       $oj = Read-Json (Join-Path $store "$s.json"); $o = Get-Prints $oj; $d2 = Compare-Prints $o (Get-Prints $second[$s])
-      if ($d2.Count) { $bad++; Write-Output "FAIL  $s : $($d2.Count) of $($o.Count) differ from the agreed set, in two runs (build $($oj.stamp) -> $($second[$s].stamp))"; $d2 | Select-Object -First 40 | ForEach-Object { "        $_" } }
+      if ($d2.Count) { $bad++; Write-Output "FAIL  $s : $($d2.Count) of $($o.Count) differ from the agreed set, in two runs (build $($oj.stamp) -> $($second[$s].stamp))"; $d2 | Select-Object -First 40 | ForEach-Object { "        $_" }
+        if ($crossRx) { $x = @($d2 | Where-Object { $_ -match $crossRx }); if ($x.Count) { $crossed += $x.Count; Write-Output "CROSSED  $s : $($x.Count) screens changed on the side that was to stay untouched ($Untouched):"; $x | ForEach-Object { "        $_" } } } }
       else { Write-Output "PASS  $s : all $($o.Count) fingerprints match the agreed set (the first run wobbled in $($diffs[$s].Count), the second matched)" }
     }
   }
 }
 if ($srv) { try { Stop-Process -Id $srv.Id -Force } catch {} }
+if ($crossRx) { if ($crossed) { Write-Output "CROSSED  $crossed screens in all: this change is not $(if($Untouched -eq 'phones'){'PC'}else{'phone'})-only. Find what reached the other side before going on."; exit 2 } else { Write-Output "UNTOUCHED  no screen changed on the side that was to stay untouched ($Untouched)" } }
 if ($bad) { exit 1 } else { exit 0 }

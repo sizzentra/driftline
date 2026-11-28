@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.28-0158';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.28-1457';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -20173,6 +20173,20 @@ html body.phone-app #menuov #panel.aq07 .aq07-bank .mb-tankcell b,html body.phon
 html body.phone-app #menuov #panel.aq07 .mb-tankcap,html body.phone-land #menuov #panel.aq07 .mb-tankcap{font:700 13px var(--display);color:#9fb3c8;white-space:nowrap}
 html body.phone-app #menuov #panel.aq07 .mb-tankwhy,html body.phone-land #menuov #panel.aq07 .mb-tankwhy{margin:2px 0 8px!important;font-size:12.5px!important;line-height:1.4;color:#b8c8d6}
 </style>`);
+/* Phones, the bar beside the tank (seen at 956 by 440 on 2026-11-28): the earnings column was squeezed to 63 px but its Feed fish button was 79, so it lay over the Nibble strip beside it; and the strip's chips were set in 15 px type.
+   The column keeps 96 px, its two buttons take that width, and the strip takes the rest in type small enough to read as a list. */
+document.head.insertAdjacentHTML('beforeend',`<style>
+html body.phone-land #menuov #panel.aq07 .aq07-bank > .btn,html body.phone-app #menuov #panel.aq07 .aq07-bank > .btn{width:100%!important;min-width:0!important;max-width:100%!important;padding:0 2px!important;font-size:11.5px!important;white-space:nowrap;box-sizing:border-box}
+@media (min-width:700px){ html body.phone-land #menuov #panel.aq07 .aq07-bar:has(> .nibstrip) > .aq07-bank{flex:0 0 96px!important;min-width:96px!important}
+  html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip{flex:1 1 0} }
+html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip,html body.phone-app #menuov #panel.aq07 .aq07-bar > .nibstrip{align-content:flex-start;gap:6px 8px;margin:0;min-width:0}
+/* a small phone (under 700 px wide): there is no room for the strip beside the earnings, where it lay over them (seen at 667 by 375); it takes a line of its own under them */
+@media (max-width:699px){ html body.phone-land #menuov #panel.aq07 .aq07-bar:has(> .nibstrip){flex-wrap:wrap} html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip{flex:1 0 100%;order:5} }
+html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip .chip,html body.phone-app #menuov #panel.aq07 .aq07-bar > .nibstrip .chip{min-width:0;padding:0 6px;min-height:26px;font-size:12px}
+html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip .meta,html body.phone-app #menuov #panel.aq07 .aq07-bar > .nibstrip .meta{font-size:11.5px}
+html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip .nibs-r,html body.phone-app #menuov #panel.aq07 .aq07-bar > .nibstrip .nibs-r{font-size:11px;padding:2px 6px}
+html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip .nibs-none,html body.phone-app #menuov #panel.aq07 .aq07-bar > .nibstrip .nibs-none{font-size:11.5px;line-height:1.3}
+</style>`);
 // =====================================================================
 // Phones, round 7 performance (director, 2026-11-18, Pixel 10: "storms can still majorly drop frames on Android, even more so on
 // open seas; the first three waters hold about 50 fps, the others drop to 20-30 when you switch to them, storms to 20 or below").
@@ -21953,6 +21967,7 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Aquarium fixed: the Feed fish button no longer lies over your Nibbles, and the Nibble list is smaller and easier to read.',
   'Sell all now says what it is keeping (“keeping 1 shiny”, “keeping 2 locked”). Before, the button only gave a number (found by the director).',
   'Fixed on the Cooler page (found by the director on the iPhone): on a large phone two fish cards sat side by side, their buttons ran over each other and the page scrolled sideways. Cards are one to a row there now, with every button inside its card.',
   'The fish card (Inspect) now lists every aquarium bonus in its own block, one chip a stat. With many bonuses the old single line was cut off at both ends (found by the director).',

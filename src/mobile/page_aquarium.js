@@ -181,3 +181,17 @@ html body.phone-app #menuov #panel.aq07 .aq07-bank .mb-tankcell b,html body.phon
 html body.phone-app #menuov #panel.aq07 .mb-tankcap,html body.phone-land #menuov #panel.aq07 .mb-tankcap{font:700 13px var(--display);color:#9fb3c8;white-space:nowrap}
 html body.phone-app #menuov #panel.aq07 .mb-tankwhy,html body.phone-land #menuov #panel.aq07 .mb-tankwhy{margin:2px 0 8px!important;font-size:12.5px!important;line-height:1.4;color:#b8c8d6}
 </style>`);
+/* Phones, the bar beside the tank (seen at 956 by 440 on 2026-11-28): the earnings column was squeezed to 63 px but its Feed fish button was 79, so it lay over the Nibble strip beside it; and the strip's chips were set in 15 px type.
+   The column keeps 96 px, its two buttons take that width, and the strip takes the rest in type small enough to read as a list. */
+document.head.insertAdjacentHTML('beforeend',`<style>
+html body.phone-land #menuov #panel.aq07 .aq07-bank > .btn,html body.phone-app #menuov #panel.aq07 .aq07-bank > .btn{width:100%!important;min-width:0!important;max-width:100%!important;padding:0 2px!important;font-size:11.5px!important;white-space:nowrap;box-sizing:border-box}
+@media (min-width:700px){ html body.phone-land #menuov #panel.aq07 .aq07-bar:has(> .nibstrip) > .aq07-bank{flex:0 0 96px!important;min-width:96px!important}
+  html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip{flex:1 1 0} }
+html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip,html body.phone-app #menuov #panel.aq07 .aq07-bar > .nibstrip{align-content:flex-start;gap:6px 8px;margin:0;min-width:0}
+/* a small phone (under 700 px wide): there is no room for the strip beside the earnings, where it lay over them (seen at 667 by 375); it takes a line of its own under them */
+@media (max-width:699px){ html body.phone-land #menuov #panel.aq07 .aq07-bar:has(> .nibstrip){flex-wrap:wrap} html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip{flex:1 0 100%;order:5} }
+html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip .chip,html body.phone-app #menuov #panel.aq07 .aq07-bar > .nibstrip .chip{min-width:0;padding:0 6px;min-height:26px;font-size:12px}
+html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip .meta,html body.phone-app #menuov #panel.aq07 .aq07-bar > .nibstrip .meta{font-size:11.5px}
+html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip .nibs-r,html body.phone-app #menuov #panel.aq07 .aq07-bar > .nibstrip .nibs-r{font-size:11px;padding:2px 6px}
+html body.phone-land #menuov #panel.aq07 .aq07-bar > .nibstrip .nibs-none,html body.phone-app #menuov #panel.aq07 .aq07-bar > .nibstrip .nibs-none{font-size:11.5px;line-height:1.3}
+</style>`);

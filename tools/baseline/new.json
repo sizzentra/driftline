@@ -1,7 +1,7 @@
 {
  "save": "new",
- "made": "2026-11-28T08:11:32.136Z",
- "stamp": "2026.11.28-0158",
+ "made": "2026-11-28T21:01:42.130Z",
+ "stamp": "2026.11.28-1457",
  "builds": {
   "pc": {
    "build": "pc",
@@ -133,7 +133,7 @@
     "settings/Controls": "b0a23f07",
     "settings/Display": "95d86c0",
     "settings/Gameplay": "12a294d5",
-    "settings/Patch notes": "b59e1d9e",
+    "settings/Patch notes": "fbdda090",
     "settings/Save & codes": "8a5ca9bc",
     "cooler": "116c8634",
     "bait": "ab8f7b21",
@@ -292,9 +292,9 @@
     "bait/Switch": "70a3f63e",
     "bait/Buy bait": "24e1cdfd",
     "bait/Special lures": "99005059",
-    "aquarium": "f97d6762",
-    "aquarium/Your tank": "f97d6762",
-    "aquarium/Decorate": "d3c00580",
+    "aquarium": "ec195b51",
+    "aquarium/Your tank": "ec195b51",
+    "aquarium/Decorate": "e1d5614b",
     "journal": "2af9d620"
    }
   },
@@ -439,9 +439,9 @@
     "bait/Switch": "7f438124",
     "bait/Buy bait": "62ce1491",
     "bait/Special lures": "d16568ae",
-    "aquarium": "65022908",
-    "aquarium/Your tank": "65022908",
-    "aquarium/Decorate": "26ab930d",
+    "aquarium": "6654a28a",
+    "aquarium/Your tank": "6654a28a",
+    "aquarium/Decorate": "490a5577",
     "journal": "8a3a2ab3"
    }
   }
