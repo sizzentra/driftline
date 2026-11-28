@@ -18,3 +18,4 @@ Pictures the director sent as the layout he wants for each page. They are the re
 | `quests_learn.png` | Quests, Learn tab | Received 2026-11-28, not built |
 | `quests_help.png` | Quests, Help tab ("Help Center") | Received 2026-11-28, not built |
 | `quests_learn_find_help_v2.png` | Quests: Learn, Find and Help in a second arrangement (a side column with the page's name, search on top) | Received 2026-11-28, not built |
+| `cooler_phone_mockup.png` | Cooler on phones | Claude's mockup of 2026-11-28 (a drawing, stand-in fish): one strip, one filter row, the fishmonger and Sort on one slim line, same-height cards with a lock, a pill and a chip line; shown to the director, not built |
