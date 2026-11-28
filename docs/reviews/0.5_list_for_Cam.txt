@@ -80,6 +80,12 @@ D12 Tide Pass page with chapters; Wardrobe tab for auras, bobbers and lines.
 D13 Feat pop-ups: a pet or rod reward gets its own pop-up.
 D14 Rod presets on every device.
 D15 Deeper teal buttons, gold selected tabs on PC.
+D16 Bounties: the water button opens Choose a water as its own screen, every water at once, no scrolling.
+D17 The crate reward is named Nibble Crate, a Crate odds card shows the chances, and there is one kind of crate (per Nibble 38/30/18/8/5/1, Common to Mythic).
+D18 The Cooler page on PC in a new layout: title band with a fill bar, one row for filters, fishmonger and sorting, fish cards all the same size.
+D19 Lock a fish in the cooler: Sell all and Scrap all leave it alone (button on PC only so far).
+D20 The Cooler upgrade is bought on the Cooler page, not in Tackle.
+D21 The fish card (Inspect) lists every aquarium bonus; Sell all says what it keeps.
 
 E. PETS, LOOKS AND CUSTOMIZING
 E1 Second hand turns the reel, the rod sways.

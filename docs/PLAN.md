@@ -6,7 +6,7 @@ builds, through the round checklist in CLAUDE.md, before the next one starts. St
 Finished work leaves this list once it is live: batches 1–2 (live since 0.4.8.9) are in `docs/HISTORY.md`.
 
 ## What 0.5 contains: waiting for the director's and Cam's marks
-`docs/reviews/0.5_list.md` (89 lines in 8 groups: everything the test build has that live does not; each line gets keep / switch off / remove) and the same list as one message for Cam, `docs/reviews/0.5_list_for_Cam.txt`. Nothing on it is decided. Five switches exist (`FEATURE` in `src/b_data.js`); what has no switch is tagged there as needing save work or building first.
+`docs/reviews/0.5_list.md` (95 lines in 8 groups since 2026-11-28: everything the test build has that live does not; each line gets keep / switch off / remove) and the same list as one message for Cam, `docs/reviews/0.5_list_for_Cam.txt`. Nothing on it is decided. Five switches exist (`FEATURE` in `src/b_data.js`); what has no switch is tagged there as needing save work or building first.
 
 ## Foundation first (director, 2026-11-26: "I trust your recs"; comes before everything below)
 From the outside review of 2026-11-26 (the PC's measurements: `docs/reviews/outside_review_2026-11-26.md`). Rule for all of it: nothing a
