@@ -4,10 +4,10 @@ The problem: every rod's levels give the same +3% reel, -2% line tension, +2% ra
 
 Already built (director): every rod has 3 slots.
 
-The idea: one stat per rod, no two rods share one. Every rod is equally strong in its own stat (level 0 = half the top attachment of that stat, level 10 = one and a half), but the better the rod, the more important its stat. Hook window, cast distance, snag strain, fish temper, rare-fish hold-back, extra line and favourite food pull are out; three new stats take their place: Scales chance, bait saver and heavier fish.
+The idea: one stat per rod, no two rods share one. Every rod is equally strong in its own stat (level 0 = half the top attachment of that stat, level 10 = one and a half), but the better the rod, the more important its stat. Hook window, cast distance, snag strain, fish temper, rare-fish hold-back, extra line and favourite food pull are out; two new stats take their place: Scales chance and heavier fish; Bamboo, the free starting rod, has none.
 
 Rod -> stat (level 0 to level 10), first rod to best:
-1 Bamboo: bait saver (new: a chance a bait is not used up) 15% to 45%
+1 Bamboo: none (the free starting rod)
 2 Willow: rare fish chance at night 33% to 98%
 3 Pondmaster: Nibble chance 13% to 38%
 4 Fibreglass: treasure chance (new: more of your oddities are rare finds and treasures) 25% to 75%

@@ -6,6 +6,7 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 - "i want them all to be good in there own way ... so ... nothing is useless"
 - "the important thing, is the better rods need to have better things" ... **"not supposed to give more, but more important things go on the better rods"**
 - **"hook window, cast distance, snag strain, are all useless"**: none of the three is on a rod
+- **"i mean the first rod probably doesnt need anything"** (2026-11-29): Bamboo Rod carries no stat, and bait saver, the weakest of the new stats, is dropped.
 - **"I lke scales chance, double catch is probably hard to implement"** (2026-11-29): three new stats fill the open rods: Scales chance (the director's pick), bait saver and heavier fish (Claude's, for the director to confirm). The 18 stats were laid in order of importance again, so several rods changed stat. The new stats need building and their numbers are guesses with no attachment to measure against; Scales chance touches the Scales economy (770 Scales level a rod).
 - **"extra line and facourite food pull dont seem good either"** (2026-11-29): off the rods. That leaves 15 stats for 18 rods: Bamboo Rod, Willow Rod and Pondmaster are open until new stats are chosen (ideas for the director and Cam: bait saver, a chance a bait is not used up; Scales chance, more Scales from catches; heavier fish; double catch, now and then two fish at once).
 - **"rare-fish hold-back this stat is garbage"** (2026-11-29): off the rods. With 17 stats left for 18 rods, Bamboo Rod, the free starting rod, carries none, and every rod above it took one stat down the list (Rusty Old Rod keeps junk chance, so Nibble chance went to Carbon Pro and treasure chance to Reef Runner).
@@ -26,7 +27,7 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 
 | # | Rod | Its one stat | Level 0 | Level 10 | Today |
 |---|---|---|---|---|---|
-| 1 | Bamboo Rod | bait saver (new: a chance a bait is not used up) | 15% | 45% | nothing |
+| 1 | Bamboo Rod | none: the free starting rod | | | nothing |
 | 2 | Willow Rod | rare fish chance at night | +33% | +98% | +5% rare, −5% tension |
 | 3 | Pondmaster | Nibble chance | +13% | +38% | +10% bite, +10% trophy |
 | 4 | Fibreglass Rod | treasure chance (new: more of the oddities are rare finds and treasures) | +25% | +75% | +8% reel, −8% tension |
