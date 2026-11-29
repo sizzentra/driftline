@@ -573,3 +573,8 @@ Director: "yes build it. i also have some complaints about the pc one tho. in pr
 - Presets (PC `rodPresetsHTML`, phones' own version in `mobile/polish08.js`): each attachment shows its stat at the tier you own ("Magnet Tip +30% junk chance").
 - The Rods intro said Scales come only from rare fish; it now names bounties and event challenges too.
 - Rod balance: recorded in PLAN for the next patch's rod rework (one stat a rod, every rod good in its own way); no numbers changed.
+
+## Every rod has 3 slots (2026-11-29, tag `rollback/before-rod-slots`)
+Director: "give every rod 3 slots" (from the rod balance draft: a slot holds a whole attachment, so 1- and 2-slot rods gave less).
+- The slot count of all 18 rods is 3 in the rod lists (`d3_update.js` RODS, `d8_v21.js`); was 1 for Bamboo, Willow and Pondmaster and 2 for seven others. Everything else follows the rod's slot count (the slot pickers, Clear all, presets, the rod cards). A rod's attachments and presets in old saves stay; the new slots start empty.
+- A balance change the director asked for; the rest of the rod draft (one stat a rod) waits for him and Cam.

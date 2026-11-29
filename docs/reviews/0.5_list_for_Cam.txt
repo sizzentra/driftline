@@ -86,6 +86,10 @@ D18 The Cooler page on PC in a new layout: title band with a fill bar, one row f
 D19 Lock a fish in the cooler: Sell all and Scrap all leave it alone (button on PC only so far).
 D20 The Cooler upgrade is bought on the Cooler page, not in Tackle.
 D21 The fish card (Inspect) lists every aquarium bonus; Sell all says what it keeps.
+D22 The Quests page in the director's layout, PC and phones; every lesson and help answer checked against the game.
+D23 "Rare bonus" is now called "rare fish chance" (name only).
+D24 The Rods page in the director's layout, PC and phones: one page, presets show each attachment's stat, Change rod as a layer.
+D25 Every rod has 3 attachment slots (was 1 to 3).
 
 E. PETS, LOOKS AND CUSTOMIZING
 E1 Second hand turns the reel, the rod sways.

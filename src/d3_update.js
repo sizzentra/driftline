@@ -448,15 +448,15 @@ const quip = k => QUIPS[k] ? pick(QUIPS[k]) : '';
 // ---------- rods ----------
 // id, name, source, price, water needed, attachment slots, color, stats, description
 const RODS = [
- ['bamboo','Bamboo Rod','start',0,'pond',1,'#d9c7a0',{},'Simple and honest. Everyone starts here.'],
- ['willow','Willow Rod','shop',1500,'pond',1,'#a07a4a',{rare:.05,tension:.05},'Bends like a branch, never breaks.'],
- ['fibre','Fibreglass Rod','shop',6000,'river',2,'#e8e8e8',{reel:.08,tension:.08},'Light, springy and very forgiving.'],
- ['carbon','Carbon Pro','shop',25000,'coast',2,'#2a2a2a',{cast:1.1,rare:.1,reel:.1},'What the serious anglers use. Smells expensive.'],
- ['frostrod','Frostbite Rod','shop',60000,'frost',2,'#9ad8ff',{tension:.15,rare:.1,calm:.15},'Cold to the touch. Fish stay calmer on it.'],
- ['coralrod','Coral Caster','shop',120000,'reef',2,'#ff7a9a',{shiny:.5,rare:.15,bite:.1},'Grown, not built. Shiny fish love it.'],
+ ['bamboo','Bamboo Rod','start',0,'pond',3,'#d9c7a0',{},'Simple and honest. Everyone starts here.'],
+ ['willow','Willow Rod','shop',1500,'pond',3,'#a07a4a',{rare:.05,tension:.05},'Bends like a branch, never breaks.'],
+ ['fibre','Fibreglass Rod','shop',6000,'river',3,'#e8e8e8',{reel:.08,tension:.08},'Light, springy and very forgiving.'],
+ ['carbon','Carbon Pro','shop',25000,'coast',3,'#2a2a2a',{cast:1.1,rare:.1,reel:.1},'What the serious anglers use. Smells expensive.'],
+ ['frostrod','Frostbite Rod','shop',60000,'frost',3,'#9ad8ff',{tension:.15,rare:.1,calm:.15},'Cold to the touch. Fish stay calmer on it.'],
+ ['coralrod','Coral Caster','shop',120000,'reef',3,'#ff7a9a',{shiny:.5,rare:.15,bite:.1},'Grown, not built. Shiny fish love it.'],
  ['stormrod','Storm Rod','shop',300000,'shelf',3,'#5a6aca',{rare:.25,reel:.15,cast:1.1},'Hums faintly before thunder.'],
  ['abyssrod','Abyssal Spire','shop',800000,'deep',3,'#3a1a5a',{rare:.35,tension:.2,hook:.15},'Forged from something that lived very far down.'],
- ['scrap','Rusty Old Rod','junk',0,'pond',2,'#8a5a3a',{treasure:.6,trophy:.1},'Rusty and bent. Junk seems to love it anyway.'],
+ ['scrap','Rusty Old Rod','junk',0,'pond',3,'#8a5a3a',{treasure:.6,trophy:.1},'Rusty and bent. Junk seems to love it anyway.'],
  ['golden','Golden Rod','crate',0,'pond',3,'#ffcc33',{sell:.25,shiny:.5},'Solid gold. The fishmonger can’t say no to it.'],
  ['tides','Rod of Tides','rank',0,'pond',3,'#3ad0c0',{rare:.3,hot:1,bite:.15},'The water itself points you to the good spots.'],
  ['spine','Leviathan Spine','feat',0,'pond',3,'#ff6ad5',{rare:.5,reel:.25,tension:.25},'Rumour says it once belonged to something mythic.'],

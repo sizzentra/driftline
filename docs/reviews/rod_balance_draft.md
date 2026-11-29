@@ -6,6 +6,7 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 - "i want them all to be good in there own way ... so ... nothing is useless"
 - "the important thing, is the better rods need to have better things" ... **"not supposed to give more, but more important things go on the better rods"**
 - **"hook window, cast distance, snag strain, are all useless"**: none of the three is on a rod
+- **"i also dont think fish temper is good"** (2026-11-29): off the rods too. That leaves 17 stats for 18 rods, so Carbon Pro gets a new stat, **treasure chance**: of the oddities you hook, more are rare finds and treasures (today the kind of oddity is fixed by weights in `pickJunk`, so nothing raises it). It sits next to junk chance (Rusty Old Rod): one rod brings up more oddities, the other better ones. Its numbers (+25% to +75% more rare finds and treasures) are a first guess with no attachment to measure against. The other way: Bamboo Rod, the starter, carries no stat and every rod above it moves one stat down the list.
 
 ## What is wrong today (from the code)
 - Every rod's levels give the same thing: +3% reel speed, −2% line tension, +2% rare fish chance a level (`rodBonus`, `d3_update.js`).
@@ -27,7 +28,7 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 | 3 | Pondmaster | rare fish chance at night | +33% | +98% | +10% bite, +10% trophy |
 | 4 | Fibreglass Rod | Nibble chance | +13% | +38% | +8% reel, −8% tension |
 | 5 | Rusty Old Rod | junk chance | +65% | +195% | +60% junk, +10% trophy |
-| 6 | Carbon Pro | fish temper | −23% | −68% | +10% cast, +10% rare, +10% reel |
+| 6 | Carbon Pro | treasure chance (new stat) | +25% | +75% | +10% cast, +10% rare, +10% reel |
 | 7 | Reef Runner | rare-fish hold-back | −23% | −68% | +30% shiny, +15% bite |
 | 8 | Frostbite Rod | line tension | −14% | −42% | −15% tension, +10% rare, −15% temper |
 | 9 | Coral Caster | reel speed | +18% | +54% | +50% shiny, +15% rare, +10% bite |
@@ -45,13 +46,13 @@ Some rods' descriptions no longer match their stat (Coral Caster: "Shiny fish lo
 
 ## Decisions this needs (the director and Cam)
 1. **The order of importance of the stats.** The table follows it exactly, so moving a stat up or down moves it to a better or an earlier rod.
-2. **Slots.** Rods have 1, 2 or 3 slots today and a slot holds a whole attachment, so a 3-slot rod gives more than a 1-slot one. If better rods should not give more, every rod gets 3 slots (Claude's pick); otherwise slots stay as they are.
+2. **Slots: decided** (director, 2026-11-29: "give every rod 3 slots"), built on the test builds.
 3. **How big a rod is against an attachment:** half a top attachment at level 0, one and a half at level 10.
 4. **Descriptions or swaps** where a rod's description no longer fits.
 5. **Old saves:** rod levels stay; a level just gives its new value.
 
 ## Follow-up the director raised
-Hook window, cast distance and snag strain are "useless" (director). They still exist elsewhere: Bite Bell (hook window), Snag Guard (snag strain) and the cast distance on rods today, plus skills that raise them. What to do with those attachments and skills (give them a stat that matters, or remove them) is a decision for the rework; noted in PLAN.
+Hook window, cast distance and snag strain are "useless" and fish temper is "not good" (director). They still exist elsewhere: Bite Bell (hook window), Snag Guard (snag strain), Calm Whistle (fish temper) and the cast distance on rods today, plus skills that raise them. What to do with those attachments and skills (give them a stat that matters, or remove them) is a decision for the rework; noted in PLAN.
 
 ## What comes after the decisions
 Build it on the test builds behind a rollback tag, then measure each stat in play (`tools/measure.ps1`: catches, coins and finds an hour on the three test saves) to check the order of importance holds, and tune from that.

@@ -4,9 +4,9 @@
 // items, junk, relics, outfits, a 5th path, the claw machine, feats
 // =====================================================================
 // ---------- rods & attachments ----------
-[['pondrod','Pondmaster','shop',3000,'pond',1,'#7ab86a',{bite:.1,trophy:.1},'A cheerful green rod for quiet ponds.'],
- ['reefrod','Reef Runner','shop',40000,'reef',2,'#ffb04a',{shiny:.3,bite:.15},'Painted like a tropical sunset.'],
- ['chillrod','Chill Rod','prize',0,'pond',2,'#9ad8ff',{calm:.3,bite:.1},'Just a chill rod. Fish relax around it.'],
+[['pondrod','Pondmaster','shop',3000,'pond',3,'#7ab86a',{bite:.1,trophy:.1},'A cheerful green rod for quiet ponds.'],
+ ['reefrod','Reef Runner','shop',40000,'reef',3,'#ffb04a',{shiny:.3,bite:.15},'Painted like a tropical sunset.'],
+ ['chillrod','Chill Rod','prize',0,'pond',3,'#9ad8ff',{calm:.3,bite:.1},'Just a chill rod. Fish relax around it.'],
  ['champrod','Champion’s Rod','feat',0,'pond',3,'#ffd84a',{rare:.3,sell:.15},'Awarded to derby champions. Shiny and smug.'],
  ['emberrod','Magma Rod','shop',2000000,'ember',3,'#ff5a1a',{rare:.4,tension:.25,reel:.2},'Forged in the springs. Warm to hold.'],
  ['starrod','Starcaster','shop',5000000,'starfall',3,'#c8a0ff',{rare:.55,hot:.5,cast:1.15},'Casts so far the line touches the stars.'],
