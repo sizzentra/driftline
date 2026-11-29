@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.28-1813';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.28-1946';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -19230,12 +19230,12 @@ const Q8_LESSONS=[
  ['reel','Fishing basics','Reeling and the line','Hold to reel, read the warnings','<b>Hold</b> to reel, or draw circles to crank. Read the warnings: <b>It’s about to run!</b> and <b>Watch out…</b> mean reel in <b>short pulls</b> through the run or head shake; <b>Careful…</b> means it will jump away, so let go; <b>Get ready…</b> means it will jump toward you, so reel. In deep water a fish can <b>dive</b>: keep the ring inside the pink band (in shallower water divers dive briefly). A fish stronger than your <b>Line</b> fights twice as long and pulls harder. The ring is your line: green is safe, yellow means careful, red means it is about to snap. When its Fight runs out the fish is <b>tired</b> and comes in fast, but rarer fish can get a <b>Second wind</b> and fight again. A tired fish much stronger than your tackle still comes in slowly, so build up your <b>Line</b> before chasing the giants. Stop reeling for 10 seconds and the fish swims off; let it take all your line and it is gone. <b>Line</b> upgrades take more strain, <b>Reel</b> upgrades wind faster, and the Deep Spool attachment gives more line.',['shop',['tackleview','gear']]],
  ['rest','Fishing basics','Rest mode','Fish slowly while you do other things','<b>Rest</b> (bottom left of the water) sits your angler down to fish by themselves while the game is open, even while you browse the menus. A bite comes every few minutes and the fish goes straight into your cooler. You cannot fish yourself while resting, and the cooler needs room.',null],
  ['bait','Better catches','Bait','Better bait, rarer fish','Better bait brings rarer fish. One bait is used each time you set the hook; <b>Worms never run out</b>. Tap <b>Bait</b> in the top bar: <b>Switch</b> shows every bait and lure you own, one tap to use it; <b>Buy bait</b> sells more.',['bait','Switch']],
- ['weather','Better catches','Weather and time of day','Every weather changes the odds','The chip on the water shows the time, the weather and how long it lasts. <b>Rain</b>: bites +35%. <b>Storm</b>: rarer fish. <b>Fog</b>: night fish by day. <b>Gilded</b>: shiny ×3. <b>Rainbow</b>: shiny ×2 and XP +30%. <b>Aurora</b>: XP ×2. <b>Spawning Run</b>: bites ×2.5. Some fish only bite by day, others only at night. The forecast is in Events.',['events',null]],
+ ['weather','Better catches','Weather and time of day','Every weather changes the odds','The chip on the water shows the time, the weather and how long it lasts. <b>Rain</b>: bites +35%. <b>Storm</b>: much rarer fish that fight 20% harder. <b>Blood Moon</b>: legendary odds way up, but everything fights much harder. <b>Fog</b>: night fish by day. <b>Gilded</b>: shiny ×3. <b>Rainbow</b>: shiny ×2 and XP +30%. <b>Aurora</b>: XP ×2. <b>Spawning Run</b>: bites ×2.5. Some fish only bite by day, others only at night. The forecast is in Events.',['events',null]],
  ['hot','Better catches','Hotspots','Ripples mean rarer fish','A <b>hotspot</b> ripples on the water now and then: cast right into it for rarer fish. The <b>Fish Finder</b> upgrade finds more hotspots and tells you more about a bite before you strike.',['shop',['tackleview','gear']]],
  ['shiny','Better catches','Shiny and prismatic fish','Rare colors worth far more','A <b>shiny</b> fish (✦) is a rare color of a species and worth much more; <b>prismatic</b> (✦✦) is rarer still. Gilded and Rainbow weather raise the chance. Sell all leaves shinies alone unless you switch on Shinies in the Cooler.',['cooler',null]],
  ['lures','Better catches','Special lures','Lures for junk and treasure','Special lures change what bites: some pull up junk and treasure instead of fish. You cannot buy them: they come out of junk you fish up. They are on the Bait page (top bar), Special lures.',['bait','Special lures']],
- ['cooler','Your fish','The Cooler','Where every catch goes','Every fish you land goes into the <b>Cooler</b> (top bar). Sell one, <b>Sell all</b> with a filter (rarity, a max price, shinies), put one on display in the Aquarium, or Keep it in the Trophy Room. When the cooler is full you cannot fish until you make room. The <b>Upgrade</b> button on the Cooler page adds space.',['cooler',null]],
- ['monger','Your fish','The fishmonger','Double pay for one species','The fishmonger wants one species at a time and <b>pays double</b> for it until the weather changes. Their wish is at the top of the Cooler.',['cooler',null]],
+ ['cooler','Your fish','The Cooler','Where every catch goes','Every fish you land goes into the <b>Cooler</b> (top bar). Sell one, <b>Sell all</b> with a filter (rarity, a max price, shinies), <b>Scrap</b> one for Nibbles, put one on display in the Aquarium, or Keep it in the Trophy Room. Tap the <b>lock</b> on a fish and Sell all and Scrap all leave it alone. When the cooler is full you cannot fish until you make room. The <b>Upgrade</b> button on the Cooler page adds space.',['cooler',null]],
+ ['monger','Your fish','The fishmonger','Double pay for one species','The fishmonger wants one species at a time and <b>pays double</b> for it until the weather changes. Their wish shows on the Cooler page.',['cooler',null]],
  ['aquarium','Aquarium','Getting around the Aquarium','Where everything is','Tap <b>Aquarium</b> in the top bar. You see your tank, what you <b>earn</b> per hour, the coins <b>ready</b> to collect and how full the tank is, with <b>Collect</b> and <b>Feed fish</b>. Its tabs are <b>Your tank</b> (fish, boosts, a bigger tank) and <b>Decorate</b>.',['aquarium',null]],
  ['aq-add','Aquarium','Putting fish on display','From the Cooler to the tank','In the <b>Cooler</b>, every fish shows what it would earn per hour in the tank: tap <b>To aquarium</b> on the ones worth keeping. You can also add them from Aquarium, Your tank, Add from your Cooler. Each fish rolls its own boost when caught; heavier fish give more, shiny fish double. Tap <b>Inspect</b> on any fish in the Cooler or the Aquarium to see its full card, and <b>Sort</b> either list by rarity, value or species.',['cooler',null]],
  ['aq-earn','Aquarium','Earning and collecting','Visitors pay while you are away','Fish on display earn coins from visitors even while you are away, for <b>up to 8 hours</b>, so collect before long breaks. The Aquarium chip in the top bar turns <b>gold</b> when coins are waiting. <b>Feed fish</b> gives +25% aquarium income for 30 minutes, once an hour.',['aquarium',null]],
@@ -19247,23 +19247,23 @@ const Q8_LESSONS=[
  ['odd','Your fish','Oddities','Junk, odd finds and treasure','Not everything that bites is a fish. Junk, odd junk and rare finds go in <b>Oddities</b> (Collection), with <b>Treasures</b> in their own tab beside them: some pay, some boost your fishing, some come with a pet or a hat. Special lures (Bait, in the top bar) pull up more of them. Hooked oddities don’t fight back: reel steadily, and <b>ease off</b> when one snags.',['oddities',null]],
  ['waters','Getting stronger','New waters','How to open the next water','Each water has 52 fish of its own and is tougher than the last. Catch <b>10 fish</b> at a water (10 more each voyage, up to 50) and you can open the next one with coins on the Map. Your goal (Quests) always says how close you are. The last waters, past Hollow Trench, open by voyages instead: the first after your first voyage, one more after each voyage after that.',['map',null]],
  ['tackle','Getting stronger','Tackle upgrades','Rod length, reel, line, hook, finder','In Tackle, Gear: <b>Rod length</b> gives better rare odds, <b>Reel</b> winds faster, <b>Line</b> takes more tension, <b>Hook</b> gives a longer window and the <b>Fish Finder</b> reads bites and finds hotspots. A bigger cooler is bought on the Cooler page.',['shop',['tackleview','gear']]],
- ['rods','Getting stronger','Rods, Scales and attachments','Collect rods, upgrade them, fit parts','Your rod shapes every cast. Collect rods in the Rod rack, upgrade them with coins and <b>Scales</b> (Scales come from Rare and better fish) and fit <b>attachments</b>: each has five tiers and fits any rod once you own it. Save a rod and its parts as a <b>preset</b> to switch in one tap.',['rods','Your rods']],
+ ['rods','Getting stronger','Rods, Scales and attachments','Collect rods, upgrade them, fit parts','Your rod shapes every cast. Collect rods in the Rod rack, upgrade them with coins and <b>Scales</b> (Scales come from Rare and better fish, bounties and event challenges) and fit <b>attachments</b>: each has five tiers and fits any rod once you own it. Save a rod and its parts as a <b>preset</b> to switch in one tap.',['rods','Your rods']],
  ['skills','Getting stronger','Skills','Small steady gains with a big finish','Levels give <b>skill points</b>. Skills are small steady gains in five groups, and every skill unlocks a <b>special effect</b> when fully learned. The XP bar next to your level shows how close the next point is. Skills can be reset for coins. When you set sail, your level starts again at 1 and your skills are handed back; the points from feats and the Fish Log stay.',['skills',null]],
  ['paths','Getting stronger','Paths','One big specialty per tier','Paths are big specialties: forks open from level 5 to 75, you pick one specialty per fork, and each ranks up from I to V as you fish with it. A chosen Path stays through voyages and works again once you reach its level.',['paths',null]],
  ['bounties','Things to do','Bounties','Scales or a Nibble crate, your pick','The harbourmaster pays for specific catches. Every water has its own board, and its bounties wait there until you finish them. Fish still go in your cooler. When you claim, pick <b>Scales</b> or a <b>Nibble crate</b>; harder bounties pay more Scales or a crate with more Nibbles; <b>Crate odds</b> on the Bounties page shows what a crate can hold. A Nibble crate opens straight away and its Nibbles go to the Aquarium. <b>Bounties</b> (top bar) shows a number when one is ready. Swap a bounty you do not want for a few coins.',['bounties',null]],
  ['events','Things to do','Events','Derbies, frenzies and the forecast','Events bring derbies, frenzies and special weather. When one is on, <b>Live</b> shows in the top bar. In a frenzy, tap the leaping fish.',['events',null]],
  ['feats','Things to do','Feats','Achievements that pay','Feats are achievements for things you do as you play. Each pays coins and a Mystery Crate; some also give a skill point (and a big crate).',['feats',null]],
  ['pass','Things to do','Tide Pass','Levels with rewards','The Tide Pass levels up as you play and each level has a reward to claim. It lives under Challenges.',['pass',null]],
- ['boardwalk','Things to do','The Boardwalk','Games, tickets and prizes','On the old pier: a free <b>Lucky wheel</b> spin every hour (up to 3 saved), plus scratch cards, the duck pond and higher-or-lower. Games pay tickets and prizes, and the Prize counter trades tickets for things you cannot get anywhere else. Open your <b>Mystery crates</b> here: they are not sold for coins; earn them from feats, the Tide Pass, your daily gift and legendary catches.',['games',['bwview','games']]],
+ ['boardwalk','Things to do','The Boardwalk','Games, tickets and prizes','On the old pier: a free <b>Lucky wheel</b> spin every hour (up to 3 saved), plus scratch cards, the duck pond and higher-or-lower. Games pay tickets and prizes, and the Prize counter trades tickets for things you cannot get anywhere else. Open your <b>Mystery crates</b> here: they are not sold for coins; earn them from feats, Angler Ranks, the Tide Pass, your daily gift, legendary and mythic catches and the games here, or trade tickets for one at the Prize counter.',['games',['bwview','games']]],
  ['pets','Pets and style','Pets','Company on the water','Pets keep you company on the water. Find more in Pets, then name and dress them up.',['pets','Your pets']],
  ['style','Pets and style','Wardrobe','Dress your angler','Change your angler’s body, clothes, hats, glasses, shoes and more in the Wardrobe. Tap anything to try it on first.',['style',null]],
- ['sail','Prestige','Set sail again','Start over, stronger every time','Once you reach <b>Hollow Trench</b> you can start over from Willow Pond for <b>Wisdom Pearls</b>: spend them in the Pearl shop (+1% coins or +1% XP a level) or on relics. You also earn Boon points to upgrade lasting voyage Boons, your Legacy grows with every voyage, and 32 milestones up to voyage 100 unlock perks. Your level goes back to 1 and your skills are handed back; you keep the skill points from feats and the Fish Log, your Paths, Fish Log, feats, Trophy Room, pets and clothes.',['prestige','Set sail again']],
+ ['sail','Prestige','Set sail again','Start over, stronger every time','Once you reach <b>Hollow Trench</b> you can start over from Willow Pond for <b>Wisdom Pearls</b>: spend them in the Pearl shop (+1% coins or +1% XP a level) or on relics. You also earn Boon points to upgrade lasting voyage Boons, your Legacy grows with every voyage, and 32 milestones up to voyage 100 unlock perks. Your level goes back to 1 and your skills are handed back; you keep the skill points from feats and the Fish Log, your Paths, rods and Scales, Fish Log, feats, Trophy Room, pets and clothes. Your aquarium fish move to the Trophy Room (as many as fit) and half your Nibbles expire.',['prestige','Set sail again']],
  ['relics','Prestige','Pearl relics','Trade pearls for lasting bonuses','Spend Wisdom Pearls on permanent relics. Each relic is bought once and kept forever; the strongest cost the most pearls.',['prestige','Pearl relics']],
  ['save','Settings and saves','Your save on another device','Move your progress','Save, Save codes gives you a code that carries your progress to another phone or a computer. Settings belong to each device.',['save',null]],
 ];
 /* where everything lives on a phone: [place, label, tab, section] */
 /* each device's own words, written once: Tap or Click; PC has one header row where phones have a top bar and a side panel */
-const q8dev = s => { if(typeof s!=='string') return s; const T=PLAT.touch(); s=s.replace(/\bTap\b/g,T?'Tap':'Click').replace(/\btap\b/g,T?'tap':'click'); if(onPC()) s=s.replace(/top bar/g,'header').replace(/side panel/gi,'header').replace(/the ring around (it|the fish)/g,'the line bar').replace(/keep the ring inside/g,'keep the line inside').replace(/The ring is your line/g,'The line bar shows the strain'); return s; };
+const q8dev = s => { if(typeof s!=='string') return s; const T=PLAT.touch(); s=s.replace(/\bTap\b/g,T?'Tap':'Click').replace(/\btap\b/g,T?'tap':'click'); if(onPC()) s=s.replace(/top bar/g,'header').replace(/side panel/gi,'header').replace(/the ring around (it|the fish)/g,'the line bar').replace(/keep the ring inside/g,'keep the line inside').replace(/The ring is your line/g,'The line bar shows the strain').replace(/To aquarium/g,'Display'); /* the PC Cooler card says Display */ else s=s.replace(/ Tap the <b>lock<\/b> on a fish and Sell all and Scrap all leave it alone\./,'').replace(/; a locked fish is always kept/,''); /* the lock is on the PC Cooler cards only so far */ return s; };
 const Q8_FIND=()=>{ const TB=onPC()?'Header':'Top bar', SPN=onPC()?'Header · ':'Side panel · ', out=[], lbl=t=>{ try{ return menuTabLabel(t)[1]; }catch(e){ oops('cw_pages08:find-label',e); return t; } };
   out.push([TB,'Cooler','cooler',null],[TB,'Aquarium','aquarium',null],[TB,'Fish Log','journal',null],[TB,'Bait: switch, buy, special lures','bait',null],[TB,'Bounties','bounties',null],[(onPC()?'Header · settings button':'Top bar · settings button'),'Settings','settings',null],[(onPC()?'Header · settings button':'Top bar · settings button'),'Save and save codes','save',null]);
   for(const s of MENU_SECS){ if(s.id==='quests') continue; for(const t of s.tabs) out.push([SPN+s.short,lbl(t),t,null]); }
@@ -19273,12 +19273,12 @@ const Q8_FIND=()=>{ const TB=onPC()?'Header':'Top bar', SPN=onPC()?'Header · ':
 const Q8_HELP=[
  ['My line keeps snapping','Reel in short pulls while the fish runs or shakes its head, let go when it jumps away, and watch the ring around it: red means let go now. A fish stronger than your <b>Line</b> pulls harder, so a stronger Line in Tackle helps.',['shop',['tackleview','gear']],'Tackle','Fishing and fish'],
  ['How do I catch rarer fish?','Better bait, far casts, hotspots, Storm weather and the rare-odds skills all help. Your Wisdom Pearls raise rare odds too.',['bait','Buy bait'],'Bait','Fishing and fish'],
- ['My cooler is full','Open the Cooler and Sell all (with a filter if you want to keep some), put fish in the Aquarium, or Keep the best ones in the Trophy Room. A bigger cooler is on the Cooler page too: its Upgrade button.',['cooler',null],'Cooler','Fishing and fish'],
+ ['My cooler is full','Open the Cooler and Sell all or Scrap all (with a filter if you want to keep some; a locked fish is always kept), put fish in the Aquarium, or Keep the best ones in the Trophy Room. A bigger cooler is on the Cooler page too: its Upgrade button.',['cooler',null],'Cooler','Fishing and fish'],
  ['How do I earn more coins?','Sell bigger and rarer fish, fill the fishmonger’s wish (double pay), keep the Aquarium full, and raise your sale bonus with skills and mastery stars.',['aquarium',null],'Aquarium','Aquarium and earnings'],
- ['Where do Scales come from?','Rare and better fish, and bounties. You spend them on rod upgrades.',['rods','Your rods'],'Rods','Upgrades and progress'],
+ ['Where do Scales come from?','Rare and better fish, bounties and event challenges. You spend them on rod upgrades.',['rods','Your rods'],'Rods','Upgrades and progress'],
  ['What are Fish Nibbles?','Scrap a fish in the Cooler (next to Sell) for Nibbles of its rarity: always for common fish, less often for rarer ones, more for shiny, hybrid and titled fish. Feed them to any fish of the same rarity in your Aquarium: it earns more, and every 10 Nibbles its bonuses grow. Half of your Nibbles expire when you set sail again.',['cooler',null],'Cooler','Aquarium and earnings'],
  ['How do I open the next water?','Catch 10 fish at the water before it this voyage (10 more each voyage, up to 50), then pay its price on the Map. Your goal shows both.',['map',null],'Map','Upgrades and progress'],
- ['What do I keep when I set sail again?','Your Fish Log, feats, Paths, Trophy Room, pets, clothes, relics, Boons and Wisdom Pearls, and the skill points from feats and the Fish Log. Your level starts again at 1 and your skills are handed back. Coins, tackle, bait, cooler fish, bounties and waters reset; aquarium fish are mounted in the Trophy Room.',['prestige','Set sail again'],'Prestige','Fishing and fish'],
+ ['What do I keep when I set sail again?','Your Fish Log, feats, Paths, rods, Scales, Trophy Room, pets, clothes, relics, Boons and Wisdom Pearls, and the skill points from feats and the Fish Log. Your level starts again at 1 and your skills are handed back. Coins, tackle, bait, cooler fish, bounties and waters reset; aquarium fish are mounted in the Trophy Room.',['prestige','Set sail again'],'Prestige','Fishing and fish'],
  ['Where did my aquarium coins go?','Visitors pay for up to 8 hours while you are away, then stop until you collect. Collect from the strip under the tank (the Aquarium chip turns gold when coins wait).',['aquarium',null],'Aquarium','Aquarium and earnings'],
  ['How do I move a decoration?','In the Aquarium, drag it along the sand.',['aquarium','Decorate'],'Aquarium','Game and settings'],
  ['How do I get a bigger XP bonus?','Keep a long catch streak, fish in Aurora or Rainbow weather, and once you set sail, take the Wisdom Boon, the Old Mentor relic and XP levels in the Pearl shop.',['prestige',null],'Prestige','Upgrades and progress'],
@@ -19545,6 +19545,121 @@ if(/[?&]test\b/.test(location.search)) window.__menuMap=async()=>{ const w=ms=>n
       const sync=()=>{ box.style.display=first.style.display; }; sync(); const nv=P.querySelector('.sect-nav'); if(nv) nv.addEventListener('click',()=>setTimeout(sync,0)); });
 /* the Nibbles strip above the tank (Cam, round 5; ce_nibbles.js builds it) */
 pageDone('aquarium',P=>{ if(P.querySelector('.nibstrip')||(!S.tank.length&&!Object.keys(S.nib||{}).length)) return; /* also with an empty tank once you hold Nibbles: the row is your Nibble inventory (director, 2026-11-27) */ const bank=P.querySelector('.bank'), body=P.querySelector('.pg08-body'); if(bank) bank.insertAdjacentHTML('afterend',nibStripHTML()); else if(body) body.insertAdjacentHTML('afterbegin',nibStripHTML()); });
+// =====================================================================
+// The Quests page laid out after the director's sketches of 2026-11-28 ("just the layout"; Learn, Find and Help in the second
+// arrangement, director: "B: second version"): one title band for every tab (the page's name, Next goal, Waters open, Lessons read), the
+// four tabs, and under them a side column with the tab's name and its key number beside the tab's content.
+// Goals: the next goal, what is waiting and the voyage in the side column; every water as a card with its picture (the Goals sketch).
+// Learn: a search, Expand all and Collapse all, the lesson groups as folding cards, the lessons as buttons; a lesson opens under its group.
+// Find: every place as a card, every page in it as one button. Help: a search and the questions in four group cards.
+// Built from what the Quests page draws (cw_pages08.js, q8html): the lessons, answers and Go buttons are moved, never copied, so what
+// they do and the Quests check (__questsQC) stay the same. The page's structure is written once here; each platform styles it in its
+// own file (how it looks on a big screen, on a phone held sideways, in a narrow window).
+// =====================================================================
+/* each water's picture on a page (the Bounties water layer, the Quests journey): elements matching sel carry the water in data-k and get
+   its picture as --th and the class pic. One not drawn yet is drawn here, one at a time and only in a calm moment (as the background queue in
+   ar_ember033.js does), and the run ends by itself when all are in or the page is gone */
+function waterThumbs(P,tab,sel){ const miss=[...P.querySelectorAll(sel+':not(.pic)')].filter(b=>V3SCENES[b.dataset.k]&&(THUMB_FAIL[b.dataset.k]||0)<2); if(!miss.length) return;
+  const b=miss.find(m=>!V3THUMB[m.dataset.k]), calm=G.st==='idle'||G.st==='waiting'||G.st==='rest'||G.st==='event'; /* an event card waiting for an answer is calm too */ if(b&&calm){ const k=b.dataset.k; v3Thumb(k); if(!V3THUMB[k]) THUMB_FAIL[k]=(THUMB_FAIL[k]||0)+1; }
+  for(const m of miss){ const u=V3THUMB[m.dataset.k]; if(u){ m.style.setProperty('--th','url('+u+')'); m.classList.add('pic'); } }
+  if(b) setTimeout(()=>{ if(P.isConnected&&S.tab===tab&&MENU_OPEN) waterThumbs(P,tab,sel); },calm?60:1500); }
+const QP_ICON={ goal:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M9 20h6M10 17h4"/>',
+  pin:'<path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>',
+  book:'<path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8zM21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z"/>',
+  board:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 10l1.5 1.5L13 8.5M8.5 16l1.5 1.5 3-3"/>',
+  find:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
+  help:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="m6 6 3.5 3.5M18 6l-3.5 3.5M6 18l3.5-3.5M18 18l-3.5-3.5"/>',
+  check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>', lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 0 1 6 0v3"/>',
+  chev:'<path d="m9 6 6 6-6 6"/>', down:'<path d="m6 9 6 6 6-6"/>' };
+const qpSvg = (k,s=22) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${QP_ICON[k]}</svg>`;
+/* what the page remembers while it is redrawn: the open lesson, the folded groups (first visit: all but the first two), the searches */
+const QP={ open:null, shut:null, q:'', hq:'' };
+const qpRead = () => { const r=Q8.read(); return Q8_LESSONS.filter(l=>r.includes(l[0])).length; };
+const qpBar = p => `<span class="qp-bar"><i style="width:${Math.round(Math.max(0,Math.min(1,p))*100)}%"></i></span>`;
+function qpSide(icon,name,line,extra){ const a=document.createElement('aside'); a.className='qp-side'; a.innerHTML=`<span class="qp-big">${qpSvg(icon,64)}</span><h3>${esc(name)}</h3><p>${esc(line)}</p>${extra||''}`; return a; }
+/* the numbers that change when a lesson is read: the title band, the side column, the group's count */
+function qpCounts(P){ const n=qpRead(), N=Q8_LESSONS.length, r=Q8.read();
+  P.querySelectorAll('[data-qp="lessons"]').forEach(b=>{ b.textContent=n+' / '+N; }); P.querySelectorAll('[data-qp="lessonbar"]').forEach(i=>{ i.style.width=Math.round(n/N*100)+'%'; });
+  P.querySelectorAll('.qp-grp').forEach(g=>{ const ids=[...g.querySelectorAll('[data-q8l]')].map(b=>b.dataset.q8l), c=g.querySelector('.qp-gn'); if(c) c.textContent=ids.filter(id=>r.includes(id)).length+' / '+ids.length; });
+  P.querySelectorAll('[data-q8l]').forEach(b=>{ const on=r.includes(b.dataset.q8l); b.classList.toggle('read',on); b.querySelector('.qp-ck').innerHTML=on?qpSvg('check',14):''; }); }
+
+pageDone('quests',function qpLayout(P){ const body=P.querySelector('.pg08-body'), sec=n=>body&&body.querySelector('.q8-sec[data-q8sec="'+n+'"]'); if(!body||!sec('Goals')) return;
+  const gl=Q8.goal(), gp=gl.p!=null?Math.max(0,Math.min(1,gl.p)):null, open=LOCS.filter(L=>S.unlocked.includes(L.id)).length, N=Q8_LESSONS.length, nr=qpRead();
+  /* the title band, the same on every tab: the engine's strip gives way to it */
+  const head=document.createElement('div'); head.className='pg08-bar qp-head';
+  head.innerHTML=`<span class="qp-hic">${qpSvg('board',56)}</span><div class="qp-ti"><h3>Quests</h3><p>${esc(PAGE_DESC.quests||'')}</p></div>
+    <button type="button" class="qp-st" data-q8goal title="${esc(gl.t)}${gl.tab?'. Click to go there.':''}">${qpSvg('goal',34)}<span><small>Next goal</small><b${!gl.ready&&gp==null?' class="txt"':''}>${gl.ready?'Ready':gp!=null?Math.round(gp*100)+'%':esc(gl.t)}</b>${gp!=null?qpBar(gp):''}</span></button>
+    <div class="qp-st">${qpSvg('pin',34)}<span><small>Waters open</small><b>${open} / ${LOCS.length}</b></span></div>
+    <div class="qp-st">${qpSvg('book',34)}<span><small>Lessons read</small><b data-qp="lessons">${nr} / ${N}</b><span class="qp-bar"><i data-qp="lessonbar" style="width:${Math.round(nr/N*100)}%"></i></span></span></div>`;
+  const bar=P.querySelector(':scope > .pg08-bar'); if(bar) bar.replaceWith(head); else P.insertBefore(head,P.querySelector('.pg08-sheet'));
+  const note=body.querySelector(':scope > .pg08-note'); if(note) note.remove();
+  const frame=(s,side)=>{ const main=document.createElement('div'); main.className='qp-main'; [...s.children].forEach(c=>{ if(c.tagName!=='H2') main.appendChild(c); }); s.classList.add('qp-sec'); s.append(side,main); return main; };
+
+  /* GOALS: the side column takes the goal, the live event, what waits and the voyage; the journey is every water as a card */
+  { const s=sec('Goals'), jy=s.querySelector('.q8-journey'), sail=jy&&jy.lastElementChild, jh=[...s.querySelectorAll('h5')].find(h=>/journey/i.test(h.textContent));
+    const side=qpSide('board','Goals','Your next goal, what is waiting for you, and every water on the way.'); const main=frame(s,side);
+    [...main.children].forEach(c=>{ if(c!==jy&&c!==jh) side.appendChild(c); }); if(sail){ sail.classList.add('qp-sail'); side.appendChild(sail); } if(jh) jh.remove();
+    const card=document.createElement('div'); card.className='qp-card qp-jour';
+    card.innerHTML=`<div class="qp-ch">${qpSvg('pin',30)}<div><h4>Your journey</h4><p>${open===LOCS.length?'Every water is open.':open+' of '+LOCS.length+' waters open. The Map is where the next one opens.'}</p></div><span class="qp-pill">${qpSvg('check',16)} ${open} / ${LOCS.length} open</span></div>
+      <div class="qp-wg">${LOCS.map((L,i)=>{ const o=S.unlocked.includes(L.id), hid=L.name==='Uncharted Waters'; /* an end-game water keeps its secret: no picture until it is charted (cm_waters.js) */ return `<button type="button" class="qp-w${o?' open':''}${hid?' hid':''}"${hid?'':` data-k="${esc(L.id)}"`} data-q8go="map" title="${o?esc(L.name)+': open. Click for the Map.':'Open '+esc(L.name)+' on the Map.'}"><span class="qp-th"></span><span class="qp-wk">${o?qpSvg('check',16):qpSvg('lock',15)}</span><span class="qp-wn"><b>${esc(L.name)}</b>${!o&&i?`<small>${unlockLine(i)} · ${fmtShort(locCost(L))} coins</small>`:''}</span></button>`; }).join('')}</div>`;
+    if(jy) jy.replaceWith(card); else main.appendChild(card);
+    waterThumbs(P,'quests','.qp-w'); }
+
+  /* LEARN: the groups fold; a lesson button opens the shared lesson (its details) under the group, which marks it read */
+  { const s=sec('Learn'), groups=[...new Set(Q8_LESSONS.map(l=>l[1]))]; if(!QP.shut) QP.shut=new Set(groups.slice(2));
+    const side=qpSide('book','Learn','Fishing guides and how the game works.',`<div class="qp-card qp-prog"><small>Progress</small><b><span data-qp="lessons">${nr} / ${N}</span> lessons read</b><span class="qp-bar"><i data-qp="lessonbar" style="width:${Math.round(nr/N*100)}%"></i></span></div>`);
+    const main=frame(s,side), intro=main.querySelector('.q8-intro'); if(intro) intro.remove();
+    const tools=document.createElement('div'); tools.className='qp-tools'; tools.innerHTML=`<input class="qp-q" type="search" placeholder="Search lessons…" aria-label="Search the lessons" autocomplete="off"><button type="button" class="btn alt sm" data-qp-all="open">Expand all</button><button type="button" class="btn alt sm" data-qp-all="shut">Collapse all</button>`;
+    const hs=[...main.querySelectorAll(':scope > h5')], wrap=document.createElement('div'); wrap.className='qp-grps';
+    for(const h of hs){ const g=h.textContent.trim(), box=h.nextElementSibling, ds=box?[...box.querySelectorAll('details[data-q8id]')]:[], el=document.createElement('section'); el.className='qp-grp'+(QP.shut.has(g)?' shut':''); el.dataset.g=g;
+      el.innerHTML=`<button type="button" class="qp-gh" aria-expanded="${!QP.shut.has(g)}">${qpSvg('down',18)}<b>${esc(g)}</b><span class="qp-gn"></span></button><div class="qp-lg" style="--n:${Math.max(4,ds.length)}">${ds.map(d=>{ const L=Q8_LESSONS.find(l=>l[0]===d.dataset.q8id)||[]; return `<button type="button" class="qp-l" data-q8l="${esc(d.dataset.q8id)}" aria-expanded="false" title="${esc(q8dev(L[3]||''))}"><span class="qp-ck"></span><b>${esc(q8dev(L[2]||''))}</b>${qpSvg('chev',16)}</button>`; }).join('')}</div><div class="qp-rd"></div><div class="qp-store" hidden></div>`;
+      ds.forEach(d=>{ d.open=false; el.lastChild.appendChild(d); }); wrap.appendChild(el); h.remove(); if(box) box.remove(); }
+    const none=document.createElement('p'); none.className='meta qp-none'; none.hidden=true; none.textContent='No lesson matches that. Try fewer words.';
+    main.append(tools,wrap,none); qpCounts(P);
+    if(QP.open){ const d=wrap.querySelector('details[data-q8id="'+QP.open+'"]'); if(d) qpLesson(P,QP.open,true); }
+    if(QP.q){ tools.firstChild.value=QP.q; qpFilter(P); } }
+
+  /* FIND: each place is a card; each row of the shared list becomes one button that keeps its Go button's target */
+  { const s=sec('Find'); const main=frame(s,qpSide('find','Find','Every page, and where to find it.'));
+    main.querySelectorAll('[data-q8place]').forEach(pl=>{ pl.classList.add('qp-card','qp-place'); const rows=[...pl.querySelectorAll('.q8-fi')], grid=document.createElement('div'); grid.className='qp-fg';
+      for(const r of rows){ const go=r.querySelector('[data-q8go]'), b=document.createElement('button'); b.type='button'; b.className='q8-fi qp-fi'; b.dataset.q8k=r.dataset.q8k; if(go){ b.dataset.q8go=go.dataset.q8go; if(go.dataset.q8s) b.dataset.q8s=go.dataset.q8s; }
+        b.innerHTML=`<b>${esc((r.querySelector('b')||{}).textContent||'')}</b>${qpSvg('chev',16)}`; grid.appendChild(b); r.remove(); }
+      pl.appendChild(grid); const c=Math.min(4,rows.length); pl.style.setProperty('--c',c); pl.style.gridColumn='span '+c; /* a place takes as many of the four columns as it has pages, so the short ones share a row */
+      const h=pl.querySelector('h5'); if(h) h.textContent=h.textContent.replace(/^Header · /,''); });
+    const f=main.querySelector('.q8-filter'); if(f) f.placeholder='Search for a page, a shop or a thing to do…'; }
+
+  /* HELP: a search, then the questions in their four groups (the groups are the shared list's fifth field) */
+  { const s=sec('Help'), ds=[...s.querySelectorAll('details.q8-faq')];
+    const side=qpSide('help','Help','Answers to common questions.',`<div class="qp-card qp-prog"><b>${ds.length} questions</b></div>`); const main=frame(s,side); main.innerHTML='';
+    const cats=[...new Set(Q8_HELP.map(h=>h[4]))], grid=document.createElement('div'); grid.className='qp-hg';
+    for(const c of cats){ const card=document.createElement('section'); card.className='qp-card qp-hc'; card.innerHTML=`<h4>${esc(c)}</h4><div class="qp-store" hidden></div>`; Q8_HELP.forEach((h,i)=>{ if(h[4]===c&&ds[i]) card.insertBefore(ds[i],card.lastChild); }); grid.appendChild(card); }
+    const q=document.createElement('input'); q.className='qp-q qp-hq'; q.type='search'; q.placeholder='What do you need help with?'; q.setAttribute('aria-label','Search the help'); q.autocomplete='off';
+    const none=document.createElement('p'); none.className='meta qp-none'; none.hidden=true; none.textContent='No answer matches that. The search button in the header looks through the whole game.';
+    main.append(q,grid,none); if(QP.hq){ q.value=QP.hq; qpFilter(P); } }
+});
+/* open one lesson under its group (closing any other), or close it again */
+function qpLesson(P,id,force){ const d=P.querySelector('.qp-sec details[data-q8id="'+id+'"]'); if(!d) return; const on=force||!d.open;
+  P.querySelectorAll('.qp-rd details[data-q8id]').forEach(x=>{ if(x!==d){ x.open=false; x.closest('.qp-grp').querySelector('.qp-store').appendChild(x); } }); P.querySelectorAll('[data-q8l]').forEach(b=>b.setAttribute('aria-expanded',String(on&&b.dataset.q8l===id)));
+  const g0=d.closest('.qp-grp'); g0.querySelector(on?'.qp-rd':'.qp-store').appendChild(d); d.open=on; QP.open=on?id:null; if(on){ const g=d.closest('.qp-grp'); if(g&&g.classList.contains('shut')) qpFold(g,false); } }
+function qpFold(g,shut){ g.classList.toggle('shut',shut); g.querySelector('.qp-gh').setAttribute('aria-expanded',String(!shut)); if(shut) QP.shut.add(g.dataset.g); else QP.shut.delete(g.dataset.g); }
+/* the searches: every word must appear in the lesson (title, line, text) or the question (and its answer) */
+function qpFilter(P){ const words=s=>s.trim().toLowerCase().split(/\s+/).filter(Boolean), hit=(t,w)=>w.every(x=>t.includes(x));
+  const ls=P.querySelector('.qp-sec[data-q8sec="Learn"]'); if(ls){ const w=words(QP.q); let any=0; ls.classList.toggle('qp-searching',!!w.length);
+    ls.querySelectorAll('.qp-grp').forEach(g=>{ let n=0; g.querySelectorAll('[data-q8l]').forEach(b=>{ const L=Q8_LESSONS.find(l=>l[0]===b.dataset.q8l)||[], on=!w.length||hit((L[2]+' '+L[3]+' '+String(L[4]).replace(/<[^>]+>/g,'')).toLowerCase(),w); b.hidden=!on; if(on) n++; }); g.hidden=!n; any+=n; });
+    const no=ls.querySelector('.qp-none'); if(no) no.hidden=!!any; }
+  const hs=P.querySelector('.qp-sec[data-q8sec="Help"]'); if(hs){ const w=words(QP.hq); let any=0;
+    /* a question that does not match waits in the card's hidden store (a shared rule shows every answer block, so hiding it in place does nothing); the list order is the help list's */
+    hs.querySelectorAll('.qp-hc').forEach(c=>{ let n=0; const st=c.querySelector('.qp-store'), all=[...c.querySelectorAll('details')].sort((a,b)=>Q8_HELP.findIndex(h=>a.textContent.includes(q8dev(h[0])))-Q8_HELP.findIndex(h=>b.textContent.includes(q8dev(h[0]))));
+      for(const d of all){ const on=!w.length||hit(d.textContent.toLowerCase(),w); if(on){ c.insertBefore(d,st); n++; } else st.appendChild(d); } c.hidden=!n; any+=n; });
+    const no=hs.querySelector('.qp-none'); if(no) no.hidden=!!any; } }
+{ const inQ=e=>{ const P=$('panel'); return P&&S.tab==='quests'&&P.contains(e.target)&&P.querySelector('.qp-head')?P:null; };
+  document.addEventListener('click',e=>{ const P=inQ(e); if(!P) return;
+    const l=e.target.closest('[data-q8l]'); if(l){ e.stopPropagation(); qpLesson(P,l.dataset.q8l); return; }
+    const g=e.target.closest('.qp-gh'); if(g){ e.stopPropagation(); const box=g.parentNode; qpFold(box,!box.classList.contains('shut')); return; }
+    const a=e.target.closest('[data-qp-all]'); if(a){ e.stopPropagation(); P.querySelectorAll('.qp-grp').forEach(x=>qpFold(x,a.dataset.qpAll==='shut')); } });
+  document.addEventListener('input',e=>{ const P=inQ(e); if(!P||!e.target.classList.contains('qp-q')) return; if(e.target.classList.contains('qp-hq')) QP.hq=e.target.value; else QP.q=e.target.value; qpFilter(P); });
+  /* a lesson opened is marked read by the shared page (cw_pages08.js); the numbers here follow */
+  document.addEventListener('toggle',e=>{ const d=e.target; if(!(d instanceof HTMLDetailsElement)||!d.dataset.q8id) return; const P=$('panel'); if(P&&P.contains(d)&&P.querySelector('.qp-head')) setTimeout(()=>qpCounts(P),0); },true); }
 // =====================================================================
 // Install welcome (batch 6; director 2026-11-21, option B of three: "players can't find how to install"; changed 2026-11-22: "should always
 // open on the versions not installed in their own way", so every visit in a browser, not once per device; Install stays one tap away in
@@ -20716,6 +20831,102 @@ pageDone('cooler',P=>{ const bank=P.querySelector('.pg08-bank'), b=bank&&bank.qu
 document.head.insertAdjacentHTML('beforeend',`<style>
 html body.phone-land #menuov #panel.pg08[data-pg-tab="quests"] .q8-sec > h2,html body.phone-app #menuov #panel.pg08[data-pg-tab="quests"] .q8-sec > h2{display:none!important}
 </style>`);
+/* The director's Quests layout on phones (cw_quests_view.js builds it; the mockup docs/reference/ui_layouts/quests_phone_mockup.png, director:
+   "Yes, build it"): a slim title band with the three numbers beside the name, the tabs, then the tab's content in one column. The side column
+   gives way: the band already names the page and counts the lessons; only the Goals tab's own content (the goal, what waits, the voyage) stays,
+   above the journey. Lessons three across, water cards four across (two in a narrow window), Help's groups one under another. */
+{ const Q=(sel,css)=>sel.split(',').map(s=>'html body.phone-land #menuov #panel '+s.trim()+',html body.phone-app #menuov #panel '+s.trim()).join(',')+'{'+css+'}';
+  document.head.insertAdjacentHTML('beforeend','<style>'+[
+  Q('.qp-head','display:flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:12px;background:#0e1a2c;flex-wrap:nowrap;min-width:0'),
+  Q('.qp-hic,.qp-ti p','display:none'),
+  Q('.qp-ti','flex:0 0 auto;margin-right:auto'),
+  Q('button.qp-st','flex:0 1 auto;min-width:60px'),
+  Q('.qp-ti h3','margin:0;font:800 20px/1.1 var(--display,system-ui);color:#fff'),
+  Q('.qp-st','flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid var(--line);border-radius:10px;background:#0a1424;color:#ffd36a;font:inherit;text-align:left'),
+  Q('.qp-st > svg','width:16px;height:16px;flex:0 0 auto'),
+  Q('.qp-st > span','display:flex;align-items:center;gap:6px;min-width:0'),
+  Q('.qp-st small','font:700 11px var(--display,system-ui);color:#cfd9e4;white-space:nowrap'),
+  Q('.qp-st b','font:800 14px var(--display,system-ui);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px'),
+  Q('.qp-st b.txt','font-size:12px'),
+  Q('div.qp-st','flex:0 0 auto'), /* the counts never shrink; the goal's words give way first */
+  Q('.qp-st .qp-bar','display:none'),
+  Q('.qp-sec:not([data-q8sec="Goals"]) > .qp-side','display:none'),
+  Q('.qp-side .q8-goal','display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:8px 12px!important'),
+  Q('.qp-side .q8-goal > *','grid-column:1'),
+  Q('.qp-side .q8-goal > .btn','grid-column:2;grid-row:1 / span 4;margin:0'),
+  Q('.qp-bar','display:block;width:40px;height:5px;border-radius:3px;background:#0a1220;border:1px solid var(--line);overflow:hidden;flex:0 0 auto'),
+  Q('.qp-bar i','display:block;height:100%;background:linear-gradient(90deg,#3fd0b5,#7fe3c4)'),
+  Q('.q8-sec.qp-sec:not([style*="display: none"])','display:flex;flex-direction:column;gap:8px'),
+  Q('.qp-side','display:flex;flex-direction:column;gap:6px'),
+  Q('.qp-big,.qp-side > h3,.qp-side > p,.qp-side > .qp-prog','display:none'),
+  Q('.qp-side .tile','margin:0!important'),
+  Q('.qp-side h5','margin:2px 0 0'),
+  Q('.qp-side .q8-list','display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px'),
+  Q('.qp-sail','padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#0a1424'),
+  Q('.qp-main','min-width:0;display:flex;flex-direction:column;gap:8px'),
+  Q('.qp-card','padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#0e1a2c'),
+  Q('.qp-ch','display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#7fe3c4'),
+  Q('.qp-ch > svg','width:20px;height:20px;flex:0 0 auto'),
+  Q('.qp-ch > div','flex:1 1 auto;min-width:0'),
+  Q('.qp-ch h4','margin:0;font:800 15px var(--display,system-ui);color:#fff'),
+  Q('.qp-ch p','margin:0;font-size:12px;color:#cfd9e4'),
+  Q('.qp-pill','flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:2px 9px;border:1px solid #ffd36a;border-radius:999px;font:800 12px var(--display,system-ui);color:#fff'),
+  Q('.qp-pill svg','width:12px;height:12px;color:#7fe3c4'),
+  Q('.qp-wg','display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px'),
+  Q('.qp-w','display:flex;align-items:center;gap:6px;min-height:46px;padding:0 6px 0 0;border:1px solid var(--line);border-radius:9px;background:#0a1424;color:#fff;font:inherit;text-align:left;overflow:hidden'),
+  Q('.qp-th','flex:0 0 52px;align-self:stretch;background:#13233a var(--th,none) center 62%/cover'),
+  Q('.qp-w:not(.open) .qp-th','filter:grayscale(.85) brightness(.55)'),
+  Q('.qp-wk','flex:0 0 18px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#16324a;color:#97abc2'),
+  Q('.qp-wk svg','width:11px;height:11px'),
+  Q('.qp-w.open .qp-wk','background:#2bb673;color:#fff'),
+  Q('.qp-wn','min-width:0;display:flex;flex-direction:column'),
+  Q('.qp-wn b','font:800 12px/1.15 var(--display,system-ui)'),
+  Q('.qp-w:not(.open) .qp-wn b','color:#cfd9e4'),
+  Q('.qp-wn small','display:none'),
+  Q('.qp-tools','display:flex;align-items:center;gap:6px'),
+  Q('.qp-q,.qp-sec .q8-filter','flex:1 1 auto;width:100%;min-width:0;min-height:36px;margin:0;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#0a1424;color:#fff;font-size:14px'),
+  Q('.qp-main > .qp-q,.qp-main > .q8-filter','flex:0 0 auto'),
+  Q('.qp-tools .btn','flex:0 0 auto;white-space:nowrap'),
+  Q('.qp-grps','display:flex;flex-direction:column;gap:6px'),
+  Q('.qp-grp','border:1px solid var(--line);border-radius:12px;background:#0e1a2c;padding:2px 8px'),
+  Q('.qp-grp[hidden],.qp-l[hidden],.qp-fi[hidden],.qp-hc[hidden]','display:none'),
+  Q('.qp-gh','width:100%;display:flex;align-items:center;gap:8px;min-height:36px;padding:0 2px;border:0;background:none;color:#fff;font:inherit;text-align:left'),
+  Q('.qp-gh svg','color:#97abc2;transition:transform .15s'),
+  Q('.qp-grp.shut .qp-gh svg','transform:rotate(-90deg)'),
+  Q('.qp-gh b','flex:1 1 auto;font:800 15px var(--display,system-ui)'),
+  Q('.qp-gn','font:800 13px var(--display,system-ui);color:#cfd9e4'),
+  Q('.qp-lg','display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 0 8px'),
+  Q('.qp-grp.shut .qp-lg,.qp-grp.shut .qp-rd,.qp-store','display:none'),
+  Q('.qp-searching .qp-grp.shut .qp-lg','display:grid'),
+  Q('.qp-l','display:flex;align-items:center;gap:6px;min-height:38px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:#0a1424;color:#fff;font:inherit;text-align:left'),
+  Q('.qp-l[aria-expanded="true"]','border-color:#7fe3c4;background:#123049'),
+  Q('.qp-l b','flex:1 1 auto;min-width:0;font:700 13px/1.15 var(--display,system-ui)'),
+  Q('.qp-l > svg,.qp-fi > svg','flex:0 0 auto;width:14px;height:14px;color:#97abc2'),
+  Q('.qp-l[aria-expanded="true"] > svg','transform:rotate(90deg);color:#7fe3c4'),
+  Q('.qp-ck','flex:0 0 16px;width:16px;height:16px;display:grid;place-items:center;border:2px solid #97abc2;border-radius:50%'),
+  Q('.qp-ck svg','width:10px;height:10px'),
+  Q('.qp-l.read .qp-ck','border-color:#2bb673;background:#2bb673;color:#fff'),
+  Q('.qp-rd details[open]','margin:0 0 8px!important;padding:8px 12px!important;border:1px solid #7fe3c4!important;border-radius:10px;background:#0a1424'),
+  Q('.qp-rd details > summary','display:none'),
+  Q('.qp-rd .q8-body','font-size:14px;line-height:1.45;margin:0 0 8px;padding:0'),
+  Q('.qp-rd .q8-lesson > .btn','margin:0'),
+  Q('.qp-sec .q8-find','display:flex;flex-direction:column;gap:6px'),
+  Q('.q8-place.qp-place','display:block;grid-column:auto!important'),
+  Q('.qp-place h5','margin:0 0 6px'),
+  Q('.qp-fg','display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:5px'),
+  Q('.qp-fi','display:flex;align-items:center;gap:6px;min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#0a1424;color:#fff;font:inherit;text-align:left'),
+  Q('.qp-fi b','flex:1 1 auto;min-width:0;font:700 13px/1.15 var(--display,system-ui)'),
+  Q('.qp-hg','display:flex;flex-direction:column;gap:8px'),
+  Q('.qp-hc','display:flex;flex-direction:column;gap:6px'),
+  Q('.qp-hc h4','margin:0 0 2px;font:800 15px var(--display,system-ui);color:#fff'),
+  Q('.qp-hc details','margin:0!important'),
+  Q('.qp-none','margin:0')
+  ].join('\n')+'\n'+
+  /* a narrow window (split screen): the band's numbers drop their words, water cards two across, lessons two across */
+  'html body.phone-app #menuov #panel .qp-st small{display:none}html body.phone-app #menuov #panel .qp-head{flex-wrap:wrap}html body.phone-app #menuov #panel .qp-wg{grid-template-columns:repeat(2,minmax(0,1fr))}html body.phone-app #menuov #panel .qp-lg{grid-template-columns:repeat(2,minmax(0,1fr))}html body.phone-app #menuov #panel .qp-tools{flex-wrap:wrap}'+
+  /* small phones (667 by 375 and the like): the three numbers lose their words, the icons say what they are */
+  '@media (max-width:760px){html body.phone-land #menuov #panel .qp-st small{display:none}html body.phone-land #menuov #panel .qp-lg{grid-template-columns:repeat(2,minmax(0,1fr))}html body.phone-land #menuov #panel .qp-wg{grid-template-columns:repeat(3,minmax(0,1fr))}}'+
+  '</style>'); }
 /* line icons for the new pages' tabs at the top of the menu (the theme masks an icon per page; a page without one showed a square) */
 { const ico=d=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>')+'")';
   const I8={ bait:'<path d="M12 3v9a4 4 0 1 1-8 0v-1"/><path d="M12 3h3"/><path d="M4 11l-2 2"/><path d="M15 14c2-1 4 0 5 2"/>', quests:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>', oddities:'<path d="M8 3h6v8l5 3.5V20H6.5L5 18v-4.5L8 11z"/><path d="M8 7h6M5.5 16h13"/>', prestige:'<circle cx="12" cy="13" r="6.5"/><path d="M9.2 10.6a3.4 3.4 0 0 1 3-1.8"/><path d="M12 3.5v2M6.2 5.6l1.3 1.5M17.8 5.6l-1.3 1.5"/>' };
@@ -21993,6 +22204,8 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'The Quests page has a new layout (the director’s design): a slim title band with your next goal, waters open and lessons read; Goals shows every water as a card with its picture; Learn has a search, Expand all and Collapse all, and the lessons as buttons in folding groups (tap one to read it); Find shows every page as a button; Help has a search and the questions in four groups.',
+  'Quests lessons and help checked against the game and corrected: Blood Moon weather, Scrap in the Cooler, where Scales and Mystery Crates come from, and what you keep when you set sail (your rods and Scales stay).',
   'Fixed: in Quests, Help, the button under “What are Fish Nibbles?” said “undefined”. It says Cooler now.',
   'Aquarium fixed: the Feed fish button no longer lies over your Nibbles, and the Nibble list is smaller and easier to read.',
   'Sell all now says what it is keeping (“keeping 1 shiny”, “keeping 2 locked”). Before, the button only gave a number (found by the director).',

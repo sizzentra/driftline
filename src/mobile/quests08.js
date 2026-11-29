@@ -15,6 +15,102 @@
 document.head.insertAdjacentHTML('beforeend',`<style>
 html body.phone-land #menuov #panel.pg08[data-pg-tab="quests"] .q8-sec > h2,html body.phone-app #menuov #panel.pg08[data-pg-tab="quests"] .q8-sec > h2{display:none!important}
 </style>`);
+/* The director's Quests layout on phones (cw_quests_view.js builds it; the mockup docs/reference/ui_layouts/quests_phone_mockup.png, director:
+   "Yes, build it"): a slim title band with the three numbers beside the name, the tabs, then the tab's content in one column. The side column
+   gives way: the band already names the page and counts the lessons; only the Goals tab's own content (the goal, what waits, the voyage) stays,
+   above the journey. Lessons three across, water cards four across (two in a narrow window), Help's groups one under another. */
+{ const Q=(sel,css)=>sel.split(',').map(s=>'html body.phone-land #menuov #panel '+s.trim()+',html body.phone-app #menuov #panel '+s.trim()).join(',')+'{'+css+'}';
+  document.head.insertAdjacentHTML('beforeend','<style>'+[
+  Q('.qp-head','display:flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:12px;background:#0e1a2c;flex-wrap:nowrap;min-width:0'),
+  Q('.qp-hic,.qp-ti p','display:none'),
+  Q('.qp-ti','flex:0 0 auto;margin-right:auto'),
+  Q('button.qp-st','flex:0 1 auto;min-width:60px'),
+  Q('.qp-ti h3','margin:0;font:800 20px/1.1 var(--display,system-ui);color:#fff'),
+  Q('.qp-st','flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:6px;padding:3px 9px;border:1px solid var(--line);border-radius:10px;background:#0a1424;color:#ffd36a;font:inherit;text-align:left'),
+  Q('.qp-st > svg','width:16px;height:16px;flex:0 0 auto'),
+  Q('.qp-st > span','display:flex;align-items:center;gap:6px;min-width:0'),
+  Q('.qp-st small','font:700 11px var(--display,system-ui);color:#cfd9e4;white-space:nowrap'),
+  Q('.qp-st b','font:800 14px var(--display,system-ui);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px'),
+  Q('.qp-st b.txt','font-size:12px'),
+  Q('div.qp-st','flex:0 0 auto'), /* the counts never shrink; the goal's words give way first */
+  Q('.qp-st .qp-bar','display:none'),
+  Q('.qp-sec:not([data-q8sec="Goals"]) > .qp-side','display:none'),
+  Q('.qp-side .q8-goal','display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:8px 12px!important'),
+  Q('.qp-side .q8-goal > *','grid-column:1'),
+  Q('.qp-side .q8-goal > .btn','grid-column:2;grid-row:1 / span 4;margin:0'),
+  Q('.qp-bar','display:block;width:40px;height:5px;border-radius:3px;background:#0a1220;border:1px solid var(--line);overflow:hidden;flex:0 0 auto'),
+  Q('.qp-bar i','display:block;height:100%;background:linear-gradient(90deg,#3fd0b5,#7fe3c4)'),
+  Q('.q8-sec.qp-sec:not([style*="display: none"])','display:flex;flex-direction:column;gap:8px'),
+  Q('.qp-side','display:flex;flex-direction:column;gap:6px'),
+  Q('.qp-big,.qp-side > h3,.qp-side > p,.qp-side > .qp-prog','display:none'),
+  Q('.qp-side .tile','margin:0!important'),
+  Q('.qp-side h5','margin:2px 0 0'),
+  Q('.qp-side .q8-list','display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px'),
+  Q('.qp-sail','padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#0a1424'),
+  Q('.qp-main','min-width:0;display:flex;flex-direction:column;gap:8px'),
+  Q('.qp-card','padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#0e1a2c'),
+  Q('.qp-ch','display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#7fe3c4'),
+  Q('.qp-ch > svg','width:20px;height:20px;flex:0 0 auto'),
+  Q('.qp-ch > div','flex:1 1 auto;min-width:0'),
+  Q('.qp-ch h4','margin:0;font:800 15px var(--display,system-ui);color:#fff'),
+  Q('.qp-ch p','margin:0;font-size:12px;color:#cfd9e4'),
+  Q('.qp-pill','flex:0 0 auto;display:flex;align-items:center;gap:4px;padding:2px 9px;border:1px solid #ffd36a;border-radius:999px;font:800 12px var(--display,system-ui);color:#fff'),
+  Q('.qp-pill svg','width:12px;height:12px;color:#7fe3c4'),
+  Q('.qp-wg','display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px'),
+  Q('.qp-w','display:flex;align-items:center;gap:6px;min-height:46px;padding:0 6px 0 0;border:1px solid var(--line);border-radius:9px;background:#0a1424;color:#fff;font:inherit;text-align:left;overflow:hidden'),
+  Q('.qp-th','flex:0 0 52px;align-self:stretch;background:#13233a var(--th,none) center 62%/cover'),
+  Q('.qp-w:not(.open) .qp-th','filter:grayscale(.85) brightness(.55)'),
+  Q('.qp-wk','flex:0 0 18px;width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#16324a;color:#97abc2'),
+  Q('.qp-wk svg','width:11px;height:11px'),
+  Q('.qp-w.open .qp-wk','background:#2bb673;color:#fff'),
+  Q('.qp-wn','min-width:0;display:flex;flex-direction:column'),
+  Q('.qp-wn b','font:800 12px/1.15 var(--display,system-ui)'),
+  Q('.qp-w:not(.open) .qp-wn b','color:#cfd9e4'),
+  Q('.qp-wn small','display:none'),
+  Q('.qp-tools','display:flex;align-items:center;gap:6px'),
+  Q('.qp-q,.qp-sec .q8-filter','flex:1 1 auto;width:100%;min-width:0;min-height:36px;margin:0;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#0a1424;color:#fff;font-size:14px'),
+  Q('.qp-main > .qp-q,.qp-main > .q8-filter','flex:0 0 auto'),
+  Q('.qp-tools .btn','flex:0 0 auto;white-space:nowrap'),
+  Q('.qp-grps','display:flex;flex-direction:column;gap:6px'),
+  Q('.qp-grp','border:1px solid var(--line);border-radius:12px;background:#0e1a2c;padding:2px 8px'),
+  Q('.qp-grp[hidden],.qp-l[hidden],.qp-fi[hidden],.qp-hc[hidden]','display:none'),
+  Q('.qp-gh','width:100%;display:flex;align-items:center;gap:8px;min-height:36px;padding:0 2px;border:0;background:none;color:#fff;font:inherit;text-align:left'),
+  Q('.qp-gh svg','color:#97abc2;transition:transform .15s'),
+  Q('.qp-grp.shut .qp-gh svg','transform:rotate(-90deg)'),
+  Q('.qp-gh b','flex:1 1 auto;font:800 15px var(--display,system-ui)'),
+  Q('.qp-gn','font:800 13px var(--display,system-ui);color:#cfd9e4'),
+  Q('.qp-lg','display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 0 8px'),
+  Q('.qp-grp.shut .qp-lg,.qp-grp.shut .qp-rd,.qp-store','display:none'),
+  Q('.qp-searching .qp-grp.shut .qp-lg','display:grid'),
+  Q('.qp-l','display:flex;align-items:center;gap:6px;min-height:38px;padding:0 8px;border:1px solid var(--line);border-radius:9px;background:#0a1424;color:#fff;font:inherit;text-align:left'),
+  Q('.qp-l[aria-expanded="true"]','border-color:#7fe3c4;background:#123049'),
+  Q('.qp-l b','flex:1 1 auto;min-width:0;font:700 13px/1.15 var(--display,system-ui)'),
+  Q('.qp-l > svg,.qp-fi > svg','flex:0 0 auto;width:14px;height:14px;color:#97abc2'),
+  Q('.qp-l[aria-expanded="true"] > svg','transform:rotate(90deg);color:#7fe3c4'),
+  Q('.qp-ck','flex:0 0 16px;width:16px;height:16px;display:grid;place-items:center;border:2px solid #97abc2;border-radius:50%'),
+  Q('.qp-ck svg','width:10px;height:10px'),
+  Q('.qp-l.read .qp-ck','border-color:#2bb673;background:#2bb673;color:#fff'),
+  Q('.qp-rd details[open]','margin:0 0 8px!important;padding:8px 12px!important;border:1px solid #7fe3c4!important;border-radius:10px;background:#0a1424'),
+  Q('.qp-rd details > summary','display:none'),
+  Q('.qp-rd .q8-body','font-size:14px;line-height:1.45;margin:0 0 8px;padding:0'),
+  Q('.qp-rd .q8-lesson > .btn','margin:0'),
+  Q('.qp-sec .q8-find','display:flex;flex-direction:column;gap:6px'),
+  Q('.q8-place.qp-place','display:block;grid-column:auto!important'),
+  Q('.qp-place h5','margin:0 0 6px'),
+  Q('.qp-fg','display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:5px'),
+  Q('.qp-fi','display:flex;align-items:center;gap:6px;min-height:38px;padding:0 10px;border:1px solid var(--line);border-radius:9px;background:#0a1424;color:#fff;font:inherit;text-align:left'),
+  Q('.qp-fi b','flex:1 1 auto;min-width:0;font:700 13px/1.15 var(--display,system-ui)'),
+  Q('.qp-hg','display:flex;flex-direction:column;gap:8px'),
+  Q('.qp-hc','display:flex;flex-direction:column;gap:6px'),
+  Q('.qp-hc h4','margin:0 0 2px;font:800 15px var(--display,system-ui);color:#fff'),
+  Q('.qp-hc details','margin:0!important'),
+  Q('.qp-none','margin:0')
+  ].join('\n')+'\n'+
+  /* a narrow window (split screen): the band's numbers drop their words, water cards two across, lessons two across */
+  'html body.phone-app #menuov #panel .qp-st small{display:none}html body.phone-app #menuov #panel .qp-head{flex-wrap:wrap}html body.phone-app #menuov #panel .qp-wg{grid-template-columns:repeat(2,minmax(0,1fr))}html body.phone-app #menuov #panel .qp-lg{grid-template-columns:repeat(2,minmax(0,1fr))}html body.phone-app #menuov #panel .qp-tools{flex-wrap:wrap}'+
+  /* small phones (667 by 375 and the like): the three numbers lose their words, the icons say what they are */
+  '@media (max-width:760px){html body.phone-land #menuov #panel .qp-st small{display:none}html body.phone-land #menuov #panel .qp-lg{grid-template-columns:repeat(2,minmax(0,1fr))}html body.phone-land #menuov #panel .qp-wg{grid-template-columns:repeat(3,minmax(0,1fr))}}'+
+  '</style>'); }
 /* line icons for the new pages' tabs at the top of the menu (the theme masks an icon per page; a page without one showed a square) */
 { const ico=d=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>')+'")';
   const I8={ bait:'<path d="M12 3v9a4 4 0 1 1-8 0v-1"/><path d="M12 3h3"/><path d="M4 11l-2 2"/><path d="M15 14c2-1 4 0 5 2"/>', quests:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>', oddities:'<path d="M8 3h6v8l5 3.5V20H6.5L5 18v-4.5L8 11z"/><path d="M8 7h6M5.5 16h13"/>', prestige:'<circle cx="12" cy="13" r="6.5"/><path d="M9.2 10.6a3.4 3.4 0 0 1 3-1.8"/><path d="M12 3.5v2M6.2 5.6l1.3 1.5M17.8 5.6l-1.3 1.5"/>' };

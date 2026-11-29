@@ -218,7 +218,7 @@ Phones: the summary strip (count, sale bonus, Sell all, Scrap all), the "Sell al
 The Inspect card (every platform): a block "In the aquarium" under the name, one chip a stat in two columns; "aquarium income" reads "tank income" on chips.
 Tackle shows five upgrades (Rod length, Reel, Line, Hook, Fish Finder); the Cooler upgrade is on the Cooler page.
 
-## The Quests page (director's sketches, 2026-11-28, Learn/Find/Help in the second arrangement; PC: `pc/ui_quests.js`; phones: not built, `docs/reference/ui_layouts/quests_phone_mockup.png`)
+## The Quests page (director's sketches, 2026-11-28, Learn/Find/Help in the second arrangement; structure `cw_quests_view.js`; PC styles `pc/ui_quests.js`; phone styles `mobile/quests08.js`)
 PC:
 - **Title band** (`.qp-head`, in place of the summary strip, the same on every tab): "Quests" 40 px and the page's line; three boxes: Next goal (percent with a bar, "Ready", or the goal's words in 16 px; a click goes there), Waters open, Lessons read with a bar.
 - **Under the four tabs:** a side column 240 px (200 at 1500 px and below) with the tab's icon, name 22 px, a line and its number; the content beside it. At 1100 px and below one column, and the side column keeps only the Goals content.
@@ -235,3 +235,5 @@ One page for every platform, no summary strip (the page engine leaves the strip 
 - **Bounties:** three a water. Phones: as many columns as fit at 165 px, so all three show on one screen inside the notch margins of the director's iPhone (director, 2026-11-27: "I want all the bounties to fit on this screen"); a screen under 400 px high shrinks the title band. PC: three columns across the whole page, title 26 px, chips 46 px high.
 - **A bounty:** what to do; "water · day only or night only · have / wanted"; a bar; "Rewards" and two chips (a blue diamond and "n Scales", a crate and "Nibble Crate" with "n Nibbles" under the name; director, 2026-11-27: "it just says 10 nibbles not actually a Nibble Crate"; on phones the two chips sit one above the other); Swap with its price in coins.
 - **A finished bounty:** gold frame, the label reads "Pick one" and the two chips are gold buttons that claim that reward. With the Bounty Ledger relic the chips stay plain and one "Claim both" button sits under them.
+
+Quests on phones (sideways, inside the notch margins; `mobile/quests08.js`): title band one row: "Quests" 20 px, then Next goal, Waters open, Lessons read as small boxes (11 px words, 14 px numbers; the words drop below 760 px wide); tabs; one column. Goals: the goal card with its button at the right, the live event, "Waiting for you" as cards, the voyage, then the journey: water cards four across (three below 760 px, two in a narrow window), 46 px tall, picture 52 px, names 12 px. Learn: search with Expand all and Collapse all on one row; lessons three across (two below 760 px or in a narrow window), 38 px. Find: page buttons at least 160 px. Help: the four groups one under another.

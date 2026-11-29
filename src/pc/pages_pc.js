@@ -120,14 +120,8 @@ body.pch-on #panel .bq-i-cr{width:19px;height:15px}
 body.pch-on #menuov #panel .tile.bq .bq-swap{min-height:46px!important;font-size:17px!important;padding:0 24px!important;margin-top:4px}
 body.pch-on #panel .bq-claim{min-height:54px;font-size:19px}
 </style>`);
-/* each water's picture on a PC page (the Bounties water layer, the Quests journey): elements matching sel carry the water in data-k and get
-   its picture as --th and the class pic. One not drawn yet is drawn here, one at a time and only in a calm moment (as the background queue in
-   ar_ember033.js does), and the run ends by itself when all are in or the page is gone */
-function pcThumbs(P,tab,sel){ const miss=[...P.querySelectorAll(sel+':not(.pic)')].filter(b=>V3SCENES[b.dataset.k]&&(THUMB_FAIL[b.dataset.k]||0)<2); if(!miss.length) return;
-  const b=miss.find(m=>!V3THUMB[m.dataset.k]), calm=G.st==='idle'||G.st==='waiting'||G.st==='rest'||G.st==='event'; /* an event card waiting for an answer is calm too */ if(b&&calm){ const k=b.dataset.k; v3Thumb(k); if(!V3THUMB[k]) THUMB_FAIL[k]=(THUMB_FAIL[k]||0)+1; }
-  for(const m of miss){ const u=V3THUMB[m.dataset.k]; if(u){ m.style.setProperty('--th','url('+u+')'); m.classList.add('pic'); } }
-  if(b) setTimeout(()=>{ if(P.isConnected&&S.tab===tab&&MENU_OPEN) pcThumbs(P,tab,sel); },calm?60:1500); }
-pageDone('bounties',P=>pcThumbs(P,'bounties','.bq-layer .bq-w'));
+/* the water layer on PC shows each water's picture (waterThumbs, cw_quests_view.js); the room for it is PC's */
+pageDone('bounties',P=>waterThumbs(P,'bounties','.bq-layer .bq-w'));
 
 /* The Cooler page on PC, laid out after the director's sketch of 2026-11-28 ("just the layout"): a title band (name, what the page is for, how full the
    cooler is with a bar, then Upgrade, Sell all and Scrap all), one row for the Sell all filters and the sorting, the fishmonger's line, the fish.

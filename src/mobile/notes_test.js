@@ -3,6 +3,8 @@
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'The Quests page has a new layout (the director’s design): a slim title band with your next goal, waters open and lessons read; Goals shows every water as a card with its picture; Learn has a search, Expand all and Collapse all, and the lessons as buttons in folding groups (tap one to read it); Find shows every page as a button; Help has a search and the questions in four groups.',
+  'Quests lessons and help checked against the game and corrected: Blood Moon weather, Scrap in the Cooler, where Scales and Mystery Crates come from, and what you keep when you set sail (your rods and Scales stay).',
   'Fixed: in Quests, Help, the button under “What are Fish Nibbles?” said “undefined”. It says Cooler now.',
   'Aquarium fixed: the Feed fish button no longer lies over your Nibbles, and the Nibble list is smaller and easier to read.',
   'Sell all now says what it is keeping (“keeping 1 shiny”, “keeping 2 locked”). Before, the button only gave a number (found by the director).',
