@@ -10,7 +10,7 @@ Rod -> stat (level 0 to level 10), first rod to best:
 1 Bamboo: none (the free starting rod)
 2 Willow: rare fish chance at night 33% to 98%
 3 Pondmaster: Nibble chance 13% to 38%
-4 Wisdom Rod (was Fibreglass): new species chance (new: fish missing from your Fish Log bite more often) 50% to 150%
+4 Knowledge Rod (was Fibreglass, description "Mmmmm, indubitably."): new species chance (new: fish missing from your Fish Log bite more often) 50% to 150%
 5 Rusty Old Rod: oddity chance (today called junk chance) 65% to 195%
 6 Carbon Pro: line tension -14% to -42%
 7 Reef Runner: reel speed 18% to 54%
