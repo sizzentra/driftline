@@ -550,3 +550,7 @@ Director: "not everything fits on the screen, and goals has alot of empty space 
 - At 1500 px and below the water cards stay five across, 70 px tall, so all twenty fit at 1440 by 900.
 - Find: places pack into five columns (were four), so every place fits at 1920 by 1080 and 1440 by 900.
 - Looked at: Goals, Learn, Find and Help at 1920 by 1080 (heavy save) and Goals and Find at 1440 by 900 (mid save): nothing below the fold; phones' Goals unchanged.
+
+## "Rare bonus" is "rare fish chance" (2026-11-28)
+Director: "i think rare bonus is too vague. Junk chance make sense. because you can actually fish junk."
+- Text only, nothing in the rules changes: the stat name `BK.rare` (`b_data.js`) and every line that said "rare bonus" (Paths, voyage milestones and relics, the streak boost, the rods page) say "rare fish chance"; the Stats row "Rare odds" says the same. "Junk chance" stays. Sentences that speak of "rare odds" in passing stay as they are.

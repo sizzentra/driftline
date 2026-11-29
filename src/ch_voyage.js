@@ -15,9 +15,9 @@ function pshopLv(k){ return clamp(Math.floor((S&&S.pshop&&S.pshop[k])||0),0,PSHO
 const BOONS=[
  ['heavy','Heavy Waters','Fish grow up to {v}% heavier than their normal range.',4],
  ['derby','Derby Crown','Derby weight ×{m} (multiplies).',.1],
- ['surge','Catch Surge','Every {n} fish in a streak: a Surge for 15 min (+8% bite speed, reel speed and rare bonus), up to 5 at once.',0],
+ ['surge','Catch Surge','Every {n} fish in a streak: a Surge for 15 min (+8% bite speed, reel speed and rare fish chance), up to 5 at once.',0],
  ['treasure','Magpie','+{v}% junk and treasure chance.',12],
- ['hotspot','Hot Water','+{v}% hotspots and +{h}% rare bonus.',12],
+ ['hotspot','Hot Water','+{v}% hotspots and +{h}% rare fish chance.',12],
  ['shine','Glimmer','+{v}% shiny chance.',10],
  ['trophy','Wall Mount','+{v}% trophy chance.',12],
  ['calm','Soft Hands','−{v}% fish temper.',6],
@@ -41,13 +41,13 @@ const boonPtsFor = t => 3+Math.floor(t/4)+(relic('boonstone')?2:0);
 // ---------- milestones up to voyage 100 ----------
 [[12,'Sailor’s Due','+2 Boon points.',{pts:2}],[14,'Fair Winds','+5% Legacy.',{legacy:.05}],[16,'Bigger Hold','+2 cooler space.',{cooler:2}],
  [18,'Known Waters','Begin every voyage with the first 4 waters open.',{unlock:4}],[20,'Pearl Eye','+10% Wisdom Pearls.',{pearl:.1}],
- [23,'Nest Egg','Begin every voyage with 250,000 coins.',{start:250000}],[26,'Old Instincts','+3% rare bonus.',{rare:.03}],[29,'Boon Chest','+3 Boon points.',{pts:3}],
+ [23,'Nest Egg','Begin every voyage with 250,000 coins.',{start:250000}],[26,'Old Instincts','+3% rare fish chance.',{rare:.03}],[29,'Boon Chest','+3 Boon points.',{pts:3}],
  [32,'Well-Kept Tackle','Begin every voyage with every piece of tackle at level 3 or better.',{tackle:3}],[35,'Following Seas','+10% Legacy.',{legacy:.1}],
  [38,'Ship’s Hold','+3 cooler space.',{cooler:3}],[41,'Charted Waters','Begin every voyage with the first 6 waters open.',{unlock:6}],[44,'Pearl Diver’s Luck','+10% Wisdom Pearls.',{pearl:.1}],
- [47,'Boon Hoard','+4 Boon points.',{pts:4}],[50,'Half-Century','+15% Legacy and +5% rare bonus.',{legacy:.15,rare:.05}],[54,'Strongbox','Begin every voyage with 5 million coins.',{start:5e6}],
+ [47,'Boon Hoard','+4 Boon points.',{pts:4}],[50,'Half-Century','+15% Legacy and +5% rare fish chance.',{legacy:.15,rare:.05}],[54,'Strongbox','Begin every voyage with 5 million coins.',{start:5e6}],
  [58,'Master’s Tackle','Begin every voyage with every piece of tackle at level 5 or better.',{tackle:5}],[62,'Boon Vault','+4 Boon points.',{pts:4}],[66,'Pearl Reef','+15% Wisdom Pearls.',{pearl:.15}],
  [70,'Every Shore','Begin every voyage with the first 8 waters open.',{unlock:8}],[75,'Trade Winds','+20% Legacy.',{legacy:.2}],[80,'Cargo Hold','+4 cooler space.',{cooler:4}],
- [85,'Boon Trove','+5 Boon points.',{pts:5}],[90,'Sixth Sense','+8% rare bonus.',{rare:.08}],[95,'Pearl Crown','+20% Wisdom Pearls.',{pearl:.2}],
+ [85,'Boon Trove','+5 Boon points.',{pts:5}],[90,'Sixth Sense','+8% rare fish chance.',{rare:.08}],[95,'Pearl Crown','+20% Wisdom Pearls.',{pearl:.2}],
  [100,'Admiral of the Drift','+50% Legacy and +10 Boon points.',{legacy:.5,pts:10}],
 ].forEach(a=>{ if(!VOYAGE_MS.some(m=>m.n===a[0])) VOYAGE_MS.push({n:a[0],name:a[1],d:a[2],fx:a[3]}); });
 VOYAGE_MS.sort((a,b)=>a.n-b.n);
@@ -57,7 +57,7 @@ const RELIC_BONUS={seaglass:{sell:.1}, chime:{bite:.15}, goldnet:{reel:.1}, eelc
   coralcrown:{tank:.2}, hourglass:{hot:.25}, plaque:{trophy:.2}, stillwater:{calm:.15}, lodestone:{treasure:.25}};
 const RELIC_MUL={cartopen:{unlock:.8}, necklace:{pearl:1.15}, tidecrown:{legacy:1.25}, kraken:{mythic:1.5}};
 [['seaglass','Sea Glass',2,'+10% sale price.'],['almanac','Angler’s Almanac',2,'+5 skill points, kept through every voyage.'] /* Cam, round 5: was +15% XP, weaker than Old Mentor and dearer */,['chime','Wind Chime',3,'+15% bite speed.'],['goldnet','Golden Net',3,'+10% reel speed.'],
- ['eelcharm','Eel Charm',3,'−10% line tension.'],['moonmirror','Moon Mirror',4,'+15% shiny chance.'],['ancientlure','Ancient Lure',5,'+10% rare bonus.'],['coralcrown','Coral Crown',5,'+20% aquarium income.'],
+ ['eelcharm','Eel Charm',3,'−10% line tension.'],['moonmirror','Moon Mirror',4,'+15% shiny chance.'],['ancientlure','Ancient Lure',5,'+10% rare fish chance.'],['coralcrown','Coral Crown',5,'+20% aquarium income.'],
  ['hourglass','Sand Hourglass',6,'+25% hotspots.'],['plaque','Brass Plaque',6,'+20% trophy chance.'],['stillwater','Still Water',8,'−15% fish temper.'],['lodestone','Lodestone',8,'+25% junk and treasure chance.'],
  ['boonstone','Boon Stone',10,'+2 Boon points every time you set sail.'],['cartopen','Cartographer’s Pen',12,'The next water opens with 20% fewer catches.'],['candytin','Candy Tin',12,'Keep 25% more of your Nibbles when you set sail.'],
  ['necklace','Pearl Necklace',15,'+15% Wisdom Pearls.'],['surgehorn','Surge Horn',15,'Catch Surges last 25 minutes instead of 15.'],['tidecrown','Crown of Tides',20,'Your Legacy is 25% bigger.'],
@@ -88,7 +88,7 @@ stepOn('landFish', { before(){ const f=G.fish; return {f, was:f&&f.kind==='fish'
     try{ if(was){ const rk=boonR('surge'); if(rk&&S.streak>0&&S.streak%SURGE_N[rk]===0){ const t=Date.now(), mins=relic('surgehorn')?25:SURGE_MIN; let slot=1;
         for(let i=1;i<=SURGE_MAX;i++){ const b=S.buffs.find(x=>x.src==='Surge '+i+' bite'); if(!b||b.until<=t){ slot=i; break; } if(i===SURGE_MAX) slot=1+((S.surgeNext||0)%SURGE_MAX); }
         S.surgeNext=slot; S.buffs=S.buffs.filter(x=>!(x.src&&x.src.indexOf('Surge '+slot+' ')===0)); for(const k of ['bite','reel','rare']) S.buffs.push({k,v:.08,until:t+mins*60000,src:'Surge '+slot+' '+k});
-        const n=S.buffs.filter(x=>x.k==='bite'&&/^Surge /.test(x.src||'')&&x.until>t).length; setTimeout(()=>toast('Catch Surge! '+S.streak+' in a row: +8% bite speed, reel speed and rare bonus for '+mins+' min ('+n+' active).'),700); }
+        const n=S.buffs.filter(x=>x.k==='bite'&&/^Surge /.test(x.src||'')&&x.until>t).length; setTimeout(()=>toast('Catch Surge! '+S.streak+' in a row: +8% bite speed, reel speed and rare fish chance for '+mins+' min ('+n+' active).'),700); }
       if(relic('secondhook')&&Math.random()<.05&&S.cooler.length<gv('cooler')){ const last=S.cooler[S.cooler.length-1]; if(last&&f&&last.id===f.sp.id){ S.cooler.push(Object.assign({},last)); setTimeout(()=>toast('Second Hook: a twin '+f.sp.name+' came up too!'),900); } } } }catch(e){ oops('ch_voyage:boonR#2',e); } } });
 // ---------- setting sail: Boon points, milestone gifts ----------
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-act="retireok"]'); if(!b||!canRetire()) return; const before=S.tides, earned=S.stats.runEarned||0;

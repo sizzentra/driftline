@@ -12,10 +12,10 @@ SPEC_TIERS[0].lvl=5; SPEC_TIERS[1].lvl=8; SPEC_TIERS[2].lvl=12; SPEC_TIERS[3].lv
 SPEC_TIERS.push(
  {lvl:16, name:'Rest', opts:[
    ['snoozer','Snoozer','Bites come 40% faster while you rest.',''],
-   ['dreamer','Lucid Dreamer','+30% rare bonus while you rest.',''],
+   ['dreamer','Lucid Dreamer','+30% rare fish chance while you rest.',''],
    ['petnap','Pet Nap','While you rest, your pets nap beside you and grow closer: their bond rises by itself.','']]},
  {lvl:19, name:'Weather', opts:[
-   ['stormchaser','Storm Chaser','In Storms and Blood Moons fish fight no harder than usual, and the rare bonus is 50% stronger.',''],
+   ['stormchaser','Storm Chaser','In Storms and Blood Moons fish fight no harder than usual, and the rare fish chance is 50% stronger.',''],
    ['rainmaker','Rainmaker','Rain and the Spawning Run speed up bites 50% more.',''],
    ['skywatcher','Sky Watcher','Rainbow, Gilded and Aurora weather are 50% stronger.','']]},
  {lvl:26, name:'Bait', opts:[

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.28-2015';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.28-2120';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -990,7 +990,7 @@ const TANK_COST = [0,0,0,400,1500,5000,15000,45000,120000,300000,700000,1500000,
 const TANK_RATE = .015;
 const OFFLINE_CAP_MIN = 8*60;
 // bonus keys shared by boosts, aquarium fish and pets
-const BK = {bite:'bite speed', rare:'rare bonus', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'junk chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
+const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'junk chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
 const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back'}; /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
 const fmtB = (k,v) => (k==='tension'||k==='calm'||k==='snag'||k==='grip'?'−':'+')+Math.round(v*100)+'% '+(BK[k]||BK2[k]||k);
 const AQ_KEYS = ['bite','rare','shiny','tension','reel','sell','xp','treasure','tank','calm','trophy','hot'];
@@ -3990,7 +3990,7 @@ const rodSpool = () => S.rods ? rodAtts().filter(a=>a==='spool').reduce((s,a)=>s
 const ROD_TOP = {bamboo:50000, willow:100000, pondrod:150000, fibre:250000, scrap:250000, carbon:400000, reefrod:600000, frostrod:800000, coralrod:1200000, chillrod:1200000, stormrod:2000000, golden:2500000, abyssrod:3000000, tides:3500000, emberrod:5000000, starrod:7000000, champrod:8500000, spine:10000000};
 const roundNice = v => { const p=Math.pow(10,Math.floor(Math.log10(v))-1); return Math.round(v/p)*p; };
 const rodUpCost = id => { const L=rodLvl(id), top=ROD_TOP[id]||Math.max(50000,(ROD_I[id]&&ROD_I[id].price||0)*2); return {coins:roundNice(top*Math.pow(1/200,(9-Math.min(9,L))/9)), scales:(L+1)*(L+1)*2}; };
-const statTxt = (k,v) => k==='cast'?'+'+Math.round((v-1)*100)+'% cast distance': k==='hook'?'+'+v.toFixed(2)+' s hook window': k==='spool'?'+'+v+' m of line': k==='night'?'+'+Math.round(v*100)+'% rare bonus at night': fmtB(k,v);
+const statTxt = (k,v) => k==='cast'?'+'+Math.round((v-1)*100)+'% cast distance': k==='hook'?'+'+v.toFixed(2)+' s hook window': k==='spool'?'+'+v+' m of line': k==='night'?'+'+Math.round(v*100)+'% rare fish chance at night': fmtB(k,v);
 function grantRod(id){ if(S.rods.owned.includes(id)) return null; S.rods.owned.push(id); return {title:'New rod: '+ROD_I[id].name+'!', kind:'rod', id}; }
 function rodSVG(col,lvl,id){ if(id==null&&col==="#2a4a55") return `<span style="display:inline-flex;align-items:center;justify-content:center;width:120px;height:40px;border-radius:20px;background:radial-gradient(closest-side,#5a82aa55,#1e344e33 70%,transparent);color:#cde1f5aa;font:700 26px system-ui">?</span>`; if(V3ON&&id&&ROD_I[id]) return rodImg3(id,lvl); return `<svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M8 34 Q60 30 112 6" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="24" cy="31" r="6" fill="#2a2a2a"/><circle cx="24" cy="31" r="2.5" fill="#8a8a8a"/>${lvl?`<text x="112" y="36" fill="#ffc94d" font-size="11" font-weight="700" text-anchor="end">Lv ${lvl}</text>`:''}</svg>`; }
 function renderRods(P){ const r=rod(), atts=rodAtts();
@@ -4003,7 +4003,7 @@ function renderRods(P){ const r=rod(), atts=rodAtts();
    <div style="text-align:right"><div class="pts" style="color:var(--kelp)">${fmt(S.scales)}</div><div class="sub">Scales</div></div></div>
   <div class="tile" style="margin-top:10px;border-color:${r.col}"><div class="row spread"><div class="row">${rodSVG(r.col,L,r.id)}<div><div class="rar" style="color:var(--gold)">In your hands</div><h4>${r.name}</h4><div class="meta">${esc(r.d)}</div></div></div>
     <div style="text-align:right"><div class="meta">Level ${L} / 10</div>${L<10?`<button class="btn sm" data-act="rodup" data-k="${r.id}" ${S.money>=up.coins&&S.scales>=up.scales?'':'disabled'}>Upgrade · <span class="coin">${fmt(up.coins)}</span> + ${up.scales} Scales</button>`:'<span class="badge g">Max level</span>'}</div></div>
-    <div class="meta">${stats(r)}${L?` · Level bonus: +${3*L}% reel speed, −${2*L}% line tension, +${2*L}% rare bonus`:''}</div>
+    <div class="meta">${stats(r)}${L?` · Level bonus: +${3*L}% reel speed, −${2*L}% line tension, +${2*L}% rare fish chance`:''}</div>
     <h5>Attachments (${r.slots} slot${r.slots>1?'s':''})</h5>${Array.from({length:r.slots},(_,i)=>slotRow(i)).join('')}
     ${!Object.keys(S.atts).length?'<p class="sub">Buy attachments below, then fit them here.</p>':''}</div>
   <h2 style="margin-top:16px">Rod rack</h2><div class="grid">${RODS.map(x=>{ const own=S.rods.owned.includes(x.id), here=S.rods.eq===x.id, open=S.unlocked.includes(x.need), hidden=!own&&x.src!=='shop'&&x.src!=='start';
@@ -11331,7 +11331,7 @@ function statsHTML(){ const wx=weather(), b=BAIT[S.baitSel]||BAIT.worm, dm={rare
       ${statRow('Hook',g('hook'),'Level '+S.gear.hook+' of '+(GEAR.hook.lv.length-1))}${statRow('Cooler',g('cooler'))}${statRow('Fish finder',g('finder'))}</div>
       <div class="tile"><h4>Rod: ${esc(rod().name)}</h4>${statRow('Rod level',rodLvl()+' / 10')}${Object.keys(rod().st).map(k=>statRow(k==='cast'?'Cast distance':BK[k]?BK[k][0].toUpperCase()+BK[k].slice(1):k, k==='cast'?mulS(rod().st[k]):k==='hook'?'+'+rod().st[k].toFixed(2)+' s':pctS(rod().st[k]))).join('')||'<div class="meta">No special stats</div>'}
       ${statRow('Attachments',rodAtts().length?rodAtts().map(a=>esc(ATT_I[a].name)).join(', '):'None')}</div>
-      <div class="tile"><h4>Bait</h4>${statRow('In use',esc(b.name)+(S.baitSel!=='worm'?' · '+(S.bait[S.baitSel]||0)+' left':''))}${statRow('Bite speed',mulS(b.speed))}${statRow('Rare odds',b.rare?'+'+Math.round(b.rare*100)+'%':'—')}</div></div>`; }
+      <div class="tile"><h4>Bait</h4>${statRow('In use',esc(b.name)+(S.baitSel!=='worm'?' · '+(S.bait[S.baitSel]||0)+' left':''))}${statRow('Bite speed',mulS(b.speed))}${statRow('Rare fish chance',b.rare?'+'+Math.round(b.rare*100)+'%':'—')}</div></div>`; }
   // overview
   const bite=biteSpeed(false), sh=shinyChance(false), rs=rareScore(dm,false,false), rsFar=rareScore(dm,true,false), sm=sellMult(), xm=xpMult(), cm=coinMult();
   /* 0.4: the real odds at this water, from the same weights as a catch (they used to come from a generic table) */ const oNow=catchOdds(), oBase=catchOdds({mul:()=>1}), legNow=oNow.legend, legW=oBase.legend, tw=1, epNow=oNow.epic, epBase=oBase.epic;
@@ -15542,10 +15542,10 @@ SPEC_TIERS[0].lvl=5; SPEC_TIERS[1].lvl=8; SPEC_TIERS[2].lvl=12; SPEC_TIERS[3].lv
 SPEC_TIERS.push(
  {lvl:16, name:'Rest', opts:[
    ['snoozer','Snoozer','Bites come 40% faster while you rest.',''],
-   ['dreamer','Lucid Dreamer','+30% rare bonus while you rest.',''],
+   ['dreamer','Lucid Dreamer','+30% rare fish chance while you rest.',''],
    ['petnap','Pet Nap','While you rest, your pets nap beside you and grow closer: their bond rises by itself.','']]},
  {lvl:19, name:'Weather', opts:[
-   ['stormchaser','Storm Chaser','In Storms and Blood Moons fish fight no harder than usual, and the rare bonus is 50% stronger.',''],
+   ['stormchaser','Storm Chaser','In Storms and Blood Moons fish fight no harder than usual, and the rare fish chance is 50% stronger.',''],
    ['rainmaker','Rainmaker','Rain and the Spawning Run speed up bites 50% more.',''],
    ['skywatcher','Sky Watcher','Rainbow, Gilded and Aurora weather are 50% stronger.','']]},
  {lvl:26, name:'Bait', opts:[
@@ -15666,9 +15666,9 @@ function pshopLv(k){ return clamp(Math.floor((S&&S.pshop&&S.pshop[k])||0),0,PSHO
 const BOONS=[
  ['heavy','Heavy Waters','Fish grow up to {v}% heavier than their normal range.',4],
  ['derby','Derby Crown','Derby weight ×{m} (multiplies).',.1],
- ['surge','Catch Surge','Every {n} fish in a streak: a Surge for 15 min (+8% bite speed, reel speed and rare bonus), up to 5 at once.',0],
+ ['surge','Catch Surge','Every {n} fish in a streak: a Surge for 15 min (+8% bite speed, reel speed and rare fish chance), up to 5 at once.',0],
  ['treasure','Magpie','+{v}% junk and treasure chance.',12],
- ['hotspot','Hot Water','+{v}% hotspots and +{h}% rare bonus.',12],
+ ['hotspot','Hot Water','+{v}% hotspots and +{h}% rare fish chance.',12],
  ['shine','Glimmer','+{v}% shiny chance.',10],
  ['trophy','Wall Mount','+{v}% trophy chance.',12],
  ['calm','Soft Hands','−{v}% fish temper.',6],
@@ -15692,13 +15692,13 @@ const boonPtsFor = t => 3+Math.floor(t/4)+(relic('boonstone')?2:0);
 // ---------- milestones up to voyage 100 ----------
 [[12,'Sailor’s Due','+2 Boon points.',{pts:2}],[14,'Fair Winds','+5% Legacy.',{legacy:.05}],[16,'Bigger Hold','+2 cooler space.',{cooler:2}],
  [18,'Known Waters','Begin every voyage with the first 4 waters open.',{unlock:4}],[20,'Pearl Eye','+10% Wisdom Pearls.',{pearl:.1}],
- [23,'Nest Egg','Begin every voyage with 250,000 coins.',{start:250000}],[26,'Old Instincts','+3% rare bonus.',{rare:.03}],[29,'Boon Chest','+3 Boon points.',{pts:3}],
+ [23,'Nest Egg','Begin every voyage with 250,000 coins.',{start:250000}],[26,'Old Instincts','+3% rare fish chance.',{rare:.03}],[29,'Boon Chest','+3 Boon points.',{pts:3}],
  [32,'Well-Kept Tackle','Begin every voyage with every piece of tackle at level 3 or better.',{tackle:3}],[35,'Following Seas','+10% Legacy.',{legacy:.1}],
  [38,'Ship’s Hold','+3 cooler space.',{cooler:3}],[41,'Charted Waters','Begin every voyage with the first 6 waters open.',{unlock:6}],[44,'Pearl Diver’s Luck','+10% Wisdom Pearls.',{pearl:.1}],
- [47,'Boon Hoard','+4 Boon points.',{pts:4}],[50,'Half-Century','+15% Legacy and +5% rare bonus.',{legacy:.15,rare:.05}],[54,'Strongbox','Begin every voyage with 5 million coins.',{start:5e6}],
+ [47,'Boon Hoard','+4 Boon points.',{pts:4}],[50,'Half-Century','+15% Legacy and +5% rare fish chance.',{legacy:.15,rare:.05}],[54,'Strongbox','Begin every voyage with 5 million coins.',{start:5e6}],
  [58,'Master’s Tackle','Begin every voyage with every piece of tackle at level 5 or better.',{tackle:5}],[62,'Boon Vault','+4 Boon points.',{pts:4}],[66,'Pearl Reef','+15% Wisdom Pearls.',{pearl:.15}],
  [70,'Every Shore','Begin every voyage with the first 8 waters open.',{unlock:8}],[75,'Trade Winds','+20% Legacy.',{legacy:.2}],[80,'Cargo Hold','+4 cooler space.',{cooler:4}],
- [85,'Boon Trove','+5 Boon points.',{pts:5}],[90,'Sixth Sense','+8% rare bonus.',{rare:.08}],[95,'Pearl Crown','+20% Wisdom Pearls.',{pearl:.2}],
+ [85,'Boon Trove','+5 Boon points.',{pts:5}],[90,'Sixth Sense','+8% rare fish chance.',{rare:.08}],[95,'Pearl Crown','+20% Wisdom Pearls.',{pearl:.2}],
  [100,'Admiral of the Drift','+50% Legacy and +10 Boon points.',{legacy:.5,pts:10}],
 ].forEach(a=>{ if(!VOYAGE_MS.some(m=>m.n===a[0])) VOYAGE_MS.push({n:a[0],name:a[1],d:a[2],fx:a[3]}); });
 VOYAGE_MS.sort((a,b)=>a.n-b.n);
@@ -15708,7 +15708,7 @@ const RELIC_BONUS={seaglass:{sell:.1}, chime:{bite:.15}, goldnet:{reel:.1}, eelc
   coralcrown:{tank:.2}, hourglass:{hot:.25}, plaque:{trophy:.2}, stillwater:{calm:.15}, lodestone:{treasure:.25}};
 const RELIC_MUL={cartopen:{unlock:.8}, necklace:{pearl:1.15}, tidecrown:{legacy:1.25}, kraken:{mythic:1.5}};
 [['seaglass','Sea Glass',2,'+10% sale price.'],['almanac','Angler’s Almanac',2,'+5 skill points, kept through every voyage.'] /* Cam, round 5: was +15% XP, weaker than Old Mentor and dearer */,['chime','Wind Chime',3,'+15% bite speed.'],['goldnet','Golden Net',3,'+10% reel speed.'],
- ['eelcharm','Eel Charm',3,'−10% line tension.'],['moonmirror','Moon Mirror',4,'+15% shiny chance.'],['ancientlure','Ancient Lure',5,'+10% rare bonus.'],['coralcrown','Coral Crown',5,'+20% aquarium income.'],
+ ['eelcharm','Eel Charm',3,'−10% line tension.'],['moonmirror','Moon Mirror',4,'+15% shiny chance.'],['ancientlure','Ancient Lure',5,'+10% rare fish chance.'],['coralcrown','Coral Crown',5,'+20% aquarium income.'],
  ['hourglass','Sand Hourglass',6,'+25% hotspots.'],['plaque','Brass Plaque',6,'+20% trophy chance.'],['stillwater','Still Water',8,'−15% fish temper.'],['lodestone','Lodestone',8,'+25% junk and treasure chance.'],
  ['boonstone','Boon Stone',10,'+2 Boon points every time you set sail.'],['cartopen','Cartographer’s Pen',12,'The next water opens with 20% fewer catches.'],['candytin','Candy Tin',12,'Keep 25% more of your Nibbles when you set sail.'],
  ['necklace','Pearl Necklace',15,'+15% Wisdom Pearls.'],['surgehorn','Surge Horn',15,'Catch Surges last 25 minutes instead of 15.'],['tidecrown','Crown of Tides',20,'Your Legacy is 25% bigger.'],
@@ -15739,7 +15739,7 @@ stepOn('landFish', { before(){ const f=G.fish; return {f, was:f&&f.kind==='fish'
     try{ if(was){ const rk=boonR('surge'); if(rk&&S.streak>0&&S.streak%SURGE_N[rk]===0){ const t=Date.now(), mins=relic('surgehorn')?25:SURGE_MIN; let slot=1;
         for(let i=1;i<=SURGE_MAX;i++){ const b=S.buffs.find(x=>x.src==='Surge '+i+' bite'); if(!b||b.until<=t){ slot=i; break; } if(i===SURGE_MAX) slot=1+((S.surgeNext||0)%SURGE_MAX); }
         S.surgeNext=slot; S.buffs=S.buffs.filter(x=>!(x.src&&x.src.indexOf('Surge '+slot+' ')===0)); for(const k of ['bite','reel','rare']) S.buffs.push({k,v:.08,until:t+mins*60000,src:'Surge '+slot+' '+k});
-        const n=S.buffs.filter(x=>x.k==='bite'&&/^Surge /.test(x.src||'')&&x.until>t).length; setTimeout(()=>toast('Catch Surge! '+S.streak+' in a row: +8% bite speed, reel speed and rare bonus for '+mins+' min ('+n+' active).'),700); }
+        const n=S.buffs.filter(x=>x.k==='bite'&&/^Surge /.test(x.src||'')&&x.until>t).length; setTimeout(()=>toast('Catch Surge! '+S.streak+' in a row: +8% bite speed, reel speed and rare fish chance for '+mins+' min ('+n+' active).'),700); }
       if(relic('secondhook')&&Math.random()<.05&&S.cooler.length<gv('cooler')){ const last=S.cooler[S.cooler.length-1]; if(last&&f&&last.id===f.sp.id){ S.cooler.push(Object.assign({},last)); setTimeout(()=>toast('Second Hook: a twin '+f.sp.name+' came up too!'),900); } } } }catch(e){ oops('ch_voyage:boonR#2',e); } } });
 // ---------- setting sail: Boon points, milestone gifts ----------
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-act="retireok"]'); if(!b||!canRetire()) return; const before=S.tides, earned=S.stats.runEarned||0;
@@ -22181,6 +22181,8 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'The stat “rare bonus” is now called “rare fish chance” everywhere (director: it said too little). It is the same stat: it makes rarer fish bite. Stats calls it the same.',
+  '## Test build 2026.11.28-2015',
   'The Quests page has a new layout (the director’s design): a slim title band with your next goal, waters open and lessons read; Goals shows every water as a card with its picture; Learn has a search, Expand all and Collapse all, and the lessons as buttons in folding groups (tap one to read it); Find shows every page as a button; Help has a search and the questions in four groups.',
   'Quests lessons and help checked against the game and corrected: Blood Moon weather, Scrap in the Cooler, where Scales and Mystery Crates come from, and what you keep when you set sail (your rods and Scales stay).',
   'Fixed: in Quests, Help, the button under “What are Fish Nibbles?” said “undefined”. It says Cooler now.',
