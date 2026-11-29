@@ -22,7 +22,7 @@ rpLive=true; /* from here on every save() runs rpSync first (c_logic.js) */
 panelStep({ before(){ if(S.tab==='rods') rpSync(); } });
 function rodPresetsHTML(){ return `<div class="rp-box"><div class="rp-head"><b>Presets</b><span>Three presets: a rod and its attachments. The one in use updates as you change it.</span></div><div class="rp-list">${[0,1,2].map(i=>{ const p=S.rodPresets[i], on=S.rodPreset===i, R=p&&ROD_I[p.rod];
     if(!R) return `<div class="rp-card empty"><span class="rp-n">Preset ${i+1}</span><em>Empty</em><button type="button" class="btn alt sm" data-rp="save:${i}">Save the rod in your hands here</button></div>`;
-    const atts=p.att.filter(a=>a&&ATT_I[a]).map(a=>`<span class="rp-att">${esc(ATT_I[a].name)}</span>`).join('')||'<span class="rp-att none">No attachments</span>';
+    const atts=p.att.filter(a=>a&&ATT_I[a]).map(a=>`<span class="rp-att"><b>${esc(ATT_I[a].name)}</b> ${esc(statTxt(ATT_I[a].k,attVal(a)))}</span>`) /* what each attachment does, at the tier you own (director, 2026-11-28: "in presets, you cant see what the attachments do") */.join('')||'<span class="rp-att none">No attachments</span>';
     return `<div class="rp-card${on?' on':''}"><span class="rp-n">Preset ${i+1}${on?' · in use':''}</span><b>${esc(R.name)}</b><span class="rp-lv">Level ${(S.rods.lvl&&S.rods.lvl[p.rod])||0} / 10 · ${R.slots} slot${R.slots>1?'s':''}</span><div class="rp-atts">${atts}</div><div class="rp-acts">${on?'<span class="badge g">In use</span>':`<button type="button" class="btn sm" data-rp="use:${i}">Use</button>`}<button type="button" class="btn alt sm" data-rp="save:${i}">${on?'Saved':'Replace with current'}</button><button type="button" class="btn alt sm" data-rp="clear:${i}">Clear</button></div></div>`; }).join('')}</div></div>`; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-rp]'); if(!b) return; e.stopPropagation(); const [a,n]=b.dataset.rp.split(':'), i=+n; if(!(i>=0&&i<3)) return;
   if(a==='use'){ if(rpUse(i)){ toast('Rod preset '+(i+1)+': '+rod().name+'.'); } } else if(a==='save'){ if(S.rodPreset===i) return; rpSave(i); toast('Saved to preset '+(i+1)+'.'); } else if(a==='clear'){ rpClear(i); }
@@ -36,6 +36,6 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .rp-card.empty{border-style:dashed;align-items:flex-start}
 .rp-n{font:800 11px var(--display,system-ui);letter-spacing:.07em;text-transform:uppercase;color:#8fa6bf} .rp-card.on .rp-n{color:#7fe3c4}
 .rp-card b{font:800 15px var(--display,system-ui);color:#fff} .rp-lv{font-size:12px;color:#9fb2c8} .rp-card em{font-style:normal;color:#7f93a8;font-size:13px}
-.rp-atts{display:flex;flex-wrap:wrap;gap:4px} .rp-att{padding:2px 8px;border-radius:999px;background:#ffffff10;font-size:11.5px;color:#dbe6f2} .rp-att.none{color:#7f93a8}
+.rp-atts{display:flex;flex-wrap:wrap;gap:4px} .rp-att{padding:2px 8px;border-radius:999px;background:#ffffff10;font-size:11.5px;color:#7fe3c4}.rp-att b{color:#dbe6f2;font-weight:700} .rp-att.none{color:#7f93a8}
 .rp-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
 </style>`);

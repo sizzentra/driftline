@@ -564,3 +564,12 @@ Director: "build the rods page now" (sketches `docs/reference/ui_layouts/rods_pa
 - The engine's "Rod in use" strip (it showed a dash: it looked for a preset card's name) is gone with the strip. `__pcSpec` knows the page's own layout (`OWN.rods`).
 - Looked at: 1920 by 1080 on the heavy save (everything fits on one screen) and 1440 by 900 on the mid save (no attachments owned: Buy on every card); search, filters, equipping from the layer, Escape, Clear all and the Scales pill tested by hand, no errors recorded.
 - Phones: a mockup, `docs/reference/ui_layouts/rods_phone_mockup.png`, not built.
+
+## Rods on phones, and presets that say what their attachments do (2026-11-28)
+Director: "yes build it. i also have some complaints about the pc one tho. in presets, you cant see what the attachments do, and remember i want the rods to be more balanced too".
+- The Rods layout moved from `pc/ui_rods.js` to a shared file, `cw_rods_view.js` (structure once; PC styles stay in `pc/ui_rods.js`, the phones' are `mobile/rods08.js`, new). The slot pickers moved there too (they were a PC full-HD step in `pc/ui_round5.js`): every platform and window size gets one picker a slot.
+- On phones the rod card got its `rodnow` mark after the page steps had run, so the layout looks for the "In your hands" card itself.
+- Phones, after the mockup: Scales at the end of the Upgrades pages row; the rod in use with its slots beside the presets (one column below 760 px and in a narrow window); attachments three across, rods in Change rod four across (three on a small phone, two in a narrow window).
+- Presets (PC `rodPresetsHTML`, phones' own version in `mobile/polish08.js`): each attachment shows its stat at the tier you own ("Magnet Tip +30% junk chance").
+- The Rods intro said Scales come only from rare fish; it now names bounties and event challenges too.
+- Rod balance: recorded in PLAN for the next patch's rod rework (one stat a rod, every rod good in its own way); no numbers changed.

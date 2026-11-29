@@ -2,15 +2,6 @@
 // PC round 5 (director, 2026-11-18): Rods slots, Skills rows, Your home, Fish Log labels / Now / hunts.
 // =====================================================================
 
-// ---------- Rods: every attachment slot is one compact picker, so rods with 2 or 3 slots show all of them ----------
-// (each slot used to list every attachment in a tall column, which pushed slots 2 and 3 out of sight)
-PC_STEPS.post.push(()=>{ try{ if(S.tab!=='rods'||!FHD()) return; /* a PC page step (pages_pc.js runs them) */ const P=$('panel');
-      P.querySelectorAll('.slotrow').forEach(row=>{ if(row.querySelector('select')) return; const chips=row.querySelector('.chips'); if(!chips) return; const btns=[...chips.querySelectorAll('[data-act="rodatt"]')];
-        const sel=document.createElement('select'); sel.className='rd-sel'; sel.setAttribute('aria-label',(row.querySelector('b')||{}).textContent||'Attachment slot');
-        btns.forEach(b=>{ const o=document.createElement('option'); o.value=b.dataset.k; o.textContent=b.textContent.replace(/\s+/g,' ').trim(); if(b.getAttribute('aria-pressed')==='true') o.selected=true; sel.appendChild(o); });
-        sel.addEventListener('change',e=>{ e.stopPropagation(); const b=btns.find(x=>x.dataset.k===sel.value); if(b) b.click(); });
-        chips.hidden=true; chips.style.display='none'; row.appendChild(sel); });
-      const att=P.querySelector('.fhd-you'); if(att) att.classList.add('rd-slots'); }catch(e){ console.error(e); } });
 
 // ---------- Fish Log: clear Day / Night tags (not ☀ ☾), a live "Now", and hunt slots with real information ----------
 { const tags=P=>{ P.querySelectorAll('.fl-main .jcard small.loghint').forEach(h=>{ const t=h.firstChild; if(t&&t.nodeType===3){ const m=/^\s*(☀|☾)\s*/.exec(t.textContent); if(m){ t.textContent=t.textContent.slice(m[0].length); h.insertAdjacentHTML('afterbegin',m[1]==='☀'?'<span class="lt day">Day</span>':'<span class="lt night">Night</span>'); } } }); };
@@ -28,11 +19,6 @@ PC_STEPS.post.push(()=>{ try{ if(S.tab!=='rods'||!FHD()) return; /* a PC page st
   let sig=''; setInterval(()=>{ try{ if(!MENU_OPEN||S.tab!=='journal'||!FHD()||encLoc==='junk') { sig=''; return; } const p=phase(), s2=encLoc+':'+spAt(encLoc).map(s=>timeOk(s,p)?1:0).join(''); if(sig&&s2!==sig) renderPanel(); sig=s2; }catch(e){ oops('pc/ui_round5:FHD',e); } },2000); }
 
 document.head.insertAdjacentHTML('beforeend',`<style>
-/* Rods */
-body.pc-fhd #panel .rd-slots .slotrow{display:grid!important;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px;margin:6px 0!important}
-body.pc-fhd #panel .rd-slots .slotrow > b{font:800 12px var(--display,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#8fa6bf}
-body.pc-fhd #panel .rd-sel{width:100%;height:38px;padding:0 10px;border-radius:10px;border:1px solid #7fe3c466;background:#0a1424;color:#e6f2ff;font:700 13px var(--display,system-ui);cursor:pointer}
-body.pc-fhd #panel .rd-sel:hover{border-color:#7fe3c4}
 /* Skills: one shared grid, so cards line up in rows */
 html body.pc-fhd #menuov #panel .fhd-skills.sk-rows{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-template-rows:auto repeat(var(--rows),auto)!important;column-gap:14px!important;row-gap:10px!important;align-items:stretch!important}
 html body.pc-fhd #menuov #panel .fhd-skills.sk-rows > .fhd-col{display:grid!important;grid-row:1 / span calc(var(--rows) + 1)!important;grid-template-rows:subgrid!important;row-gap:10px!important;min-height:0}

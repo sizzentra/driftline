@@ -2,6 +2,8 @@
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Rod presets now show what each attachment does (director): “Magnet Tip +30% junk chance”, not just the name.',
+  '## Test build 2026.11.28-2224',
   'The Rods page has a new layout (the director’s design): one page instead of three tabs. The rod you use, its slots and your presets sit at the top, every attachment with its stat below (All, Owned, Not owned), and your Scales at the top right. Change rod opens every rod over the page, with a search: equip, buy or see how to get one.',
   '## Test build 2026.11.28-2120',
   'The stat “rare bonus” is now called “rare fish chance” everywhere (director: it said too little). It is the same stat: it makes rarer fish bite. Stats calls it the same.',
