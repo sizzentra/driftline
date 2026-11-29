@@ -4,23 +4,23 @@ The problem: every rod's levels give the same +3% reel, -2% line tension, +2% ra
 
 Already built (director): every rod has 3 slots.
 
-The idea: one stat per rod, no two rods share one. Every rod is equally strong in its own stat (level 0 = half the top attachment of that stat, level 10 = one and a half), but the better the rod, the more important its stat. Hook window, cast distance, snag strain, fish temper, rare-fish hold-back, extra line and favourite food pull are out, so three rods need new stats (ideas: bait saver, Scales chance, heavier fish, double catch).
+The idea: one stat per rod, no two rods share one. Every rod is equally strong in its own stat (level 0 = half the top attachment of that stat, level 10 = one and a half), but the better the rod, the more important its stat. Hook window, cast distance, snag strain, fish temper, rare-fish hold-back, extra line and favourite food pull are out; three new stats take their place: Scales chance, bait saver and heavier fish.
 
 Rod -> stat (level 0 to level 10), first rod to best:
-1 Bamboo: none (the free starting rod)
-2 Willow: open (needs a stat)
-3 Pondmaster: open (needs a stat)
-4 Fibreglass: rare fish chance at night 33% to 98%
+1 Bamboo: bait saver (new: a chance a bait is not used up) 15% to 45%
+2 Willow: rare fish chance at night 33% to 98%
+3 Pondmaster: Nibble chance 13% to 38%
+4 Fibreglass: treasure chance (new: more of your oddities are rare finds and treasures) 25% to 75%
 5 Rusty Old Rod: junk chance 65% to 195%
-6 Carbon Pro: Nibble chance 13% to 38%
-7 Reef Runner: treasure chance (new: more of your oddities are rare finds and treasures) 25% to 75%
-8 Frostbite: line tension -14% to -42%
-9 Coral Caster: reel speed 18% to 54%
-10 Chill Rod: hybrid chance 45% to 135%
-11 Storm Rod: XP 16% to 48%
-12 Golden Rod: bite speed 23% to 68%
-13 Abyssal Spire: aquarium income 26% to 78%
-14 Rod of Tides: hotspots 40% to 120%
+6 Carbon Pro: line tension -14% to -42%
+7 Reef Runner: reel speed 18% to 54%
+8 Frostbite: hybrid chance 45% to 135%
+9 Coral Caster: XP 16% to 48%
+10 Chill Rod: bite speed 23% to 68%
+11 Storm Rod: heavier fish (new) 10% to 30%
+12 Golden Rod: aquarium income 26% to 78%
+13 Abyssal Spire: hotspots 40% to 120%
+14 Rod of Tides: Scales chance (new: more Scales from catches) 15% to 45%
 15 Magma Rod: trophy chance 33% to 98%
 16 Starcaster: sale price 13% to 39%
 17 Champion's Rod: shiny chance 45% to 135%

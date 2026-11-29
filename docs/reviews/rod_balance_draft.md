@@ -6,6 +6,7 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 - "i want them all to be good in there own way ... so ... nothing is useless"
 - "the important thing, is the better rods need to have better things" ... **"not supposed to give more, but more important things go on the better rods"**
 - **"hook window, cast distance, snag strain, are all useless"**: none of the three is on a rod
+- **"I lke scales chance, double catch is probably hard to implement"** (2026-11-29): three new stats fill the open rods: Scales chance (the director's pick), bait saver and heavier fish (Claude's, for the director to confirm). The 18 stats were laid in order of importance again, so several rods changed stat. The new stats need building and their numbers are guesses with no attachment to measure against; Scales chance touches the Scales economy (770 Scales level a rod).
 - **"extra line and facourite food pull dont seem good either"** (2026-11-29): off the rods. That leaves 15 stats for 18 rods: Bamboo Rod, Willow Rod and Pondmaster are open until new stats are chosen (ideas for the director and Cam: bait saver, a chance a bait is not used up; Scales chance, more Scales from catches; heavier fish; double catch, now and then two fish at once).
 - **"rare-fish hold-back this stat is garbage"** (2026-11-29): off the rods. With 17 stats left for 18 rods, Bamboo Rod, the free starting rod, carries none, and every rod above it took one stat down the list (Rusty Old Rod keeps junk chance, so Nibble chance went to Carbon Pro and treasure chance to Reef Runner).
 - **"i also dont think fish temper is good"** (2026-11-29): off the rods too. A new stat, **treasure chance**, takes its place: of the oddities you hook, more are rare finds and treasures (today the kind of oddity is fixed by weights in `pickJunk`, so nothing raises it). It sits right after junk chance (Rusty Old Rod): one rod brings up more oddities, another better ones. Its numbers (+25% to +75% more rare finds and treasures) are a first guess with no attachment to measure against.
@@ -25,20 +26,20 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 
 | # | Rod | Its one stat | Level 0 | Level 10 | Today |
 |---|---|---|---|---|---|
-| 1 | Bamboo Rod | none: the free starting rod | | | nothing |
-| 2 | Willow Rod | open: needs a stat | | | +5% rare, −5% tension |
-| 3 | Pondmaster | open: needs a stat | | | +10% bite, +10% trophy |
-| 4 | Fibreglass Rod | rare fish chance at night | +33% | +98% | +8% reel, −8% tension |
+| 1 | Bamboo Rod | bait saver (new: a chance a bait is not used up) | 15% | 45% | nothing |
+| 2 | Willow Rod | rare fish chance at night | +33% | +98% | +5% rare, −5% tension |
+| 3 | Pondmaster | Nibble chance | +13% | +38% | +10% bite, +10% trophy |
+| 4 | Fibreglass Rod | treasure chance (new: more of the oddities are rare finds and treasures) | +25% | +75% | +8% reel, −8% tension |
 | 5 | Rusty Old Rod | junk chance | +65% | +195% | +60% junk, +10% trophy |
-| 6 | Carbon Pro | Nibble chance | +13% | +38% | +10% cast, +10% rare, +10% reel |
-| 7 | Reef Runner | treasure chance (new) | +25% | +75% | +30% shiny, +15% bite |
-| 8 | Frostbite Rod | line tension | −14% | −42% | −15% tension, +10% rare, −15% temper |
-| 9 | Coral Caster | reel speed | +18% | +54% | +50% shiny, +15% rare, +10% bite |
-| 10 | Chill Rod | hybrid chance | +45% | +135% | −30% temper, +10% bite |
-| 11 | Storm Rod | XP | +16% | +48% | +25% rare, +15% reel, +10% cast |
-| 12 | Golden Rod | bite speed | +23% | +68% | +25% sale, +50% shiny |
-| 13 | Abyssal Spire | aquarium income | +26% | +78% | +35% rare, −20% tension, +0.15 s hook |
-| 14 | Rod of Tides | hotspots | +40% | +120% | +30% rare, +100% hotspots, +15% bite |
+| 6 | Carbon Pro | line tension | −14% | −42% | +10% cast, +10% rare, +10% reel |
+| 7 | Reef Runner | reel speed | +18% | +54% | +30% shiny, +15% bite |
+| 8 | Frostbite Rod | hybrid chance | +45% | +135% | −15% tension, +10% rare, −15% temper |
+| 9 | Coral Caster | XP | +16% | +48% | +50% shiny, +15% rare, +10% bite |
+| 10 | Chill Rod | bite speed | +23% | +68% | −30% temper, +10% bite |
+| 11 | Storm Rod | heavier fish (new) | +10% | +30% | +25% rare, +15% reel, +10% cast |
+| 12 | Golden Rod | aquarium income | +26% | +78% | +25% sale, +50% shiny |
+| 13 | Abyssal Spire | hotspots | +40% | +120% | +35% rare, −20% tension, +0.15 s hook |
+| 14 | Rod of Tides | Scales chance (new: more Scales from catches) | +15% | +45% | +30% rare, +100% hotspots, +15% bite |
 | 15 | Magma Rod | trophy chance | +33% | +98% | +40% rare, −25% tension, +20% reel |
 | 16 | Starcaster | sale price | +13% | +39% | +55% rare, +50% hotspots, +15% cast |
 | 17 | Champion's Rod | shiny chance | +45% | +135% | +30% rare, +15% sale |
