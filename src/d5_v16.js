@@ -7,7 +7,7 @@
 const SPEC_TIERS = [
  {lvl:5,  name:'Style', opts:[
    ['speedy','Quick Draw','Bites come 20% faster.',''],
-   ['patient','Still Waters','Rare odds +20%.',''],
+   ['patient','Still Waters','Rare fish chance +20%.',''],
    ['tinker','Tinkerer','Junk and treasure ×1.6.','']]},
  {lvl:10, name:'Fight', opts:[
    ['brawler','Brawler','Reel 20% faster.',''],

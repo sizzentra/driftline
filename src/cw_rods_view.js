@@ -41,7 +41,9 @@ pageDone('rods',function rdLayout(P){ const body=P.querySelector('.pg08-body'); 
   lay.innerHTML=`<div class="rd-lh"><span class="rd-li">${RD_SW}</span><div><h3>Change rod</h3><p>Pick a rod to use. Its attachments come with it; a preset in use follows.</p></div><button type="button" class="rd-x" data-rd="close" aria-label="Close">×</button></div>
     <div class="rd-lbar"><div class="rd-cur"><span class="rd-k">Current rod</span><b>${esc(r.name)} <i>Lv ${L}</i></b><small>${esc(rodStatLine(r,L))}</small></div>
     <input class="rd-q" type="search" placeholder="Search rods…" aria-label="Search rods" autocomplete="off" value="${esc(RD.q)}"><div class="rd-f" role="group" aria-label="Show rods">${[['all','All'],['own','Owned'],['not','Not owned']].map(([k,t])=>`<button type="button" class="chipb" data-rd="own:${k}" aria-pressed="${RD.own===k}">${t}</button>`).join('')}</div></div>`;
-  rack.classList.add('rd-rg'); [...rack.children].forEach((t,i)=>{ const x=RODS[i]; if(!x) return; t.dataset.own=S.rods.owned.includes(x.id)?'1':'0'; t.dataset.k=(t.textContent||'').toLowerCase(); }); lay.appendChild(rack); P.appendChild(lay); rdFilter(P); });
+  rack.classList.add('rd-rg'); [...rack.children].forEach((t,i)=>{ const x=RODS[i]; if(!x) return; t.dataset.own=S.rods.owned.includes(x.id)?'1':'0'; t.dataset.k=(t.textContent||'').toLowerCase(); }); lay.appendChild(rack); P.appendChild(lay); rdFilter(P);
+  /* the height the page has to show things in, for a platform that sizes rows to fit it exactly (phones: three rows of attachments, director 2026-11-29) */
+  P.style.setProperty("--rd-h",body.clientHeight+"px"); });
 /* the Scales pill sits in the row of Upgrades pages, which every Upgrades page shares: each draw takes it away first, and the Rods page puts it back */
 panelStep({ before(){ document.querySelectorAll('#menuov .rd-scales').forEach(x=>x.remove()); } });
 function rdFilter(P){ const rack=P.querySelector('.rd-rg'); if(!rack) return; const w=RD.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -51,7 +53,7 @@ function rdFilter(P){ const rack=P.querySelector('.rd-rg'); if(!rack) return; co
     /* equipping from the layer closes it: the page shows the new rod */
     if(e.target.closest('.rd-layer [data-act="rodeq"]')){ RD.layer=false; return; }
     const b=e.target.closest('[data-rd]'); if(!b) return; e.stopPropagation(); const [a,v]=b.dataset.rd.split(':');
-    if(a==='open'||a==='close'){ RD.layer=a==='open'; const l=P.querySelector('.rd-layer'); if(l){ l.hidden=!RD.layer; if(RD.layer){ const q=l.querySelector('.rd-q'); if(q) q.focus(); } } return; }
+    if(a==='open'||a==='close'){ RD.layer=a==='open'; const l=P.querySelector('.rd-layer'); if(l){ l.hidden=!RD.layer; if(RD.layer){ const q=l.querySelector('.rd-q'); if(q&&matchMedia('(pointer:fine)').matches) q.focus(); /* director, 2026-11-29: a touch screen opens its keyboard only when search is tapped */ } } return; }
     if(a==='own'){ RD.own=v; P.querySelectorAll('[data-rd^="own:"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.rd==='own:'+v))); rdFilter(P); return; }
     if(a==='att'){ RD.att=v; renderPanel(); return; }
     if(a==='clear'){ for(let i=rod().slots-1;i>=0;i--){ const c=$('panel').querySelector(`[data-act="rodatt"][data-k="${i}:"]`); if(c) c.click(); } } },true);

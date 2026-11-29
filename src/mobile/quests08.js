@@ -111,10 +111,6 @@ html body.phone-land #menuov #panel.pg08[data-pg-tab="quests"] .q8-sec > h2,html
   /* small phones (667 by 375 and the like): the three numbers lose their words, the icons say what they are */
   '@media (max-width:760px){html body.phone-land #menuov #panel .qp-st small{display:none}html body.phone-land #menuov #panel .qp-lg{grid-template-columns:repeat(2,minmax(0,1fr))}html body.phone-land #menuov #panel .qp-wg{grid-template-columns:repeat(3,minmax(0,1fr))}}'+
   '</style>'); }
-/* line icons for the new pages' tabs at the top of the menu (the theme masks an icon per page; a page without one showed a square) */
-{ const ico=d=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>')+'")';
-  const I8={ bait:'<path d="M12 3v9a4 4 0 1 1-8 0v-1"/><path d="M12 3h3"/><path d="M4 11l-2 2"/><path d="M15 14c2-1 4 0 5 2"/>', quests:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>', oddities:'<path d="M8 3h6v8l5 3.5V20H6.5L5 18v-4.5L8 11z"/><path d="M8 7h6M5.5 16h13"/>', prestige:'<circle cx="12" cy="13" r="6.5"/><path d="M9.2 10.6a3.4 3.4 0 0 1 3-1.8"/><path d="M12 3.5v2M6.2 5.6l1.3 1.5M17.8 5.6l-1.3 1.5"/>' };
-  document.head.insertAdjacentHTML('beforeend','<style>'+Object.keys(I8).map(k=>`html body.phone-app #menuov .subbar .subp[data-sub="${k}"] .subi,html body.phone-land #menuov .subbar .subp[data-sub="${k}"] .subi{-webkit-mask:${ico(I8[k])} center/contain no-repeat;mask:${ico(I8[k])} center/contain no-repeat}`).join('\n')+'</style>'); }
 /* SEARCH (director, 2026-11-18: "the search menu doesn't work properly and is at the top menu of all side panel full UIs. It only needs
    to be at the front of the upper panel"):
    - search lives on the fishing screen's top bar only; the menus' top row no longer repeats it

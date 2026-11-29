@@ -38,7 +38,9 @@
       const bar=G0.querySelector('.mbg-bar'); bar.hidden=gl.p==null; bar.firstChild.style.width=Math.round(Math.max(0,Math.min(1,gl.p||0))*100)+'%'; G0.title=gl.t+(gl.sub?'. '+gl.sub:'')+(gl.tab?'. Tap to open it.':''); }
     let l=lv?lv.t.replace(/\s*·\s*/g,' ').replace(/ left$/,'').replace(/\s*\(at [^)]*\)$/,''):''; /* "🐟 Shoal Run 6:12" */
     if(l&&!document.body.classList.contains('phone-land')){ const p=l.split(' '); if(p.length>2) l=p[0]+' '+p[p.length-1]; } /* upright the chip is narrow: icon + time ("🐟 6:12"), the name in the tooltip */
-    if(l!==lastL){ lastL=l; L0.hidden=!l; document.querySelector('.hud').classList.toggle('mb-has-live',!!l); if(l){ L0.querySelector('.lbl').textContent='Live'; L0.querySelector(':scope > b').textContent=l; L0.title=lv.t+(lv.sub?'. '+lv.sub:'')+'. Tap for Events.'; } } };
+    if(l!==lastL){ lastL=l; L0.hidden=!l; document.querySelector('.hud').classList.toggle('mb-has-live',!!l); if(l){ L0.querySelector('.lbl').textContent='Live'; const lb=L0.querySelector(':scope > b');
+      if(L0.classList.contains('mb-tight')&&lb.dataset.full){ const p=l.split(' '); lb.dataset.full=l; lb.dataset.tight=p.length>2?p[0]+' '+p[p.length-1]:l; lb.textContent=lb.dataset.tight; } else lb.textContent=l; /* director, 2026-11-29 (qc 275): while the bar keeps Live short, each new second is written short too; writing the full name first showed it for one frame before the fit shrank it again, so the bar flashed every second */
+      L0.title=lv.t+(lv.sub?'. '+lv.sub:'')+'. Tap for Events.'; } } };
   setInterval(tick,500); setTimeout(tick,0); setTimeout(tick,900);
   if(/[?&]test\b/.test(location.search)) window.__goal=()=>{ tick(); return {goal:G0&&G0.textContent, live:L0&&!L0.hidden?L0.textContent:'', real:realGoal()}; }; }
 
@@ -51,6 +53,7 @@ html body.phone-app .hud > #mbgoal .mbg-bar,html body.phone-land .hud > #mbgoal 
 html body.phone-app .hud > #mbgoal .mbg-bar[hidden],html body.phone-land .hud > #mbgoal .mbg-bar[hidden]{display:none}
 html body.phone-app .hud > #mbgoal .mbg-bar > b,html body.phone-land .hud > #mbgoal .mbg-bar > b{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7fe3c4,#ffd36a)}
 html body.phone-app .hud > #mbgoal.ready,html body.phone-land .hud > #mbgoal.ready{border-color:#ffd36a!important;box-shadow:0 0 0 1px #ffd36a66,0 0 14px #ffd36a44!important}
+html body.phone-app .hud > #mblive > b,html body.phone-land .hud > #mblive > b{font-variant-numeric:tabular-nums} /* qc 275: the timer keeps one width as its digits change */
 html body.phone-app .hud > #mbgoal.ready .lbl,html body.phone-land .hud > #mbgoal.ready .lbl{color:#ffd36a!important}
 html body.phone-app .hud > #mblive .lbl,html body.phone-land .hud > #mblive .lbl{color:#ffd36a!important}
 </style>`);

@@ -397,13 +397,14 @@ const SP = [
 ].map(a=>({id:a[0],loc:a[1],name:a[2],r:a[3],min:a[4],max:a[5],base:a[6],str:a[7],time:a[8],th:a[9],col:a[10],belly:a[11],h:a[12],beh:a[13],aggr:a[14],shape:a[15],pat:a[16],note:a[17]}));
 const SPI = Object.fromEntries(SP.map(s=>[s.id,s]));
 
+const TACKLE_COST = [0,500,5000,25000,80000,200000,550000,1500000,4500000,12000000,35000000]; /* director, 2026-11-29: "tackle upgrades just need to be balanced and equal cost accross the upgrades, i think 35m is a great final cost" (the steps between are a Feel call; was 250 up to 15 million, Line 35 million) */
 const GEAR = {
-  rod:   {name:'Rod length', get what(){ return typeof fishNew==='function'&&fishNew()?'Better rare odds on every cast':'Longer casts and better odds on far casts'; } /* Cam's fight feel: every cast reaches 40 m at the far edge, so the rod gives its rare odds */, lv:[22,26,31,36,42,48,55,62,70,80,90], cost:[0,250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000] /* Cam, 2026-11-23: levels 0 to 10 (a 90 m top level for the missing one) and these prices */, fmt:v=>typeof fishNew==='function'&&fishNew()?'+'+Math.round((ROD_RARE[GEAR.rod.lv.indexOf(v)]||0)*100)+'% rare odds':v+' m cast'},
-  reel:  {name:'Reel',   what:'How fast you wind line in', lv:[3.1,3.8,4.6,5.5,6.5,7.6,8.8,10.1,11.5,13.2,15], cost:[0,250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000] /* Cam, 2026-11-23: the Rod length price curve */, fmt:v=>v.toFixed(1)+' m/s'},
-  line:  {name:'Line',   what:'Your Angler strength: fish stronger than it are heavy for you', lv:[9,13,17,21,24,28,33,40,52,68,95,137], /* Cam, round 7 (2026-11-25): fish are stronger (Starfall tops at 200 lb, the last end-game water at 300 lb), so the top three levels climb to meet them: level 10 (95 kg, about 209 lb) just beats Starfall, level 11 (137 kg, just over 300 lb) matches the strongest fish; the lower levels are unchanged, so fish feel stronger through the game (Feel call) */ /* C30 (director + Cam, 2026-11-20; Feel call): about 8% lower so each water opens with a few more fish stronger than you, and the top level just matches the hardest waters' strongest fish (about 78); it was 100, stronger than every fish */ /* 0.4.9 (director): levels follow the waters, so each water opens with you stronger than some fish and weaker than its rarest (was up to 230, stronger than every fish from level 7) */ cost:[0,250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000,35000000] /* Cam, 2026-11-23: the Rod length price curve; its 11th upgrade continues the climb (Feel call) */, fmt:v=>Math.round(wNum(v))+' '+wUnit()+' test'},
-  hook:  {name:'Hook',   what:'Longer window to set the hook', lv:[.6,.66,.72,.78,.84,.9,.96,1.02,1.08,1.14,1.2], cost:[0,250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000] /* Cam, 2026-11-23: the same 0.6 to 1.2 s over 10 upgrades (was 6), the Rod length price curve */, fmt:v=>v.toFixed(2)+' s window'},
-  cooler:{name:'Cooler', what:'Fish you can carry before selling', lv:[8,12,18,26,36,50,66,85,110,140,175], cost:[0,250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000] /* Cam, 2026-11-23: levels 0 to 10 (175 fish for the missing one), the Rod length price curve */, fmt:v=>v+' fish'},
-  finder:{name:'Fish Finder', what:'Reads the bite before you strike, and finds more hotspots', lv:[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5], cost:[0,1000,5000,15000,45000,90000,250000,750000,2200000,6500000,16000000], /* Cam, 2026-11-23: the same range over 10 upgrades (was 5): colour from level 1, rarity name from 6, species at 10 */
+  rod:   {name:'Rod length', get what(){ return typeof fishNew==='function'&&fishNew()?'Better rare fish chance on every cast':'Longer casts and better odds on far casts'; } /* Cam's fight feel: every cast reaches 40 m at the far edge, so the rod gives its rare fish chance */, lv:[22,26,31,36,42,48,55,62,70,80,90], cost:TACKLE_COST /* Cam, 2026-11-23: levels 0 to 10 (a 90 m top level for the missing one) and these prices */, fmt:v=>typeof fishNew==='function'&&fishNew()?'+'+Math.round((ROD_RARE[GEAR.rod.lv.indexOf(v)]||0)*100)+'% rare fish chance':v+' m cast'},
+  reel:  {name:'Reel',   what:'How fast you wind line in', lv:[3.1,3.8,4.6,5.5,6.5,7.6,8.8,10.1,11.5,13.2,15], cost:TACKLE_COST /* Cam, 2026-11-23: the Rod length price curve */, fmt:v=>v.toFixed(1)+' m/s'},
+  line:  {name:'Line',   what:'Your Angler strength: fish stronger than it are heavy for you', lv:[9,13,17,21,24,28,33,40,52,68,90.72], /* director, 2026-11-29: Line tops out at 200 lb (90.72 kg) with ten upgrades like the rest (was 11, up to 137 kg / 302 lb; saves on level 11 come back as 10, the new top) */ /* Cam, round 7 (2026-11-25): fish are stronger (Starfall tops at 200 lb, the last end-game water at 300 lb), so the top three levels climb to meet them: level 10 (95 kg, about 209 lb) just beats Starfall, level 11 (137 kg, just over 300 lb) matches the strongest fish; the lower levels are unchanged, so fish feel stronger through the game (Feel call) */ /* C30 (director + Cam, 2026-11-20; Feel call): about 8% lower so each water opens with a few more fish stronger than you, and the top level just matches the hardest waters' strongest fish (about 78); it was 100, stronger than every fish */ /* 0.4.9 (director): levels follow the waters, so each water opens with you stronger than some fish and weaker than its rarest (was up to 230, stronger than every fish from level 7) */ cost:TACKLE_COST /* Cam, 2026-11-23: the Rod length price curve; its 11th upgrade continues the climb (Feel call) */, fmt:v=>Math.round(wNum(v))+' '+wUnit()+' test'},
+  hook:  {name:'Hook',   what:'Longer window to set the hook', lv:[.6,.66,.72,.78,.84,.9,.96,1.02,1.08,1.14,1.2], cost:TACKLE_COST /* Cam, 2026-11-23: the same 0.6 to 1.2 s over 10 upgrades (was 6), the Rod length price curve */, fmt:v=>v.toFixed(2)+' s window'},
+  cooler:{name:'Cooler', what:'Fish you can carry before selling', lv:[8,12,18,26,36,50,66,85,110,140,175], cost:TACKLE_COST /* Cam, 2026-11-23: levels 0 to 10 (175 fish for the missing one), the Rod length price curve */, fmt:v=>v+' fish'},
+  finder:{name:'Fish Finder', what:'Reads the bite before you strike, and finds more hotspots', lv:[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5], cost:TACKLE_COST, /* Cam, 2026-11-23: the same range over 10 upgrades (was 5): colour from level 1, rarity name from 6, species at 10 */
           fmt:v=>v===0?"Not installed":(v>=5?"Species name":v>=3?"Rarity name":"Rarity color")+", +"+Math.round(v*20)+"% hotspots"},
 };
 const ROD_RARE = [0,.05,.1,.16,.23,.3,.38,.46,.55,.65,.75]; /* Cam, 2026-11-23: an 11th level */ // one entry per Rod length level (0.3: the last two were missing and broke catches at max rod)
@@ -411,7 +412,7 @@ const BAIT = {
   worm:   {name:'Worms',         speed:1,   rare:0,   pack:0,  price:0,    note:'Free and endless.'},
   bread:  {name:'Bread Balls',   speed:1.6, rare:0,   pack:10, price:20,   note:'Cheap and quick. Bites come fast, nothing fancy.'},
   cricket:{name:'Crickets',      speed:1.3, rare:.25, pack:10, price:60,   note:'Faster bites, a few more good fish.'},
-  crawler:{name:'Nightcrawlers', speed:1.3, rare:.3,  pack:10, price:200,  night:2, note:'Rare odds ×2 at dusk and night.'},
+  crawler:{name:'Nightcrawlers', speed:1.3, rare:.3,  pack:10, price:200,  night:2, note:'Rare fish chance ×2 at dusk and night.'},
   corn:   {name:'Sweetcorn',     speed:1.2, rare:.2,  pack:10, price:250,  calm:.35, note:'Fish stay calm: tempers rise 35% slower.'},
   minnows:{name:'Live Minnows',  speed:1.4, rare:.5,  pack:10, price:700,  beh:['run','thrash','jump'], note:'Predators can’t resist: runners, thrashers and jumpers ×1.9.'},
   glitter:{name:'Glitter Jigs',  speed:1.2, rare:.3,  pack:10, price:1200, shiny:2, note:'Shiny fish ×2.'},
@@ -439,7 +440,7 @@ const BAIT = {
   glowworm:{name:'Glow Worms',     speed:1.15, rare:.15, pack:10, price:100, food:true, meat:false, shiny:1.2, note:'A soft glow: shiny fish ×1.2.'},
   seaweed: {name:'Seaweed',        speed:1.3,  rare:0,   pack:10, price:100, food:true, meat:false, note:'Cheap greens: bites come faster.'},
   crab:    {name:'Crab Bits',      speed:1.1,  rare:.25, pack:10, price:100, food:true, meat:true, note:'A rich treat for bottom feeders and hunters.'},
-  golden: {name:'Golden Lures',  speed:1.6, rare:2.5, junk:true, note:'Found as junk. Enormous rare odds.'},
+  golden: {name:'Golden Lures',  speed:1.6, rare:2.5, junk:true, note:'Found as junk. Enormous rare fish chance.'},
 };
 const PERKS = {
   steady:   {name:'Steady Hands',   max:10, per:'−4% line tension', d:'Fights put less strain on your line.'},
@@ -447,17 +448,17 @@ const PERKS = {
   softtouch:{name:'Soft Touch',     max:10, per:'Fish get angry 6% slower', d:'Reel longer before a fish loses its temper.'},
   reflex:   {name:'Quick Reflexes', max:10, per:'+0.05 s hook window; ranks 5 and 10: one more try per bite', d:'More time to react when it bites.'},
   patience: {name:'Patience',       max:10, per:'+5% bite speed', d:'Fish find your bait sooner.'},
-  lucky:    {name:'Lucky Charm',    max:10, per:'Better rare odds, +0.3% shiny chance', d:'Rarer fish and more shinies.'},
+  lucky:    {name:'Lucky Charm',    max:10, per:'Better rare fish chance, +0.3% shiny chance', d:'Rarer fish and more shinies.'},
   caster:   {name:'Long Caster',    max:10, per:'Far casts count sooner and give more', d:'Better rewards for casting far.'},
   trophy:   {name:'Trophy Hunter',  max:10, per:'+6% trophy-size chance', d:'Heavier fish, more wall mounts.'},
   reader:   {name:'Water Reader',   max:10, per:'Hotspots +10% more often, last longer', d:'Spot the ripples where rare fish gather.'}, /* the extra try per bite moved to Second Bite (director, 2026-11-23) */
-  secondbite:{name:'Second Bite',   max:10, per:'+5% rare odds on each retry, this cast only; ranks 1, 5 and 10: one more try per bite', d:'Missed it? The fish comes back for another look.'}, /* director, 2026-11-23; Cam, 2026-11-23: 10 ranks, tries at 1, 5 and 10, the odds boost ends with the cast */
+  secondbite:{name:'Second Bite',   max:10, per:'+5% rare fish chance per retry this cast; ranks 1, 5 and 10: one more try per bite', d:'Missed it? The fish comes back for another look.'}, /* director, 2026-11-23; Cam, 2026-11-23: 10 ranks, tries at 1, 5 and 10, the odds boost ends with the cast */
   scavenger:{name:'Scavenger',      max:10, per:'+10% junk and treasure chance', d:'Hook more of humanity’s lost things.'},
   haggler:  {name:'Haggler',        max:10, per:'+4% sale price', d:'The fishmonger pays you more.'},
   keeper:   {name:'Fish Keeper',    max:10, per:'+8% aquarium income', d:'Happier fish, more visitors.'},
   petpal:   {name:'Pet Whisperer',  max:10, per:'+10% pet bonus', d:'Your pet’s bonus grows stronger.'},
   streaker: {name:'On a Roll',      max:5,  per:'+10% max streak bonus', d:'Long catch streaks pay more XP.'},
-  nightowl: {name:'Night Owl',      max:5,  per:'Better rare odds at dusk and night', d:'The dark is where the good fish hide.'},
+  nightowl: {name:'Night Owl',      max:5,  per:'Better rare fish chance at dusk and night', d:'The dark is where the good fish hide.'},
   weatherwise:{name:'Weatherwise',  max:10, per:'+4% bite speed in any weather but clear', d:'You read the sky like a book.'},
   naturalist:{name:'Naturalist',    max:10, per:'Each mastery star adds 1% more value', d:'You know every species inside out.'}, /* director, 2026-11-23: was XP for species caught under 3 times, best only when bought first; now a mastery buff */
   aquarist: {name:'Aquarist',       max:10, per:'+3% to aquarium fish boosts', d:'Your fish thrive under your care.'},

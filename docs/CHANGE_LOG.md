@@ -597,3 +597,19 @@ Director, over the evening: one stat a rod, no two sharing one, every rod good i
 - Line tension and rare fish chance at night are on no rod now (director: line tension "sucks"; a stat with a condition breaks the rule).
 - Fart variety (director: "add variety in the farts please a decent bit at that"): eight kinds picked at random each time (`FARTS`, `c_logic.js`): the classic brrrt, the low rumbler, the squeaker, the machine gun, the sad trombone, the wet one, the hiccup, the stairs; a catch plays the longest.
 - Every rod description matches its stat (director: "make sure all rod descriptions are updated"): Pondmaster, Rusty Old Rod, Reef Runner, Chill Rod, Storm Rod, Abyssal Spire and Magma Rod also got new lines.
+
+## The director's notes of 2026-11-29 (test builds only; stamp on publish)
+| Change | Where | Notes |
+|---|---|---|
+| Tackle: one price curve for every item, 500 to 35 million (`TACKLE_COST`) | `b_data.js` GEAR | director: "equal cost accross the upgrades, i think 35m is a great final cost"; the steps between are a Feel call |
+| Line tops out at 200 lb (90.72 kg), ten upgrades like the rest (was 11, to 137 kg / 302 lb) | `b_data.js` | saves on level 11 load as 10 (migrate clamps); the strongest top-water fish now pull harder than the best line: fights there get harder (for Cam) |
+| Rod levels: one curve for every rod, coins = `TACKLE_COST` (last 35 million), Scales ×5 (10 to 1,000, 3,850 a rod) | `d3_update.js` rodUpCost | director: "adjust the upgrade cost accordingly of rods scales, rather than nerf scale aquisition"; `ROD_TOP` and `roundNice` removed |
+| Bounties pay ×5 Scales (10 to 60) | `bs_rules05.js` bountyPay | director: "you'll have to increase bounties scales for it to actually be worth it too"; Feel call |
+| Post Taco Bell Rod: real fart synthesis (`fartBuf`: an uneven buzz of air flaps with flutter, breath and a muffled body), eight kinds | `c_logic.js` | director: "farts dont sound like farts at all" |
+| Every "rare odds" in game text reads "rare fish chance" | `b_data.js`, `d5_v16.js`, `d8_v21.js`, `z_stats.js`, `cw_pages08.js` | qc 276; a `__qa` test refuses the old words |
+| A new voyage leaves uncollected aquarium coins behind | `e_ui.js` retireok | qc 277 |
+| Rods page fits one screen: PC (rod row, tighter slots) and phones (rod and three slots; attachments three full rows, sized from the page height `--rd-h`, flavour line hidden, tier dots hidden, the page stops at the attachments) | `pc/ui_rods.js`, `mobile/rods08.js`, `cw_rods_view.js` | director's phone and PC screenshots |
+| Phones: Change rod no longer focuses search on a touch screen | `cw_rods_view.js` | qc 278 |
+| Phones: the Live chip writes each second short while the bar keeps it short; fixed-width digits | `mobile/header08.js` | qc 275 |
+| Voyage milestones: "Show fewer" once opened | `ch_voyage.js` | qc 279 |
+| One set of line icons for every platform (`LINE_ICONS`, `lineIcon`); PC page tabs and its search button use them | `cw_icons.js` (new, shared), `pc/ui_icons.js` (new), `mobile/theme07.js`, `mobile/quests08.js` | director: "some icons dont match on all platforms" |

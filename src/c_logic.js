@@ -216,17 +216,31 @@ function noise(dur,vol=.2,freq=900){ if(!S.settings.sfx||!S.settings.master) ret
    are rude noises instead. Plenty of variety (director: "add variety in the farts please a decent bit at that"): every noise picks one of
    eight kinds at random, each with its own pitch, length and rhythm, and n makes it longer for a bigger moment (a catch is the grand finale) */
 const memeRod = () => { try{ return !!(S.rods&&typeof ROD_I!=='undefined'&&ROD_I[S.rods.eq]&&ROD_I[S.rods.eq].meme); }catch(e){ oops('c_logic:memeRod',e); return false; } };
+/* director, 2026-11-29: "farts dont sound like farts at all" (they were plain tones). A real one is a buzz: short flaps of air at an uneven
+   pitch (about 50 to 300 a second), fluttering in loudness, with breathy noise, all muffled. fartBuf draws exactly that into a sound buffer:
+   o = {d: seconds, f0/f1: pitch at the start and end, fl: flutter speed, wet: breathy share, jit: how uneven, sp: chance of a sputter gap,
+   lp: how muffled (Hz), v: volume, at: delay} */
+function fartBuf(o){ if(!S.settings.sfx||!S.settings.master) return; const a=ac(); if(!a) return; const sr=a.sampleRate, n=Math.max(1,Math.floor(sr*o.d)), b=a.createBuffer(1,n,sr), dd=b.getChannelData(0);
+  let ph=0, nz=0, gap=0, wob=0; const R=Math.random;
+  for(let i=0;i<n;i++){ const t=i/sr, u=i/n; if(i%Math.floor(sr*.012)===0){ wob=(R()-.5)*2*(o.jit||.15); if(gap<=0&&R()<(o.sp||0)) gap=Math.floor(sr*(.01+R()*.03)); }
+    const f=(o.f0+(o.f1-o.f0)*u)*(1+wob); ph+=f/sr; if(ph>=1) ph-=1; const pulse=ph<.32?Math.sin(Math.PI*ph/.32):0; /* one flap of air a cycle */
+    nz+=((R()*2-1)-nz)*.25; /* breathy noise, softened */
+    const env=Math.min(1,t/.012)*Math.pow(1-u,.6)*(.55+.45*Math.sin(2*Math.PI*(o.fl||28)*t+wob*4));
+    let v=(pulse*(1-(o.wet||.2))+nz*(o.wet||.2)*1.6)*env; if(gap>0){ gap--; v*=.08; } dd[i]=v; }
+  const s=a.createBufferSource(); s.buffer=b; const lp=a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=o.lp||700; lp.Q.value=1.4;
+  const bod=a.createBiquadFilter(); bod.type='peaking'; bod.frequency.value=180; bod.gain.value=6; bod.Q.value=1; const g=a.createGain(); g.gain.value=o.v||.5;
+  s.connect(lp).connect(bod).connect(g).connect(BUS.sfx); s.start(a.currentTime+(o.at||0)); }
 const FARTS = [
-  n=>{ let at=0; for(let i=0;i<n;i++){ const d=.05+Math.random()*.06; tone(80+Math.random()*45,d,'sawtooth',.13,(Math.random()-.5)*40,at); at+=d*.85; } noise(at+.08,.08,160); }, /* the classic: a wobbly brrrt */
-  n=>{ tone(70,.12+.03*n,'sawtooth',.15,-25); noise(.15+.03*n,.12,120); }, /* the low rumbler */
-  n=>{ tone(260+Math.random()*80,.25+.04*n,'square',.06,420); }, /* the squeaker: rises like a balloon letting go */
-  n=>{ for(let i=0;i<n+3;i++) tone(110+Math.random()*30,.03,'sawtooth',.12,0,i*.045); }, /* the machine gun: rapid little pops */
-  n=>{ tone(140,.3+.05*n,'sawtooth',.11,-110); tone(90,.2,'triangle',.06,-40,.2+.05*n); }, /* the sad trombone: slides down and gives up */
-  n=>{ noise(.25+.04*n,.18,260); tone(95,.12,'sawtooth',.08,-20,.05); }, /* the wet one */
-  n=>{ tone(100,.06,'sawtooth',.14); tone(180,.06,'square',.06,0,.1); tone(75,.18+.03*n,'sawtooth',.13,-15,.22); }, /* the hiccup: a pause, then the real thing */
-  n=>{ let at=0; for(let i=0;i<Math.max(2,n>>1);i++){ const d=.12+Math.random()*.1; tone(60+i*12,d,'sawtooth',.13,25,at); at+=d+.04; } } /* the stairs: each one higher than the last */
+  n=>fartBuf({d:.35+.06*n, f0:95, f1:70, fl:26, wet:.2, jit:.18, sp:.04, lp:650}), /* the classic: a solid brrrt */
+  n=>fartBuf({d:.6+.08*n, f0:58, f1:44, fl:18, wet:.15, jit:.12, sp:.02, lp:420, v:.65}), /* the low rumbler */
+  n=>fartBuf({d:.25+.04*n, f0:230, f1:320, fl:40, wet:.1, jit:.25, sp:.05, lp:1400, v:.35}), /* the squeaker: tight and high */
+  n=>{ for(let i=0;i<n+3;i++) fartBuf({d:.06+Math.random()*.04, f0:110+Math.random()*30, f1:90, fl:30, wet:.25, jit:.2, lp:700, at:i*.11}); }, /* the machine gun: pop pop pop */
+  n=>fartBuf({d:.7+.08*n, f0:140, f1:52, fl:22, wet:.18, jit:.15, sp:.03, lp:600}), /* the slow deflate: slides down and gives up */
+  n=>fartBuf({d:.45+.06*n, f0:75, f1:60, fl:34, wet:.6, jit:.35, sp:.25, lp:900, v:.55}), /* the wet one: sputtery and breathy */
+  n=>{ fartBuf({d:.07, f0:120, f1:110, wet:.2, lp:800}); fartBuf({d:.4+.06*n, f0:85, f1:62, fl:24, wet:.22, jit:.2, sp:.06, lp:620, at:.32}); }, /* the hiccup: a little one, a pause, then the real thing */
+  n=>{ const k=Math.max(3,n>>1); for(let i=0;i<k;i++) fartBuf({d:.14, f0:60+i*22, f1:58+i*22, fl:26, wet:.2, jit:.15, lp:700, at:i*.19}); } /* the stairs: each one higher than the last */
 ];
-function fart(n){ FARTS[Math.floor(Math.random()*FARTS.length)](n); }
+function fart(n){ n=Math.min(10,n); FARTS[Math.floor(Math.random()*FARTS.length)](n); }
 const sfx = {
   cast(){ if(memeRod()) return fart(3); tone(500,.25,'triangle',.05,600); },
   splash(){ noise(.35,.25,700); },

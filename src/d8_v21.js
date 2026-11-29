@@ -33,8 +33,8 @@ OUTFITS.push(['bathrobe','Fluffy bathrobe',3200,'shop'],['pajamas','Striped paja
 
 // ---------- a fifth path ----------
 SPEC_TIERS.push({lvl:25, name:'Waters', opts:[
-  ['seafarer','Seafarer','Rare odds +20% on the open sea and in the deep.',''],
-  ['freshwater','River Soul','Rare odds +20% in ponds, rivers and the frozen lake.',''],
+  ['seafarer','Seafarer','Rare fish chance +20% on the open sea and in the deep.',''],
+  ['freshwater','River Soul','Rare fish chance +20% in ponds, rivers and the frozen lake.',''],
   ['elemental','Elementalist','Fish from the springs, the sky lake and the ice are worth 15% more.','']]});
 const FRESH=['pond','river','frost'], SALT=['coast','shelf','deep','trench','reef'];
 function specLocRare(loc){ return spec('seafarer') ? (SALT.includes(loc)?1.2:1) : spec('freshwater') ? (FRESH.includes(loc)?1.2:1) : 1; }

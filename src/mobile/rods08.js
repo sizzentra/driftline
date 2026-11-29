@@ -52,8 +52,31 @@
   Q('#panel .rd-q','flex:1 1 auto;min-width:0;min-height:34px;margin:0;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#0a1424;color:#fff;font-size:14px'),
   Q('#panel .rd-rg','display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important'),
   Q('#panel .rd-rg > .tile.done','border-color:#ffd36a!important'),
-  Q('#panel .rd-rg > .tile > .btn,#panel .rd-rg > .tile > span.meta:last-child','margin-top:auto')
+  Q('#panel .rd-rg > .tile > .btn,#panel .rd-rg > .tile > span.meta:last-child','margin-top:auto'),
+  /* director, 2026-11-29: "It should fit on one screen": the rod in use and all three slots show without scrolling, and the attachments
+     show exactly three full rows once scrolled to (the page stops there), still scrolling for the rest */
+  Q('#panel .rd-top > .rd-slots','margin:0!important;padding:6px 10px!important'),
+  Q('#panel .rd-slots > .row.spread','align-items:center;gap:4px 8px'),
+  Q('#panel .rd-slots > .row.spread > .row','min-width:0'),
+  Q('#panel .rd-slots > .row.spread > :last-child','display:flex;flex:1 1 100%;flex-direction:row!important;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:6px!important'),
+  Q('#panel .rd-slots > .meta','margin:2px 0 0'),
+  Q('#panel .rd-slots > .row.spread > :last-child > .meta','margin-right:auto'),
+  Q('#panel .rd-change','min-height:28px!important'),
+  Q('#panel .rd-ah','margin:4px 0 0;padding-top:4px'),
+  Q('#panel .rd-ah .btn','min-height:26px!important;padding:0 10px!important'),
+  Q('#panel .rd-slots .slotrow','margin:3px 0!important;padding:0!important;border:0!important;min-height:0!important;background:none!important'),
+  Q('#panel .rd-sel','height:30px'),
+  Q('#panel[data-pg-tab="rods"] .pg08-body','scroll-snap-type:y proximity'),
+  Q('#panel .rd-top,#panel .rd-sh','scroll-snap-align:start'),
+  Q('#panel .rd-sh','height:32px;margin:0 0 6px'),
+  Q('#panel .rd-ag','margin:0!important'),
+  Q('#panel .rd-ag > .tile','overflow:hidden;min-height:0'),
+  Q('#panel .rd-ag > .tile > *','flex-shrink:0'),
+  Q('#panel .rd-ag > .tile > .pips','display:none'),
+  Q('#panel .rd-ag > .tile > .meta','display:none') /* the flavour line gives way so a two-line stat ("+X → +Y", or a long one like Glow Bead) still fits; the stat says what it does */
   ].join('\n')+'\n'+
+  /* three rows fill the page exactly: its height (from the shared layout) less the heading and two gaps */
+  'html body.phone-land #menuov #panel .rd-ag{grid-auto-rows:calc((var(--rd-h,348px) - 48px) / 3)}'+
   /* small phones (667 by 375 and the like): three across; a narrow window: one column on top, two across */
   '@media (max-width:760px){html body.phone-land #menuov #panel .rd-top{grid-template-columns:minmax(0,1fr)}html body.phone-land #menuov #panel .rd-ag,html body.phone-land #menuov #panel .rd-rg{grid-template-columns:repeat(3,minmax(0,1fr))!important}html body.phone-land #menuov .subbar .rd-scales span{display:none}}'+
   'html body.phone-app #menuov #panel .rd-top{grid-template-columns:minmax(0,1fr)}html body.phone-app #menuov #panel .rd-ag,html body.phone-app #menuov #panel .rd-rg{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body.phone-app #menuov .subbar .rd-scales span{display:none}'+

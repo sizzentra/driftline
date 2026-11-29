@@ -2,6 +2,15 @@
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'The Rods page fits one screen: on PC the rod, its slots, the presets and all 19 attachments without scrolling; on phones the rod and all three slots, and the attachments show exactly three full rows (director).',
+  'Every tackle upgrade costs the same, up to 35 million for the last step, and Line now tops out at 200 lb (director).',
+  'Rod levels cost the same for every rod: coins up to 35 million for the last level, and Scales five times more (10 up to 1,000) (director).',
+  'Bounties pay five times more Scales (10 to 60), so they keep up with the new rod level prices (director).',
+  'The Post Taco Bell Rod sounds like the real thing now: buzzy, fluttery, eight kinds (director: they didn’t sound like farts).',
+  'The last “rare odds” texts now say “rare fish chance” (Rod length, skills, baits, relics, Stats, Learn and Help).',
+  'Coins waiting in the aquarium no longer carry over into a new voyage.',
+  'Page tab icons are the same on every platform (Trophy Room, Oddities, Tackle, Rods, Skills, Paths and search).',
+  '## Test build 2026.11.29-0421',
   'Willow Rod is now the Joystick Rod: minigame chance, so the minigames after a catch come up more often (director).',
   'Carbon Pro is now the Post Taco Bell Rod: no stat, just rude noises when you cast, get a bite and land a fish, eight kinds picked at random, the longest when you land one (director).',
   'Every rod’s description now matches its stat.',

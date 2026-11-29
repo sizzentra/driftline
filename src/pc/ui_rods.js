@@ -4,20 +4,20 @@
 // =====================================================================
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pch-on #menuov #panel[data-pg-tab="rods"]{position:relative}
-body.pch-on #menuov #panel .rd-slots .slotrow{display:grid!important;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px;margin:6px 0!important}
+body.pch-on #menuov #panel .rd-slots .slotrow{display:grid!important;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px;margin:4px 0!important;padding:0!important;border:0!important;min-height:0!important;background:none!important}
 body.pch-on #menuov #panel .rd-slots .slotrow > b{font:800 12px var(--display,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#8fa6bf}
-body.pch-on #menuov #panel .rd-sel{width:100%;height:38px;padding:0 10px;border-radius:10px;border:1px solid #7fe3c466;background:#0a1424;color:#e6f2ff;font:700 13px var(--display,system-ui);cursor:pointer}
+body.pch-on #menuov #panel .rd-sel{width:100%;height:34px;padding:0 10px;border-radius:10px;border:1px solid #7fe3c466;background:#0a1424;color:#e6f2ff;font:700 13px var(--display,system-ui);cursor:pointer}
 body.pch-on #menuov #panel .rd-sel:hover{border-color:#7fe3c4}
 body.pch-on #menuov .subbar .rd-scales{margin-left:auto;display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border:1px solid #ffd36a88;border-radius:999px;background:#0e1a2c;color:#ffd36a;font:700 14px var(--display,system-ui)}
 body.pch-on #menuov .subbar .rd-scales span{color:#cfd9e4}
 body.pch-on #menuov .subbar .rd-scales b{font:800 20px var(--display,system-ui);color:#fff}
 body.pch-on #menuov #panel .rd-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:16px;align-items:start;margin:0 0 16px}
-body.pch-on #menuov #panel .rd-top > .rodnow{margin:0!important;padding:16px 18px!important;border-radius:16px}
+body.pch-on #menuov #panel .rd-top > .rodnow{margin:0!important;padding:12px 16px!important;border-radius:16px}
 body.pch-on #menuov #panel .rodnow h4{font-size:22px}
 body.pch-on #menuov #panel .rodnow .rar{font-size:12px}
-body.pch-on #menuov #panel .rodnow > .row.spread > :last-child{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+body.pch-on #menuov #panel .rodnow > .row.spread > :last-child{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px} /* director, 2026-11-29: the whole page fits one 1920 by 1080 screen: level, Max level and Change rod sit in one row */
 body.pch-on #menuov #panel .rd-change{display:inline-flex;align-items:center;gap:8px;min-height:40px!important}
-body.pch-on #menuov #panel .rd-ah{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 2px;padding-top:10px;border-top:1px solid var(--line)}
+body.pch-on #menuov #panel .rd-ah{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 2px;padding-top:8px;border-top:1px solid var(--line)}
 body.pch-on #menuov #panel .rd-ah h5{margin:0}
 body.pch-on #menuov #panel .rd-top > .rp-box{margin:0}
 body.pch-on #menuov #panel .rd-top .rp-list{display:flex;flex-direction:column;gap:8px}

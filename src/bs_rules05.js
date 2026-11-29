@@ -28,7 +28,7 @@ const BOUNTY_PASS=40, BOUNTY_W=[1,1.5,3,5,8,12], NIB_CRATE=[38,30,18,8,5,1]; /* 
    bounty counts double (it needs a big one); a style hunt 1.2 a fish, a variety hunt 1.5 a kind, a trophy 8, a shiny or a legend 12 */
 function bountyEffort(b){ const sp=b.sp&&SPI[b.sp]; if(b.legend||b.type==='shiny') return 12; if(b.type==='trophy') return 8; if(b.type==='kinds') return (b.n||1)*1.5; if(b.type==='style') return (b.n||1)*1.2;
   if(!sp) return 1; const w=BOUNTY_W[Math.min(5,sp.r)]*(sp.time&&sp.time!=='any'?1.25:1); return b.type==='size' ? w*2 : w*(b.n||1); }
-const bountyPay = b => { const e=bountyEffort(b); return {sc:clamp(Math.round(1+e),2,12), n:clamp(Math.round(3+e*.7),4,10)}; };
+const bountyPay = b => { const e=bountyEffort(b); return {sc:5*clamp(Math.round(1+e),2,12) /* director, 2026-11-29: five times more (10 to 60) to match rod levels costing five times more Scales; Feel call */, n:clamp(Math.round(3+e*.7),4,10)}; };
 const bountyBoth = () => !!relic('seasoned');
 const bountySwapCost = b => Math.max(5, Math.round(LOCS[locIdx(b.loc||S.loc)].loot*bountyEffort(b)*.5)); /* coins to swap a bounty for another: by the water and the effort (it was a tenth of the old coin reward, 15 beside 9,900 on one board); Feel call */
 const bountyPayText = b => { const p=bountyPay(b); return p.sc+' Scales '+(bountyBoth()?'and':'or')+' a crate of '+p.n+' Nibbles'; };

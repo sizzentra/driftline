@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-0421';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-1642';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -899,13 +899,14 @@ const SP = [
 ].map(a=>({id:a[0],loc:a[1],name:a[2],r:a[3],min:a[4],max:a[5],base:a[6],str:a[7],time:a[8],th:a[9],col:a[10],belly:a[11],h:a[12],beh:a[13],aggr:a[14],shape:a[15],pat:a[16],note:a[17]}));
 const SPI = Object.fromEntries(SP.map(s=>[s.id,s]));
 
+const TACKLE_COST = [0,500,5000,25000,80000,200000,550000,1500000,4500000,12000000,35000000]; /* director, 2026-11-29: "tackle upgrades just need to be balanced and equal cost accross the upgrades, i think 35m is a great final cost" (the steps between are a Feel call; was 250 up to 15 million, Line 35 million) */
 const GEAR = {
-  rod:   {name:'Rod length', get what(){ return typeof fishNew==='function'&&fishNew()?'Better rare odds on every cast':'Longer casts and better odds on far casts'; } /* Cam's fight feel: every cast reaches 40 m at the far edge, so the rod gives its rare odds */, lv:[22,26,31,36,42,48,55,62,70,80,90], cost:[0,250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000] /* Cam, 2026-11-23: levels 0 to 10 (a 90 m top level for the missing one) and these prices */, fmt:v=>typeof fishNew==='function'&&fishNew()?'+'+Math.round((ROD_RARE[GEAR.rod.lv.indexOf(v)]||0)*100)+'% rare odds':v+' m cast'},
-  reel:  {name:'Reel',   what:'How fast you wind line in', lv:[3.1,3.8,4.6,5.5,6.5,7.6,8.8,10.1,11.5,13.2,15], cost:[0,250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000] /* Cam, 2026-11-23: the Rod length price curve */, fmt:v=>v.toFixed(1)+' m/s'},
-  line:  {name:'Line',   what:'Your Angler strength: fish stronger than it are heavy for you', lv:[9,13,17,21,24,28,33,40,52,68,95,137], /* Cam, round 7 (2026-11-25): fish are stronger (Starfall tops at 200 lb, the last end-game water at 300 lb), so the top three levels climb to meet them: level 10 (95 kg, about 209 lb) just beats Starfall, level 11 (137 kg, just over 300 lb) matches the strongest fish; the lower levels are unchanged, so fish feel stronger through the game (Feel call) */ /* C30 (director + Cam, 2026-11-20; Feel call): about 8% lower so each water opens with a few more fish stronger than you, and the top level just matches the hardest waters' strongest fish (about 78); it was 100, stronger than every fish */ /* 0.4.9 (director): levels follow the waters, so each water opens with you stronger than some fish and weaker than its rarest (was up to 230, stronger than every fish from level 7) */ cost:[0,250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000,35000000] /* Cam, 2026-11-23: the Rod length price curve; its 11th upgrade continues the climb (Feel call) */, fmt:v=>Math.round(wNum(v))+' '+wUnit()+' test'},
-  hook:  {name:'Hook',   what:'Longer window to set the hook', lv:[.6,.66,.72,.78,.84,.9,.96,1.02,1.08,1.14,1.2], cost:[0,250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000] /* Cam, 2026-11-23: the same 0.6 to 1.2 s over 10 upgrades (was 6), the Rod length price curve */, fmt:v=>v.toFixed(2)+' s window'},
-  cooler:{name:'Cooler', what:'Fish you can carry before selling', lv:[8,12,18,26,36,50,66,85,110,140,175], cost:[0,250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000] /* Cam, 2026-11-23: levels 0 to 10 (175 fish for the missing one), the Rod length price curve */, fmt:v=>v+' fish'},
-  finder:{name:'Fish Finder', what:'Reads the bite before you strike, and finds more hotspots', lv:[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5], cost:[0,1000,5000,15000,45000,90000,250000,750000,2200000,6500000,16000000], /* Cam, 2026-11-23: the same range over 10 upgrades (was 5): colour from level 1, rarity name from 6, species at 10 */
+  rod:   {name:'Rod length', get what(){ return typeof fishNew==='function'&&fishNew()?'Better rare fish chance on every cast':'Longer casts and better odds on far casts'; } /* Cam's fight feel: every cast reaches 40 m at the far edge, so the rod gives its rare fish chance */, lv:[22,26,31,36,42,48,55,62,70,80,90], cost:TACKLE_COST /* Cam, 2026-11-23: levels 0 to 10 (a 90 m top level for the missing one) and these prices */, fmt:v=>typeof fishNew==='function'&&fishNew()?'+'+Math.round((ROD_RARE[GEAR.rod.lv.indexOf(v)]||0)*100)+'% rare fish chance':v+' m cast'},
+  reel:  {name:'Reel',   what:'How fast you wind line in', lv:[3.1,3.8,4.6,5.5,6.5,7.6,8.8,10.1,11.5,13.2,15], cost:TACKLE_COST /* Cam, 2026-11-23: the Rod length price curve */, fmt:v=>v.toFixed(1)+' m/s'},
+  line:  {name:'Line',   what:'Your Angler strength: fish stronger than it are heavy for you', lv:[9,13,17,21,24,28,33,40,52,68,90.72], /* director, 2026-11-29: Line tops out at 200 lb (90.72 kg) with ten upgrades like the rest (was 11, up to 137 kg / 302 lb; saves on level 11 come back as 10, the new top) */ /* Cam, round 7 (2026-11-25): fish are stronger (Starfall tops at 200 lb, the last end-game water at 300 lb), so the top three levels climb to meet them: level 10 (95 kg, about 209 lb) just beats Starfall, level 11 (137 kg, just over 300 lb) matches the strongest fish; the lower levels are unchanged, so fish feel stronger through the game (Feel call) */ /* C30 (director + Cam, 2026-11-20; Feel call): about 8% lower so each water opens with a few more fish stronger than you, and the top level just matches the hardest waters' strongest fish (about 78); it was 100, stronger than every fish */ /* 0.4.9 (director): levels follow the waters, so each water opens with you stronger than some fish and weaker than its rarest (was up to 230, stronger than every fish from level 7) */ cost:TACKLE_COST /* Cam, 2026-11-23: the Rod length price curve; its 11th upgrade continues the climb (Feel call) */, fmt:v=>Math.round(wNum(v))+' '+wUnit()+' test'},
+  hook:  {name:'Hook',   what:'Longer window to set the hook', lv:[.6,.66,.72,.78,.84,.9,.96,1.02,1.08,1.14,1.2], cost:TACKLE_COST /* Cam, 2026-11-23: the same 0.6 to 1.2 s over 10 upgrades (was 6), the Rod length price curve */, fmt:v=>v.toFixed(2)+' s window'},
+  cooler:{name:'Cooler', what:'Fish you can carry before selling', lv:[8,12,18,26,36,50,66,85,110,140,175], cost:TACKLE_COST /* Cam, 2026-11-23: levels 0 to 10 (175 fish for the missing one), the Rod length price curve */, fmt:v=>v+' fish'},
+  finder:{name:'Fish Finder', what:'Reads the bite before you strike, and finds more hotspots', lv:[0,.5,1,1.5,2,2.5,3,3.5,4,4.5,5], cost:TACKLE_COST, /* Cam, 2026-11-23: the same range over 10 upgrades (was 5): colour from level 1, rarity name from 6, species at 10 */
           fmt:v=>v===0?"Not installed":(v>=5?"Species name":v>=3?"Rarity name":"Rarity color")+", +"+Math.round(v*20)+"% hotspots"},
 };
 const ROD_RARE = [0,.05,.1,.16,.23,.3,.38,.46,.55,.65,.75]; /* Cam, 2026-11-23: an 11th level */ // one entry per Rod length level (0.3: the last two were missing and broke catches at max rod)
@@ -913,7 +914,7 @@ const BAIT = {
   worm:   {name:'Worms',         speed:1,   rare:0,   pack:0,  price:0,    note:'Free and endless.'},
   bread:  {name:'Bread Balls',   speed:1.6, rare:0,   pack:10, price:20,   note:'Cheap and quick. Bites come fast, nothing fancy.'},
   cricket:{name:'Crickets',      speed:1.3, rare:.25, pack:10, price:60,   note:'Faster bites, a few more good fish.'},
-  crawler:{name:'Nightcrawlers', speed:1.3, rare:.3,  pack:10, price:200,  night:2, note:'Rare odds ×2 at dusk and night.'},
+  crawler:{name:'Nightcrawlers', speed:1.3, rare:.3,  pack:10, price:200,  night:2, note:'Rare fish chance ×2 at dusk and night.'},
   corn:   {name:'Sweetcorn',     speed:1.2, rare:.2,  pack:10, price:250,  calm:.35, note:'Fish stay calm: tempers rise 35% slower.'},
   minnows:{name:'Live Minnows',  speed:1.4, rare:.5,  pack:10, price:700,  beh:['run','thrash','jump'], note:'Predators can’t resist: runners, thrashers and jumpers ×1.9.'},
   glitter:{name:'Glitter Jigs',  speed:1.2, rare:.3,  pack:10, price:1200, shiny:2, note:'Shiny fish ×2.'},
@@ -941,7 +942,7 @@ const BAIT = {
   glowworm:{name:'Glow Worms',     speed:1.15, rare:.15, pack:10, price:100, food:true, meat:false, shiny:1.2, note:'A soft glow: shiny fish ×1.2.'},
   seaweed: {name:'Seaweed',        speed:1.3,  rare:0,   pack:10, price:100, food:true, meat:false, note:'Cheap greens: bites come faster.'},
   crab:    {name:'Crab Bits',      speed:1.1,  rare:.25, pack:10, price:100, food:true, meat:true, note:'A rich treat for bottom feeders and hunters.'},
-  golden: {name:'Golden Lures',  speed:1.6, rare:2.5, junk:true, note:'Found as junk. Enormous rare odds.'},
+  golden: {name:'Golden Lures',  speed:1.6, rare:2.5, junk:true, note:'Found as junk. Enormous rare fish chance.'},
 };
 const PERKS = {
   steady:   {name:'Steady Hands',   max:10, per:'−4% line tension', d:'Fights put less strain on your line.'},
@@ -949,17 +950,17 @@ const PERKS = {
   softtouch:{name:'Soft Touch',     max:10, per:'Fish get angry 6% slower', d:'Reel longer before a fish loses its temper.'},
   reflex:   {name:'Quick Reflexes', max:10, per:'+0.05 s hook window; ranks 5 and 10: one more try per bite', d:'More time to react when it bites.'},
   patience: {name:'Patience',       max:10, per:'+5% bite speed', d:'Fish find your bait sooner.'},
-  lucky:    {name:'Lucky Charm',    max:10, per:'Better rare odds, +0.3% shiny chance', d:'Rarer fish and more shinies.'},
+  lucky:    {name:'Lucky Charm',    max:10, per:'Better rare fish chance, +0.3% shiny chance', d:'Rarer fish and more shinies.'},
   caster:   {name:'Long Caster',    max:10, per:'Far casts count sooner and give more', d:'Better rewards for casting far.'},
   trophy:   {name:'Trophy Hunter',  max:10, per:'+6% trophy-size chance', d:'Heavier fish, more wall mounts.'},
   reader:   {name:'Water Reader',   max:10, per:'Hotspots +10% more often, last longer', d:'Spot the ripples where rare fish gather.'}, /* the extra try per bite moved to Second Bite (director, 2026-11-23) */
-  secondbite:{name:'Second Bite',   max:10, per:'+5% rare odds on each retry, this cast only; ranks 1, 5 and 10: one more try per bite', d:'Missed it? The fish comes back for another look.'}, /* director, 2026-11-23; Cam, 2026-11-23: 10 ranks, tries at 1, 5 and 10, the odds boost ends with the cast */
+  secondbite:{name:'Second Bite',   max:10, per:'+5% rare fish chance per retry this cast; ranks 1, 5 and 10: one more try per bite', d:'Missed it? The fish comes back for another look.'}, /* director, 2026-11-23; Cam, 2026-11-23: 10 ranks, tries at 1, 5 and 10, the odds boost ends with the cast */
   scavenger:{name:'Scavenger',      max:10, per:'+10% junk and treasure chance', d:'Hook more of humanity’s lost things.'},
   haggler:  {name:'Haggler',        max:10, per:'+4% sale price', d:'The fishmonger pays you more.'},
   keeper:   {name:'Fish Keeper',    max:10, per:'+8% aquarium income', d:'Happier fish, more visitors.'},
   petpal:   {name:'Pet Whisperer',  max:10, per:'+10% pet bonus', d:'Your pet’s bonus grows stronger.'},
   streaker: {name:'On a Roll',      max:5,  per:'+10% max streak bonus', d:'Long catch streaks pay more XP.'},
-  nightowl: {name:'Night Owl',      max:5,  per:'Better rare odds at dusk and night', d:'The dark is where the good fish hide.'},
+  nightowl: {name:'Night Owl',      max:5,  per:'Better rare fish chance at dusk and night', d:'The dark is where the good fish hide.'},
   weatherwise:{name:'Weatherwise',  max:10, per:'+4% bite speed in any weather but clear', d:'You read the sky like a book.'},
   naturalist:{name:'Naturalist',    max:10, per:'Each mastery star adds 1% more value', d:'You know every species inside out.'}, /* director, 2026-11-23: was XP for species caught under 3 times, best only when bought first; now a mastery buff */
   aquarist: {name:'Aquarist',       max:10, per:'+3% to aquarium fish boosts', d:'Your fish thrive under your care.'},
@@ -1860,17 +1861,31 @@ function noise(dur,vol=.2,freq=900){ if(!S.settings.sfx||!S.settings.master) ret
    are rude noises instead. Plenty of variety (director: "add variety in the farts please a decent bit at that"): every noise picks one of
    eight kinds at random, each with its own pitch, length and rhythm, and n makes it longer for a bigger moment (a catch is the grand finale) */
 const memeRod = () => { try{ return !!(S.rods&&typeof ROD_I!=='undefined'&&ROD_I[S.rods.eq]&&ROD_I[S.rods.eq].meme); }catch(e){ oops('c_logic:memeRod',e); return false; } };
+/* director, 2026-11-29: "farts dont sound like farts at all" (they were plain tones). A real one is a buzz: short flaps of air at an uneven
+   pitch (about 50 to 300 a second), fluttering in loudness, with breathy noise, all muffled. fartBuf draws exactly that into a sound buffer:
+   o = {d: seconds, f0/f1: pitch at the start and end, fl: flutter speed, wet: breathy share, jit: how uneven, sp: chance of a sputter gap,
+   lp: how muffled (Hz), v: volume, at: delay} */
+function fartBuf(o){ if(!S.settings.sfx||!S.settings.master) return; const a=ac(); if(!a) return; const sr=a.sampleRate, n=Math.max(1,Math.floor(sr*o.d)), b=a.createBuffer(1,n,sr), dd=b.getChannelData(0);
+  let ph=0, nz=0, gap=0, wob=0; const R=Math.random;
+  for(let i=0;i<n;i++){ const t=i/sr, u=i/n; if(i%Math.floor(sr*.012)===0){ wob=(R()-.5)*2*(o.jit||.15); if(gap<=0&&R()<(o.sp||0)) gap=Math.floor(sr*(.01+R()*.03)); }
+    const f=(o.f0+(o.f1-o.f0)*u)*(1+wob); ph+=f/sr; if(ph>=1) ph-=1; const pulse=ph<.32?Math.sin(Math.PI*ph/.32):0; /* one flap of air a cycle */
+    nz+=((R()*2-1)-nz)*.25; /* breathy noise, softened */
+    const env=Math.min(1,t/.012)*Math.pow(1-u,.6)*(.55+.45*Math.sin(2*Math.PI*(o.fl||28)*t+wob*4));
+    let v=(pulse*(1-(o.wet||.2))+nz*(o.wet||.2)*1.6)*env; if(gap>0){ gap--; v*=.08; } dd[i]=v; }
+  const s=a.createBufferSource(); s.buffer=b; const lp=a.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=o.lp||700; lp.Q.value=1.4;
+  const bod=a.createBiquadFilter(); bod.type='peaking'; bod.frequency.value=180; bod.gain.value=6; bod.Q.value=1; const g=a.createGain(); g.gain.value=o.v||.5;
+  s.connect(lp).connect(bod).connect(g).connect(BUS.sfx); s.start(a.currentTime+(o.at||0)); }
 const FARTS = [
-  n=>{ let at=0; for(let i=0;i<n;i++){ const d=.05+Math.random()*.06; tone(80+Math.random()*45,d,'sawtooth',.13,(Math.random()-.5)*40,at); at+=d*.85; } noise(at+.08,.08,160); }, /* the classic: a wobbly brrrt */
-  n=>{ tone(70,.12+.03*n,'sawtooth',.15,-25); noise(.15+.03*n,.12,120); }, /* the low rumbler */
-  n=>{ tone(260+Math.random()*80,.25+.04*n,'square',.06,420); }, /* the squeaker: rises like a balloon letting go */
-  n=>{ for(let i=0;i<n+3;i++) tone(110+Math.random()*30,.03,'sawtooth',.12,0,i*.045); }, /* the machine gun: rapid little pops */
-  n=>{ tone(140,.3+.05*n,'sawtooth',.11,-110); tone(90,.2,'triangle',.06,-40,.2+.05*n); }, /* the sad trombone: slides down and gives up */
-  n=>{ noise(.25+.04*n,.18,260); tone(95,.12,'sawtooth',.08,-20,.05); }, /* the wet one */
-  n=>{ tone(100,.06,'sawtooth',.14); tone(180,.06,'square',.06,0,.1); tone(75,.18+.03*n,'sawtooth',.13,-15,.22); }, /* the hiccup: a pause, then the real thing */
-  n=>{ let at=0; for(let i=0;i<Math.max(2,n>>1);i++){ const d=.12+Math.random()*.1; tone(60+i*12,d,'sawtooth',.13,25,at); at+=d+.04; } } /* the stairs: each one higher than the last */
+  n=>fartBuf({d:.35+.06*n, f0:95, f1:70, fl:26, wet:.2, jit:.18, sp:.04, lp:650}), /* the classic: a solid brrrt */
+  n=>fartBuf({d:.6+.08*n, f0:58, f1:44, fl:18, wet:.15, jit:.12, sp:.02, lp:420, v:.65}), /* the low rumbler */
+  n=>fartBuf({d:.25+.04*n, f0:230, f1:320, fl:40, wet:.1, jit:.25, sp:.05, lp:1400, v:.35}), /* the squeaker: tight and high */
+  n=>{ for(let i=0;i<n+3;i++) fartBuf({d:.06+Math.random()*.04, f0:110+Math.random()*30, f1:90, fl:30, wet:.25, jit:.2, lp:700, at:i*.11}); }, /* the machine gun: pop pop pop */
+  n=>fartBuf({d:.7+.08*n, f0:140, f1:52, fl:22, wet:.18, jit:.15, sp:.03, lp:600}), /* the slow deflate: slides down and gives up */
+  n=>fartBuf({d:.45+.06*n, f0:75, f1:60, fl:34, wet:.6, jit:.35, sp:.25, lp:900, v:.55}), /* the wet one: sputtery and breathy */
+  n=>{ fartBuf({d:.07, f0:120, f1:110, wet:.2, lp:800}); fartBuf({d:.4+.06*n, f0:85, f1:62, fl:24, wet:.22, jit:.2, sp:.06, lp:620, at:.32}); }, /* the hiccup: a little one, a pause, then the real thing */
+  n=>{ const k=Math.max(3,n>>1); for(let i=0;i<k;i++) fartBuf({d:.14, f0:60+i*22, f1:58+i*22, fl:26, wet:.2, jit:.15, lp:700, at:i*.19}); } /* the stairs: each one higher than the last */
 ];
-function fart(n){ FARTS[Math.floor(Math.random()*FARTS.length)](n); }
+function fart(n){ n=Math.min(10,n); FARTS[Math.floor(Math.random()*FARTS.length)](n); }
 const sfx = {
   cast(){ if(memeRod()) return fart(3); tone(500,.25,'triangle',.05,600); },
   splash(){ noise(.35,.25,700); },
@@ -4014,9 +4029,7 @@ const rodCast = () => S.rods ? (rod().st.cast||1) : 1;
 const rodHook = () => S.rods ? (rod().st.hook||0) + rodAtts().filter(a=>a==='bell').reduce((s,a)=>s+attVal(a),0) : 0;
 const rodSpool = () => S.rods ? rodAtts().filter(a=>a==='spool').reduce((s,a)=>s+attVal(a),0) : 0;
 /* Cam, round 4: rods "MUCH MUCH more expensive to upgrade (coins)": the rarest rod's 10th and last upgrade costs 10,000,000, every other rod's last upgrade by its rank below; each rod's 10 upgrades climb from 1/200 of its last one, in round numbers (Feel call; they were 600 to 6,000 for the best rods) */
-const ROD_TOP = {bamboo:50000, willow:100000, pondrod:150000, fibre:250000, scrap:250000, carbon:400000, reefrod:600000, frostrod:800000, coralrod:1200000, chillrod:1200000, stormrod:2000000, golden:2500000, abyssrod:3000000, tides:3500000, emberrod:5000000, starrod:7000000, champrod:8500000, spine:10000000};
-const roundNice = v => { const p=Math.pow(10,Math.floor(Math.log10(v))-1); return Math.round(v/p)*p; };
-const rodUpCost = id => { const L=rodLvl(id), top=ROD_TOP[id]||Math.max(50000,(ROD_I[id]&&ROD_I[id].price||0)*2); return {coins:roundNice(top*Math.pow(1/200,(9-Math.min(9,L))/9)), scales:(L+1)*(L+1)*2}; };
+const rodUpCost = id => { const L=Math.min(9,rodLvl(id)); return {coins:TACKLE_COST[L+1], scales:(L+1)*(L+1)*10}; }; /* director, 2026-11-29: every rod's levels cost the same coins as Tackle, the last 35 million (was 50 thousand to 10 million by rod); Scales five times higher, 10 to 1,000 (3,850 a rod, was 770): "adjust the upgrade cost accordingly of rods scales, rather than nerf scale aquisition" (Feel call) */
 const statTxt = (k,v) => k==='cast'?'+'+Math.round((v-1)*100)+'% cast distance': k==='hook'?'+'+v.toFixed(2)+' s hook window': k==='spool'?'+'+v+' m of line': k==='night'?'+'+Math.round(v*100)+'% rare fish chance at night': fmtB(k,v);
 function grantRod(id){ if(S.rods.owned.includes(id)) return null; S.rods.owned.push(id); return {title:'New rod: '+ROD_I[id].name+'!', kind:'rod', id}; }
 function rodSVG(col,lvl,id){ if(id==null&&col==="#2a4a55") return `<span style="display:inline-flex;align-items:center;justify-content:center;width:120px;height:40px;border-radius:20px;background:radial-gradient(closest-side,#5a82aa55,#1e344e33 70%,transparent);color:#cde1f5aa;font:700 26px system-ui">?</span>`; if(V3ON&&id&&ROD_I[id]) return rodImg3(id,lvl); return `<svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M8 34 Q60 30 112 6" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="24" cy="31" r="6" fill="#2a2a2a"/><circle cx="24" cy="31" r="2.5" fill="#8a8a8a"/>${lvl?`<text x="112" y="36" fill="#ffc94d" font-size="11" font-weight="700" text-anchor="end">Lv ${lvl}</text>`:''}</svg>`; }
@@ -4394,7 +4407,7 @@ function drawDecorX(c,id,t,h){ const {R,Ci,E,P}=h;
 const SPEC_TIERS = [
  {lvl:5,  name:'Style', opts:[
    ['speedy','Quick Draw','Bites come 20% faster.',''],
-   ['patient','Still Waters','Rare odds +20%.',''],
+   ['patient','Still Waters','Rare fish chance +20%.',''],
    ['tinker','Tinkerer','Junk and treasure ×1.6.','']]},
  {lvl:10, name:'Fight', opts:[
    ['brawler','Brawler','Reel 20% faster.',''],
@@ -4733,8 +4746,8 @@ OUTFITS.push(['bathrobe','Fluffy bathrobe',3200,'shop'],['pajamas','Striped paja
 
 // ---------- a fifth path ----------
 SPEC_TIERS.push({lvl:25, name:'Waters', opts:[
-  ['seafarer','Seafarer','Rare odds +20% on the open sea and in the deep.',''],
-  ['freshwater','River Soul','Rare odds +20% in ponds, rivers and the frozen lake.',''],
+  ['seafarer','Seafarer','Rare fish chance +20% on the open sea and in the deep.',''],
+  ['freshwater','River Soul','Rare fish chance +20% in ponds, rivers and the frozen lake.',''],
   ['elemental','Elementalist','Fish from the springs, the sky lake and the ice are worth 15% more.','']]});
 const FRESH=['pond','river','frost'], SALT=['coast','shelf','deep','trench','reef'];
 function specLocRare(loc){ return spec('seafarer') ? (SALT.includes(loc)?1.2:1) : spec('freshwater') ? (FRESH.includes(loc)?1.2:1) : 1; }
@@ -11364,7 +11377,7 @@ function statsHTML(){ const wx=weather(), b=BAIT[S.baitSel]||BAIT.worm, dm={rare
   const bite=biteSpeed(false), sh=shinyChance(false), rs=rareScore(dm,false,false), rsFar=rareScore(dm,true,false), sm=sellMult(), xm=xpMult(), cm=coinMult();
   /* 0.4: the real odds at this water, from the same weights as a catch (they used to come from a generic table) */ const oNow=catchOdds(), oBase=catchOdds({mul:()=>1}), legNow=oNow.legend, legW=oBase.legend, tw=1, epNow=oNow.epic, epBase=oBase.epic;
   return `<div class="st-grid">
-    <div class="tile"><h4>Catching</h4>${statRow('Bite speed',mulS(bite),'Bait, level, skills, weather, boosts')}${statRow('Hook window',hookWin().toFixed(2)+' s')}${statRow('Rare odds score',rs.toFixed(2),'Far casts: '+rsFar.toFixed(2))}
+    <div class="tile"><h4>Catching</h4>${statRow('Bite speed',mulS(bite),'Bait, level, skills, weather, boosts')}${statRow('Hook window',hookWin().toFixed(2)+' s')}${statRow('Rare fish score',rs.toFixed(2),'Far casts: '+rsFar.toFixed(2))}
       ${statRow('Epic or better',fmtOdds(epNow),'per fish here, '+fmtOdds(epBase)+' with no bonuses')}${statRow('Legendary or better',fmtOdds(legNow),'per fish here, '+fmtOdds(legW)+' with no bonuses')}${statRow('Shiny chance',(sh*100).toFixed(2)+'%')}${statRow('Hybrid chance',(hybridChance()*100).toFixed(2)+'%')}${statRow('Junk chance',(junkChance()*100).toFixed(1)+'%')}${statRow('Far casts count from',Math.round(farAt()*100)+'% power')}</div>
     <div class="tile"><h4>Fighting</h4>${statRow('Reel speed',reelSpeed().toFixed(2)+' m/s')}${statRow('Angler strength',strTxt(anglerStr()),'Your Line, plus skills that lower tension. Fish stronger than this are heavy for you.')}${statRow('Line strength',Math.round(wNum(gv('line')))+' '+wUnit())}${statRow('Line tension',mulS(tensionMult()),'Lower is better')}${statRow('Temper build-up',mulS(tempMult()),'Lower is better')}${statRow('Max line out',Math.round(gv('rod')*rodCast()+28+rodSpool())+' m')}</div>
     <div class="tile"><h4>Coins & XP</h4>${statRow('Sale price',mulS(sm),'Level, Haggler, rank, boosts, pearls')}${statRow('XP',mulS(xm))}${statRow('Wisdom Pearls',mulS(cm),S.pearls+' pearl'+(S.pearls===1?'':'s'))}${statRow('Titled shinies','+'+Math.round(titleLegacy()*100)+'% coins',Object.keys(S.titled||{}).length+' species and titles caught, up to +'+Math.round(TITLE_COIN_CAP*100)+'%')}${statRow('Streak bonus cap','+'+Math.round(streakCap()*100)+'% XP')}
@@ -14882,7 +14895,7 @@ const BOUNTY_PASS=40, BOUNTY_W=[1,1.5,3,5,8,12], NIB_CRATE=[38,30,18,8,5,1]; /* 
    bounty counts double (it needs a big one); a style hunt 1.2 a fish, a variety hunt 1.5 a kind, a trophy 8, a shiny or a legend 12 */
 function bountyEffort(b){ const sp=b.sp&&SPI[b.sp]; if(b.legend||b.type==='shiny') return 12; if(b.type==='trophy') return 8; if(b.type==='kinds') return (b.n||1)*1.5; if(b.type==='style') return (b.n||1)*1.2;
   if(!sp) return 1; const w=BOUNTY_W[Math.min(5,sp.r)]*(sp.time&&sp.time!=='any'?1.25:1); return b.type==='size' ? w*2 : w*(b.n||1); }
-const bountyPay = b => { const e=bountyEffort(b); return {sc:clamp(Math.round(1+e),2,12), n:clamp(Math.round(3+e*.7),4,10)}; };
+const bountyPay = b => { const e=bountyEffort(b); return {sc:5*clamp(Math.round(1+e),2,12) /* director, 2026-11-29: five times more (10 to 60) to match rod levels costing five times more Scales; Feel call */, n:clamp(Math.round(3+e*.7),4,10)}; };
 const bountyBoth = () => !!relic('seasoned');
 const bountySwapCost = b => Math.max(5, Math.round(LOCS[locIdx(b.loc||S.loc)].loot*bountyEffort(b)*.5)); /* coins to swap a bounty for another: by the water and the effort (it was a tenth of the old coin reward, 15 beside 9,900 on one board); Feel call */
 const bountyPayText = b => { const p=bountyPay(b); return p.sc+' Scales '+(bountyBoth()?'and':'or')+' a crate of '+p.n+' Nibbles'; };
@@ -15812,7 +15825,7 @@ function renderVoyage(){ const n=pearlsFor(), ok=canRetire(), v=S.tides||0, leg=
   <button class="btn" data-act="retire" ${ok&&!confirmBox?'':'disabled'}>${S.unlocked.includes('trench')?(n?'Set sail again':'Earn more coins first'):'Reach Hollow Trench first'}</button></div>${box}
   <div class="tile"><h4>Pearl shop</h4><div class="meta">Spend pearls on bonuses that never reset.</div>${pRow('gold','Coins from everything')}${pRow('xp','XP from everything')}</div>
   <div class="tile voy-boons"><div class="row spread"><h4>Boons</h4><span class="meta">${S.boonPts||0} point${S.boonPts===1?'':'s'}</span></div><div class="meta">Lasting upgrades, earned by setting sail: ${boonPtsFor(v+1)} points next voyage. A rank costs its number in points.</div><div class="voy-list">${boonRows}</div></div>
-  <div class="tile"><div class="row spread"><h4>Voyage milestones</h4><span class="meta">${got} / ${VOYAGE_MS.length}</span></div><div class="voy-list">${msRows||'<div class="meta">Every milestone unlocked.</div>'}</div><button class="btn alt sm" data-act="voyall" style="margin-top:6px">${voyAll?'Show the next few':'Show all '+VOYAGE_MS.length}</button></div></div></div>`; };
+  <div class="tile"><div class="row spread"><h4>Voyage milestones</h4><span class="meta">${got} / ${VOYAGE_MS.length}</span></div><div class="voy-list">${msRows||'<div class="meta">Every milestone unlocked.</div>'}</div><button class="btn alt sm" data-act="voyall" style="margin-top:6px">${voyAll?'Show fewer':'Show all '+VOYAGE_MS.length}</button></div></div></div>`; };
 function relicHTML(){ const own=RELICS.filter(r=>relic(r.id)).length, list=RELICS.slice().sort((a,b)=>a.cost-b.cost);
   return `<div class="jsec"><h2>Pearl relics</h2><p class="sub">Spend Wisdom Pearls on relics: each is bought once and kept forever, through every voyage. You have <b>${S.pearls}</b> pearl${S.pearls===1?'':'s'} · ${own} / ${RELICS.length} relics owned.</p>
   <div class="grid">${list.map(r=>{ const o=relic(r.id); return `<div class="tile ${o?'done':''}"><div class="row spread"><h4>${esc(r.name)}</h4><span class="meta">${r.cost} pearl${r.cost>1?'s':''}</span></div><div class="meta">${esc(r.d)}</div>
@@ -19238,13 +19251,13 @@ const Q8_LESSONS=[
  ['aq-add','Aquarium','Putting fish on display','From the Cooler to the tank','In the <b>Cooler</b>, every fish shows what it would earn per hour in the tank: tap <b>To aquarium</b> on the ones worth keeping. You can also add them from Aquarium, Your tank, Add from your Cooler. Each fish rolls its own boost when caught; heavier fish give more, shiny fish double. Tap <b>Inspect</b> on any fish in the Cooler or the Aquarium to see its full card, and <b>Sort</b> either list by rarity, value or species.',['cooler',null]],
  ['aq-earn','Aquarium','Earning and collecting','Visitors pay while you are away','Fish on display earn coins from visitors even while you are away, for <b>up to 8 hours</b>, so collect before long breaks. The Aquarium chip in the top bar turns <b>gold</b> when coins are waiting. <b>Feed fish</b> gives +25% aquarium income for 30 minutes, once an hour.',['aquarium',null]],
  ['aq-nib','Aquarium','Nibbles','Treats that grow your fish','Scrap fish in the Cooler for <b>Nibbles</b> of their rarity; some bounties give Nibbles too. Your Nibbles of each rarity show above your fish in the Aquarium, with how many to feed at once (<b>1x to 100x</b>). Each Nibble raises that fish’s income, and every 10 its bonuses grow stronger or it gains a new one. Half your Nibbles expire when you set sail.',['aquarium','Your tank']],
- ['aq-boost','Aquarium','Boosts','Every fish on display helps you fish','Each fish on display adds a boost (bite speed, rare odds, line tension, sale price and more) and <b>boosts stack</b>. Your tank lists them under Boosts. Usually a boost fits the fish’s rarity; now and then one rolls much better.',['aquarium','Your tank']],
+ ['aq-boost','Aquarium','Boosts','Every fish on display helps you fish','Each fish on display adds a boost (bite speed, rare fish chance, line tension, sale price and more) and <b>boosts stack</b>. Your tank lists them under Boosts. Usually a boost fits the fish’s rarity; now and then one rolls much better.',['aquarium','Your tank']],
  ['aq-room','Aquarium','A bigger tank and decorations','More room, more boosts','On Your tank, <b>Expand Tank</b> shows its price, with how many fish the next expansion holds under it. <b>Decorate</b> places decorations in the tank: drag one along the sand to move it. <b>Advice:</b> fill every spot before buying more room, and swap in better fish as you catch them.',['aquarium','Your tank']],
  ['trophy','Your fish','The Trophy Room','Keep a fish forever','<b>Keep</b> mounts a fish in the Trophy Room for good: it earns nothing and gives no boost, but it is never lost, not even when you set sail again.',['trophy',null]],
  ['log','Your fish','The Fish Log and mastery','Every species, and stars for each','The <b>Fish Log</b> (top bar) lists every species at every water. Catch a species 3, 10, 30 and 100 times for its <b>mastery stars</b>: each star adds +10% to that fish’s value, and every 8 stars is a new Angler Rank with coins and a free Mystery Crate.',['journal',null]],
  ['odd','Your fish','Oddities','Junk, odd finds and treasure','Not everything that bites is a fish. Junk, odd junk and rare finds go in <b>Oddities</b> (Collection), with <b>Treasures</b> in their own tab beside them: some pay, some boost your fishing, some come with a pet or a hat. Special lures (Bait, in the top bar) pull up more of them. Hooked oddities don’t fight back: reel steadily, and <b>ease off</b> when one snags.',['oddities',null]],
  ['waters','Getting stronger','New waters','How to open the next water','Each water has 52 fish of its own and is tougher than the last. Catch <b>10 fish</b> at a water (10 more each voyage, up to 50) and you can open the next one with coins on the Map. Your goal (Quests) always says how close you are. The last waters, past Hollow Trench, open by voyages instead: the first after your first voyage, one more after each voyage after that.',['map',null]],
- ['tackle','Getting stronger','Tackle upgrades','Rod length, reel, line, hook, finder','In Tackle, Gear: <b>Rod length</b> gives better rare odds, <b>Reel</b> winds faster, <b>Line</b> takes more tension, <b>Hook</b> gives a longer window and the <b>Fish Finder</b> reads bites and finds hotspots. A bigger cooler is bought on the Cooler page.',['shop',['tackleview','gear']]],
+ ['tackle','Getting stronger','Tackle upgrades','Rod length, reel, line, hook, finder','In Tackle, Gear: <b>Rod length</b> gives better rare fish chance, <b>Reel</b> winds faster, <b>Line</b> takes more tension, <b>Hook</b> gives a longer window and the <b>Fish Finder</b> reads bites and finds hotspots. A bigger cooler is bought on the Cooler page.',['shop',['tackleview','gear']]],
  ['rods','Getting stronger','Rods, Scales and attachments','One stat each, three slots each','Every rod has <b>one stat of its own</b> that no other rod has, and its levels raise only that stat; the better rods carry the more important ones. <b>Change rod</b> on the Rods page shows them all. Level a rod with coins and <b>Scales</b> (Scales come from Rare and better fish, bounties and event challenges). Every rod has <b>3 slots</b> for <b>attachments</b>: each has five tiers and fits any rod once you own it. Save a rod and its parts as a <b>preset</b> to switch in one tap.',['rods','Your rods']],
  ['skills','Getting stronger','Skills','Small steady gains with a big finish','Levels give <b>skill points</b>. Skills are small steady gains in five groups, and every skill unlocks a <b>special effect</b> when fully learned. The XP bar next to your level shows how close the next point is. Skills can be reset for coins. When you set sail, your level starts again at 1 and your skills are handed back; the points from feats and the Fish Log stay.',['skills',null]],
  ['paths','Getting stronger','Paths','One big specialty per tier','Paths are big specialties: forks open from level 5 to 75, you pick one specialty per fork, and each ranks up from I to V as you fish with it. A chosen Path stays through voyages and works again once you reach its level.',['paths',null]],
@@ -19270,7 +19283,7 @@ const Q8_FIND=()=>{ const TB=onPC()?'Header':'Top bar', SPN=onPC()?'Header · ':
 /* [question, answer, go, page name for the Go button, the Help group on PC] */
 const Q8_HELP=[
  ['My line keeps snapping','Reel in short pulls while the fish runs or shakes its head, let go when it jumps away, and watch the ring around it: red means let go now. A fish stronger than your <b>Line</b> pulls harder, so a stronger Line in Tackle helps.',['shop',['tackleview','gear']],'Tackle','Fishing and fish'],
- ['How do I catch rarer fish?','Better bait, far casts, hotspots, Storm weather and the rare-odds skills all help. Your Wisdom Pearls raise rare odds too.',['bait','Buy bait'],'Bait','Fishing and fish'],
+ ['How do I catch rarer fish?','Better bait, far casts, hotspots, Storm weather and the rare fish chance skills all help. Your Wisdom Pearls raise rare fish chance too.',['bait','Buy bait'],'Bait','Fishing and fish'],
  ['My cooler is full','Open the Cooler and Sell all or Scrap all (with a filter if you want to keep some; a locked fish is always kept), put fish in the Aquarium, or Keep the best ones in the Trophy Room. A bigger cooler is on the Cooler page too: its Upgrade button.',['cooler',null],'Cooler','Fishing and fish'],
  ['How do I earn more coins?','Sell bigger and rarer fish, fill the fishmonger’s wish (double pay), keep the Aquarium full, and raise your sale bonus with skills and mastery stars.',['aquarium',null],'Aquarium','Aquarium and earnings'],
  ['Where do Scales come from?','Rare and better fish, bounties and event challenges. You spend them on rod upgrades.',['rods','Your rods'],'Rods','Upgrades and progress'],
@@ -19703,7 +19716,9 @@ pageDone('rods',function rdLayout(P){ const body=P.querySelector('.pg08-body'); 
   lay.innerHTML=`<div class="rd-lh"><span class="rd-li">${RD_SW}</span><div><h3>Change rod</h3><p>Pick a rod to use. Its attachments come with it; a preset in use follows.</p></div><button type="button" class="rd-x" data-rd="close" aria-label="Close">×</button></div>
     <div class="rd-lbar"><div class="rd-cur"><span class="rd-k">Current rod</span><b>${esc(r.name)} <i>Lv ${L}</i></b><small>${esc(rodStatLine(r,L))}</small></div>
     <input class="rd-q" type="search" placeholder="Search rods…" aria-label="Search rods" autocomplete="off" value="${esc(RD.q)}"><div class="rd-f" role="group" aria-label="Show rods">${[['all','All'],['own','Owned'],['not','Not owned']].map(([k,t])=>`<button type="button" class="chipb" data-rd="own:${k}" aria-pressed="${RD.own===k}">${t}</button>`).join('')}</div></div>`;
-  rack.classList.add('rd-rg'); [...rack.children].forEach((t,i)=>{ const x=RODS[i]; if(!x) return; t.dataset.own=S.rods.owned.includes(x.id)?'1':'0'; t.dataset.k=(t.textContent||'').toLowerCase(); }); lay.appendChild(rack); P.appendChild(lay); rdFilter(P); });
+  rack.classList.add('rd-rg'); [...rack.children].forEach((t,i)=>{ const x=RODS[i]; if(!x) return; t.dataset.own=S.rods.owned.includes(x.id)?'1':'0'; t.dataset.k=(t.textContent||'').toLowerCase(); }); lay.appendChild(rack); P.appendChild(lay); rdFilter(P);
+  /* the height the page has to show things in, for a platform that sizes rows to fit it exactly (phones: three rows of attachments, director 2026-11-29) */
+  P.style.setProperty("--rd-h",body.clientHeight+"px"); });
 /* the Scales pill sits in the row of Upgrades pages, which every Upgrades page shares: each draw takes it away first, and the Rods page puts it back */
 panelStep({ before(){ document.querySelectorAll('#menuov .rd-scales').forEach(x=>x.remove()); } });
 function rdFilter(P){ const rack=P.querySelector('.rd-rg'); if(!rack) return; const w=RD.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -19713,7 +19728,7 @@ function rdFilter(P){ const rack=P.querySelector('.rd-rg'); if(!rack) return; co
     /* equipping from the layer closes it: the page shows the new rod */
     if(e.target.closest('.rd-layer [data-act="rodeq"]')){ RD.layer=false; return; }
     const b=e.target.closest('[data-rd]'); if(!b) return; e.stopPropagation(); const [a,v]=b.dataset.rd.split(':');
-    if(a==='open'||a==='close'){ RD.layer=a==='open'; const l=P.querySelector('.rd-layer'); if(l){ l.hidden=!RD.layer; if(RD.layer){ const q=l.querySelector('.rd-q'); if(q) q.focus(); } } return; }
+    if(a==='open'||a==='close'){ RD.layer=a==='open'; const l=P.querySelector('.rd-layer'); if(l){ l.hidden=!RD.layer; if(RD.layer){ const q=l.querySelector('.rd-q'); if(q&&matchMedia('(pointer:fine)').matches) q.focus(); /* director, 2026-11-29: a touch screen opens its keyboard only when search is tapped */ } } return; }
     if(a==='own'){ RD.own=v; P.querySelectorAll('[data-rd^="own:"]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.rd==='own:'+v))); rdFilter(P); return; }
     if(a==='att'){ RD.att=v; renderPanel(); return; }
     if(a==='clear'){ for(let i=rod().slots-1;i>=0;i--){ const c=$('panel').querySelector(`[data-act="rodatt"][data-k="${i}:"]`); if(c) c.click(); } } },true);
@@ -19721,6 +19736,42 @@ function rdFilter(P){ const rack=P.querySelector('.rd-rg'); if(!rack) return; co
   document.addEventListener('keydown',e=>{ if(e.key!=='Escape'||!RD.layer) return; const P=$('panel'); const l=P&&S.tab==='rods'&&P.querySelector('.rd-layer'); if(l&&!l.hidden){ e.stopPropagation(); RD.layer=false; l.hidden=true; } },true); }
 const RD_SC='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16c3-6 9-9 16-8-2 6-7 10-14 10z"/><path d="M8 13c2 0 4 1 5 3M11 10c2 0 4 1 5 3"/></svg>';
 const RD_SW='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>';
+// =====================================================================
+// One set of line icons for every platform (director, 2026-11-29: "some icons dont match on all platforms": PC showed emoji on its page
+// tabs, a museum for Trophy Room and a boot for Oddities, while phones showed these thin line icons). The drawings are the phone theme's
+// (round 7, "one icon style: thin line icons, never emoji"), moved here unchanged so each platform masks the same picture per page.
+// lineIcon(k) gives the mask image for page k; LINE_ICONS lists every page that has one.
+// =====================================================================
+const LINE_ICONS={
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>',
+  settings:'<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/>',
+  cooler:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12.5h18M9 8V5h6v3"/>',
+  map:'<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
+  shop:'<path d="M14 3v10.5a4 4 0 1 1-8 0V12"/><path d="M14 3h3.5"/><path d="M6 12l-2 2"/>',
+  rods:'<path d="M4 20L19 5"/><path d="M19 5c1.6 4 1.4 8.5-1 12"/><circle cx="18" cy="18" r="1.4"/><path d="M8 16l-2-2"/>',
+  skills:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6l-5.3 2.8 1.2-6-4.5-4.1 6-.7z"/>',
+  paths:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  aquarium:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6.5 12c2-2.6 5.6-3 8-.6l2-1.6v4.4l-2-1.6c-2.4 2.4-6 2-8-.6z"/><path d="M3 17h18"/>',
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
+  journal:'<path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1h12v-3M9 7.5h6M9 11h4"/>',
+  events:'<path d="M5 21V4M5 4h12l-2.2 4L17 12H5"/>',
+  bounties:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3"/>',
+  feats:'<circle cx="12" cy="15" r="5"/><path d="M8.5 3l3.5 7 3.5-7M12 13v4"/>',
+  pass:'<path d="M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-2"/><path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-2"/>',
+  games:'<circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5L7 15M8.5 21l3.5-4 3.5 4"/>',
+  home:'<path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
+  style:'<path d="M8 4L3 7l2 4 3-1v10h8V10l3 1 2-4-5-3c-1 2-7 2-8 0z"/>',
+  pets:'<circle cx="6" cy="11" r="1.8"/><circle cx="10" cy="6.5" r="1.8"/><circle cx="14" cy="6.5" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M8 17.5c0-3 2-5.5 4-5.5s4 2.5 4 5.5c0 2-2 2.5-4 2.5s-4-.5-4-2.5z"/>',
+  stats:'<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',
+  save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+  dash:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+  bait:'<path d="M12 3v9a4 4 0 1 1-8 0v-1"/><path d="M12 3h3"/><path d="M4 11l-2 2"/><path d="M15 14c2-1 4 0 5 2"/>',
+  quests:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>',
+  oddities:'<path d="M8 3h6v8l5 3.5V20H6.5L5 18v-4.5L8 11z"/><path d="M8 7h6M5.5 16h13"/>',
+  prestige:'<circle cx="12" cy="13" r="6.5"/><path d="M9.2 10.6a3.4 3.4 0 0 1 3-1.8"/><path d="M12 3.5v2M6.2 5.6l1.3 1.5M17.8 5.6l-1.3 1.5"/>'
+};
+LINE_ICONS.waters=LINE_ICONS.map; LINE_ICONS.locs=LINE_ICONS.map;
+const lineIcon = k => 'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+LINE_ICONS[k]+'</svg>')+'")';
 // =====================================================================
 // Install welcome (batch 6; director 2026-11-21, option B of three: "players can't find how to install"; changed 2026-11-22: "should always
 // open on the versions not installed in their own way", so every visit in a browser, not once per device; Install stays one tap away in
@@ -19964,35 +20015,10 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // Later files may not undo this: anything phone-look goes here or after it.
 // =====================================================================
 {
-const ICO=(d)=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>')+'")';
-const IC={
-  search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>',
-  settings:'<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/>',
-  cooler:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M3 12.5h18M9 8V5h6v3"/>',
-  map:'<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
-  shop:'<path d="M14 3v10.5a4 4 0 1 1-8 0V12"/><path d="M14 3h3.5"/><path d="M6 12l-2 2"/>',
-  rods:'<path d="M4 20L19 5"/><path d="M19 5c1.6 4 1.4 8.5-1 12"/><circle cx="18" cy="18" r="1.4"/><path d="M8 16l-2-2"/>',
-  skills:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6l-5.3 2.8 1.2-6-4.5-4.1 6-.7z"/>',
-  paths:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
-  aquarium:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M6.5 12c2-2.6 5.6-3 8-.6l2-1.6v4.4l-2-1.6c-2.4 2.4-6 2-8-.6z"/><path d="M3 17h18"/>',
-  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/>',
-  journal:'<path d="M5 5a2 2 0 0 1 2-2h12v15H7a2 2 0 0 0-2 2z"/><path d="M5 20a2 2 0 0 0 2 1h12v-3M9 7.5h6M9 11h4"/>',
-  events:'<path d="M5 21V4M5 4h12l-2.2 4L17 12H5"/>',
-  bounties:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3"/>',
-  feats:'<circle cx="12" cy="15" r="5"/><path d="M8.5 3l3.5 7 3.5-7M12 13v4"/>',
-  pass:'<path d="M2 15c3-3 5-3 8 0s5 3 8 0 3-2 4-2"/><path d="M2 9c3-3 5-3 8 0s5 3 8 0 3-2 4-2"/>',
-  games:'<circle cx="12" cy="10" r="7"/><path d="M12 3v14M5 10h14M7 5l10 10M17 5L7 15M8.5 21l3.5-4 3.5 4"/>',
-  home:'<path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
-  style:'<path d="M8 4L3 7l2 4 3-1v10h8V10l3 1 2-4-5-3c-1 2-7 2-8 0z"/>',
-  pets:'<circle cx="6" cy="11" r="1.8"/><circle cx="10" cy="6.5" r="1.8"/><circle cx="14" cy="6.5" r="1.8"/><circle cx="18" cy="11" r="1.8"/><path d="M8 17.5c0-3 2-5.5 4-5.5s4 2.5 4 5.5c0 2-2 2.5-4 2.5s-4-.5-4-2.5z"/>',
-  stats:'<path d="M4 20V11M10 20V5M16 20v-7M2 20h20"/>',
-  save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
-  dash:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>'
-};
-IC.waters=IC.map; IC.locs=IC.map;
+const IC=LINE_ICONS; /* the line icons live in cw_icons.js since 2026-11-29, shared with PC (director: "some icons dont match on all platforms") */
 const B=(s)=>s.split(',').map(x=>'html body.phone-app '+x.trim()+',html body.phone-land '+x.trim()).join(',');
 const LAND=(s)=>s.split(',').map(x=>'html body.phone-land '+x.trim()).join(',');
-const mask=(k)=>`-webkit-mask:${ICO(IC[k])} center/contain no-repeat;mask:${ICO(IC[k])} center/contain no-repeat`;
+const mask=(k)=>`-webkit-mask:${lineIcon(k)} center/contain no-repeat;mask:${lineIcon(k)} center/contain no-repeat`;
 const subIcons=Object.keys(IC).map(k=>`${B(`#menuov .subbar .subp[data-sub="${k}"] .subi`)}{${mask(k)}}`).join('\n');
 
 document.head.insertAdjacentHTML('beforeend',`<style id="th07">
@@ -20988,10 +21014,6 @@ html body.phone-land #menuov #panel.pg08[data-pg-tab="quests"] .q8-sec > h2,html
   /* small phones (667 by 375 and the like): the three numbers lose their words, the icons say what they are */
   '@media (max-width:760px){html body.phone-land #menuov #panel .qp-st small{display:none}html body.phone-land #menuov #panel .qp-lg{grid-template-columns:repeat(2,minmax(0,1fr))}html body.phone-land #menuov #panel .qp-wg{grid-template-columns:repeat(3,minmax(0,1fr))}}'+
   '</style>'); }
-/* line icons for the new pages' tabs at the top of the menu (the theme masks an icon per page; a page without one showed a square) */
-{ const ico=d=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>')+'")';
-  const I8={ bait:'<path d="M12 3v9a4 4 0 1 1-8 0v-1"/><path d="M12 3h3"/><path d="M4 11l-2 2"/><path d="M15 14c2-1 4 0 5 2"/>', quests:'<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8z"/>', oddities:'<path d="M8 3h6v8l5 3.5V20H6.5L5 18v-4.5L8 11z"/><path d="M8 7h6M5.5 16h13"/>', prestige:'<circle cx="12" cy="13" r="6.5"/><path d="M9.2 10.6a3.4 3.4 0 0 1 3-1.8"/><path d="M12 3.5v2M6.2 5.6l1.3 1.5M17.8 5.6l-1.3 1.5"/>' };
-  document.head.insertAdjacentHTML('beforeend','<style>'+Object.keys(I8).map(k=>`html body.phone-app #menuov .subbar .subp[data-sub="${k}"] .subi,html body.phone-land #menuov .subbar .subp[data-sub="${k}"] .subi{-webkit-mask:${ico(I8[k])} center/contain no-repeat;mask:${ico(I8[k])} center/contain no-repeat}`).join('\n')+'</style>'); }
 /* SEARCH (director, 2026-11-18: "the search menu doesn't work properly and is at the top menu of all side panel full UIs. It only needs
    to be at the front of the upper panel"):
    - search lives on the fishing screen's top bar only; the menus' top row no longer repeats it
@@ -21085,8 +21107,31 @@ try{ for(let i=SEARCH_IDX.length-1;i>=0;i--){ const e=SEARCH_IDX[i]; if(e[1]==='
   Q('#panel .rd-q','flex:1 1 auto;min-width:0;min-height:34px;margin:0;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#0a1424;color:#fff;font-size:14px'),
   Q('#panel .rd-rg','display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important'),
   Q('#panel .rd-rg > .tile.done','border-color:#ffd36a!important'),
-  Q('#panel .rd-rg > .tile > .btn,#panel .rd-rg > .tile > span.meta:last-child','margin-top:auto')
+  Q('#panel .rd-rg > .tile > .btn,#panel .rd-rg > .tile > span.meta:last-child','margin-top:auto'),
+  /* director, 2026-11-29: "It should fit on one screen": the rod in use and all three slots show without scrolling, and the attachments
+     show exactly three full rows once scrolled to (the page stops there), still scrolling for the rest */
+  Q('#panel .rd-top > .rd-slots','margin:0!important;padding:6px 10px!important'),
+  Q('#panel .rd-slots > .row.spread','align-items:center;gap:4px 8px'),
+  Q('#panel .rd-slots > .row.spread > .row','min-width:0'),
+  Q('#panel .rd-slots > .row.spread > :last-child','display:flex;flex:1 1 100%;flex-direction:row!important;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:6px!important'),
+  Q('#panel .rd-slots > .meta','margin:2px 0 0'),
+  Q('#panel .rd-slots > .row.spread > :last-child > .meta','margin-right:auto'),
+  Q('#panel .rd-change','min-height:28px!important'),
+  Q('#panel .rd-ah','margin:4px 0 0;padding-top:4px'),
+  Q('#panel .rd-ah .btn','min-height:26px!important;padding:0 10px!important'),
+  Q('#panel .rd-slots .slotrow','margin:3px 0!important;padding:0!important;border:0!important;min-height:0!important;background:none!important'),
+  Q('#panel .rd-sel','height:30px'),
+  Q('#panel[data-pg-tab="rods"] .pg08-body','scroll-snap-type:y proximity'),
+  Q('#panel .rd-top,#panel .rd-sh','scroll-snap-align:start'),
+  Q('#panel .rd-sh','height:32px;margin:0 0 6px'),
+  Q('#panel .rd-ag','margin:0!important'),
+  Q('#panel .rd-ag > .tile','overflow:hidden;min-height:0'),
+  Q('#panel .rd-ag > .tile > *','flex-shrink:0'),
+  Q('#panel .rd-ag > .tile > .pips','display:none'),
+  Q('#panel .rd-ag > .tile > .meta','display:none') /* the flavour line gives way so a two-line stat ("+X → +Y", or a long one like Glow Bead) still fits; the stat says what it does */
   ].join('\n')+'\n'+
+  /* three rows fill the page exactly: its height (from the shared layout) less the heading and two gaps */
+  'html body.phone-land #menuov #panel .rd-ag{grid-auto-rows:calc((var(--rd-h,348px) - 48px) / 3)}'+
   /* small phones (667 by 375 and the like): three across; a narrow window: one column on top, two across */
   '@media (max-width:760px){html body.phone-land #menuov #panel .rd-top{grid-template-columns:minmax(0,1fr)}html body.phone-land #menuov #panel .rd-ag,html body.phone-land #menuov #panel .rd-rg{grid-template-columns:repeat(3,minmax(0,1fr))!important}html body.phone-land #menuov .subbar .rd-scales span{display:none}}'+
   'html body.phone-app #menuov #panel .rd-top{grid-template-columns:minmax(0,1fr)}html body.phone-app #menuov #panel .rd-ag,html body.phone-app #menuov #panel .rd-rg{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body.phone-app #menuov .subbar .rd-scales span{display:none}'+
@@ -21309,7 +21354,9 @@ document.head.insertAdjacentHTML('beforeend',`<style>@media (orientation:landsca
       const bar=G0.querySelector('.mbg-bar'); bar.hidden=gl.p==null; bar.firstChild.style.width=Math.round(Math.max(0,Math.min(1,gl.p||0))*100)+'%'; G0.title=gl.t+(gl.sub?'. '+gl.sub:'')+(gl.tab?'. Tap to open it.':''); }
     let l=lv?lv.t.replace(/\s*·\s*/g,' ').replace(/ left$/,'').replace(/\s*\(at [^)]*\)$/,''):''; /* "🐟 Shoal Run 6:12" */
     if(l&&!document.body.classList.contains('phone-land')){ const p=l.split(' '); if(p.length>2) l=p[0]+' '+p[p.length-1]; } /* upright the chip is narrow: icon + time ("🐟 6:12"), the name in the tooltip */
-    if(l!==lastL){ lastL=l; L0.hidden=!l; document.querySelector('.hud').classList.toggle('mb-has-live',!!l); if(l){ L0.querySelector('.lbl').textContent='Live'; L0.querySelector(':scope > b').textContent=l; L0.title=lv.t+(lv.sub?'. '+lv.sub:'')+'. Tap for Events.'; } } };
+    if(l!==lastL){ lastL=l; L0.hidden=!l; document.querySelector('.hud').classList.toggle('mb-has-live',!!l); if(l){ L0.querySelector('.lbl').textContent='Live'; const lb=L0.querySelector(':scope > b');
+      if(L0.classList.contains('mb-tight')&&lb.dataset.full){ const p=l.split(' '); lb.dataset.full=l; lb.dataset.tight=p.length>2?p[0]+' '+p[p.length-1]:l; lb.textContent=lb.dataset.tight; } else lb.textContent=l; /* director, 2026-11-29 (qc 275): while the bar keeps Live short, each new second is written short too; writing the full name first showed it for one frame before the fit shrank it again, so the bar flashed every second */
+      L0.title=lv.t+(lv.sub?'. '+lv.sub:'')+'. Tap for Events.'; } } };
   setInterval(tick,500); setTimeout(tick,0); setTimeout(tick,900);
   if(/[?&]test\b/.test(location.search)) window.__goal=()=>{ tick(); return {goal:G0&&G0.textContent, live:L0&&!L0.hidden?L0.textContent:'', real:realGoal()}; }; }
 
@@ -21322,6 +21369,7 @@ html body.phone-app .hud > #mbgoal .mbg-bar,html body.phone-land .hud > #mbgoal 
 html body.phone-app .hud > #mbgoal .mbg-bar[hidden],html body.phone-land .hud > #mbgoal .mbg-bar[hidden]{display:none}
 html body.phone-app .hud > #mbgoal .mbg-bar > b,html body.phone-land .hud > #mbgoal .mbg-bar > b{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#7fe3c4,#ffd36a)}
 html body.phone-app .hud > #mbgoal.ready,html body.phone-land .hud > #mbgoal.ready{border-color:#ffd36a!important;box-shadow:0 0 0 1px #ffd36a66,0 0 14px #ffd36a44!important}
+html body.phone-app .hud > #mblive > b,html body.phone-land .hud > #mblive > b{font-variant-numeric:tabular-nums} /* qc 275: the timer keeps one width as its digits change */
 html body.phone-app .hud > #mbgoal.ready .lbl,html body.phone-land .hud > #mbgoal.ready .lbl{color:#ffd36a!important}
 html body.phone-app .hud > #mblive .lbl,html body.phone-land .hud > #mblive .lbl{color:#ffd36a!important}
 </style>`);
@@ -22325,6 +22373,18 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'The Rods page fits one screen: on PC the rod, its slots, the presets and all 19 attachments without scrolling; on phones the rod and all three slots, and the attachments show exactly three full rows (director).',
+  'Every tackle upgrade costs the same, up to 35 million for the last step, and Line now tops out at 200 lb (director).',
+  'Rod levels cost the same for every rod: coins up to 35 million for the last level, and Scales five times more (10 up to 1,000) (director).',
+  'Bounties pay five times more Scales (10 to 60), so they keep up with the new rod level prices (director).',
+  'The Post Taco Bell Rod sounds like the real thing now: buzzy, fluttery, eight kinds (director: they didn’t sound like farts).',
+  'The last “rare odds” texts now say “rare fish chance” (Rod length, skills, baits, relics, Stats, Learn and Help).',
+  'Coins waiting in the aquarium no longer carry over into a new voyage.',
+  'Page tab icons are the same on every platform (Trophy Room, Oddities, Tackle, Rods, Skills, Paths and search).',
+  'Change rod no longer opens the keyboard by itself: it opens when you tap search.',
+  'The Live chip in the top bar no longer makes the bar flash every second.',
+  'Voyage milestones: the button says “Show fewer” once the list is open.',
+  '## Test build 2026.11.29-0421',
   'Willow Rod is now the Joystick Rod: minigame chance, so the minigames after a catch come up more often (director).',
   'Carbon Pro is now the Post Taco Bell Rod: no stat, just rude noises when you cast, get a bite and land a fish, eight kinds picked at random, the longest when you land one (director).',
   'Every rod’s description now matches its stat.',
@@ -22984,7 +23044,7 @@ ui(){ QA.sys='UI';
   T('Angler strength: one number in the units of fish strength; "heavy" means stronger than you; every water shows where you stand',()=>{ const e=[]; const a=anglerStr(); if(!(a>0)) e.push('no Angler strength'); const L=LOCS[0], sps=SP.filter(s=>s.loc===L.id), st=strStand(sps); if(st.beat<0||st.beat>st.n) e.push('bad standing');
     openMenu('map'); const P=$('panel'); const cards=P.querySelectorAll('.strst'); if(!cards.length) e.push('no strength line on the Waters cards'); else if(!/your line holds /.test(cards[0].textContent)) e.push('Waters line does not show your strength'); closeMenu();
     const ss=statSec; statSec='overview'; openMenu('stats'); if(!/Angler strength/.test($('panel').textContent)) e.push('not in Stats › Overview'); statSec='gear'; renderPanel(); if(!/Angler strength/.test($('panel').textContent)) e.push('not in Stats › Gear'); statSec=ss; closeMenu();
-    const ls=GEAR.line.lv, maxPull=Math.max(...SP.map(fishPull)); if(ls[7]>=maxPull) e.push('line level 7 already beats every fish ('+ls[7]+' vs '+Math.round(maxPull)+')'); if(ls[ls.length-1]<maxPull) e.push('the best line never beats the strongest fish');
+    const ls=GEAR.line.lv, maxPull=Math.max(...SP.map(fishPull)); if(ls[7]>=maxPull) e.push('line level 7 already beats every fish ('+ls[7]+' vs '+Math.round(maxPull)+')'); if(Math.abs(ls[ls.length-1]-90.72)>1e-9) e.push('the best line is not 200 lb ('+ls[ls.length-1]+' kg)'); /* director, 2026-11-29: Line tops out at 200 lb, so the strongest fish now pull harder than the best line */
     return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'you '+Math.round(a)+', first water '+st.beat+'/'+st.n}; });
   T('every kind of catch can be fought and drawn without an error: fish, oddity, hat (0.4.8.9: an oddity fight crashed every frame and the angler, dock and fight panel vanished)',()=>{ const e=[], sv=save, ts=toast; save=function(){}; toast=function(){}; const weak={str:5,th:.15,beh:'calm',aggr:.15,kg:1};
     const hats=(typeof fishHatsLeft==='function'&&fishHatsLeft().length?fishHatsLeft():HATS).filter(Boolean);
@@ -23005,14 +23065,14 @@ ui(){ QA.sys='UI';
 T('Cam 2026-11-23: special fish fight harder, small hybrids keep value, narrower dive band',()=>{ const e=[], sp=SP.find(s=>s.r===2)||SP[0], fish=o=>Object.assign({kind:'fish',sp,kg:(sp.min+sp.max)/2},o);    if(!(ffFightK(fish({}))===1)) e.push('a plain fish is not 1x'); if(!(ffFightK(fish({shiny:1}))>1)) e.push('shiny not harder'); const t=['rainbow','starry','spectral','ancient'].map(pv=>ffFightK(fish({shiny:2,pv}))); for(let i=1;i<4;i++) if(!(t[i]>t[i-1])) e.push('titled tiers not rising');    const hs=ffFightK(fish({hy:'x',kg:sp.min/8})), hn=ffFightK(fish({hy:'x'})), hb=ffFightK(fish({hy:'x',kg:sp.max*8})); if(!(hs>1&&Math.abs(hn-hs)<1e-9&&hb>hn)) e.push('hybrid fight not by size (a small one fights like its usual size since Cam’s round 4) ('+hs.toFixed(2)+', '+hn.toFixed(2)+', '+hb.toFixed(2)+')');    const R=.25, half=1-(1-Math.pow(R,.85))/2; if(Math.abs(hyWeightK(R)-half)>1e-9||hyWeightK(2)!==Math.pow(2,.85)) e.push('small hybrid value not half the weight loss');    const sm={id:sp.id,kg:(sp.min+sp.max)/2*R,value:1e12,sh:0,hy:'x'}, us={id:sp.id,kg:(sp.min+sp.max)/2,value:1e12,sh:0,hy:'x'}; if(!(Math.abs(aqFishBase(sm)-aqFishBase(us))<1e-6*aqFishBase(us))) e.push('small hybrid loses aquarium income ('+Math.round(aqFishBase(sm))+' vs '+Math.round(aqFishBase(us))+')');    if(!(Math.abs(FF.DIVE_HALF*2-21.25)<1e-9)) e.push('dive band not 21.25% wide'); return e.length?{ok:false,detail:e.join(' | ')}:true; });
 T('Cam 2026-11-23 (2): tackle 0 to 10+, its prices, five attachment tiers, Second Bite at 1/5/10, less snap grace',()=>{ const e=[];
   for(const k in GEAR){ const g=GEAR[k]; if(g.lv.length<11) e.push(k+' has only '+(g.lv.length-1)+' upgrades'); if(g.cost.length!==g.lv.length) e.push(k+' prices and levels differ'); if(g.cost[0]!==0) e.push(k+' level 0 not free'); for(let i=2;i<g.cost.length;i++) if(!(g.cost[i]>g.cost[i-1])) e.push(k+' price falls at '+i); for(let i=1;i<g.lv.length;i++) if(!(g.lv[i]>g.lv[i-1])) e.push(k+' value falls at '+i); }
-  if(GEAR.rod.cost.slice(1).join()!=='250,2500,10000,36000,75000,225000,675000,2000000,6000000,15000000') e.push('rod prices');
+  if(GEAR.rod.cost.slice(1).join()!=='500,5000,25000,80000,200000,550000,1500000,4500000,12000000,35000000') e.push('rod prices'); /* director, 2026-11-29: one curve to 35 million */
   if(GEAR.hook.lv[0]!==.6||GEAR.hook.lv[10]!==1.2||GEAR.finder.lv[0]!==0||GEAR.finder.lv[10]!==5) e.push('hook / finder range changed'); if(ROD_RARE.length<GEAR.rod.lv.length) e.push('rod odds missing a level');
   const m=migrate({gear:{hook:6,finder:5,rod:3}}); if(m.gear.hook!==10||m.gear.finder!==10||m.gear.rod!==3) e.push('old save gear '+JSON.stringify(m.gear)); const m2=migrate({gearV:2,gear:{hook:6,finder:5}}); if(m2.gear.hook!==6||m2.gear.finder!==5) e.push('new save gear moved'); const m3=migrate({gear:{hook:1}}); if(!(GEAR.hook.lv[m3.gear.hook]>=.7)) e.push('old hook lost window');
   if(ATT_COST.map(c=>c[0]).join()!=='5000,25000,125000,625000,3000000') e.push('attachment prices'); for(const a of ATTS) if(a.v.length!==ATT_MAX) e.push(a.id+' tiers '+a.v.length); else for(let i=1;i<a.v.length;i++) if(!(a.v[i]>a.v[i-1])) e.push(a.id+' tier '+(i+1)+' not better');
   const p0=S.perks; try{ const tr=n=>{ S.perks={secondbite:n}; return hookTries(); }; if(tr(0)!==1||tr(1)!==2||tr(4)!==2||tr(5)!==3||tr(9)!==3||tr(10)!==4) e.push('Second Bite tries '+[0,1,4,5,9,10].map(tr).join('/')); if(PERKS.secondbite.max!==10) e.push('Second Bite max '+PERKS.secondbite.max); } finally { S.perks=p0; }
   if(Math.abs(FF.SNAP_HOLD-.325)>1e-9) e.push('snap grace '+FF.SNAP_HOLD); return e.length?{ok:false,detail:e.join(' | ')}:true; });
 T('Cam 2026-11-23 (3): one price curve for five tackle items, darts chain by rarity, back-to-back long runs get shorter',()=>{ const e=[]; const rc=GEAR.rod.cost.join();
-  for(const k of ['reel','hook','cooler']) if(GEAR[k].cost.join()!==rc) e.push(k+' prices differ from Rod length'); if(GEAR.line.cost.slice(0,11).join()!==rc) e.push('line prices differ from Rod length');
+  for(const k of ['reel','line','hook','cooler','finder']) if(GEAR[k].cost.join()!==rc) e.push(k+' prices differ from Rod length'); /* director, 2026-11-29: every tackle item costs the same */
   const sv=save, ts=toast; save=function(){}; toast=function(){}; try{ const sp=SP.find(s=>s.r===3&&!s.meme)||SP[0]; G.pend=rollFish(sp,{noHybrid:true,noPrey:true}); G.pend.shiny=0; G.lastCast=.8; G.waitT=0; G.biteEnd=0; hookIt(); G.eatAt=null; G.fightT=10;
     let prev=99; for(let i=0;i<4;i++){ ffStart(G.fish,3,3,1,.5,'run','long'); const d=G.ffA.dur; if(i>0&&!(d<prev)) e.push('long run '+(i+1)+' not shorter ('+d.toFixed(2)+' vs '+prev.toFixed(2)+')'); G.ffA.t=d; prev=d; ffEnd(G.fish,3,.5); G.dartNext=false; }
     ffStart(G.fish,3,3,1,.5,'shake'); if(G.lrPrev!==0) e.push('another move did not reset the long-run rule'); G.ffA.t=.5; ffEnd(G.fish,3,.5);
@@ -23050,7 +23110,7 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
   if(FF.SW_FIRST[4]!==.75||FF.SW_FIRST[5]!==1||FF.SW_FIRST[2]!==.5) e.push('first second wind '+FF.SW_FIRST); if(FF.SPOOL_M!==80) e.push('spool '+FF.SPOOL_M); if(!(FF.SHAKE_K[0]>FF.SHAKE_K[5])) e.push('shakes not stronger for common fish');
   const sp=SP.find(s=>s.r===2&&!s.meme)||SP[0], avg=(sp.min+sp.max)/2, small={kind:'fish',sp,kg:avg/6,hy:'x'}, norm={kind:'fish',sp,kg:avg,hy:'x'}; if(ffKg(small)!==avg) e.push('small hybrid weighs '+ffKg(small)); if(Math.abs(ffFightK(small)-ffFightK(norm))>1e-9) e.push('small hybrid fights less'); if(ffWeightClass(small)!==ffWeightClass(norm)) e.push('small hybrid in a lighter class');
   const all=ffFightK({kind:'fish',sp,kg:avg*8,hy:'x',shiny:2,pv:'ancient'}), titled=ffFightK({kind:'fish',sp,kg:avg,shiny:2,pv:'ancient'}), shiny=ffFightK({kind:'fish',sp,kg:avg,shiny:1}); if(!(titled>FF_SPECIAL.titled.ancient*1.001)) e.push('titled not also shiny'); if(!(all>titled&&titled>shiny)) e.push('bonuses do not stack');
-  if(rodUpCost('spine').coins!==undefined){ const lv=S.rods.lvl.spine; try{ S.rods.lvl.spine=9; if(rodUpCost('spine').coins!==10000000) e.push('spine last upgrade '+rodUpCost('spine').coins); S.rods.lvl.spine=0; const a=rodUpCost('spine').coins; S.rods.lvl.spine=5; if(!(rodUpCost('spine').coins>a)) e.push('rod upgrades not climbing'); } finally { S.rods.lvl.spine=lv; } }
+  if(rodUpCost('spine').coins!==undefined){ const lv=S.rods.lvl.spine; try{ S.rods.lvl.spine=9; if(rodUpCost('spine').coins!==35000000) e.push('spine last upgrade '+rodUpCost('spine').coins); S.rods.lvl.spine=0; const a=rodUpCost('spine').coins; S.rods.lvl.spine=5; if(!(rodUpCost('spine').coins>a)) e.push('rod upgrades not climbing'); } finally { S.rods.lvl.spine=lv; } }
   if(ROD_SC.starrod!==4000) e.push('starrod Scales '+ROD_SC.starrod); if(HY_TOP_K[5]!==2||HY_TOP_K[4]!==1.5) e.push('top hybrid bonus');
   const g0={fish:G.fish,tell:G.tell,ev:G.ev,ja:G.jumpAway,swT:G.swT,ppw:G.ppw,run:G.run,ffA:G.ffA}; try{ G.fish={kind:'fish',sp}; G.swT=0; G.ppw=0; G.run=false; G.ffA=null; if(fishNew()){ const m=(o)=>{ Object.assign(G,o); return fightMsg(false,false); };
     if(m({tell:{k:'run',st:'dart'}})!=='It’s about to run!') e.push('dart warning: '+fightMsg()); if(m({tell:{k:'shake'}})!=='Watch out…') e.push('shake warning'); G.tell=null;
@@ -23117,7 +23177,7 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
       G.hotShiny=true; const f=rollFish(SP.find(s=>s.loc===S.loc),{noHybrid:true}); if(!f.shiny) e.push('the shiny promise was not kept'); if(G.hotShiny) e.push('the promise was not used up');
     } finally{ G.inHot=false; G.hotMin=0; G.hotShiny=false; restore(keep); } return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'ok'}; });
   T('C30/C31 strength and water prices: the top Line matches the hardest waters, Strong Arms adds 2% a rank; water prices start 20% higher and grow with voyages',()=>{ const e=[], keep=snap(); try{
-      const top=GEAR.line.lv[GEAR.line.lv.length-1], hard=Math.max(...SP.map(fishPull)); if(Math.abs(top-hard)>3) e.push('top Line '+top+' vs the strongest fish '+Math.round(hard));
+      const top=GEAR.line.lv[GEAR.line.lv.length-1]; if(Math.abs(top-90.72)>1e-9) e.push('top Line '+top+' kg, not 200 lb'); /* director, 2026-11-29: was "matches the strongest fish" (137 kg); now 200 lb */
       S.boons=Object.assign({},S.boons,{strength:0}); const a0=anglerStr(); S.boons.strength=5; if(Math.abs(anglerStr()/a0-1.1)>1e-9) e.push('Strong Arms rank 5 ×'+(anglerStr()/a0).toFixed(3));
       const L=LOCS.find(x=>x.cost>0); S.tides=0; const ch=relic('charts')?.7:1, c0=locCost(L); if(Math.abs(c0-Math.round(L.cost*1.2*ch))>1) e.push('start price '+c0+' for '+L.cost); S.tides=4; if(Math.abs(locCost(L)/c0-1.6)>.01) e.push('after 4 voyages ×'+(locCost(L)/c0).toFixed(2)); S.tides=99; if(Math.abs(locCost(L)/c0-2.5)>.01) e.push('voyage cap ×'+(locCost(L)/c0).toFixed(2));
     } finally{ restore(keep); } return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'ok'}; });
@@ -23347,6 +23407,12 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
     for(const [k] of Object.entries(PERKS)) if(!PERK_GROUPS.some(g=>g[1].includes(k))) e.push('skill '+k+' missing from the Skills tabs');
     const keep=S.journal; S.journal={}; const p0=ptsTotal(); const L=LOCS[0], all=SP.filter(s=>s.loc===L.id); all.forEach(s=>S.journal[s.id]={n:1,best:1}); const gain=ptsTotal()-p0, want=Math.floor(all.length/25)+2; S.journal=keep; if(gain!==want) e.push('Fish Log points '+gain+', want '+want);
     return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'5 attachments, 5 skills, Fish Log points'}; });
+  T('director 2026-11-29: no "rare odds" left in game text (it is "rare fish chance"); tackle and rod levels on one price curve to 35 million; Line tops at 200 lb',()=>{ const e=[];
+    const txt=JSON.stringify([BAIT,PERKS,Q8_LESSONS,Q8_HELP,GEAR.rod.what,GEAR.rod.fmt(GEAR.rod.lv[5])]); if(/rare[ -]odds/i.test(txt)) e.push('"rare odds" in game text');
+    for(const k in GEAR) if(GEAR[k].cost[GEAR[k].cost.length-1]!==35000000||GEAR[k].lv.length!==11) e.push(k+' not ten steps to 35 million');
+    const lv=S.rods.lvl.bamboo; try{ S.rods.lvl.bamboo=9; if(rodUpCost('bamboo').coins!==35000000||rodUpCost('bamboo').scales!==1000) e.push('rod last level '+JSON.stringify(rodUpCost('bamboo'))); } finally { S.rods.lvl.bamboo=lv; }
+    if(Math.round(GEAR.line.lv[10]*2.20462)!==200) e.push('Line top '+GEAR.line.lv[10]+' kg'); if(migrate({gear:{line:11}}).gear.line!==10) e.push('a level 11 Line save not brought to 10');
+    return e.length?{ok:false,detail:e.join(' | ')}:true; });
   T('the rod rework (2026-11-29): one stat a rod and no two share one, levels raise only it, every rod 3 slots, new species, rest mode speed, Scales chance',()=>{ const e=[]; const keep=JSON.parse(JSON.stringify(S.rods)), kj=S.journal, kh=S.hunts; S.hunts={};
     try{ const seen={}; for(const r of RODS){ if(r.slots!==3) e.push(r.id+' has '+r.slots+' slots'); const ks=Object.keys(r.st); if(r.id==='bamboo'||r.meme){ if(ks.length) e.push(r.id+' should have no stat'); continue; } if(ks.length!==1) e.push(r.id+' has '+ks.length+' stats'); const k=ks[0]; if(seen[k]) e.push(k+' on '+seen[k]+' and '+r.id); seen[k]=r.id; if(['hook','cast','snag','calm','grip','spool','fav'].includes(k)) e.push(r.id+' carries '+k);
         if(!S.rods.owned.includes(r.id)) S.rods.owned.push(r.id); S.rods.eq=r.id; S.rods.att[r.id]=[]; for(const L of [0,10]){ S.rods.lvl[r.id]=L; const want=rodStat(r,k,L), got=k==='night'?null:rodBonus(k); if(got!=null&&Math.abs(got-want)>1e-9) e.push(r.id+' level '+L+' gives '+got+', wants '+want); }
@@ -23383,7 +23449,7 @@ T('page tabs: a part hidden by a page tab never stays on screen (a forced style 
       const mk=()=>({type:'count',sp:sp.id,loc:'pond',n:1,have:1,reward:10}), nibs=()=>NIB_RAR.reduce((a,r,i)=>a+((S.nib&&S.nib['r'+i])||0),0);
       S.bounties=[mk()]; S.nib={}; let m0=S.money, s0=S.scales, x0=S.pass.xp+S.pass.lvl*1e6, t0=S.gstats.tasks||0; { const p=bountyPay(S.bounties[0]); act('claim',{i:0,k:'cr'}); if(nibs()!==p.n) e.push('the crate gave '+nibs()+' Nibbles, want '+p.n); } if(S.scales!==s0) e.push('the crate pick also paid Scales'); if(S.money!==m0) e.push('coins paid'); if(!(S.pass.xp+S.pass.lvl*1e6>x0)) e.push('no Tide Pass XP'); if((S.gstats.tasks||0)!==t0+1) e.push('the claim was not counted for the feats');
       if(bountyGot===null||!bountyGot.crates) e.push('nothing to show for the crate'); bountyShow(); if(!$('nibcrate')) e.push('the Nibble crate card did not open'); else { if(!/Nibble crate/.test($('nibcrate').textContent)) e.push('card text'); nibCrateClose(); if($('nibcrate')) e.push('card did not close'); }
-      S.bounties=[Object.assign(mk(),{legend:1})]; S.nib={}; s0=S.scales; act('claim',{i:0,k:'sc'}); if(S.scales-s0!==12) e.push('a legend bounty paid '+(S.scales-s0)+' Scales'); if(nibs()) e.push('the Scales pick also gave Nibbles'); bountyGot=null;
+      S.bounties=[Object.assign(mk(),{legend:1})]; S.nib={}; s0=S.scales; act('claim',{i:0,k:'sc'}); if(S.scales-s0!==60) e.push('a legend bounty paid '+(S.scales-s0)+' Scales'); if(nibs()) e.push('the Scales pick also gave Nibbles'); bountyGot=null;
       S.bounties=[mk()]; s0=S.scales; act('claim',{i:0,k:'gold'}); if(S.bounties[0].sp!==sp.id||!bDone(S.bounties[0])||S.scales!==s0) e.push('an unknown pick was accepted');
       /* the relic */ S.relics=[...(S.relics||[]),'seasoned']; S.bounties=[mk()]; S.nib={}; s0=S.scales; { const p=bountyPay(S.bounties[0]); act('claim',{i:0}); if(S.scales-s0!==p.sc||nibs()!==p.n) e.push('Bounty Ledger: Scales +'+(S.scales-s0)+', Nibbles '+nibs()); } bountyGot=null;
       S.tab='bounties'; S.bounties=[mk()]; renderPanel(); { const P=$('panel'), bs=[...P.querySelectorAll('[data-act="claim"]')]; if(bs.length!==1||bs[0].dataset.k!=='both') e.push('with the relic the tile shows '+bs.length+' claim buttons'); }
@@ -23391,7 +23457,7 @@ T('page tabs: a part hidden by a page tab never stays on screen (a forced style 
       /* the variety hunt */ const two=SP.filter(s=>s.loc==='pond').slice(0,2), kb={type:'kinds',loc:'pond',n:2,have:0,got:[],reward:10}; S.bounties=[kb]; const fx=s=>({sp:s,kg:s.min,shiny:0,trophy:0}); checkBounties2(fx(two[0])); checkBounties2(fx(two[0])); if(kb.have!==1) e.push('the same fish counted twice: '+kb.have); checkBounties2(fx(SP.find(s=>s.loc!=='pond'))); if(kb.have!==1) e.push('a fish from another water counted'); checkBounties2(fx(two[1])); if(!bDone(kb)) e.push('variety hunt not finished');
       /* the reward follows the effort */ { const rare=SP.find(s=>s.r===2&&s.time==='any'), com=SP.find(s=>s.r===0&&s.time==='any'), P=b=>bountyPay(b), one=P({type:'count',sp:com.id,n:1}), four=P({type:'count',sp:com.id,n:4}), two=P({type:'count',sp:rare.id,n:2}), tr=P({type:'trophy'}), sh=P({type:'shiny'}), k8=P({type:'kinds',n:8});
         if(!(one.sc<four.sc&&four.sc<two.sc&&two.sc<tr.sc&&tr.sc<=sh.sc)) e.push('Scales do not rise with the effort: '+[one,four,two,tr,sh].map(p=>p.sc).join(' ')); if(!(one.n<=four.n&&four.n<=two.n&&two.n<=tr.n&&tr.n<=sh.n)) e.push('crate sizes do not rise with the effort: '+[one,four,two,tr,sh].map(p=>p.n).join(' '));
-        if([one,tr,sh,k8].some(p=>'cr' in p)) e.push('a bounty still names a kind of crate'); for(const p of [one,four,two,tr,sh,k8]) if(p.sc<2||p.sc>12||p.n<4||p.n>10) e.push('a reward outside 2 to 12 Scales or 4 to 10 Nibbles: '+p.sc+' / '+p.n); } if(!migrate(JSON.parse(JSON.stringify(S))).bounties.some(b=>b.type==='kinds')) e.push('a variety hunt does not survive loading the save');
+        if([one,tr,sh,k8].some(p=>'cr' in p)) e.push('a bounty still names a kind of crate'); for(const p of [one,four,two,tr,sh,k8]) if(p.sc<10||p.sc>60||p.sc%5||p.n<4||p.n>10) e.push('a reward outside 10 to 60 Scales or 4 to 10 Nibbles: '+p.sc+' / '+p.n); } if(!migrate(JSON.parse(JSON.stringify(S))).bounties.some(b=>b.type==='kinds')) e.push('a variety hunt does not survive loading the save');
       for(const n of ['ensureDaily','ensureWeekly','dailyHTML','weeklyHTML']) if(new RegExp('function '+n+'\\b').test(document.documentElement.innerHTML)) e.push(n+' is still in the page');
     } finally{ save=sv; toast=ts; Math.random=R; bountyGot=null; nibCrateClose(); restore(keep); }
     return e.length?{ok:false,detail:e.join('; ')}:{ok:true,detail:'pool, pick, relic, variety hunt ok'}; });
@@ -24209,7 +24275,7 @@ $('panel').addEventListener('click',e=>{ const b=e.target.closest('[data-act]');
     case 'reset': confirmBox='reset'; break;
     case 'cancel': confirmBox=null; pendingLoad=null; break;
     case 'retireok': { if(!canRetire()) return; const n=pearlsFor(); S.pearls+=n; S.tides++; S.stats.bestLvl=Math.max(S.stats.bestLvl||0,S.lvl);
-      Object.assign(S,{money:0, gear:fresh().gear, bait:relic('tacklebox')?S.bait:baitZero(), baitSel:relic('tacklebox')?S.baitSel:'worm', unlocked:['pond'], loc:'pond', cooler:[], bounties:[], setDone:{}, streak:0, voyCatch:{}, lvl:1, xp:0, perks:{}}); /* Cam, round 5: a new voyage starts at level 1; skills are handed back and only the points from feats and the Fish Log stay to spend */
+      Object.assign(S,{money:0, gear:fresh().gear, bait:relic('tacklebox')?S.bait:baitZero(), baitSel:relic('tacklebox')?S.baitSel:'worm', unlocked:['pond'], loc:'pond', cooler:[], bounties:[], setDone:{}, streak:0, voyCatch:{}, lvl:1, xp:0, perks:{}, tankBank:0, tankT:Date.now()}); /* director, 2026-11-29 (qc 277): aquarium coins not yet collected stay behind like the rest of the coins (they carried over and gave a new voyage a head start) */ /* Cam, round 5: a new voyage starts at level 1; skills are handed back and only the points from feats and the Fish Log stay to spend */
       S.nib=nibHalve(); /* [19] half of every species' Nibbles expire on a new voyage */ S.stats.runEarned=0; S.stats.runBw=0; confirmBox=null; fillBounties(); sfx.catch(4); toast('You set sail again: +'+n+' Wisdom Pearl'+(n===1?'':'s')+' to spend ('+S.pearls+' in all) in the Pearl shop or on relics.'); break; }
     case 'resetok': { S=fresh(); S.savedAt=Date.now(); confirmBox=null; G.st='idle'; encLoc=null; encSel=null; fillBounties(); toast('Progress reset. A fresh start at Willow Pond.'); break; }
     case 'reroll': { const bo=S.bounties[i]; const c=bountySwapCost(bo); if(S.money<c) return; S.money-=c; S.bounties[i]=newBounty(bo.loc||S.loc); break; }
