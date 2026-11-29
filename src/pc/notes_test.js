@@ -2,6 +2,8 @@
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'The Rods page has a new layout (the director’s design): one page instead of three tabs. The rod you use, its slots and your presets sit at the top, every attachment with its stat below (All, Owned, Not owned), and your Scales at the top right. Change rod opens every rod over the page, with a search: equip, buy or see how to get one.',
+  '## Test build 2026.11.28-2120',
   'The stat “rare bonus” is now called “rare fish chance” everywhere (director: it said too little). It is the same stat: it makes rarer fish bite. Stats calls it the same.',
   '## Test build 2026.11.28-2015',
   'The Quests page has a new layout (the director’s design): a title band with your next goal, waters open and lessons read; under the tabs, each tab’s name in a column of its own. Goals shows every water as a card with its picture. Learn has a search, Expand all and Collapse all, and the lessons as buttons in folding groups: click one to read it. Find shows every page as one button in its group. Help has a search and the questions in four groups.',

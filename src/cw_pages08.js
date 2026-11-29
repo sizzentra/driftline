@@ -119,7 +119,7 @@ if(/[?&]test\b/.test(location.search)) window.__questsQC=async()=>{ const w=ms=>
   for(const part of ['Goals','Find','Learn','Help']){ openMenu('quests'); await w(250); nav(part); await w(80); const cnt=P().querySelectorAll('.q8-sec[data-q8sec="'+part+'"] [data-q8go]').length;
     for(let i=0;i<cnt;i++){ openMenu('quests'); await w(220); if(!nav(part)){ bad.push('no '+part+' tab'); break; } await w(60); const b=P().querySelectorAll('.q8-sec[data-q8sec="'+part+'"] [data-q8go]')[i]; if(!b) break; const want=b.dataset.q8go; let ws=b.dataset.q8s||''; try{ ws=JSON.parse(ws); }catch(e){ /* quiet: this check tries every target as a list; a plain page name is not one, by design */ }
       const label=((b.closest('.q8-fi,details,.q8-row')||b).querySelector('b')||{}).textContent||want; b.click(); await w(300); n++; let ok=S.tab===want&&MENU_OPEN;
-      if(ok&&typeof ws==='string'&&ws){ const s=P().querySelector('.bwx-nav [aria-selected="true"]'); ok=!!s&&s.textContent.trim().startsWith(ws); }
+      if(ok&&typeof ws==='string'&&ws&&P().querySelector('.bwx-nav [data-sect]')){ /* a page laid out as one page (PC Rods) has no section to land on: the page is enough */ const s=P().querySelector('.bwx-nav [aria-selected="true"]'); ok=!!s&&s.textContent.trim().startsWith(ws); }
       if(ok&&Array.isArray(ws)&&ws[0]==='tackleview') ok=tackleView===ws[1]||S.tab==='shop';
       if(!ok) bad.push(part+' "'+label.slice(0,30)+'" -> '+S.tab+' (want '+want+' '+JSON.stringify(ws)+')'); } }
   try{ closeMenu(); }catch(e){ oops('cw_pages08:closeMenu#3',e); } return {checked:n, bad}; };

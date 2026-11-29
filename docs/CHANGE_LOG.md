@@ -554,3 +554,13 @@ Director: "not everything fits on the screen, and goals has alot of empty space 
 ## "Rare bonus" is "rare fish chance" (2026-11-28)
 Director: "i think rare bonus is too vague. Junk chance make sense. because you can actually fish junk."
 - Text only, nothing in the rules changes: the stat name `BK.rare` (`b_data.js`) and every line that said "rare bonus" (Paths, voyage milestones and relics, the streak boost, the rods page) say "rare fish chance"; the Stats row "Rare odds" says the same. "Junk chance" stays. Sentences that speak of "rare odds" in passing stay as they are.
+
+## The Rods page on PC in the director's layout (2026-11-28)
+Director: "build the rods page now" (sketches `docs/reference/ui_layouts/rods_page.webp`, `rods_change_rod.webp`; the earlier talk: presets keep a rod with its attachments, no Auto equip).
+- PC only, `pc/ui_rods.js` (new, `pageDone('rods')`), built from what `renderRods` and the presets box draw; their buttons are moved, never copied. One page in place of Your rods, Rod rack and Attachments.
+- Top left: the rod in use (picture, name, level, stats and the level bonus; Upgrade with its price or Max level; Change rod) and its slots ("Attachments (used / slots)", Clear all when one is fitted). Top right: the three presets, empty ones on one line. Scales in a pill at the right of the Upgrades pages row (taken away by a page step on every other page).
+- Below: "All attachments" with how many you own, filtered by All, Owned and Not owned; five across (four at 1500 px and below, three at 1100).
+- Change rod: a layer over the page with the current rod, a search, All, Owned and Not owned, and every rod six across with Equip, Equipped, Buy and its price, or how to get it (hidden rods stay "???"). Equipping closes it; Escape or × closes it without closing the menu.
+- The engine's "Rod in use" strip (it showed a dash: it looked for a preset card's name) is gone with the strip. `__pcSpec` knows the page's own layout (`OWN.rods`).
+- Looked at: 1920 by 1080 on the heavy save (everything fits on one screen) and 1440 by 900 on the mid save (no attachments owned: Buy on every card); search, filters, equipping from the layer, Escape, Clear all and the Scales pill tested by hand, no errors recorded.
+- Phones: a mockup, `docs/reference/ui_layouts/rods_phone_mockup.png`, not built.
