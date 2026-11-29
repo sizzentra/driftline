@@ -1,54 +1,57 @@
-# Rod balance: a first draft of numbers (2026-11-28)
+# Rod balance: draft numbers, third version (2026-11-29)
 
-For the director and Cam to change. Nothing here is in the game. It follows the director's direction:
+For the director and Cam to change. Nothing here is in the game. The director's direction:
 - "i want them to specialize in stats not have a random purpose linked to events and weather"
 - "again you're duplicating the rods": **one stat a rod, no two rods sharing it**
 - "i want them all to be good in there own way ... so ... nothing is useless"
+- "the important thing, is the better rods need to have better things" ... **"not supposed to give more, but more important things go on the better rods"**
+- **"hook window, cast distance, snag strain, are all useless"**: none of the three is on a rod
 
 ## What is wrong today (from the code)
-- Every rod's levels give the same thing: +3% reel speed, −2% line tension, +2% rare fish chance a level (`rodBonus`, `d3_update.js`). Ten levels cost 770 Scales on every rod.
-- Rare fish chance sits on 11 of the 18 rods, shiny chance on 3. The rods overlap, so the newest rod simply beats the older ones.
+- Every rod's levels give the same thing: +3% reel speed, −2% line tension, +2% rare fish chance a level (`rodBonus`, `d3_update.js`).
+- Rare fish chance sits on 11 of the 18 rods, shiny chance on 3: the rods overlap, and the late rods just carry bigger numbers of the same things.
 - One top attachment (tier 5) gives more than all ten rod levels.
 
-## How the numbers below are made
-- **The yardstick is the top attachment of the same stat.** Each attachment's tier-5 value is the game's own (Cam-tuned) idea of what a strong source of that stat is worth: +45% bite speed, +0.9 shiny chance, −28% line tension and so on. Using it means a +45% and a +90% are judged against what that stat normally gives, not against each other.
-- **Every rod: level 0 gives half a top attachment, level 10 gives one and a half.** Each level adds a tenth. So a maxed rod is worth about 1.5 top attachments of its own stat, whichever rod it is. That is what makes them "good in their own way": equal strength, different things.
-- **A rod's levels raise only its own stat.** The shared +3% reel / −2% tension / +2% rare per level goes away.
-- Stats with no attachment get a yardstick from what rods give today: cast distance 20%, hotspots 80%.
-- Stats that lower something stop short of 100% (snag strain at 80% on the rod; line tension and fish temper already have overall caps of 60% and 70% in the game).
+## How the numbers are made
+- **One stat a rod**, raised only by that rod's levels. The shared +3% reel / −2% tension / +2% rare per level goes away.
+- **Every rod is equally strong in its own stat:** level 0 gives half of the top attachment of that stat, level 10 one and a half (+45% bite speed is the Bright Bobber's top tier, so the bite speed rod goes +23% to +68%). The yardstick is the attachment because its tiers are already the game's (Cam-tuned) idea of a strong source of each stat; hotspots, which has no attachment, uses 80% from today's rods.
+- **The better the rod, the more important its stat.** The rods are ranked as the game ranks them today (the coin price of their last upgrade, Bamboo first, Leviathan Spine last); the stats are ranked by how much they matter to a player, and the two lists are laid side by side. The ranking of the stats is Claude's first guess and the main thing to change.
+- With hook window, cast distance and snag strain out there are exactly 18 stats for 18 rods.
 
-## The table
+## The table (rods from first to best, stats from least to most important)
 
-| Rod | Its one stat | Yardstick (top attachment) | Level 0 | Level 10 | Today |
+| # | Rod | Its one stat | Level 0 | Level 10 | Today |
 |---|---|---|---|---|---|
-| Bamboo Rod | Nibble chance | +25% (Nibble Pouch) | +13% | +38% | nothing |
-| Willow Rod | line tension | −28% (Ball Swivel) | −14% | −42% | +5% rare, −5% tension |
-| Pondmaster | bite speed | +45% (Bright Bobber) | +23% | +68% | +10% bite, +10% trophy |
-| Fibreglass Rod | reel speed | +36% (Oiled Gears) | +18% | +54% | +8% reel, −8% tension |
-| Carbon Pro | cast distance | +20% (none; rods today) | +10% | +30% | +10% cast, +10% rare, +10% reel |
-| Reef Runner | hybrid chance | +90% (Twin Hook) | +45% | +135% | +30% shiny, +15% bite |
-| Frostbite Rod | fish temper | −45% (Calm Whistle) | −23% | −68% | −15% tension, +10% rare, −15% temper |
-| Coral Caster | shiny chance | +90% (Lucky Charm) | +45% | +135% | +50% shiny, +15% rare, +10% bite |
-| Storm Rod | rare-fish hold-back | −45% (Fighter's Grip) | −23% | −68% | +25% rare, +15% reel, +10% cast |
-| Abyssal Spire | hook window | +0.45 s (Bite Bell) | +0.23 s | +0.68 s | +35% rare, −20% tension, +0.15 s hook |
-| Magma Rod | snag strain | −80% (Snag Guard) | −30% | −80% | +40% rare, −25% tension, +20% reel |
-| Starcaster | rare fish chance | +32% (Lead Sinker) | +16% | +48% | +55% rare, +50% hotspots, +15% cast |
-| Rusty Old Rod | junk chance | +130% (Magnet Tip) | +65% | +195% | +60% junk, +10% trophy |
-| Golden Rod | sale price | +26% (Price Tag) | +13% | +39% | +25% sale, +50% shiny |
-| Rod of Tides | hotspots | +80% (none; rods today) | +40% | +120% | +30% rare, +100% hotspots, +15% bite |
-| Leviathan Spine | trophy chance | +65% (Feather Fly) | +33% | +98% | +50% rare, +25% reel, −25% tension |
-| Chill Rod | aquarium income | +52% (Aquarium Net) | +26% | +78% | −30% temper, +10% bite |
-| Champion's Rod | XP | +32% (Logbook Clip) | +16% | +48% | +30% rare, +15% sale |
+| 1 | Bamboo Rod | extra line | +33 m | +98 m | nothing |
+| 2 | Willow Rod | favourite food pull | +33% | +98% | +5% rare, −5% tension |
+| 3 | Pondmaster | rare fish chance at night | +33% | +98% | +10% bite, +10% trophy |
+| 4 | Fibreglass Rod | Nibble chance | +13% | +38% | +8% reel, −8% tension |
+| 5 | Rusty Old Rod | junk chance | +65% | +195% | +60% junk, +10% trophy |
+| 6 | Carbon Pro | fish temper | −23% | −68% | +10% cast, +10% rare, +10% reel |
+| 7 | Reef Runner | rare-fish hold-back | −23% | −68% | +30% shiny, +15% bite |
+| 8 | Frostbite Rod | line tension | −14% | −42% | −15% tension, +10% rare, −15% temper |
+| 9 | Coral Caster | reel speed | +18% | +54% | +50% shiny, +15% rare, +10% bite |
+| 10 | Chill Rod | hybrid chance | +45% | +135% | −30% temper, +10% bite |
+| 11 | Storm Rod | XP | +16% | +48% | +25% rare, +15% reel, +10% cast |
+| 12 | Golden Rod | bite speed | +23% | +68% | +25% sale, +50% shiny |
+| 13 | Abyssal Spire | aquarium income | +26% | +78% | +35% rare, −20% tension, +0.15 s hook |
+| 14 | Rod of Tides | hotspots | +40% | +120% | +30% rare, +100% hotspots, +15% bite |
+| 15 | Magma Rod | trophy chance | +33% | +98% | +40% rare, −25% tension, +20% reel |
+| 16 | Starcaster | sale price | +13% | +39% | +55% rare, +50% hotspots, +15% cast |
+| 17 | Champion's Rod | shiny chance | +45% | +135% | +30% rare, +15% sale |
+| 18 | Leviathan Spine | rare fish chance | +16% | +48% | +50% rare, +25% reel, −25% tension |
 
-Not given to a rod (there are more stats than rods): favourite food pull, extra line (Deep Spool), rare fish chance at night (Glow Bead). They stay attachment stats.
+Some rods' descriptions no longer match their stat (Coral Caster: "Shiny fish love it"; Golden Rod: "The fishmonger can't say no to it"). Either the descriptions are rewritten, or rods next to each other swap stats (Golden Rod and Starcaster, Coral Caster and Champion's Rod) where the ranking allows.
 
 ## Decisions this needs (the director and Cam)
-1. **The yardstick itself:** half a top attachment at level 0 and one and a half at level 10. Bigger makes rods matter more than attachments; smaller the other way.
-2. **Slots.** Rods have 1, 2 or 3 slots today, and a slot holds a whole attachment, so slots would make some rods stronger again. Options: (a) every rod gets 3 slots, so picking a rod is only picking its stat (my pick, the simplest way to keep them all useful); (b) keep 1 to 3 slots and give rods with fewer slots a bigger stat.
-3. **Prices and upgrade costs.** Rods cost 1,500 to 5,000,000 coins to buy, and the coin price of their levels climbs from 50,000 to 10,000,000 by rank. If every rod ends equally strong, should the dear ones still cost more to level? Options: one ladder for every rod, or keep the ranks (the dear rods are then a coin sink, not a power step).
-4. **Starcaster gets weaker** (+75% rare fish chance at level 10 today, +48% here), and so does every rod that carried rare fish chance. Rare fish chance stays easy to get from Lead Sinker, bait, far casts, weather and Wisdom Pearls; the question is whether the top rods should keep a bonus for being late. Fine as drafted, or a small extra for the rods you open last?
-5. **Which rod gets which stat:** the pairs follow each rod's own description ("Shiny fish love it", "the fishmonger can't say no to it", "points you to the good spots"); swap any you like.
-6. **Old saves:** a player's rod levels stay; only what a level gives changes, so a level-10 rod gives its new level-10 value straight away.
+1. **The order of importance of the stats.** The table follows it exactly, so moving a stat up or down moves it to a better or an earlier rod.
+2. **Slots.** Rods have 1, 2 or 3 slots today and a slot holds a whole attachment, so a 3-slot rod gives more than a 1-slot one. If better rods should not give more, every rod gets 3 slots (Claude's pick); otherwise slots stay as they are.
+3. **How big a rod is against an attachment:** half a top attachment at level 0, one and a half at level 10.
+4. **Descriptions or swaps** where a rod's description no longer fits.
+5. **Old saves:** rod levels stay; a level just gives its new value.
+
+## Follow-up the director raised
+Hook window, cast distance and snag strain are "useless" (director). They still exist elsewhere: Bite Bell (hook window), Snag Guard (snag strain) and the cast distance on rods today, plus skills that raise them. What to do with those attachments and skills (give them a stat that matters, or remove them) is a decision for the rework; noted in PLAN.
 
 ## What comes after the decisions
-Build it on the test builds behind a rollback tag, then measure each stat's real effect in play (`tools/measure.ps1`: catches, coins and finds an hour on the three test saves) to check no rod ends up useless, and tune from that.
+Build it on the test builds behind a rollback tag, then measure each stat in play (`tools/measure.ps1`: catches, coins and finds an hour on the three test saves) to check the order of importance holds, and tune from that.
