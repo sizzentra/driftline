@@ -47,18 +47,20 @@ body.pch-on #menuov #panel.pg08 .pg08-body .btn:not(.sm){min-height:36px;padding
    Returns {pages, issues[]}. Part of the sweep for PC (1920×1080, 2560×1440, 1440×900). */
 if(/[?&]test\b/.test(location.search)) window.__pcSpec=async()=>{ const w=ms=>new Promise(r=>setTimeout(r,ms)), out=[]; let n=0;
   const SIZES=new Set([11,12,13,14,15,16,18,20,22]), CTL=new Set([32,36,40,42]);
+  /* pages laid out after the director's own sketches have their own title band in place of the strip and the larger sizes he approved ("it looks so small on pc"); only those sizes are let through, on those pages */
+  const OWN={cooler:{band:".ck-head",sizes:[19],ctl:[54]}, bounties:{band:".bq-head",sizes:[17,21,26,38],ctl:[46,50]}, quests:{band:".qp-head",sizes:[],ctl:[]}};
   const vis=e=>{ const r=e.getBoundingClientRect(), cs=getComputedStyle(e); return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'; };
   const tabs=[...new Set([...document.querySelectorAll('#tabs [data-tab]')].map(b=>b.dataset.tab).concat(['trophy','events','stats']))];
   for(const t of tabs){ if(PAGES_SKIP.has(t)||t==='settings'||t==='save') continue; try{ openMenu(t); }catch(e){ oops('pc/pages_pc:qc-openMenu',e); continue; } await w(250); const P=$('panel'); if(!P||S.tab!==t) continue; n++;
     const nm=(menuTabLabel(t)||[])[1]||t;
     if(P.classList.contains('pg08')){ const bar=P.querySelector(':scope > .pg08-bar'), body=P.querySelector('.pg08-body'), nav=P.querySelector('.pg08-sheet > .bwx-nav');
-      if(!bar) out.push(nm+': no key-number strip'); if(!body) out.push(nm+': no scrolling body');
+      if(!bar&&!(OWN[t]&&P.querySelector(OWN[t].band))) out.push(nm+': no key-number strip'); if(!body) out.push(nm+': no scrolling body');
       if(nav){ const tops=[...nav.querySelectorAll(':scope > button')].filter(vis).map(b=>Math.round(b.getBoundingClientRect().top)); if(new Set(tops).size>1) out.push(nm+': tabs on '+new Set(tops).size+' rows'); }
       if(P.scrollHeight>P.clientHeight+2) out.push(nm+': the page itself scrolls ('+(P.scrollHeight-P.clientHeight)+' px)'); }
     const scope=P.querySelector('.pg08-body')||P, bad=new Map(), badCtl=new Map(), cut=[];
-    for(const el of scope.querySelectorAll('*')){ if(!vis(el)) continue; const own=[...el.childNodes].some(c=>c.nodeType===3&&/[A-Za-z0-9]/.test(c.textContent)); /* words and numbers; picture emoji are art */ if(own){ const fs=Math.round(parseFloat(getComputedStyle(el).fontSize));  /* font sizes are set before the zoom */ if(!SIZES.has(fs)) bad.set(fs,(bad.get(fs)||0)+1);
+    for(const el of scope.querySelectorAll('*')){ if(!vis(el)) continue; const own=[...el.childNodes].some(c=>c.nodeType===3&&/[A-Za-z0-9]/.test(c.textContent)); /* words and numbers; picture emoji are art */ if(own){ const fs=Math.round(parseFloat(getComputedStyle(el).fontSize));  /* font sizes are set before the zoom */ if(!SIZES.has(fs)&&!(OWN[t]&&OWN[t].sizes.includes(fs))) bad.set(fs,(bad.get(fs)||0)+1);
         const cs=getComputedStyle(el); if(cs.whiteSpace==='nowrap'&&cs.textOverflow!=='ellipsis'&&el.scrollWidth>el.clientWidth+1&&cs.overflow!=='visible') cut.push((el.textContent||'').trim().slice(0,24)); }
-      if(document.body.classList.contains('pc-fhd')&&el.matches('.btn,.chipb')&&!el.closest('.bwx-nav')){ /* control heights at the full-HD sizes (smaller windows scale the whole menu) */ const h=Math.round(el.getBoundingClientRect().height/(UIZ||1)); if(h>=24&&!CTL.has(h)){ const k=h+'px '+(el.dataset.act||el.className.toString().split(' ').slice(0,2).join('.')); badCtl.set(k,(badCtl.get(k)||0)+1); } } }
+      if(document.body.classList.contains('pc-fhd')&&el.matches('.btn,.chipb')&&!el.closest('.bwx-nav')){ /* control heights at the full-HD sizes (smaller windows scale the whole menu) */ const h=Math.round(el.getBoundingClientRect().height/(UIZ||1)); if(h>=24&&!CTL.has(h)&&!(OWN[t]&&OWN[t].ctl.includes(h))){ const k=h+'px '+(el.dataset.act||el.className.toString().split(' ').slice(0,2).join('.')); badCtl.set(k,(badCtl.get(k)||0)+1); } } }
     if(bad.size) out.push(nm+': text sizes outside the standard '+[...bad].map(([s,c])=>s+'px×'+c).join(', '));
     if(badCtl.size) out.push(nm+': control heights outside the standard '+[...badCtl].map(([s,c])=>s+' ×'+c).join(', '));
     if(cut.length) out.push(nm+': text cut off: '+cut.slice(0,3).join(' | ')); }
@@ -118,11 +120,14 @@ body.pch-on #panel .bq-i-cr{width:19px;height:15px}
 body.pch-on #menuov #panel .tile.bq .bq-swap{min-height:46px!important;font-size:17px!important;padding:0 24px!important;margin-top:4px}
 body.pch-on #panel .bq-claim{min-height:54px;font-size:19px}
 </style>`);
-/* the water layer on PC shows each water's picture: one not drawn yet is drawn here, one at a time and only in a calm moment (as the background queue in ar_ember033.js does), and the run ends by itself when all are in or the layer is gone */
-pageDone('bounties',function bqPics(P){ const miss=[...P.querySelectorAll('.bq-layer .bq-w:not(.pic)')].filter(b=>V3SCENES[b.dataset.k]&&(THUMB_FAIL[b.dataset.k]||0)<2); if(!miss.length) return;
-  const b=miss[0], k=b.dataset.k, calm=G.st==='idle'||G.st==='waiting'||G.st==='rest'||G.st==='event'; /* an event card waiting for an answer is calm too */ if(calm&&!V3THUMB[k]){ v3Thumb(k); if(!V3THUMB[k]) THUMB_FAIL[k]=(THUMB_FAIL[k]||0)+1; }
+/* each water's picture on a PC page (the Bounties water layer, the Quests journey): elements matching sel carry the water in data-k and get
+   its picture as --th and the class pic. One not drawn yet is drawn here, one at a time and only in a calm moment (as the background queue in
+   ar_ember033.js does), and the run ends by itself when all are in or the page is gone */
+function pcThumbs(P,tab,sel){ const miss=[...P.querySelectorAll(sel+':not(.pic)')].filter(b=>V3SCENES[b.dataset.k]&&(THUMB_FAIL[b.dataset.k]||0)<2); if(!miss.length) return;
+  const b=miss.find(m=>!V3THUMB[m.dataset.k]), calm=G.st==='idle'||G.st==='waiting'||G.st==='rest'||G.st==='event'; /* an event card waiting for an answer is calm too */ if(b&&calm){ const k=b.dataset.k; v3Thumb(k); if(!V3THUMB[k]) THUMB_FAIL[k]=(THUMB_FAIL[k]||0)+1; }
   for(const m of miss){ const u=V3THUMB[m.dataset.k]; if(u){ m.style.setProperty('--th','url('+u+')'); m.classList.add('pic'); } }
-  setTimeout(()=>{ if(P.isConnected&&S.tab==='bounties'&&MENU_OPEN) bqPics(P); },calm?60:1500); });
+  if(b) setTimeout(()=>{ if(P.isConnected&&S.tab===tab&&MENU_OPEN) pcThumbs(P,tab,sel); },calm?60:1500); }
+pageDone('bounties',P=>pcThumbs(P,'bounties','.bq-layer .bq-w'));
 
 /* The Cooler page on PC, laid out after the director's sketch of 2026-11-28 ("just the layout"): a title band (name, what the page is for, how full the
    cooler is with a bar, then Upgrade, Sell all and Scrap all), one row for the Sell all filters and the sorting, the fishmonger's line, the fish.

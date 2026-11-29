@@ -3,6 +3,7 @@
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Fixed: in Quests, Help, the button under “What are Fish Nibbles?” said “undefined”. It says Cooler now.',
   'Aquarium fixed: the Feed fish button no longer lies over your Nibbles, and the Nibble list is smaller and easier to read.',
   'Sell all now says what it is keeping (“keeping 1 shiny”, “keeping 2 locked”). Before, the button only gave a number (found by the director).',
   'Fixed on the Cooler page (found by the director on the iPhone): on a large phone two fish cards sat side by side, their buttons ran over each other and the page scrolled sideways. Cards are one to a row there now, with every button inside its card.',

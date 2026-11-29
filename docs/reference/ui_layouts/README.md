@@ -14,8 +14,9 @@ Pictures the director sent as the layout he wants for each page. They are the re
 |---|---|---|
 | `cooler_sketch1.png`, `cooler_sketch2.png` | Cooler | Built for PC, test builds 2026.11.28-0123; phone version drawn as a mockup, not built |
 | `cooler_iphone_bug_qc270.png` | Cooler on the director's iPhone | The fault of qc 270 (two cards side by side, overlap, sideways scroll); fixed in 2026.11.28-0123 |
-| `quests_goals.png` | Quests, Goals tab ("Your Journey") | Received 2026-11-28, not built |
-| `quests_learn.png` | Quests, Learn tab | Received 2026-11-28, not built |
-| `quests_help.png` | Quests, Help tab ("Help Center") | Received 2026-11-28, not built |
-| `quests_learn_find_help_v2.png` | Quests: Learn, Find and Help in a second arrangement (a side column with the page's name, search on top) | Received 2026-11-28, not built |
+| `quests_goals.png` | Quests, Goals tab ("Your Journey") | Built for PC 2026-11-28 (director: "Start Quests now"), with the second arrangement's title band and side column |
+| `quests_learn.png` | Quests, Learn tab | Not chosen: the director picked the second arrangement ("B: second version") |
+| `quests_help.png` | Quests, Help tab ("Help Center") | Not chosen (as above); its four question groups are kept |
+| `quests_learn_find_help_v2.png` | Quests: Learn, Find and Help in a second arrangement (a side column with the page's name, search on top) | Chosen and built for PC 2026-11-28 |
 | `cooler_phone_mockup.png` | Cooler on phones | Claude's mockup of 2026-11-28 (a drawing, stand-in fish): one strip, one filter row, the fishmonger and Sort on one slim line, same-height cards with a lock, a pill and a chip line; shown to the director, not built |
+| `quests_phone_mockup.png` | Quests on phones (Learn and Goals) | Claude's mockup of 2026-11-28 (stand-in pictures): a slim title band with three small numbers, the tabs, no side column; lessons three across; water cards four across; shown to the director, not built |
