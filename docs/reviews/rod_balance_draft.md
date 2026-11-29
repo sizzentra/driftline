@@ -6,6 +6,7 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 - "i want them all to be good in there own way ... so ... nothing is useless"
 - "the important thing, is the better rods need to have better things" ... **"not supposed to give more, but more important things go on the better rods"**
 - **"hook window, cast distance, snag strain, are all useless"**: none of the three is on a rod
+- **"extra line and facourite food pull dont seem good either"** (2026-11-29): off the rods. That leaves 15 stats for 18 rods: Bamboo Rod, Willow Rod and Pondmaster are open until new stats are chosen (ideas for the director and Cam: bait saver, a chance a bait is not used up; Scales chance, more Scales from catches; heavier fish; double catch, now and then two fish at once).
 - **"rare-fish hold-back this stat is garbage"** (2026-11-29): off the rods. With 17 stats left for 18 rods, Bamboo Rod, the free starting rod, carries none, and every rod above it took one stat down the list (Rusty Old Rod keeps junk chance, so Nibble chance went to Carbon Pro and treasure chance to Reef Runner).
 - **"i also dont think fish temper is good"** (2026-11-29): off the rods too. A new stat, **treasure chance**, takes its place: of the oddities you hook, more are rare finds and treasures (today the kind of oddity is fixed by weights in `pickJunk`, so nothing raises it). It sits right after junk chance (Rusty Old Rod): one rod brings up more oddities, another better ones. Its numbers (+25% to +75% more rare finds and treasures) are a first guess with no attachment to measure against.
 
@@ -25,8 +26,8 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 | # | Rod | Its one stat | Level 0 | Level 10 | Today |
 |---|---|---|---|---|---|
 | 1 | Bamboo Rod | none: the free starting rod | | | nothing |
-| 2 | Willow Rod | extra line | +33 m | +98 m | +5% rare, −5% tension |
-| 3 | Pondmaster | favourite food pull | +33% | +98% | +10% bite, +10% trophy |
+| 2 | Willow Rod | open: needs a stat | | | +5% rare, −5% tension |
+| 3 | Pondmaster | open: needs a stat | | | +10% bite, +10% trophy |
 | 4 | Fibreglass Rod | rare fish chance at night | +33% | +98% | +8% reel, −8% tension |
 | 5 | Rusty Old Rod | junk chance | +65% | +195% | +60% junk, +10% trophy |
 | 6 | Carbon Pro | Nibble chance | +13% | +38% | +10% cast, +10% rare, +10% reel |
@@ -53,7 +54,7 @@ Some rods' descriptions no longer match their stat (Coral Caster: "Shiny fish lo
 5. **Old saves:** rod levels stay; a level just gives its new value.
 
 ## Follow-up the director raised
-Hook window, cast distance and snag strain are "useless" and fish temper is "not good" and rare-fish hold-back "garbage" (director). They still exist elsewhere: Bite Bell (hook window), Snag Guard (snag strain), Calm Whistle (fish temper), Fighter's Grip (rare-fish hold-back) and the cast distance on rods today, plus skills that raise them. What to do with those attachments and skills (give them a stat that matters, or remove them) is a decision for the rework; noted in PLAN.
+Hook window, cast distance and snag strain are "useless" and fish temper is "not good" and rare-fish hold-back "garbage" (director). They still exist elsewhere: Bite Bell (hook window), Snag Guard (snag strain), Calm Whistle (fish temper), Fighter's Grip (rare-fish hold-back), Deep Spool (extra line), Scent Bead (favourite food pull) and the cast distance on rods today, plus skills that raise them. What to do with those attachments and skills (give them a stat that matters, or remove them) is a decision for the rework; noted in PLAN.
 
 ## What comes after the decisions
 Build it on the test builds behind a rollback tag, then measure each stat in play (`tools/measure.ps1`: catches, coins and finds an hour on the three test saves) to check the order of importance holds, and tune from that.
