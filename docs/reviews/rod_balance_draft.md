@@ -6,6 +6,7 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 - "i want them all to be good in there own way ... so ... nothing is useless"
 - "the important thing, is the better rods need to have better things" ... **"not supposed to give more, but more important things go on the better rods"**
 - **"hook window, cast distance, snag strain, are all useless"**: none of the three is on a rod
+- **Rest mode speed** (director, 2026-11-29: "rest mode speed is a good one"): heavier fish is dropped (director: "heavier fish is also the same as trophy chance no?"; yes: trophy chance tilts every weight roll toward the heavy end and a trophy is a fish in the top tenth of its size range, so it already means bigger fish and more coins; renaming it "bigger fish" is open). Chill Rod ("Fish relax around it") gets rest mode speed, bites coming sooner while the angler rests; Storm Rod takes bite speed. Its numbers (+25% to +75%) are a first guess.
 - **New species chance on Fibreglass Rod, oddity chance on Rusty Old Rod** (director, 2026-11-29: "i like oddity chance, no reason for one to be better"; "yes update the draft"): treasure chance is dropped; junk chance is renamed oddity chance (it raises every kind of oddity, not only junk); Fibreglass Rod gets new species chance, built like a hunt: each fish missing from your Fish Log gets its weight raised in `catchW`, the one weighting the catch roll and the on-screen odds share, so it never makes an unavailable fish bite and stacks with hunts. Renamed **Knowledge Rod**, description **"Mmmmm, indubitably."** (director, 2026-11-29: a higher-class joke; "Wisdom Rod" was set aside, Wisdom already names the pearls and the Boon). Rod of Tides gets hotspots back ("The water itself points you to the good spots") and Abyssal Spire takes Scales chance.
 - **"i mean the first rod probably doesnt need anything"** (2026-11-29): Bamboo Rod carries no stat, and bait saver, the weakest of the new stats, is dropped.
 - **"I lke scales chance, double catch is probably hard to implement"** (2026-11-29): three new stats fill the open rods: Scales chance (the director's pick), bait saver and heavier fish (Claude's, for the director to confirm). The 18 stats were laid in order of importance again, so several rods changed stat. The new stats need building and their numbers are guesses with no attachment to measure against; Scales chance touches the Scales economy (770 Scales level a rod).
@@ -37,8 +38,8 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 | 7 | Reef Runner | reel speed | +18% | +54% | +30% shiny, +15% bite |
 | 8 | Frostbite Rod | hybrid chance | +45% | +135% | −15% tension, +10% rare, −15% temper |
 | 9 | Coral Caster | XP | +16% | +48% | +50% shiny, +15% rare, +10% bite |
-| 10 | Chill Rod | bite speed | +23% | +68% | −30% temper, +10% bite |
-| 11 | Storm Rod | heavier fish (new) | +10% | +30% | +25% rare, +15% reel, +10% cast |
+| 10 | Chill Rod | rest mode speed (new: bites come sooner while you rest) | +25% | +75% | −30% temper, +10% bite |
+| 11 | Storm Rod | bite speed | +23% | +68% | +25% rare, +15% reel, +10% cast |
 | 12 | Golden Rod | aquarium income | +26% | +78% | +25% sale, +50% shiny |
 | 13 | Abyssal Spire | Scales chance (new: more Scales from catches) | +15% | +45% | +35% rare, −20% tension, +0.15 s hook |
 | 14 | Rod of Tides | hotspots | +40% | +120% | +30% rare, +100% hotspots, +15% bite |
