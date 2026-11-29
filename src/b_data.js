@@ -464,7 +464,7 @@ const PERKS = {
   derbypro: {name:'Derby Pro',      max:5,  per:'Derby rivals score 4% less', d:'You know the competition’s tricks.'},
   tidewalker:{name:'Tidewalker',    max:10, per:'+6% Tide Pass XP', d:'The tide carries you further.'},
   hybrid:   {name:'Odd Genes',      max:9,  per:'+0.1% hybrid chance', d:'Now and then a fish has the weight of another fish from the same waters. Up to 1%.'},
-  dozer:    {name:'Lazy Days',      max:5,  per:'Rest mode bites come sooner', d:'While resting, fish bite in 30 s to 3 min at full rank (3 to 10 min to start).'},
+  dozer:    {name:'Lazy Days',      max:5,  per:'Rest mode bites come sooner', d:'While resting, a fish bites every 1 min 45 s at full rank (6 min 30 s to start).'},
   /* 0.4.9 [15] (director: "More skills. More ways to get skill points") */
   grappler: {name:'Grappler',       max:5,  per:'Rare fish hold back 4% less while you reel', d:'Strong hands for the big ones.'},
   snagwise: {name:'Snag Sense',     max:5,  per:'Oddities strain the line 8% less', d:'Better at avoiding snags.'},
@@ -488,8 +488,8 @@ const TANK_COST = [0,0,0,400,1500,5000,15000,45000,120000,300000,700000,1500000,
 const TANK_RATE = .015;
 const OFFLINE_CAP_MIN = 8*60;
 // bonus keys shared by boosts, aquarium fish and pets
-const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'junk chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
-const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back'}; /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
+const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'oddity chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
+const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
 const fmtB = (k,v) => (k==='tension'||k==='calm'||k==='snag'||k==='grip'?'−':'+')+Math.round(v*100)+'% '+(BK[k]||BK2[k]||k);
 const AQ_KEYS = ['bite','rare','shiny','tension','reel','sell','xp','treasure','tank','calm','trophy','hot'];
 const AQ_MAG = [0,.02,.04,.06,.1,.18];

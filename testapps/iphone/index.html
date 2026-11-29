@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-0036';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-0240';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -966,7 +966,7 @@ const PERKS = {
   derbypro: {name:'Derby Pro',      max:5,  per:'Derby rivals score 4% less', d:'You know the competition’s tricks.'},
   tidewalker:{name:'Tidewalker',    max:10, per:'+6% Tide Pass XP', d:'The tide carries you further.'},
   hybrid:   {name:'Odd Genes',      max:9,  per:'+0.1% hybrid chance', d:'Now and then a fish has the weight of another fish from the same waters. Up to 1%.'},
-  dozer:    {name:'Lazy Days',      max:5,  per:'Rest mode bites come sooner', d:'While resting, fish bite in 30 s to 3 min at full rank (3 to 10 min to start).'},
+  dozer:    {name:'Lazy Days',      max:5,  per:'Rest mode bites come sooner', d:'While resting, a fish bites every 1 min 45 s at full rank (6 min 30 s to start).'},
   /* 0.4.9 [15] (director: "More skills. More ways to get skill points") */
   grappler: {name:'Grappler',       max:5,  per:'Rare fish hold back 4% less while you reel', d:'Strong hands for the big ones.'},
   snagwise: {name:'Snag Sense',     max:5,  per:'Oddities strain the line 8% less', d:'Better at avoiding snags.'},
@@ -990,8 +990,8 @@ const TANK_COST = [0,0,0,400,1500,5000,15000,45000,120000,300000,700000,1500000,
 const TANK_RATE = .015;
 const OFFLINE_CAP_MIN = 8*60;
 // bonus keys shared by boosts, aquarium fish and pets
-const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'junk chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
-const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back'}; /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
+const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'oddity chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
+const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
 const fmtB = (k,v) => (k==='tension'||k==='calm'||k==='snag'||k==='grip'?'−':'+')+Math.round(v*100)+'% '+(BK[k]||BK2[k]||k);
 const AQ_KEYS = ['bite','rare','shiny','tension','reel','sell','xp','treasure','tank','calm','trophy','hot'];
 const AQ_MAG = [0,.02,.04,.06,.1,.18];
@@ -1982,7 +1982,8 @@ function landFishCore(){
   { const ce=coolerEntry(f); S.cooler.push(ce); G.lastEntry=ce; } S.stats.caught++; if(f.shiny===2) S.stats.prism=(S.stats.prism||0)+1; if(f.hy) S.stats.hybrid=(S.stats.hybrid||0)+1;
   const preyB=[]; for(const p of (f.prey||[])){ journalAdd(p); S.stats.caught++; S.cooler.push(coolerEntry(p)); preyB.push(['k','Swallowed '+p.sp.name+' ('+kgStr(p.kg)+'): in your cooler'+(S.cooler.length>gv('cooler')?' (over its limit)':'')]); } /* C19 (director + Cam, 2026-11-20): fish a predator swallowed always go to the cooler, even past its limit */
   if(f.shiny) S.stats.shiny++; if(f.trophy) S.stats.trophies++; if(f.storm && sp.r>=3) S.stats.stormEpic++;
-  const scl=Math.round(RAR[sp.r].sc*(f.shiny?3:1)*(f.trophy?(maxed('trophy')?3:1.5):1)*(relic('luckyscale')?1.2:1)); if(scl) S.scales+=scl;
+  const scl0=RAR[sp.r].sc*(f.shiny?3:1)*(f.trophy?(maxed('trophy')?3:1.5):1)*(relic('luckyscale')?1.2:1), scB=rodBonus('scales'), scX=scl0*(1+scB);
+  const scl=scB?Math.floor(scX)+(Math.random()<scX-Math.floor(scX)?1:0):Math.round(scl0); if(scl) S.scales+=scl; /* Abyssal Spire, Scales chance (2026-11-29): the extra part of a Scale comes as a chance, so a small catch can still pay one more */
   const tok = sp.r>=4 && Math.random()<(sp.r===5?1:.15) ? (sp.r===5?'big':'small') : null; if(tok) S.tokens[tok]++;
  
   addPassXP(PASS_XP[sp.r]*(f.shiny?2:1)*(f.trophy?1.5:1)); derbyCatch(f);
@@ -3936,19 +3937,22 @@ const quip = k => QUIPS[k] ? pick(QUIPS[k]) : '';
 // ---------- rods ----------
 // id, name, source, price, water needed, attachment slots, color, stats, description
 const RODS = [
- ['bamboo','Bamboo Rod','start',0,'pond',3,'#d9c7a0',{},'Simple and honest. Everyone starts here.'],
- ['willow','Willow Rod','shop',1500,'pond',3,'#a07a4a',{rare:.05,tension:.05},'Bends like a branch, never breaks.'],
- ['fibre','Fibreglass Rod','shop',6000,'river',3,'#e8e8e8',{reel:.08,tension:.08},'Light, springy and very forgiving.'],
- ['carbon','Carbon Pro','shop',25000,'coast',3,'#2a2a2a',{cast:1.1,rare:.1,reel:.1},'What the serious anglers use. Smells expensive.'],
- ['frostrod','Frostbite Rod','shop',60000,'frost',3,'#9ad8ff',{tension:.15,rare:.1,calm:.15},'Cold to the touch. Fish stay calmer on it.'],
- ['coralrod','Coral Caster','shop',120000,'reef',3,'#ff7a9a',{shiny:.5,rare:.15,bite:.1},'Grown, not built. Shiny fish love it.'],
- ['stormrod','Storm Rod','shop',300000,'shelf',3,'#5a6aca',{rare:.25,reel:.15,cast:1.1},'Hums faintly before thunder.'],
- ['abyssrod','Abyssal Spire','shop',800000,'deep',3,'#3a1a5a',{rare:.35,tension:.2,hook:.15},'Forged from something that lived very far down.'],
- ['scrap','Rusty Old Rod','junk',0,'pond',3,'#8a5a3a',{treasure:.6,trophy:.1},'Rusty and bent. Junk seems to love it anyway.'],
- ['golden','Golden Rod','crate',0,'pond',3,'#ffcc33',{sell:.25,shiny:.5},'Solid gold. The fishmonger can’t say no to it.'],
- ['tides','Rod of Tides','rank',0,'pond',3,'#3ad0c0',{rare:.3,hot:1,bite:.15},'The water itself points you to the good spots.'],
- ['spine','Leviathan Spine','feat',0,'pond',3,'#ff6ad5',{rare:.5,reel:.25,tension:.25},'Rumour says it once belonged to something mythic.'],
-].map(a=>({id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8]}));
+/* The rod rework (director, 2026-11-29; docs/reviews/rod_balance_draft.md): one stat a rod, no two rods share one; every rod equally strong
+   in its own stat (level 0 about half the top attachment of that stat, level 10 about one and a half); the better the rod, the more important
+   its stat; a rod's levels raise only its own stat (st = level 0, up = what each level adds). Bamboo, the free starting rod, has none. */
+ ['bamboo','Bamboo Rod','start',0,'pond',3,'#d9c7a0',{},'Simple and honest. Everyone starts here.',{}],
+ ['willow','Willow Rod','shop',1500,'pond',3,'#a07a4a',{night:.33},'Bends like a branch, never breaks.',{night:.065}],
+ ['fibre','Knowledge Rod','shop',6000,'river',3,'#e8e8e8',{newsp:.5},'Mmmmm, indubitably.',{newsp:.1}],
+ ['carbon','Carbon Pro','shop',25000,'coast',3,'#2a2a2a',{tension:.14},'What the serious anglers use. Smells expensive.',{tension:.028}],
+ ['frostrod','Frostbite Rod','shop',60000,'frost',3,'#9ad8ff',{hybrid:.45},'Cold to the touch. Fish stay calmer on it.',{hybrid:.09}],
+ ['coralrod','Coral Caster','shop',120000,'reef',3,'#ff7a9a',{xp:.16},'Grown, not built. Shiny fish love it.',{xp:.032}],
+ ['stormrod','Storm Rod','shop',300000,'shelf',3,'#5a6aca',{bite:.23},'Hums faintly before thunder.',{bite:.045}],
+ ['abyssrod','Abyssal Spire','shop',800000,'deep',3,'#3a1a5a',{scales:.15},'Forged from something that lived very far down.',{scales:.03}],
+ ['scrap','Rusty Old Rod','junk',0,'pond',3,'#8a5a3a',{treasure:.65},'Rusty and bent. Junk seems to love it anyway.',{treasure:.13}],
+ ['golden','Golden Rod','crate',0,'pond',3,'#ffcc33',{tank:.26},'Solid gold. The fishmonger can’t say no to it.',{tank:.052}],
+ ['tides','Rod of Tides','rank',0,'pond',3,'#3ad0c0',{hot:.4},'The water itself points you to the good spots.',{hot:.08}],
+ ['spine','Leviathan Spine','feat',0,'pond',3,'#ff6ad5',{rare:.16},'Rumour says it once belonged to something mythic.',{rare:.032}],
+].map(a=>({id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8],up:a[9]||{}}));
 const ROD_I = Object.fromEntries(RODS.map(r=>[r.id,r]));
 /* [24] (director: "Purchasing rods should also incorporate scaling amount of scales ... scales are a harder feat"): shop rods cost Scales too, rising with the rod */
 const ROD_SC = {willow:25, pondrod:50, fibre:100, carbon:200, reefrod:300, frostrod:400, coralrod:600, stormrod:1000, abyssrod:1600, emberrod:2500, starrod:4000}; /* Cam, round 4: "much more expensive to purchase (scales)": 5x (were 5 to 800; Feel call) */
@@ -3979,8 +3983,16 @@ const rod = () => ROD_I[S.rods.eq] || ROD_I.bamboo;
 const rodLvl = (id=S.rods.eq) => S.rods.lvl[id]||0;
 function rodAtts(id=S.rods.eq){ return (S.rods.att[id]||[]).filter(a=>ATT_I[a] && S.atts[a]).slice(0,(ROD_I[id]||ROD_I.bamboo).slots); }
 function attVal(a){ const t=S.atts[a]||0; return t ? ATT_I[a].v[t-1] : 0; }
-function rodBonus(k){ if(!S.rods) return 0; const r=rod(), L=rodLvl(); let v=(r.st[k]||0);
-  if(k==='reel') v+=.03*L; if(k==='tension') v+=.02*L; if(k==='rare') v+=.02*L;
+/* Knowledge Rod, new species chance: a fish missing from your Fish Log bites more often, in the one weighting the catch roll and the on-screen
+   odds share (as a hunt does, bl_hunts04.js), so it never makes a fish bite that could not, and it stacks with hunts */
+stepOn('catchW', function(w,s){ return S.journal[s.id] ? w : w*(1+rodBonus('newsp')); });
+/* a rod's own stat at a level: its level-0 value plus what each level adds (the rod rework, 2026-11-29: levels raise only the rod's own stat) */
+const rodStat = (r,k,L) => (r.st[k]||0)+((r.up&&r.up[k])||0)*L;
+/* what a rod gives at a level, and at level 10 while it is below it: "+42% bite speed (level 10: +68%)"; the starting rod says so */
+function rodStatLine(r,L){ const keys=Object.keys(r.st); if(!keys.length) return 'No stat of its own: the starting rod';
+  return keys.map(k=>{ const t=statTxt(k,rodStat(r,k,L)); return L<10?t+' (level 10: '+statTxt(k,rodStat(r,k,10)).replace(/\s.*$/,'')+')':t; }).join(' · '); }
+function rodBonus(k){ if(!S.rods) return 0; const r=rod(), L=rodLvl(); let v=rodStat(r,k,L);
+  if(k==='rare' && isNight()) v+=rodStat(r,'night',L); /* Willow Rod: rare fish chance at night */
   for(const a of rodAtts()){ const at=ATT_I[a]; if(at.k===k) v+=attVal(a); if(k==='rare' && at.k==='night' && isNight()) v+=attVal(a); }
   return v; }
 const rodCast = () => S.rods ? (rod().st.cast||1) : 1;
@@ -3994,7 +4006,7 @@ const statTxt = (k,v) => k==='cast'?'+'+Math.round((v-1)*100)+'% cast distance':
 function grantRod(id){ if(S.rods.owned.includes(id)) return null; S.rods.owned.push(id); return {title:'New rod: '+ROD_I[id].name+'!', kind:'rod', id}; }
 function rodSVG(col,lvl,id){ if(id==null&&col==="#2a4a55") return `<span style="display:inline-flex;align-items:center;justify-content:center;width:120px;height:40px;border-radius:20px;background:radial-gradient(closest-side,#5a82aa55,#1e344e33 70%,transparent);color:#cde1f5aa;font:700 26px system-ui">?</span>`; if(V3ON&&id&&ROD_I[id]) return rodImg3(id,lvl); return `<svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M8 34 Q60 30 112 6" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="24" cy="31" r="6" fill="#2a2a2a"/><circle cx="24" cy="31" r="2.5" fill="#8a8a8a"/>${lvl?`<text x="112" y="36" fill="#ffc94d" font-size="11" font-weight="700" text-anchor="end">Lv ${lvl}</text>`:''}</svg>`; }
 function renderRods(P){ const r=rod(), atts=rodAtts();
-  const stats=r=>{ const keys=Object.keys(r.st); return keys.length?keys.map(k=>statTxt(k,r.st[k])).join(' · '):'No special stats'; };
+  const stats=(r,lv)=>rodStatLine(r,lv);
   const slotRow=(i)=>{ const cur=atts[i]||''; const opts=ATTS.filter(a=>S.atts[a.id] && (a.id===cur || !atts.includes(a.id)));
     return `<div class="slotrow"><b>Slot ${i+1}</b>
       <div class="chips"><button class="chipb" data-act="rodatt" data-k="${i}:" aria-pressed="${!cur}">None</button>${opts.map(a=>`<button class="chipb" data-act="rodatt" data-k="${i}:${a.id}" aria-pressed="${cur===a.id}" title="${esc(a.d)}">${a.name} <span class="meta">${statTxt(a.k,attVal(a.id))}</span></button>`).join('')}</div></div>`; };
@@ -4003,12 +4015,12 @@ function renderRods(P){ const r=rod(), atts=rodAtts();
    <div style="text-align:right"><div class="pts" style="color:var(--kelp)">${fmt(S.scales)}</div><div class="sub">Scales</div></div></div>
   <div class="tile" style="margin-top:10px;border-color:${r.col}"><div class="row spread"><div class="row">${rodSVG(r.col,L,r.id)}<div><div class="rar" style="color:var(--gold)">In your hands</div><h4>${r.name}</h4><div class="meta">${esc(r.d)}</div></div></div>
     <div style="text-align:right"><div class="meta">Level ${L} / 10</div>${L<10?`<button class="btn sm" data-act="rodup" data-k="${r.id}" ${S.money>=up.coins&&S.scales>=up.scales?'':'disabled'}>Upgrade · <span class="coin">${fmt(up.coins)}</span> + ${up.scales} Scales</button>`:'<span class="badge g">Max level</span>'}</div></div>
-    <div class="meta">${stats(r)}${L?` · Level bonus: +${3*L}% reel speed, −${2*L}% line tension, +${2*L}% rare fish chance`:''}</div>
+    <div class="meta">${stats(r,L)}</div>
     <h5>Attachments (${r.slots} slot${r.slots>1?'s':''})</h5>${Array.from({length:r.slots},(_,i)=>slotRow(i)).join('')}
     ${!Object.keys(S.atts).length?'<p class="sub">Buy attachments below, then fit them here.</p>':''}</div>
   <h2 style="margin-top:16px">Rod rack</h2><div class="grid">${RODS.map(x=>{ const own=S.rods.owned.includes(x.id), here=S.rods.eq===x.id, open=S.unlocked.includes(x.need), hidden=!own&&x.src!=='shop'&&x.src!=='start';
     const btn = here?'<button class="btn alt sm" disabled>Equipped</button>' : own?`<button class="btn sm" data-act="rodeq" data-k="${x.id}">Equip</button>` : x.src==='shop'?(open?`<button class="btn sm" data-act="rodbuy" data-k="${x.id}" ${S.money>=x.price&&S.scales>=rodScales(x)?'':'disabled'}>Buy · <span class="coin">${fmt(x.price)}</span>${rodScales(x)?' + '+rodScales(x)+' Scales':''}</button>`:`<span class="meta">Unlock ${LOCS[locIdx(x.need)].name} first</span>`) : '<span class="meta">Not sold anywhere. Keep fishing…</span>';
-    return `<div class="tile ${here?'done':''}">${rodSVG(hidden?"#2a4a55":x.col,own?rodLvl(x.id):0,hidden?null:x.id)}<h4>${hidden?'???':x.name}</h4><div class="meta">${hidden?'How to get it: '+esc(rodHint(x)):esc(x.d)}</div><div class="meta">${hidden?'':stats(x)+' · '+x.slots+' slot'+(x.slots>1?'s':'')}</div>${btn}</div>`; }).join('')}</div>
+    return `<div class="tile ${here?'done':''}">${rodSVG(hidden?"#2a4a55":x.col,own?rodLvl(x.id):0,hidden?null:x.id)}<h4>${hidden?'???':x.name}</h4><div class="meta">${hidden?'How to get it: '+esc(rodHint(x)):esc(x.d)}</div><div class="meta">${hidden?'':stats(x,own?rodLvl(x.id):0)}</div>${btn}</div>`; }).join('')}</div>
   <h2 style="margin-top:16px">Attachments</h2><p class="sub">Each attachment has five tiers. Once you own one, it fits on any rod.</p><div class="grid">${ATTS.map(a=>{ const t=S.atts[a.id]||0, next=t<ATT_MAX?ATT_COST[t]:null;
     return `<div class="tile"><div class="row spread"><h4>${a.name}</h4><span class="meta">Tier ${t} / ${ATT_MAX}</span></div><div class="pips">${ATT_COST.map((_,i)=>i).map(i=>`<i class="${i<t?'on':''}"></i>`).join('')}</div><div class="meta">${esc(a.d)}</div>
       <div class="val" style="font-size:14px">${t?statTxt(a.k,a.v[t-1]):'Not owned'}${next?` <span class="meta">→ ${statTxt(a.k,a.v[t])}</span>`:''}</div>
@@ -4677,13 +4689,14 @@ function tankDragSetup(){ const c=$('tankcv'); if(!c||c.dataset.drag) return; c.
 // items, junk, relics, outfits, a 5th path, the claw machine, feats
 // =====================================================================
 // ---------- rods & attachments ----------
-[['pondrod','Pondmaster','shop',3000,'pond',3,'#7ab86a',{bite:.1,trophy:.1},'A cheerful green rod for quiet ponds.'],
- ['reefrod','Reef Runner','shop',40000,'reef',3,'#ffb04a',{shiny:.3,bite:.15},'Painted like a tropical sunset.'],
- ['chillrod','Chill Rod','prize',0,'pond',3,'#9ad8ff',{calm:.3,bite:.1},'Just a chill rod. Fish relax around it.'],
- ['champrod','Champion’s Rod','feat',0,'pond',3,'#ffd84a',{rare:.3,sell:.15},'Awarded to derby champions. Shiny and smug.'],
- ['emberrod','Magma Rod','shop',2000000,'ember',3,'#ff5a1a',{rare:.4,tension:.25,reel:.2},'Forged in the springs. Warm to hold.'],
- ['starrod','Starcaster','shop',5000000,'starfall',3,'#c8a0ff',{rare:.55,hot:.5,cast:1.15},'Casts so far the line touches the stars.'],
-].forEach(a=>{ const r={id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8]}; RODS.push(r); ROD_I[r.id]=r; });
+/* the rod rework (2026-11-29): one stat a rod, its levels raise only it (see RODS in d3_update.js) */
+[['pondrod','Pondmaster','shop',3000,'pond',3,'#7ab86a',{nib:.13},'A cheerful green rod for quiet ponds.',{nib:.025}],
+ ['reefrod','Reef Runner','shop',40000,'reef',3,'#ffb04a',{reel:.18},'Painted like a tropical sunset.',{reel:.036}],
+ ['chillrod','Chill Rod','prize',0,'pond',3,'#9ad8ff',{rest:.67},'Just a chill rod. Fish relax around it.',{rest:.133}],
+ ['champrod','Champion’s Rod','feat',0,'pond',3,'#ffd84a',{shiny:.45},'Awarded to derby champions. Shiny and smug.',{shiny:.09}],
+ ['emberrod','Magma Rod','shop',2000000,'ember',3,'#ff5a1a',{trophy:.33},'Forged in the springs. Warm to hold.',{trophy:.065}],
+ ['starrod','Starcaster','shop',5000000,'starfall',3,'#c8a0ff',{sell:.13},'Casts so far the line touches the stars.',{sell:.026}],
+].forEach(a=>{ const r={id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8],up:a[9]||{}}; RODS.push(r); ROD_I[r.id]=r; });
 [['gears','Oiled Gears','reel',[.06,.12,.2,.28,.36],'A drop of oil. The reel purrs.'],
  ['logclip','Logbook Clip','xp',[.05,.1,.18,.25,.32],'Keeps notes on every catch. You learn faster.'],
  ['pricetag','Price Tag','sell',[.04,.08,.14,.2,.26],'Somehow fish sell for more with a tag on.'],
@@ -10839,11 +10852,11 @@ if(/[?&]test\b/.test(location.search)) window.__mg=k=>openEvent(k);
 // =====================================================================
 // 0.3 Rest mode: the angler sits down (on the dock edge, or in the Cozy Chair if it's on the dock)
 // and fishes slowly by themselves while the game is open, even while you browse other menus.
-// Bites come every 3 to 10 minutes (30 s to 3 min with Lazy Days maxed); the fish goes straight
+// A bite comes every 6 min 30 s (1 min 45 s with Lazy Days maxed); the fish goes straight
 // into the cooler. You can't fish actively while resting.
 // =====================================================================
 const RST={t:0,at:0,phase:'wait',k:0};
-function restBiteTime(){ const z=clamp(pr('dozer')/5,0,1), lo=180-150*z, hi=600-420*z; return rnd(lo,hi); }
+function restBiteTime(){ const z=clamp(pr('dozer')/5,0,1); return (390-285*z)/(1+rodBonus('rest')); } /* one fixed wait, no range (director, 2026-11-29: "i dont see the need for resting to be a range"): 6 min 30 s to start, 1 min 45 s with Lazy Days at full rank, the middles of the old ranges (3 to 10 min, 30 s to 3 min), so resting keeps its pace on average; Chill Rod's rest mode speed divides it (+200% = three times as soon); Feel call */
 function restCast(){ RST.t=0; RST.at=restBiteTime(); RST.phase='wait'; RST.k=0; G.lastCast=.55; G.inHot=false; G.bob.x=castX(.55); G.bob.y=waterY(G.bob.x); }
 function setRest(on){ if(on){ if(G.st!=='idle'){ toast('Finish what you are doing first, then rest.'); return; } if(S.cooler.length>=gv('cooler')){ toast('Your cooler is full. Sell or display some fish before resting.'); return; }
     S.settings.rest=true; G.st='rest'; restCast(); toast('You sit down and let the line drift. Fish bite slowly while you rest.'); }
@@ -11329,7 +11342,7 @@ function statsHTML(){ const wx=weather(), b=BAIT[S.baitSel]||BAIT.worm, dm={rare
   if(statSec==='gear'){ const g=k=>GEAR[k].fmt(gv(k));
     return `<div class="st-grid"><div class="tile"><h4>Tackle</h4>${statRow('Rod length',g('rod'),'Level '+S.gear.rod+' of '+(GEAR.rod.lv.length-1))}${statRow('Reel',g('reel'),'Level '+S.gear.reel+' of '+(GEAR.reel.lv.length-1))}${statRow('Line',g('line'),'Level '+S.gear.line+' of '+(GEAR.line.lv.length-1))}${statRow('Angler strength',strTxt(anglerStr()),'Line plus skills that lower tension')}
       ${statRow('Hook',g('hook'),'Level '+S.gear.hook+' of '+(GEAR.hook.lv.length-1))}${statRow('Cooler',g('cooler'))}${statRow('Fish finder',g('finder'))}</div>
-      <div class="tile"><h4>Rod: ${esc(rod().name)}</h4>${statRow('Rod level',rodLvl()+' / 10')}${Object.keys(rod().st).map(k=>statRow(k==='cast'?'Cast distance':BK[k]?BK[k][0].toUpperCase()+BK[k].slice(1):k, k==='cast'?mulS(rod().st[k]):k==='hook'?'+'+rod().st[k].toFixed(2)+' s':pctS(rod().st[k]))).join('')||'<div class="meta">No special stats</div>'}
+      <div class="tile"><h4>Rod: ${esc(rod().name)}</h4>${statRow('Rod level',rodLvl()+' / 10')}${Object.keys(rod().st).map(k=>{ const n=k==='night'?'rare fish chance at night':(BK[k]||BK2[k]||k); return statRow(n[0].toUpperCase()+n.slice(1), pctS(rodStat(rod(),k,rodLvl()))); }).join('')||'<div class="meta">No stat of its own: the starting rod</div>'}
       ${statRow('Attachments',rodAtts().length?rodAtts().map(a=>esc(ATT_I[a].name)).join(', '):'None')}</div>
       <div class="tile"><h4>Bait</h4>${statRow('In use',esc(b.name)+(S.baitSel!=='worm'?' · '+(S.bait[S.baitSel]||0)+' left':''))}${statRow('Bite speed',mulS(b.speed))}${statRow('Rare fish chance',b.rare?'+'+Math.round(b.rare*100)+'%':'—')}</div></div>`; }
   // overview
@@ -12738,11 +12751,6 @@ const _baitRow_036=baitRow;
 baitRow=function(e){ const html=_baitRow_036(e), k=e[0]; let line='';
   try{ const now=catchOdds(), o=catchOdds({bait:k}); line=`<div class="odds">${oddsHere(o)} ${S.baitSel===k?'<span class="odds-same">in use</span>':oddsDelta(now,o)}</div>`; }catch(err){ oops('bj_polish036:catchOdds',err); }
   return html.replace(/<\/div>(\s*)<div class="tk-acts">/, line+'</div>$1<div class="tk-acts">'); };
-// rods: every rod in the rack shows the odds it would give you here
-const _renderRods_036=renderRods;
-renderRods=function(P){ _renderRods_036(P); try{ const now=catchOdds(), byName={}; RODS.forEach(r=>byName[r.name]=r);
-  P.querySelectorAll('.grid .tile').forEach(t=>{ const h=t.querySelector('h4'), r=h&&byName[h.textContent.trim()]; if(!r) return; const o=catchOdds({rod:r.id});
-    const here=S.rods&&S.rods.eq===r.id; const d=document.createElement('div'); d.className='odds'; d.innerHTML=oddsHere(o)+' '+(here?'<span class="odds-same">equipped</span>':oddsDelta(now,o)); const btn=t.querySelector('button,.meta:last-child'); t.insertBefore(d, t.querySelector('button')||null); }); }catch(err){ oops('bj_polish036:catchOdds#2',err); } };
 // skills: Lucky Charm shows what its next rank does at this water
 const _renderSkills2_036=renderSkills2;
 renderSkills2=function(P){ _renderSkills2_036(P); try{ const h=[...P.querySelectorAll('h4')].find(x=>x.textContent.trim()==='Lucky Charm'); if(!h) return; const tile=h.closest('.tile')||h.parentElement; const r=pr('lucky');
@@ -13380,7 +13388,7 @@ const DW={
     return dwBox('prog',{icon:'⭐', title:'Level '+S.lvl, state:ups||pts?'ready':'', sum:Math.floor(S.xp/need*100)+'%', body:
       `${dwBar(S.xp/need,'linear-gradient(90deg,#7fe3c4,#5fb4ff)')}<div class="dwrow"><span class="meta">${fmt(Math.floor(S.xp))} / ${fmt(need)} XP to level ${S.lvl+1}</span></div>
        ${ups||pts?`<div class="dwacts">${ups?`<button class="btn sm" data-tabgo="shop">${ups} upgrade${ups===1?'':'s'} you can afford</button>`:''}${pts?`<button class="btn sm" data-tabgo="skills">${pts} skill point${pts===1?'':'s'}</button>`:''}</div>`:''}`}); },
-  gear(){ const r=rod(), bt=BAIT[S.baitSel]||BAIT.worm, bs=Object.keys(BK).map(k=>[k,rodBonus(k)]).filter(([,v])=>v>0).map(([k,v])=>fmtB(k,v)).concat(Object.entries(r.st).filter(([k])=>!BK[k]).map(([k,v])=>statTxt(k,v))).slice(0,3);
+  gear(){ const r=rod(), bt=BAIT[S.baitSel]||BAIT.worm, bs=Object.keys(BK).map(k=>[k,rodBonus(k)]).filter(([,v])=>v>0).map(([k,v])=>fmtB(k,v)).concat(Object.keys(r.st).filter(k=>!BK[k]).map(k=>statTxt(k,rodStat(r,k,rodLvl())))).slice(0,3);
     return dwBox('gear',{icon:'🎣', title:'Equipment', sum:esc(r.name), body:
       `<div class="dwrow"><span class="meta"><b>${esc(r.name)}</b>${bs.length?' · '+bs.join(', '):''}</span></div><div class="dwrow"><span class="meta">Bait: <b>${esc(bt.name)}</b>${S.baitSel==='worm'?' (free)':' · '+S.bait[S.baitSel]+' left'}</span></div>
        <div class="dwacts"><button class="btn alt sm" data-act="dbait">Change bait</button><button class="btn alt sm" data-tabgo="rods">Rods</button></div>`}); }
@@ -19247,7 +19255,7 @@ const Q8_LESSONS=[
  ['odd','Your fish','Oddities','Junk, odd finds and treasure','Not everything that bites is a fish. Junk, odd junk and rare finds go in <b>Oddities</b> (Collection), with <b>Treasures</b> in their own tab beside them: some pay, some boost your fishing, some come with a pet or a hat. Special lures (Bait, in the top bar) pull up more of them. Hooked oddities don’t fight back: reel steadily, and <b>ease off</b> when one snags.',['oddities',null]],
  ['waters','Getting stronger','New waters','How to open the next water','Each water has 52 fish of its own and is tougher than the last. Catch <b>10 fish</b> at a water (10 more each voyage, up to 50) and you can open the next one with coins on the Map. Your goal (Quests) always says how close you are. The last waters, past Hollow Trench, open by voyages instead: the first after your first voyage, one more after each voyage after that.',['map',null]],
  ['tackle','Getting stronger','Tackle upgrades','Rod length, reel, line, hook, finder','In Tackle, Gear: <b>Rod length</b> gives better rare odds, <b>Reel</b> winds faster, <b>Line</b> takes more tension, <b>Hook</b> gives a longer window and the <b>Fish Finder</b> reads bites and finds hotspots. A bigger cooler is bought on the Cooler page.',['shop',['tackleview','gear']]],
- ['rods','Getting stronger','Rods, Scales and attachments','Collect rods, upgrade them, fit parts','Your rod shapes every cast. Collect rods in the Rod rack, upgrade them with coins and <b>Scales</b> (Scales come from Rare and better fish, bounties and event challenges) and fit <b>attachments</b>: each has five tiers and fits any rod once you own it. Save a rod and its parts as a <b>preset</b> to switch in one tap.',['rods','Your rods']],
+ ['rods','Getting stronger','Rods, Scales and attachments','One stat each, three slots each','Every rod has <b>one stat of its own</b> that no other rod has, and its levels raise only that stat; the better rods carry the more important ones. <b>Change rod</b> on the Rods page shows them all. Level a rod with coins and <b>Scales</b> (Scales come from Rare and better fish, bounties and event challenges). Every rod has <b>3 slots</b> for <b>attachments</b>: each has five tiers and fits any rod once you own it. Save a rod and its parts as a <b>preset</b> to switch in one tap.',['rods','Your rods']],
  ['skills','Getting stronger','Skills','Small steady gains with a big finish','Levels give <b>skill points</b>. Skills are small steady gains in five groups, and every skill unlocks a <b>special effect</b> when fully learned. The XP bar next to your level shows how close the next point is. Skills can be reset for coins. When you set sail, your level starts again at 1 and your skills are handed back; the points from feats and the Fish Log stay.',['skills',null]],
  ['paths','Getting stronger','Paths','One big specialty per tier','Paths are big specialties: forks open from level 5 to 75, you pick one specialty per fork, and each ranks up from I to V as you fish with it. A chosen Path stays through voyages and works again once you reach its level.',['paths',null]],
  ['bounties','Things to do','Bounties','Scales or a Nibble crate, your pick','The harbourmaster pays for specific catches. Every water has its own board, and its bounties wait there until you finish them. Fish still go in your cooler. When you claim, pick <b>Scales</b> or a <b>Nibble crate</b>; harder bounties pay more Scales or a crate with more Nibbles; <b>Crate odds</b> on the Bounties page shows what a crate can hold. A Nibble crate opens straight away and its Nibbles go to the Aquarium. <b>Bounties</b> (top bar) shows a number when one is ready. Swap a bounty you do not want for a few coins.',['bounties',null]],
@@ -19703,7 +19711,7 @@ pageDone('rods',function rdLayout(P){ const body=P.querySelector('.pg08-body'); 
   /* the rod rack becomes the Change rod layer */
   rackH.remove(); const lay=document.createElement('div'); lay.className='rd-layer'; lay.hidden=!RD.layer; lay.setAttribute('role','dialog'); lay.setAttribute('aria-label','Change rod');
   lay.innerHTML=`<div class="rd-lh"><span class="rd-li">${RD_SW}</span><div><h3>Change rod</h3><p>Pick a rod to use. Its attachments come with it; a preset in use follows.</p></div><button type="button" class="rd-x" data-rd="close" aria-label="Close">×</button></div>
-    <div class="rd-lbar"><div class="rd-cur"><span class="rd-k">Current rod</span><b>${esc(r.name)} <i>Lv ${L}</i></b><small>${esc(Object.keys(r.st).length?Object.keys(r.st).map(k=>statTxt(k,r.st[k])).join(' · '):'No special stats')}</small></div>
+    <div class="rd-lbar"><div class="rd-cur"><span class="rd-k">Current rod</span><b>${esc(r.name)} <i>Lv ${L}</i></b><small>${esc(rodStatLine(r,L))}</small></div>
     <input class="rd-q" type="search" placeholder="Search rods…" aria-label="Search rods" autocomplete="off" value="${esc(RD.q)}"><div class="rd-f" role="group" aria-label="Show rods">${[['all','All'],['own','Owned'],['not','Not owned']].map(([k,t])=>`<button type="button" class="chipb" data-rd="own:${k}" aria-pressed="${RD.own===k}">${t}</button>`).join('')}</div></div>`;
   rack.classList.add('rd-rg'); [...rack.children].forEach((t,i)=>{ const x=RODS[i]; if(!x) return; t.dataset.own=S.rods.owned.includes(x.id)?'1':'0'; t.dataset.k=(t.textContent||'').toLowerCase(); }); lay.appendChild(rack); P.appendChild(lay); rdFilter(P); });
 /* the Scales pill sits in the row of Upgrades pages, which every Upgrades page shares: each draw takes it away first, and the Rods page puts it back */
@@ -22327,6 +22335,11 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Rods are reworked (director): every rod has one stat of its own that no other rod has, and its levels raise only that stat; the better rods carry the more important stats. Bamboo, the starting rod, has none. These are first numbers: tell us how they feel.',
+  'New rod stats: new species chance (fish missing from your Fish Log bite more often), rest mode speed (bites come sooner while you rest) and Scales chance (more Scales from catches). Fibreglass Rod is now the Knowledge Rod.',
+  '“Junk chance” is now called “oddity chance”: it brings up every kind of oddity, not just junk.',
+  'Resting now brings a bite at a steady pace instead of a random wait: every 6 min 30 s, or 1 min 45 s with Lazy Days at full rank.',
+  'The rod cards no longer show “Epic or better here”.',
   'Every rod now has 3 attachment slots (director). Before, the early rods had 1 or 2.',
   '## Test build 2026.11.28-2326',
   'The Rods page has a new layout (the director’s design): one page instead of three tabs. The rod you use and its slots sit beside your presets, every attachment with its stat below (All, Owned, Not owned), and your Scales next to the page buttons. Change rod opens every rod over the page, with a search: equip, buy or see how to get one.',
@@ -23340,6 +23353,15 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
     for(const [k] of Object.entries(PERKS)) if(!PERK_GROUPS.some(g=>g[1].includes(k))) e.push('skill '+k+' missing from the Skills tabs');
     const keep=S.journal; S.journal={}; const p0=ptsTotal(); const L=LOCS[0], all=SP.filter(s=>s.loc===L.id); all.forEach(s=>S.journal[s.id]={n:1,best:1}); const gain=ptsTotal()-p0, want=Math.floor(all.length/25)+2; S.journal=keep; if(gain!==want) e.push('Fish Log points '+gain+', want '+want);
     return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'5 attachments, 5 skills, Fish Log points'}; });
+  T('the rod rework (2026-11-29): one stat a rod and no two share one, levels raise only it, every rod 3 slots, new species, rest mode speed, Scales chance',()=>{ const e=[]; const keep=JSON.parse(JSON.stringify(S.rods)), kj=S.journal, kh=S.hunts; S.hunts={};
+    try{ const seen={}; for(const r of RODS){ if(r.slots!==3) e.push(r.id+' has '+r.slots+' slots'); const ks=Object.keys(r.st); if(r.id==='bamboo'){ if(ks.length) e.push('Bamboo has a stat'); continue; } if(ks.length!==1) e.push(r.id+' has '+ks.length+' stats'); const k=ks[0]; if(seen[k]) e.push(k+' on '+seen[k]+' and '+r.id); seen[k]=r.id; if(['hook','cast','snag','calm','grip','spool','fav'].includes(k)) e.push(r.id+' carries '+k);
+        if(!S.rods.owned.includes(r.id)) S.rods.owned.push(r.id); S.rods.eq=r.id; S.rods.att[r.id]=[]; for(const L of [0,10]){ S.rods.lvl[r.id]=L; const want=rodStat(r,k,L), got=k==='night'?null:rodBonus(k); if(got!=null&&Math.abs(got-want)>1e-9) e.push(r.id+' level '+L+' gives '+got+', wants '+want); }
+        for(const o of ['reel','tension','rare']) if(o!==k&&rodBonus(o)!==0&&!(o==='rare'&&k==='night')) e.push(r.id+' still gives '+o); }
+      const kn=ROD_I.fibre; S.rods.eq='fibre'; S.rods.lvl.fibre=10; const sp=SP.find(s=>s.loc==='pond'); S.journal={}; const w1=catchW(sp,[sp],0,BAIT.worm); S.journal={[sp.id]:{n:1,best:1}}; const w0=catchW(sp,[sp],0,BAIT.worm); if(!(Math.abs(w1/w0-(1+rodStat(kn,'newsp',10)))<1e-6)) e.push('new species x'+(w1/w0).toFixed(3));
+      S.journal=kj; S.rods.eq='bamboo'; const t0=restBiteTime(); S.rods.eq='chillrod'; S.rods.lvl.chillrod=10; const t1=restBiteTime(); if(!(Math.abs(t0/t1-3)<.01)) e.push('rest x'+(t0/t1).toFixed(2)); S.rods.eq='bamboo'; if(restBiteTime()!==restBiteTime()) e.push('rest wait is not one number');
+      if(BK.treasure!=='oddity chance') e.push('junk chance not renamed'); if(ROD_I.fibre.name!=='Knowledge Rod') e.push('Knowledge Rod');
+    } finally{ S.rods=keep; S.journal=kj; S.hunts=kh; }
+    return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'17 rods with one stat each, Bamboo none, 3 slots, new species, rest x3'}; });
   T('top bar fits with the longest bait name and a big count (a long bait pushed Search and Settings off the screen)',()=>{ const mob=typeof MOB==='function'&&MOB(); if(!mob) return {ok:true,detail:'phones only'}; const e=[]; const ks=Object.keys(BAIT).filter(k=>k!=='worm'), long=ks.reduce((a,b)=>BAIT[b].name.length>BAIT[a].name.length?b:a), k0=S.baitSel, n0=S.bait[long];
     S.baitSel=long; S.bait[long]=999; closeMenu(); try{ const bb=document.querySelector('#mbbait > b'); if(bb) bb.textContent=BAIT[long].name+' · 999'; for(const q of ['#settingsbtn','.hud > .st-log','#mbbait']){ const el=document.querySelector(q); if(!el||!el.offsetParent) continue; const r=el.getBoundingClientRect(); if(r.right>innerWidth+.5) e.push(q+' off screen ('+Math.round(r.right)+' > '+innerWidth+')'); } }
     finally{ S.baitSel=k0; S.bait[long]=n0; } return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:BAIT[long].name+' · 999 fits at '+innerWidth}; });

@@ -1,4 +1,4 @@
-# Rod balance: draft numbers, third version (2026-11-29)
+# Rod balance: the table as built on the test builds (2026-11-29); open points at the end
 
 For the director and Cam to change. Nothing here is in the game. The director's direction:
 - "i want them to specialize in stats not have a random purpose linked to events and weather"

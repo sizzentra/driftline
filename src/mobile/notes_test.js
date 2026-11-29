@@ -3,6 +3,11 @@
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Rods are reworked (director): every rod has one stat of its own that no other rod has, and its levels raise only that stat; the better rods carry the more important stats. Bamboo, the starting rod, has none. These are first numbers: tell us how they feel.',
+  'New rod stats: new species chance (fish missing from your Fish Log bite more often), rest mode speed (bites come sooner while you rest) and Scales chance (more Scales from catches). Fibreglass Rod is now the Knowledge Rod.',
+  '“Junk chance” is now called “oddity chance”: it brings up every kind of oddity, not just junk.',
+  'Resting now brings a bite at a steady pace instead of a random wait: every 6 min 30 s, or 1 min 45 s with Lazy Days at full rank.',
+  'The rod cards no longer show “Epic or better here”.',
   'Every rod now has 3 attachment slots (director). Before, the early rods had 1 or 2.',
   '## Test build 2026.11.28-2326',
   'The Rods page has a new layout (the director’s design): one page instead of three tabs. The rod you use and its slots sit beside your presets, every attachment with its stat below (All, Owned, Not owned), and your Scales next to the page buttons. Change rod opens every rod over the page, with a search: equip, buy or see how to get one.',

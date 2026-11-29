@@ -2,11 +2,11 @@
 // =====================================================================
 // 0.3 Rest mode: the angler sits down (on the dock edge, or in the Cozy Chair if it's on the dock)
 // and fishes slowly by themselves while the game is open, even while you browse other menus.
-// Bites come every 3 to 10 minutes (30 s to 3 min with Lazy Days maxed); the fish goes straight
+// A bite comes every 6 min 30 s (1 min 45 s with Lazy Days maxed); the fish goes straight
 // into the cooler. You can't fish actively while resting.
 // =====================================================================
 const RST={t:0,at:0,phase:'wait',k:0};
-function restBiteTime(){ const z=clamp(pr('dozer')/5,0,1), lo=180-150*z, hi=600-420*z; return rnd(lo,hi); }
+function restBiteTime(){ const z=clamp(pr('dozer')/5,0,1); return (390-285*z)/(1+rodBonus('rest')); } /* one fixed wait, no range (director, 2026-11-29: "i dont see the need for resting to be a range"): 6 min 30 s to start, 1 min 45 s with Lazy Days at full rank, the middles of the old ranges (3 to 10 min, 30 s to 3 min), so resting keeps its pace on average; Chill Rod's rest mode speed divides it (+200% = three times as soon); Feel call */
 function restCast(){ RST.t=0; RST.at=restBiteTime(); RST.phase='wait'; RST.k=0; G.lastCast=.55; G.inHot=false; G.bob.x=castX(.55); G.bob.y=waterY(G.bob.x); }
 function setRest(on){ if(on){ if(G.st!=='idle'){ toast('Finish what you are doing first, then rest.'); return; } if(S.cooler.length>=gv('cooler')){ toast('Your cooler is full. Sell or display some fish before resting.'); return; }
     S.settings.rest=true; G.st='rest'; restCast(); toast('You sit down and let the line drift. Fish bite slowly while you rest.'); }

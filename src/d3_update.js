@@ -448,19 +448,22 @@ const quip = k => QUIPS[k] ? pick(QUIPS[k]) : '';
 // ---------- rods ----------
 // id, name, source, price, water needed, attachment slots, color, stats, description
 const RODS = [
- ['bamboo','Bamboo Rod','start',0,'pond',3,'#d9c7a0',{},'Simple and honest. Everyone starts here.'],
- ['willow','Willow Rod','shop',1500,'pond',3,'#a07a4a',{rare:.05,tension:.05},'Bends like a branch, never breaks.'],
- ['fibre','Fibreglass Rod','shop',6000,'river',3,'#e8e8e8',{reel:.08,tension:.08},'Light, springy and very forgiving.'],
- ['carbon','Carbon Pro','shop',25000,'coast',3,'#2a2a2a',{cast:1.1,rare:.1,reel:.1},'What the serious anglers use. Smells expensive.'],
- ['frostrod','Frostbite Rod','shop',60000,'frost',3,'#9ad8ff',{tension:.15,rare:.1,calm:.15},'Cold to the touch. Fish stay calmer on it.'],
- ['coralrod','Coral Caster','shop',120000,'reef',3,'#ff7a9a',{shiny:.5,rare:.15,bite:.1},'Grown, not built. Shiny fish love it.'],
- ['stormrod','Storm Rod','shop',300000,'shelf',3,'#5a6aca',{rare:.25,reel:.15,cast:1.1},'Hums faintly before thunder.'],
- ['abyssrod','Abyssal Spire','shop',800000,'deep',3,'#3a1a5a',{rare:.35,tension:.2,hook:.15},'Forged from something that lived very far down.'],
- ['scrap','Rusty Old Rod','junk',0,'pond',3,'#8a5a3a',{treasure:.6,trophy:.1},'Rusty and bent. Junk seems to love it anyway.'],
- ['golden','Golden Rod','crate',0,'pond',3,'#ffcc33',{sell:.25,shiny:.5},'Solid gold. The fishmonger can’t say no to it.'],
- ['tides','Rod of Tides','rank',0,'pond',3,'#3ad0c0',{rare:.3,hot:1,bite:.15},'The water itself points you to the good spots.'],
- ['spine','Leviathan Spine','feat',0,'pond',3,'#ff6ad5',{rare:.5,reel:.25,tension:.25},'Rumour says it once belonged to something mythic.'],
-].map(a=>({id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8]}));
+/* The rod rework (director, 2026-11-29; docs/reviews/rod_balance_draft.md): one stat a rod, no two rods share one; every rod equally strong
+   in its own stat (level 0 about half the top attachment of that stat, level 10 about one and a half); the better the rod, the more important
+   its stat; a rod's levels raise only its own stat (st = level 0, up = what each level adds). Bamboo, the free starting rod, has none. */
+ ['bamboo','Bamboo Rod','start',0,'pond',3,'#d9c7a0',{},'Simple and honest. Everyone starts here.',{}],
+ ['willow','Willow Rod','shop',1500,'pond',3,'#a07a4a',{night:.33},'Bends like a branch, never breaks.',{night:.065}],
+ ['fibre','Knowledge Rod','shop',6000,'river',3,'#e8e8e8',{newsp:.5},'Mmmmm, indubitably.',{newsp:.1}],
+ ['carbon','Carbon Pro','shop',25000,'coast',3,'#2a2a2a',{tension:.14},'What the serious anglers use. Smells expensive.',{tension:.028}],
+ ['frostrod','Frostbite Rod','shop',60000,'frost',3,'#9ad8ff',{hybrid:.45},'Cold to the touch. Fish stay calmer on it.',{hybrid:.09}],
+ ['coralrod','Coral Caster','shop',120000,'reef',3,'#ff7a9a',{xp:.16},'Grown, not built. Shiny fish love it.',{xp:.032}],
+ ['stormrod','Storm Rod','shop',300000,'shelf',3,'#5a6aca',{bite:.23},'Hums faintly before thunder.',{bite:.045}],
+ ['abyssrod','Abyssal Spire','shop',800000,'deep',3,'#3a1a5a',{scales:.15},'Forged from something that lived very far down.',{scales:.03}],
+ ['scrap','Rusty Old Rod','junk',0,'pond',3,'#8a5a3a',{treasure:.65},'Rusty and bent. Junk seems to love it anyway.',{treasure:.13}],
+ ['golden','Golden Rod','crate',0,'pond',3,'#ffcc33',{tank:.26},'Solid gold. The fishmonger can’t say no to it.',{tank:.052}],
+ ['tides','Rod of Tides','rank',0,'pond',3,'#3ad0c0',{hot:.4},'The water itself points you to the good spots.',{hot:.08}],
+ ['spine','Leviathan Spine','feat',0,'pond',3,'#ff6ad5',{rare:.16},'Rumour says it once belonged to something mythic.',{rare:.032}],
+].map(a=>({id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8],up:a[9]||{}}));
 const ROD_I = Object.fromEntries(RODS.map(r=>[r.id,r]));
 /* [24] (director: "Purchasing rods should also incorporate scaling amount of scales ... scales are a harder feat"): shop rods cost Scales too, rising with the rod */
 const ROD_SC = {willow:25, pondrod:50, fibre:100, carbon:200, reefrod:300, frostrod:400, coralrod:600, stormrod:1000, abyssrod:1600, emberrod:2500, starrod:4000}; /* Cam, round 4: "much more expensive to purchase (scales)": 5x (were 5 to 800; Feel call) */
@@ -491,8 +494,16 @@ const rod = () => ROD_I[S.rods.eq] || ROD_I.bamboo;
 const rodLvl = (id=S.rods.eq) => S.rods.lvl[id]||0;
 function rodAtts(id=S.rods.eq){ return (S.rods.att[id]||[]).filter(a=>ATT_I[a] && S.atts[a]).slice(0,(ROD_I[id]||ROD_I.bamboo).slots); }
 function attVal(a){ const t=S.atts[a]||0; return t ? ATT_I[a].v[t-1] : 0; }
-function rodBonus(k){ if(!S.rods) return 0; const r=rod(), L=rodLvl(); let v=(r.st[k]||0);
-  if(k==='reel') v+=.03*L; if(k==='tension') v+=.02*L; if(k==='rare') v+=.02*L;
+/* Knowledge Rod, new species chance: a fish missing from your Fish Log bites more often, in the one weighting the catch roll and the on-screen
+   odds share (as a hunt does, bl_hunts04.js), so it never makes a fish bite that could not, and it stacks with hunts */
+stepOn('catchW', function(w,s){ return S.journal[s.id] ? w : w*(1+rodBonus('newsp')); });
+/* a rod's own stat at a level: its level-0 value plus what each level adds (the rod rework, 2026-11-29: levels raise only the rod's own stat) */
+const rodStat = (r,k,L) => (r.st[k]||0)+((r.up&&r.up[k])||0)*L;
+/* what a rod gives at a level, and at level 10 while it is below it: "+42% bite speed (level 10: +68%)"; the starting rod says so */
+function rodStatLine(r,L){ const keys=Object.keys(r.st); if(!keys.length) return 'No stat of its own: the starting rod';
+  return keys.map(k=>{ const t=statTxt(k,rodStat(r,k,L)); return L<10?t+' (level 10: '+statTxt(k,rodStat(r,k,10)).replace(/\s.*$/,'')+')':t; }).join(' · '); }
+function rodBonus(k){ if(!S.rods) return 0; const r=rod(), L=rodLvl(); let v=rodStat(r,k,L);
+  if(k==='rare' && isNight()) v+=rodStat(r,'night',L); /* Willow Rod: rare fish chance at night */
   for(const a of rodAtts()){ const at=ATT_I[a]; if(at.k===k) v+=attVal(a); if(k==='rare' && at.k==='night' && isNight()) v+=attVal(a); }
   return v; }
 const rodCast = () => S.rods ? (rod().st.cast||1) : 1;
@@ -506,7 +517,7 @@ const statTxt = (k,v) => k==='cast'?'+'+Math.round((v-1)*100)+'% cast distance':
 function grantRod(id){ if(S.rods.owned.includes(id)) return null; S.rods.owned.push(id); return {title:'New rod: '+ROD_I[id].name+'!', kind:'rod', id}; }
 function rodSVG(col,lvl,id){ if(id==null&&col==="#2a4a55") return `<span style="display:inline-flex;align-items:center;justify-content:center;width:120px;height:40px;border-radius:20px;background:radial-gradient(closest-side,#5a82aa55,#1e344e33 70%,transparent);color:#cde1f5aa;font:700 26px system-ui">?</span>`; if(V3ON&&id&&ROD_I[id]) return rodImg3(id,lvl); return `<svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M8 34 Q60 30 112 6" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="24" cy="31" r="6" fill="#2a2a2a"/><circle cx="24" cy="31" r="2.5" fill="#8a8a8a"/>${lvl?`<text x="112" y="36" fill="#ffc94d" font-size="11" font-weight="700" text-anchor="end">Lv ${lvl}</text>`:''}</svg>`; }
 function renderRods(P){ const r=rod(), atts=rodAtts();
-  const stats=r=>{ const keys=Object.keys(r.st); return keys.length?keys.map(k=>statTxt(k,r.st[k])).join(' · '):'No special stats'; };
+  const stats=(r,lv)=>rodStatLine(r,lv);
   const slotRow=(i)=>{ const cur=atts[i]||''; const opts=ATTS.filter(a=>S.atts[a.id] && (a.id===cur || !atts.includes(a.id)));
     return `<div class="slotrow"><b>Slot ${i+1}</b>
       <div class="chips"><button class="chipb" data-act="rodatt" data-k="${i}:" aria-pressed="${!cur}">None</button>${opts.map(a=>`<button class="chipb" data-act="rodatt" data-k="${i}:${a.id}" aria-pressed="${cur===a.id}" title="${esc(a.d)}">${a.name} <span class="meta">${statTxt(a.k,attVal(a.id))}</span></button>`).join('')}</div></div>`; };
@@ -515,12 +526,12 @@ function renderRods(P){ const r=rod(), atts=rodAtts();
    <div style="text-align:right"><div class="pts" style="color:var(--kelp)">${fmt(S.scales)}</div><div class="sub">Scales</div></div></div>
   <div class="tile" style="margin-top:10px;border-color:${r.col}"><div class="row spread"><div class="row">${rodSVG(r.col,L,r.id)}<div><div class="rar" style="color:var(--gold)">In your hands</div><h4>${r.name}</h4><div class="meta">${esc(r.d)}</div></div></div>
     <div style="text-align:right"><div class="meta">Level ${L} / 10</div>${L<10?`<button class="btn sm" data-act="rodup" data-k="${r.id}" ${S.money>=up.coins&&S.scales>=up.scales?'':'disabled'}>Upgrade · <span class="coin">${fmt(up.coins)}</span> + ${up.scales} Scales</button>`:'<span class="badge g">Max level</span>'}</div></div>
-    <div class="meta">${stats(r)}${L?` · Level bonus: +${3*L}% reel speed, −${2*L}% line tension, +${2*L}% rare fish chance`:''}</div>
+    <div class="meta">${stats(r,L)}</div>
     <h5>Attachments (${r.slots} slot${r.slots>1?'s':''})</h5>${Array.from({length:r.slots},(_,i)=>slotRow(i)).join('')}
     ${!Object.keys(S.atts).length?'<p class="sub">Buy attachments below, then fit them here.</p>':''}</div>
   <h2 style="margin-top:16px">Rod rack</h2><div class="grid">${RODS.map(x=>{ const own=S.rods.owned.includes(x.id), here=S.rods.eq===x.id, open=S.unlocked.includes(x.need), hidden=!own&&x.src!=='shop'&&x.src!=='start';
     const btn = here?'<button class="btn alt sm" disabled>Equipped</button>' : own?`<button class="btn sm" data-act="rodeq" data-k="${x.id}">Equip</button>` : x.src==='shop'?(open?`<button class="btn sm" data-act="rodbuy" data-k="${x.id}" ${S.money>=x.price&&S.scales>=rodScales(x)?'':'disabled'}>Buy · <span class="coin">${fmt(x.price)}</span>${rodScales(x)?' + '+rodScales(x)+' Scales':''}</button>`:`<span class="meta">Unlock ${LOCS[locIdx(x.need)].name} first</span>`) : '<span class="meta">Not sold anywhere. Keep fishing…</span>';
-    return `<div class="tile ${here?'done':''}">${rodSVG(hidden?"#2a4a55":x.col,own?rodLvl(x.id):0,hidden?null:x.id)}<h4>${hidden?'???':x.name}</h4><div class="meta">${hidden?'How to get it: '+esc(rodHint(x)):esc(x.d)}</div><div class="meta">${hidden?'':stats(x)+' · '+x.slots+' slot'+(x.slots>1?'s':'')}</div>${btn}</div>`; }).join('')}</div>
+    return `<div class="tile ${here?'done':''}">${rodSVG(hidden?"#2a4a55":x.col,own?rodLvl(x.id):0,hidden?null:x.id)}<h4>${hidden?'???':x.name}</h4><div class="meta">${hidden?'How to get it: '+esc(rodHint(x)):esc(x.d)}</div><div class="meta">${hidden?'':stats(x,own?rodLvl(x.id):0)}</div>${btn}</div>`; }).join('')}</div>
   <h2 style="margin-top:16px">Attachments</h2><p class="sub">Each attachment has five tiers. Once you own one, it fits on any rod.</p><div class="grid">${ATTS.map(a=>{ const t=S.atts[a.id]||0, next=t<ATT_MAX?ATT_COST[t]:null;
     return `<div class="tile"><div class="row spread"><h4>${a.name}</h4><span class="meta">Tier ${t} / ${ATT_MAX}</span></div><div class="pips">${ATT_COST.map((_,i)=>i).map(i=>`<i class="${i<t?'on':''}"></i>`).join('')}</div><div class="meta">${esc(a.d)}</div>
       <div class="val" style="font-size:14px">${t?statTxt(a.k,a.v[t-1]):'Not owned'}${next?` <span class="meta">→ ${statTxt(a.k,a.v[t])}</span>`:''}</div>
