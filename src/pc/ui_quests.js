@@ -28,6 +28,22 @@ body.pch-on #menuov #panel .qp-side .tile{margin:0!important}
 body.pch-on #menuov #panel .qp-side .q8-row{flex-wrap:wrap;gap:8px}
 body.pch-on #menuov #panel .qp-side .q8-list{display:flex;flex-direction:column;gap:8px}
 body.pch-on #menuov #panel .qp-sail{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0a1424}
+/* Goals: the goal, the live event, what waits and the voyage sit in one row above the journey, which takes the whole width. As a side column
+   they ran off the bottom of the screen while the journey left empty room beside them (director, 2026-11-28: "not everything fits on the
+   screen, and goals has alot of empty space near it"); the tab's own name and line are left to the tab button */
+body.pch-on #menuov #panel .q8-sec.qp-sec[data-q8sec="Goals"]{grid-template-columns:minmax(0,1fr)}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:12px}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .qp-big,body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > h3,body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > p{display:none}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .q8-goal{flex:1 1 300px;min-width:0;display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center;align-content:center}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .q8-goal > *{grid-column:1}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .q8-goal > .btn{grid-column:2;grid-row:1 / span 4;margin:0}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .q8-row{flex:1 1 260px;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .qp-wait{flex:2 1 460px;min-width:0;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0e1a2c}
+body.pch-on #menuov #panel .qp-wait h5{margin:0!important}
+body.pch-on #menuov #panel .qp-wait .q8-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body.pch-on #menuov #panel .qp-wait .q8-row{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px!important;margin:0!important}
+body.pch-on #menuov #panel .qp-wait .q8-row b{min-width:0;font-size:14px}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .qp-sail{flex:1 1 220px;min-width:0;display:flex;align-items:center}
 body.pch-on #menuov #panel .qp-card{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#0e1a2c}
 body.pch-on #menuov #panel .qp-prog{display:flex;flex-direction:column;gap:4px}
 body.pch-on #menuov #panel .qp-prog small{font:700 13px var(--display,system-ui);color:#cfd9e4}
@@ -80,12 +96,13 @@ body.pch-on #menuov #panel .qp-rd .q8-body{font-size:15px;line-height:1.5;margin
 body.pch-on #menuov #panel .qp-rd .q8-lesson > .btn{margin:0}
 body.pch-on #menuov #panel .qp-l[aria-expanded="true"] > svg{transform:rotate(90deg);color:#7fe3c4}
 body.pch-on #menuov #panel .q8-place.qp-place{display:block}
-body.pch-on #menuov #panel .qp-place h5{margin:0 0 10px;font-size:16px;color:#fff}
+body.pch-on #menuov #panel .qp-place h5{margin:0 0 8px;font-size:16px;color:#fff}
+body.pch-on #menuov #panel .qp-place{padding:10px 14px}
 body.pch-on #menuov #panel .qp-fg{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:8px}
 body.pch-on #menuov #panel .qp-fi{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#0a1424;color:#fff;font:inherit;text-align:left;cursor:pointer}
 body.pch-on #menuov #panel .qp-fi:hover{border-color:#7fe3c4}
 body.pch-on #menuov #panel .qp-fi b{flex:1 1 auto;min-width:0;font:700 15px/1.2 var(--display,system-ui)}
-body.pch-on #menuov #panel .qp-sec .q8-find{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;gap:10px}
+body.pch-on #menuov #panel .qp-sec .q8-find{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row dense;gap:10px}
 body.pch-on #menuov #panel .qp-sec .q8-none{grid-column:1 / -1}
 body.pch-on #menuov #panel .qp-hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 body.pch-on #menuov #panel .qp-hc{display:flex;flex-direction:column;gap:8px}
@@ -104,8 +121,12 @@ body.pch-on #menuov #panel .qp-st b{font-size:22px}
 body.pch-on #menuov #panel .qp-st small{font-size:13px}
 body.pch-on #menuov #panel .q8-sec.qp-sec{grid-template-columns:200px minmax(0,1fr);gap:14px}
 body.pch-on #menuov #panel .qp-big svg{width:48px;height:48px}
-body.pch-on #menuov #panel .qp-wg{grid-template-columns:repeat(4,minmax(0,1fr))}
-body.pch-on #menuov #panel .qp-th{flex-basis:96px}
+body.pch-on #menuov #panel .qp-th{flex-basis:84px}
+body.pch-on #menuov #panel .qp-w{min-height:70px;gap:8px}
+body.pch-on #menuov #panel .qp-wn b{font-size:14px}
+body.pch-on #menuov #panel .qp-wn small{font-size:11px}
+body.pch-on #menuov #panel .qp-wg{gap:8px}
+body.pch-on #menuov #panel .qp-jour .qp-ch{margin-bottom:8px}
 body.pch-on #menuov #panel .qp-st b.txt{font-size:14px}
 }
 @media (max-width:1100px){

@@ -222,9 +222,9 @@ Tackle shows five upgrades (Rod length, Reel, Line, Hook, Fish Finder); the Cool
 PC:
 - **Title band** (`.qp-head`, in place of the summary strip, the same on every tab): "Quests" 40 px and the page's line; three boxes: Next goal (percent with a bar, "Ready", or the goal's words in 16 px; a click goes there), Waters open, Lessons read with a bar.
 - **Under the four tabs:** a side column 240 px (200 at 1500 px and below) with the tab's icon, name 22 px, a line and its number; the content beside it. At 1100 px and below one column, and the side column keeps only the Goals content.
-- **Goals:** side column = next goal, live event, "Waiting for you", Set sail again. Content = "Your journey": water cards five across (four at 1500 px and below), 92 px tall, the water's picture 132 px (96), a tick or a lock, the name 15 px, for a closed water what opens it and the price (three lines at most). A card opens the Map. An "Uncharted Waters" card has no picture.
+- **Goals:** no side column: one row of the goal (button at the right), the live event, "Waiting for you" (two across) and Set sail again, then "Your journey" the full width: water cards five across, 92 px tall (70 px at 1500 px and below), the water's picture 132 px (96), a tick or a lock, the name 15 px, for a closed water what opens it and the price (three lines at most). A card opens the Map. An "Uncharted Waters" card has no picture.
 - **Learn:** search (40 px, 520 wide), Expand all, Collapse all; folding group cards (name 18 px, count); lesson buttons 42 px, at least four columns' width each (190 px minimum), a circle that turns into a tick; the open lesson's text under its group.
-- **Find:** search; each place a card spanning as many of four columns as it has pages; page buttons 40 px.
+- **Find:** search; each place a card spanning as many of five columns as it has pages; page buttons 40 px.
 - **Help:** search; four group cards two across (one at 1100 px and below), questions fold open with their Go button.
 
 ## The Bounties page (director's layout, 2026-11-27; `e_ui.js` renderBounties, styles in `bs_rules05.js`, PC sizes in `pc/pages_pc.js`)

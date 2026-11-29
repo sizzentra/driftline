@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test">
 <script>
-window.DL_BUILD='pc'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.28-1946';
+window.DL_BUILD='pc'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.28-2015';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -20213,6 +20213,8 @@ pageDone('quests',function qpLayout(P){ const body=P.querySelector('.pg08-body')
   { const s=sec('Goals'), jy=s.querySelector('.q8-journey'), sail=jy&&jy.lastElementChild, jh=[...s.querySelectorAll('h5')].find(h=>/journey/i.test(h.textContent));
     const side=qpSide('board','Goals','Your next goal, what is waiting for you, and every water on the way.'); const main=frame(s,side);
     [...main.children].forEach(c=>{ if(c!==jy&&c!==jh) side.appendChild(c); }); if(sail){ sail.classList.add('qp-sail'); side.appendChild(sail); } if(jh) jh.remove();
+    /* "Waiting for you" and its list stay together as one block, so a layout can place them as one */
+    { const wl=side.querySelector('.q8-list'), wh=wl&&wl.previousElementSibling; if(wl){ const w=document.createElement('div'); w.className='qp-wait'; side.insertBefore(w,wh&&wh.tagName==='H5'?wh:wl); if(wh&&wh.tagName==='H5') w.appendChild(wh); w.appendChild(wl); } }
     const card=document.createElement('div'); card.className='qp-card qp-jour';
     card.innerHTML=`<div class="qp-ch">${qpSvg('pin',30)}<div><h4>Your journey</h4><p>${open===LOCS.length?'Every water is open.':open+' of '+LOCS.length+' waters open. The Map is where the next one opens.'}</p></div><span class="qp-pill">${qpSvg('check',16)} ${open} / ${LOCS.length} open</span></div>
       <div class="qp-wg">${LOCS.map((L,i)=>{ const o=S.unlocked.includes(L.id), hid=L.name==='Uncharted Waters'; /* an end-game water keeps its secret: no picture until it is charted (cm_waters.js) */ return `<button type="button" class="qp-w${o?' open':''}${hid?' hid':''}"${hid?'':` data-k="${esc(L.id)}"`} data-q8go="map" title="${o?esc(L.name)+': open. Click for the Map.':'Open '+esc(L.name)+' on the Map.'}"><span class="qp-th"></span><span class="qp-wk">${o?qpSvg('check',16):qpSvg('lock',15)}</span><span class="qp-wn"><b>${esc(L.name)}</b>${!o&&i?`<small>${unlockLine(i)} · ${fmtShort(locCost(L))} coins</small>`:''}</span></button>`; }).join('')}</div>`;
@@ -20238,7 +20240,7 @@ pageDone('quests',function qpLayout(P){ const body=P.querySelector('.pg08-body')
     main.querySelectorAll('[data-q8place]').forEach(pl=>{ pl.classList.add('qp-card','qp-place'); const rows=[...pl.querySelectorAll('.q8-fi')], grid=document.createElement('div'); grid.className='qp-fg';
       for(const r of rows){ const go=r.querySelector('[data-q8go]'), b=document.createElement('button'); b.type='button'; b.className='q8-fi qp-fi'; b.dataset.q8k=r.dataset.q8k; if(go){ b.dataset.q8go=go.dataset.q8go; if(go.dataset.q8s) b.dataset.q8s=go.dataset.q8s; }
         b.innerHTML=`<b>${esc((r.querySelector('b')||{}).textContent||'')}</b>${qpSvg('chev',16)}`; grid.appendChild(b); r.remove(); }
-      pl.appendChild(grid); const c=Math.min(4,rows.length); pl.style.setProperty('--c',c); pl.style.gridColumn='span '+c; /* a place takes as many of the four columns as it has pages, so the short ones share a row */
+      pl.appendChild(grid); const c=Math.min(5,rows.length); pl.style.setProperty('--c',c); pl.style.gridColumn='span '+c; /* a place takes as many of the five columns as it has pages, so the short ones share a row */
       const h=pl.querySelector('h5'); if(h) h.textContent=h.textContent.replace(/^Header · /,''); });
     const f=main.querySelector('.q8-filter'); if(f) f.placeholder='Search for a page, a shop or a thing to do…'; }
 
@@ -20842,6 +20844,7 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:[
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
   'The Quests page has a new layout (the director’s design): a title band with your next goal, waters open and lessons read; under the tabs, each tab’s name in a column of its own. Goals shows every water as a card with its picture. Learn has a search, Expand all and Collapse all, and the lessons as buttons in folding groups: click one to read it. Find shows every page as one button in its group. Help has a search and the questions in four groups.',
+  'Quests fits the screen (director): on Goals your goal, the live event and what waits sit in one row above the journey, which now takes the whole width; Find packs its groups five across. Everything fits at 1920 by 1080 and at 1440 by 900.',
   'Quests lessons and help checked against the game and corrected: Blood Moon weather, Scrap and the lock in the Cooler, the Display button, where Scales and Mystery Crates come from, and what you keep when you set sail (your rods and Scales stay).',
   'Fixed: in Help, the button under “What are Fish Nibbles?” said “undefined”. It says Cooler now.',
   'Cooler and Aquarium tidied: in a smaller window the Cooler keeps its three buttons on one line and shows every bonus that fits; the Aquarium header shows its boosts in rows, with your Nibbles on a line of their own.',
@@ -21605,6 +21608,22 @@ body.pch-on #menuov #panel .qp-side .tile{margin:0!important}
 body.pch-on #menuov #panel .qp-side .q8-row{flex-wrap:wrap;gap:8px}
 body.pch-on #menuov #panel .qp-side .q8-list{display:flex;flex-direction:column;gap:8px}
 body.pch-on #menuov #panel .qp-sail{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0a1424}
+/* Goals: the goal, the live event, what waits and the voyage sit in one row above the journey, which takes the whole width. As a side column
+   they ran off the bottom of the screen while the journey left empty room beside them (director, 2026-11-28: "not everything fits on the
+   screen, and goals has alot of empty space near it"); the tab's own name and line are left to the tab button */
+body.pch-on #menuov #panel .q8-sec.qp-sec[data-q8sec="Goals"]{grid-template-columns:minmax(0,1fr)}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side{position:static;display:flex;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:12px}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .qp-big,body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > h3,body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > p{display:none}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .q8-goal{flex:1 1 300px;min-width:0;display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:center;align-content:center}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .q8-goal > *{grid-column:1}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .q8-goal > .btn{grid-column:2;grid-row:1 / span 4;margin:0}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .q8-row{flex:1 1 260px;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .qp-wait{flex:2 1 460px;min-width:0;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0e1a2c}
+body.pch-on #menuov #panel .qp-wait h5{margin:0!important}
+body.pch-on #menuov #panel .qp-wait .q8-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body.pch-on #menuov #panel .qp-wait .q8-row{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px!important;margin:0!important}
+body.pch-on #menuov #panel .qp-wait .q8-row b{min-width:0;font-size:14px}
+body.pch-on #menuov #panel .qp-sec[data-q8sec="Goals"] > .qp-side > .qp-sail{flex:1 1 220px;min-width:0;display:flex;align-items:center}
 body.pch-on #menuov #panel .qp-card{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#0e1a2c}
 body.pch-on #menuov #panel .qp-prog{display:flex;flex-direction:column;gap:4px}
 body.pch-on #menuov #panel .qp-prog small{font:700 13px var(--display,system-ui);color:#cfd9e4}
@@ -21657,12 +21676,13 @@ body.pch-on #menuov #panel .qp-rd .q8-body{font-size:15px;line-height:1.5;margin
 body.pch-on #menuov #panel .qp-rd .q8-lesson > .btn{margin:0}
 body.pch-on #menuov #panel .qp-l[aria-expanded="true"] > svg{transform:rotate(90deg);color:#7fe3c4}
 body.pch-on #menuov #panel .q8-place.qp-place{display:block}
-body.pch-on #menuov #panel .qp-place h5{margin:0 0 10px;font-size:16px;color:#fff}
+body.pch-on #menuov #panel .qp-place h5{margin:0 0 8px;font-size:16px;color:#fff}
+body.pch-on #menuov #panel .qp-place{padding:10px 14px}
 body.pch-on #menuov #panel .qp-fg{display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:8px}
 body.pch-on #menuov #panel .qp-fi{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#0a1424;color:#fff;font:inherit;text-align:left;cursor:pointer}
 body.pch-on #menuov #panel .qp-fi:hover{border-color:#7fe3c4}
 body.pch-on #menuov #panel .qp-fi b{flex:1 1 auto;min-width:0;font:700 15px/1.2 var(--display,system-ui)}
-body.pch-on #menuov #panel .qp-sec .q8-find{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;gap:10px}
+body.pch-on #menuov #panel .qp-sec .q8-find{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-flow:row dense;gap:10px}
 body.pch-on #menuov #panel .qp-sec .q8-none{grid-column:1 / -1}
 body.pch-on #menuov #panel .qp-hg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 body.pch-on #menuov #panel .qp-hc{display:flex;flex-direction:column;gap:8px}
@@ -21681,8 +21701,12 @@ body.pch-on #menuov #panel .qp-st b{font-size:22px}
 body.pch-on #menuov #panel .qp-st small{font-size:13px}
 body.pch-on #menuov #panel .q8-sec.qp-sec{grid-template-columns:200px minmax(0,1fr);gap:14px}
 body.pch-on #menuov #panel .qp-big svg{width:48px;height:48px}
-body.pch-on #menuov #panel .qp-wg{grid-template-columns:repeat(4,minmax(0,1fr))}
-body.pch-on #menuov #panel .qp-th{flex-basis:96px}
+body.pch-on #menuov #panel .qp-th{flex-basis:84px}
+body.pch-on #menuov #panel .qp-w{min-height:70px;gap:8px}
+body.pch-on #menuov #panel .qp-wn b{font-size:14px}
+body.pch-on #menuov #panel .qp-wn small{font-size:11px}
+body.pch-on #menuov #panel .qp-wg{gap:8px}
+body.pch-on #menuov #panel .qp-jour .qp-ch{margin-bottom:8px}
 body.pch-on #menuov #panel .qp-st b.txt{font-size:14px}
 }
 @media (max-width:1100px){

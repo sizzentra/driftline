@@ -52,6 +52,8 @@ pageDone('quests',function qpLayout(P){ const body=P.querySelector('.pg08-body')
   { const s=sec('Goals'), jy=s.querySelector('.q8-journey'), sail=jy&&jy.lastElementChild, jh=[...s.querySelectorAll('h5')].find(h=>/journey/i.test(h.textContent));
     const side=qpSide('board','Goals','Your next goal, what is waiting for you, and every water on the way.'); const main=frame(s,side);
     [...main.children].forEach(c=>{ if(c!==jy&&c!==jh) side.appendChild(c); }); if(sail){ sail.classList.add('qp-sail'); side.appendChild(sail); } if(jh) jh.remove();
+    /* "Waiting for you" and its list stay together as one block, so a layout can place them as one */
+    { const wl=side.querySelector('.q8-list'), wh=wl&&wl.previousElementSibling; if(wl){ const w=document.createElement('div'); w.className='qp-wait'; side.insertBefore(w,wh&&wh.tagName==='H5'?wh:wl); if(wh&&wh.tagName==='H5') w.appendChild(wh); w.appendChild(wl); } }
     const card=document.createElement('div'); card.className='qp-card qp-jour';
     card.innerHTML=`<div class="qp-ch">${qpSvg('pin',30)}<div><h4>Your journey</h4><p>${open===LOCS.length?'Every water is open.':open+' of '+LOCS.length+' waters open. The Map is where the next one opens.'}</p></div><span class="qp-pill">${qpSvg('check',16)} ${open} / ${LOCS.length} open</span></div>
       <div class="qp-wg">${LOCS.map((L,i)=>{ const o=S.unlocked.includes(L.id), hid=L.name==='Uncharted Waters'; /* an end-game water keeps its secret: no picture until it is charted (cm_waters.js) */ return `<button type="button" class="qp-w${o?' open':''}${hid?' hid':''}"${hid?'':` data-k="${esc(L.id)}"`} data-q8go="map" title="${o?esc(L.name)+': open. Click for the Map.':'Open '+esc(L.name)+' on the Map.'}"><span class="qp-th"></span><span class="qp-wk">${o?qpSvg('check',16):qpSvg('lock',15)}</span><span class="qp-wn"><b>${esc(L.name)}</b>${!o&&i?`<small>${unlockLine(i)} · ${fmtShort(locCost(L))} coins</small>`:''}</span></button>`; }).join('')}</div>`;
@@ -77,7 +79,7 @@ pageDone('quests',function qpLayout(P){ const body=P.querySelector('.pg08-body')
     main.querySelectorAll('[data-q8place]').forEach(pl=>{ pl.classList.add('qp-card','qp-place'); const rows=[...pl.querySelectorAll('.q8-fi')], grid=document.createElement('div'); grid.className='qp-fg';
       for(const r of rows){ const go=r.querySelector('[data-q8go]'), b=document.createElement('button'); b.type='button'; b.className='q8-fi qp-fi'; b.dataset.q8k=r.dataset.q8k; if(go){ b.dataset.q8go=go.dataset.q8go; if(go.dataset.q8s) b.dataset.q8s=go.dataset.q8s; }
         b.innerHTML=`<b>${esc((r.querySelector('b')||{}).textContent||'')}</b>${qpSvg('chev',16)}`; grid.appendChild(b); r.remove(); }
-      pl.appendChild(grid); const c=Math.min(4,rows.length); pl.style.setProperty('--c',c); pl.style.gridColumn='span '+c; /* a place takes as many of the four columns as it has pages, so the short ones share a row */
+      pl.appendChild(grid); const c=Math.min(5,rows.length); pl.style.setProperty('--c',c); pl.style.gridColumn='span '+c; /* a place takes as many of the five columns as it has pages, so the short ones share a row */
       const h=pl.querySelector('h5'); if(h) h.textContent=h.textContent.replace(/^Header · /,''); });
     const f=main.querySelector('.q8-filter'); if(f) f.placeholder='Search for a page, a shop or a thing to do…'; }
 
