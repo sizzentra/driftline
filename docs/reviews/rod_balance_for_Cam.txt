@@ -4,16 +4,16 @@ The problem: every rod's levels give the same +3% reel, -2% line tension, +2% ra
 
 Already built (director): every rod has 3 slots.
 
-The idea: one stat per rod, no two rods share one. Every rod is equally strong in its own stat (level 0 = half the top attachment of that stat, level 10 = one and a half), but the better the rod, the more important its stat. Hook window, cast distance, snag strain and fish temper are out.
+The idea: one stat per rod, no two rods share one. Every rod is equally strong in its own stat (level 0 = half the top attachment of that stat, level 10 = one and a half), but the better the rod, the more important its stat. Hook window, cast distance, snag strain, fish temper and rare-fish hold-back are out.
 
 Rod -> stat (level 0 to level 10), first rod to best:
-1 Bamboo: extra line +33 m to +98 m
-2 Willow: favourite food pull 33% to 98%
-3 Pondmaster: rare fish chance at night 33% to 98%
-4 Fibreglass: Nibble chance 13% to 38%
+1 Bamboo: none (the free starting rod)
+2 Willow: extra line +33 m to +98 m
+3 Pondmaster: favourite food pull 33% to 98%
+4 Fibreglass: rare fish chance at night 33% to 98%
 5 Rusty Old Rod: junk chance 65% to 195%
-6 Carbon Pro: treasure chance (new: more of your oddities are rare finds and treasures) 25% to 75%
-7 Reef Runner: rare-fish hold-back -23% to -68%
+6 Carbon Pro: Nibble chance 13% to 38%
+7 Reef Runner: treasure chance (new: more of your oddities are rare finds and treasures) 25% to 75%
 8 Frostbite: line tension -14% to -42%
 9 Coral Caster: reel speed 18% to 54%
 10 Chill Rod: hybrid chance 45% to 135%
@@ -26,4 +26,4 @@ Rod -> stat (level 0 to level 10), first rod to best:
 17 Champion's Rod: shiny chance 45% to 135%
 18 Leviathan Spine: rare fish chance 16% to 48%
 
-To decide together: the order of importance of the stats (the table follows it); how big a rod is against an attachment; rewriting descriptions that no longer fit (Coral Caster, Golden Rod) or swapping neighbours; what to do with Bite Bell, Snag Guard, Calm Whistle and the skills for hook window, cast distance, snag strain and fish temper.
+To decide together: the order of importance of the stats (the table follows it); how big a rod is against an attachment; rewriting descriptions that no longer fit (Coral Caster, Golden Rod) or swapping neighbours; what to do with Bite Bell, Snag Guard, Calm Whistle, Fighter's Grip and the skills for hook window, cast distance, snag strain and fish temper.
