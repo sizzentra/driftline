@@ -5,12 +5,12 @@
 // =====================================================================
 // ---------- rods & attachments ----------
 /* the rod rework (2026-11-29): one stat a rod, its levels raise only it (see RODS in d3_update.js) */
-[['pondrod','Pondmaster','shop',3000,'pond',3,'#7ab86a',{nib:.13},'A cheerful green rod for quiet ponds.',{nib:.025}],
- ['reefrod','Reef Runner','shop',40000,'reef',3,'#ffb04a',{reel:.18},'Painted like a tropical sunset.',{reel:.036}],
- ['chillrod','Chill Rod','prize',0,'pond',3,'#9ad8ff',{rest:.67},'Just a chill rod. Fish relax around it.',{rest:.133}],
+[['pondrod','Pondmaster','shop',3000,'pond',3,'#7ab86a',{nib:.13},'A cheerful green rod. Fish it lands scrap into extra Nibbles.',{nib:.025}],
+ ['reefrod','Reef Runner','shop',40000,'reef',3,'#ffb04a',{reel:.18},'Painted like a tropical sunset. Winds in quick as a wave.',{reel:.036}],
+ ['chillrod','Chill Rod','prize',0,'pond',3,'#9ad8ff',{rest:.67},'Just a chill rod. Made for a nap on the dock.',{rest:.133}],
  ['champrod','Champion’s Rod','feat',0,'pond',3,'#ffd84a',{shiny:.45},'Awarded to derby champions. Shiny and smug.',{shiny:.09}],
- ['emberrod','Magma Rod','shop',2000000,'ember',3,'#ff5a1a',{trophy:.33},'Forged in the springs. Warm to hold.',{trophy:.065}],
- ['starrod','Starcaster','shop',5000000,'starfall',3,'#c8a0ff',{sell:.13},'Casts so far the line touches the stars.',{sell:.026}],
+ ['emberrod','Magma Rod','shop',2000000,'ember',3,'#ff5a1a',{trophy:.33},'Forged in the springs. Big fish rise to the heat.',{trophy:.065}],
+ ['starrod','Starcaster','shop',5000000,'starfall',3,'#c8a0ff',{sell:.13},'Casts so far the line touches the stars. Its fish sell like stardust.',{sell:.026}],
 ].forEach(a=>{ const r={id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8],up:a[9]||{}}; RODS.push(r); ROD_I[r.id]=r; });
 [['gears','Oiled Gears','reel',[.06,.12,.2,.28,.36],'A drop of oil. The reel purrs.'],
  ['logclip','Logbook Clip','xp',[.05,.1,.18,.25,.32],'Keeps notes on every catch. You learn faster.'],

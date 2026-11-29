@@ -452,18 +452,18 @@ const RODS = [
    in its own stat (level 0 about half the top attachment of that stat, level 10 about one and a half); the better the rod, the more important
    its stat; a rod's levels raise only its own stat (st = level 0, up = what each level adds). Bamboo, the free starting rod, has none. */
  ['bamboo','Bamboo Rod','start',0,'pond',3,'#d9c7a0',{},'Simple and honest. Everyone starts here.',{}],
- ['willow','Willow Rod','shop',1500,'pond',3,'#a07a4a',{night:.33},'Bends like a branch, never breaks.',{night:.065}],
+ ['willow','Joystick Rod','shop',1500,'pond',3,'#a07a4a',{mini:.5},'Wiggles like a branch. Always up for a game.',{mini:.1}],
  ['fibre','Knowledge Rod','shop',6000,'river',3,'#e8e8e8',{newsp:.5},'Mmmmm, indubitably.',{newsp:.1}],
- ['carbon','Carbon Pro','shop',25000,'coast',3,'#2a2a2a',{tension:.14},'What the serious anglers use. Smells expensive.',{tension:.028}],
- ['frostrod','Frostbite Rod','shop',60000,'frost',3,'#9ad8ff',{hybrid:.45},'Cold to the touch. Fish stay calmer on it.',{hybrid:.09}],
- ['coralrod','Coral Caster','shop',120000,'reef',3,'#ff7a9a',{xp:.16},'Grown, not built. Shiny fish love it.',{xp:.032}],
- ['stormrod','Storm Rod','shop',300000,'shelf',3,'#5a6aca',{bite:.23},'Hums faintly before thunder.',{bite:.045}],
- ['abyssrod','Abyssal Spire','shop',800000,'deep',3,'#3a1a5a',{scales:.15},'Forged from something that lived very far down.',{scales:.03}],
- ['scrap','Rusty Old Rod','junk',0,'pond',3,'#8a5a3a',{treasure:.65},'Rusty and bent. Junk seems to love it anyway.',{treasure:.13}],
- ['golden','Golden Rod','crate',0,'pond',3,'#ffcc33',{tank:.26},'Solid gold. The fishmonger can’t say no to it.',{tank:.052}],
+ ['carbon','Post Taco Bell Rod','shop',25000,'coast',3,'#2a2a2a',{},'No stat. Just noises. Trust us, you will hear it.',{},true],
+ ['frostrod','Frostbite Rod','shop',60000,'frost',3,'#9ad8ff',{hybrid:.45},'Cold to the touch. Odd mixes turn up in the chill.',{hybrid:.09}],
+ ['coralrod','Coral Caster','shop',120000,'reef',3,'#ff7a9a',{xp:.16},'Grown, not built. Every catch teaches you something.',{xp:.032}],
+ ['stormrod','Storm Rod','shop',300000,'shelf',3,'#5a6aca',{bite:.23},'Hums faintly before thunder. Fish come running.',{bite:.045}],
+ ['abyssrod','Abyssal Spire','shop',800000,'deep',3,'#3a1a5a',{scales:.15},'Forged from something very far down. It still sheds Scales.',{scales:.03}],
+ ['scrap','Rusty Old Rod','junk',0,'pond',3,'#8a5a3a',{treasure:.65},'Rusty and bent. Odd things love it anyway.',{treasure:.13}],
+ ['golden','Golden Rod','crate',0,'pond',3,'#ffcc33',{tank:.26},'Solid gold. Aquarium visitors pay extra to see it.',{tank:.052}],
  ['tides','Rod of Tides','rank',0,'pond',3,'#3ad0c0',{hot:.4},'The water itself points you to the good spots.',{hot:.08}],
  ['spine','Leviathan Spine','feat',0,'pond',3,'#ff6ad5',{rare:.16},'Rumour says it once belonged to something mythic.',{rare:.032}],
-].map(a=>({id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8],up:a[9]||{}}));
+].map(a=>({id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8],up:a[9]||{},meme:!!a[10]}));
 const ROD_I = Object.fromEntries(RODS.map(r=>[r.id,r]));
 /* [24] (director: "Purchasing rods should also incorporate scaling amount of scales ... scales are a harder feat"): shop rods cost Scales too, rising with the rod */
 const ROD_SC = {willow:25, pondrod:50, fibre:100, carbon:200, reefrod:300, frostrod:400, coralrod:600, stormrod:1000, abyssrod:1600, emberrod:2500, starrod:4000}; /* Cam, round 4: "much more expensive to purchase (scales)": 5x (were 5 to 800; Feel call) */
@@ -500,7 +500,7 @@ stepOn('catchW', function(w,s){ return S.journal[s.id] ? w : w*(1+rodBonus('news
 /* a rod's own stat at a level: its level-0 value plus what each level adds (the rod rework, 2026-11-29: levels raise only the rod's own stat) */
 const rodStat = (r,k,L) => (r.st[k]||0)+((r.up&&r.up[k])||0)*L;
 /* what a rod gives at a level, and at level 10 while it is below it: "+42% bite speed (level 10: +68%)"; the starting rod says so */
-function rodStatLine(r,L){ const keys=Object.keys(r.st); if(!keys.length) return 'No stat of its own: the starting rod';
+function rodStatLine(r,L){ const keys=Object.keys(r.st); if(!keys.length) return r.meme?'No stat: funny noises instead':'No stat of its own: the starting rod';
   return keys.map(k=>{ const t=statTxt(k,rodStat(r,k,L)); return L<10?t+' (level 10: '+statTxt(k,rodStat(r,k,10)).replace(/\s.*$/,'')+')':t; }).join(' · '); }
 function rodBonus(k){ if(!S.rods) return 0; const r=rod(), L=rodLvl(); let v=rodStat(r,k,L);
   if(k==='rare' && isNight()) v+=rodStat(r,'night',L); /* Willow Rod: rare fish chance at night */

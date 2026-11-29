@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-0240';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-0421';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -991,7 +991,7 @@ const TANK_RATE = .015;
 const OFFLINE_CAP_MIN = 8*60;
 // bonus keys shared by boosts, aquarium fish and pets
 const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'oddity chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
-const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
+const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance', mini:'minigame chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
 const fmtB = (k,v) => (k==='tension'||k==='calm'||k==='snag'||k==='grip'?'−':'+')+Math.round(v*100)+'% '+(BK[k]||BK2[k]||k);
 const AQ_KEYS = ['bite','rare','shiny','tension','reel','sell','xp','treasure','tank','calm','trophy','hot'];
 const AQ_MAG = [0,.02,.04,.06,.1,.18];
@@ -1856,15 +1856,30 @@ function applyVolumes(){ if(!BUS) return; const s=S.settings, t=AC.currentTime; 
   set(BUS.master,s.master); set(BUS.sfx,s.sfx); set(BUS.music,s.musicOn?s.music*.7:0); set(BUS.amb,s.ambient?s.amb*.6:0); }
 function tone(f,dur,type='sine',vol=.12,slide=0,delay=0){ if(!S.settings.sfx||!S.settings.master) return; const a=ac(); if(!a) return; const t=a.currentTime+delay; const o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+dur); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(BUS.sfx); o.start(t); o.stop(t+dur+.02); }
 function noise(dur,vol=.2,freq=900){ if(!S.settings.sfx||!S.settings.master) return; const a=ac(); if(!a) return; const n=a.sampleRate*dur, b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n); const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq; const g=a.createGain(); g.gain.value=vol; s.connect(f).connect(g).connect(BUS.sfx); s.start(); }
+/* the Post Taco Bell Rod (director, 2026-11-29: "Post taco bell rod-fart noises"): while it is the rod in use, the cast, the bite and the catch
+   are rude noises instead. Plenty of variety (director: "add variety in the farts please a decent bit at that"): every noise picks one of
+   eight kinds at random, each with its own pitch, length and rhythm, and n makes it longer for a bigger moment (a catch is the grand finale) */
+const memeRod = () => { try{ return !!(S.rods&&typeof ROD_I!=='undefined'&&ROD_I[S.rods.eq]&&ROD_I[S.rods.eq].meme); }catch(e){ oops('c_logic:memeRod',e); return false; } };
+const FARTS = [
+  n=>{ let at=0; for(let i=0;i<n;i++){ const d=.05+Math.random()*.06; tone(80+Math.random()*45,d,'sawtooth',.13,(Math.random()-.5)*40,at); at+=d*.85; } noise(at+.08,.08,160); }, /* the classic: a wobbly brrrt */
+  n=>{ tone(70,.12+.03*n,'sawtooth',.15,-25); noise(.15+.03*n,.12,120); }, /* the low rumbler */
+  n=>{ tone(260+Math.random()*80,.25+.04*n,'square',.06,420); }, /* the squeaker: rises like a balloon letting go */
+  n=>{ for(let i=0;i<n+3;i++) tone(110+Math.random()*30,.03,'sawtooth',.12,0,i*.045); }, /* the machine gun: rapid little pops */
+  n=>{ tone(140,.3+.05*n,'sawtooth',.11,-110); tone(90,.2,'triangle',.06,-40,.2+.05*n); }, /* the sad trombone: slides down and gives up */
+  n=>{ noise(.25+.04*n,.18,260); tone(95,.12,'sawtooth',.08,-20,.05); }, /* the wet one */
+  n=>{ tone(100,.06,'sawtooth',.14); tone(180,.06,'square',.06,0,.1); tone(75,.18+.03*n,'sawtooth',.13,-15,.22); }, /* the hiccup: a pause, then the real thing */
+  n=>{ let at=0; for(let i=0;i<Math.max(2,n>>1);i++){ const d=.12+Math.random()*.1; tone(60+i*12,d,'sawtooth',.13,25,at); at+=d+.04; } } /* the stairs: each one higher than the last */
+];
+function fart(n){ FARTS[Math.floor(Math.random()*FARTS.length)](n); }
 const sfx = {
-  cast(){ tone(500,.25,'triangle',.05,600); },
+  cast(){ if(memeRod()) return fart(3); tone(500,.25,'triangle',.05,600); },
   splash(){ noise(.35,.25,700); },
   nibble(){ tone(320,.06,'sine',.05); },
-  bite(){ noise(.25,.3,500); tone(880,.08,'square',.06); tone(1180,.1,'square',.06,0,.09); },
+  bite(){ if(memeRod()) return fart(5); noise(.25,.3,500); tone(880,.08,'square',.06); tone(1180,.1,'square',.06,0,.09); },
   tick(){ tone(1400+Math.random()*200,.02,'square',.015); },
   snap(){ tone(220,.35,'sawtooth',.12,-160); noise(.15,.2,2400); },
   lost(){ tone(400,.3,'triangle',.08,-200); },
-  catch(r){ const base=[523,659,784,988,1175]; for(let i=0;i<=2+r;i++) tone(base[i%5],.22,'triangle',.08,0,i*.08); },
+  catch(r){ if(memeRod()) return fart(8+2*(r|0)); const base=[523,659,784,988,1175]; for(let i=0;i<=2+r;i++) tone(base[i%5],.22,'triangle',.08,0,i*.08); },
   shiny(){ for(let i=0;i<6;i++) tone(1568+i*220,.18,'sine',.06,0,.4+i*.06); },
   gulp(){ tone(90,.35,'sine',.12,-30); tone(60,.5,'triangle',.08,0,.12); tone(140,.12,'square',.03,0,.05); },
   coin(){ tone(1320,.08,'square',.05); tone(1760,.12,'square',.05,0,.07); },
@@ -3941,18 +3956,18 @@ const RODS = [
    in its own stat (level 0 about half the top attachment of that stat, level 10 about one and a half); the better the rod, the more important
    its stat; a rod's levels raise only its own stat (st = level 0, up = what each level adds). Bamboo, the free starting rod, has none. */
  ['bamboo','Bamboo Rod','start',0,'pond',3,'#d9c7a0',{},'Simple and honest. Everyone starts here.',{}],
- ['willow','Willow Rod','shop',1500,'pond',3,'#a07a4a',{night:.33},'Bends like a branch, never breaks.',{night:.065}],
+ ['willow','Joystick Rod','shop',1500,'pond',3,'#a07a4a',{mini:.5},'Wiggles like a branch. Always up for a game.',{mini:.1}],
  ['fibre','Knowledge Rod','shop',6000,'river',3,'#e8e8e8',{newsp:.5},'Mmmmm, indubitably.',{newsp:.1}],
- ['carbon','Carbon Pro','shop',25000,'coast',3,'#2a2a2a',{tension:.14},'What the serious anglers use. Smells expensive.',{tension:.028}],
- ['frostrod','Frostbite Rod','shop',60000,'frost',3,'#9ad8ff',{hybrid:.45},'Cold to the touch. Fish stay calmer on it.',{hybrid:.09}],
- ['coralrod','Coral Caster','shop',120000,'reef',3,'#ff7a9a',{xp:.16},'Grown, not built. Shiny fish love it.',{xp:.032}],
- ['stormrod','Storm Rod','shop',300000,'shelf',3,'#5a6aca',{bite:.23},'Hums faintly before thunder.',{bite:.045}],
- ['abyssrod','Abyssal Spire','shop',800000,'deep',3,'#3a1a5a',{scales:.15},'Forged from something that lived very far down.',{scales:.03}],
- ['scrap','Rusty Old Rod','junk',0,'pond',3,'#8a5a3a',{treasure:.65},'Rusty and bent. Junk seems to love it anyway.',{treasure:.13}],
- ['golden','Golden Rod','crate',0,'pond',3,'#ffcc33',{tank:.26},'Solid gold. The fishmonger can’t say no to it.',{tank:.052}],
+ ['carbon','Post Taco Bell Rod','shop',25000,'coast',3,'#2a2a2a',{},'No stat. Just noises. Trust us, you will hear it.',{},true],
+ ['frostrod','Frostbite Rod','shop',60000,'frost',3,'#9ad8ff',{hybrid:.45},'Cold to the touch. Odd mixes turn up in the chill.',{hybrid:.09}],
+ ['coralrod','Coral Caster','shop',120000,'reef',3,'#ff7a9a',{xp:.16},'Grown, not built. Every catch teaches you something.',{xp:.032}],
+ ['stormrod','Storm Rod','shop',300000,'shelf',3,'#5a6aca',{bite:.23},'Hums faintly before thunder. Fish come running.',{bite:.045}],
+ ['abyssrod','Abyssal Spire','shop',800000,'deep',3,'#3a1a5a',{scales:.15},'Forged from something very far down. It still sheds Scales.',{scales:.03}],
+ ['scrap','Rusty Old Rod','junk',0,'pond',3,'#8a5a3a',{treasure:.65},'Rusty and bent. Odd things love it anyway.',{treasure:.13}],
+ ['golden','Golden Rod','crate',0,'pond',3,'#ffcc33',{tank:.26},'Solid gold. Aquarium visitors pay extra to see it.',{tank:.052}],
  ['tides','Rod of Tides','rank',0,'pond',3,'#3ad0c0',{hot:.4},'The water itself points you to the good spots.',{hot:.08}],
  ['spine','Leviathan Spine','feat',0,'pond',3,'#ff6ad5',{rare:.16},'Rumour says it once belonged to something mythic.',{rare:.032}],
-].map(a=>({id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8],up:a[9]||{}}));
+].map(a=>({id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8],up:a[9]||{},meme:!!a[10]}));
 const ROD_I = Object.fromEntries(RODS.map(r=>[r.id,r]));
 /* [24] (director: "Purchasing rods should also incorporate scaling amount of scales ... scales are a harder feat"): shop rods cost Scales too, rising with the rod */
 const ROD_SC = {willow:25, pondrod:50, fibre:100, carbon:200, reefrod:300, frostrod:400, coralrod:600, stormrod:1000, abyssrod:1600, emberrod:2500, starrod:4000}; /* Cam, round 4: "much more expensive to purchase (scales)": 5x (were 5 to 800; Feel call) */
@@ -3989,7 +4004,7 @@ stepOn('catchW', function(w,s){ return S.journal[s.id] ? w : w*(1+rodBonus('news
 /* a rod's own stat at a level: its level-0 value plus what each level adds (the rod rework, 2026-11-29: levels raise only the rod's own stat) */
 const rodStat = (r,k,L) => (r.st[k]||0)+((r.up&&r.up[k])||0)*L;
 /* what a rod gives at a level, and at level 10 while it is below it: "+42% bite speed (level 10: +68%)"; the starting rod says so */
-function rodStatLine(r,L){ const keys=Object.keys(r.st); if(!keys.length) return 'No stat of its own: the starting rod';
+function rodStatLine(r,L){ const keys=Object.keys(r.st); if(!keys.length) return r.meme?'No stat: funny noises instead':'No stat of its own: the starting rod';
   return keys.map(k=>{ const t=statTxt(k,rodStat(r,k,L)); return L<10?t+' (level 10: '+statTxt(k,rodStat(r,k,10)).replace(/\s.*$/,'')+')':t; }).join(' · '); }
 function rodBonus(k){ if(!S.rods) return 0; const r=rod(), L=rodLvl(); let v=rodStat(r,k,L);
   if(k==='rare' && isNight()) v+=rodStat(r,'night',L); /* Willow Rod: rare fish chance at night */
@@ -4690,12 +4705,12 @@ function tankDragSetup(){ const c=$('tankcv'); if(!c||c.dataset.drag) return; c.
 // =====================================================================
 // ---------- rods & attachments ----------
 /* the rod rework (2026-11-29): one stat a rod, its levels raise only it (see RODS in d3_update.js) */
-[['pondrod','Pondmaster','shop',3000,'pond',3,'#7ab86a',{nib:.13},'A cheerful green rod for quiet ponds.',{nib:.025}],
- ['reefrod','Reef Runner','shop',40000,'reef',3,'#ffb04a',{reel:.18},'Painted like a tropical sunset.',{reel:.036}],
- ['chillrod','Chill Rod','prize',0,'pond',3,'#9ad8ff',{rest:.67},'Just a chill rod. Fish relax around it.',{rest:.133}],
+[['pondrod','Pondmaster','shop',3000,'pond',3,'#7ab86a',{nib:.13},'A cheerful green rod. Fish it lands scrap into extra Nibbles.',{nib:.025}],
+ ['reefrod','Reef Runner','shop',40000,'reef',3,'#ffb04a',{reel:.18},'Painted like a tropical sunset. Winds in quick as a wave.',{reel:.036}],
+ ['chillrod','Chill Rod','prize',0,'pond',3,'#9ad8ff',{rest:.67},'Just a chill rod. Made for a nap on the dock.',{rest:.133}],
  ['champrod','Champion’s Rod','feat',0,'pond',3,'#ffd84a',{shiny:.45},'Awarded to derby champions. Shiny and smug.',{shiny:.09}],
- ['emberrod','Magma Rod','shop',2000000,'ember',3,'#ff5a1a',{trophy:.33},'Forged in the springs. Warm to hold.',{trophy:.065}],
- ['starrod','Starcaster','shop',5000000,'starfall',3,'#c8a0ff',{sell:.13},'Casts so far the line touches the stars.',{sell:.026}],
+ ['emberrod','Magma Rod','shop',2000000,'ember',3,'#ff5a1a',{trophy:.33},'Forged in the springs. Big fish rise to the heat.',{trophy:.065}],
+ ['starrod','Starcaster','shop',5000000,'starfall',3,'#c8a0ff',{sell:.13},'Casts so far the line touches the stars. Its fish sell like stardust.',{sell:.026}],
 ].forEach(a=>{ const r={id:a[0],name:a[1],src:a[2],price:a[3],need:a[4],slots:a[5],col:a[6],st:a[7],d:a[8],up:a[9]||{}}; RODS.push(r); ROD_I[r.id]=r; });
 [['gears','Oiled Gears','reel',[.06,.12,.2,.28,.36],'A drop of oil. The reel purrs.'],
  ['logclip','Logbook Clip','xp',[.05,.1,.18,.25,.32],'Keeps notes on every catch. You learn faster.'],
@@ -10817,7 +10832,7 @@ const MG_NEW = ['knot','memory','skip'];
 let MG=null;
 function afterCard(){ catchesSinceEvent++; if(pendingEvent){ const ev=pendingEvent; pendingEvent=null; openEvent(ev); return; }
   if(S.settings.minigames===false) return;
-  if(S.stats.caught>=5 && catchesSinceEvent>=6 && Math.random()<.12){ catchesSinceEvent=0; openEvent(pick(['frenzy','chests','frenzy','chests',...MG_NEW])); } };
+  if(S.stats.caught>=5 && catchesSinceEvent>=6 && Math.random()<.12*(1+rodBonus('mini')) /* Joystick Rod: minigame chance (2026-11-29) */){ catchesSinceEvent=0; openEvent(pick(['frenzy','chests','frenzy','chests',...MG_NEW])); } };
 const _openEvent0 = openEvent;
 openEvent = function(kind){ if(!MG_NEW.includes(kind)) return _openEvent0(kind); const box=$('evin'); G.st='event'; clearInterval(MG&&MG.iv); MG={kind};
   const head=(t,s)=>`<div class="rar" style="color:var(--gold)">Mini-game</div><h3>${t}</h3><p class="sub">${s}</p>`, skip='<button class="btn alt" data-ev="skip">Not now</button>';
@@ -11342,7 +11357,7 @@ function statsHTML(){ const wx=weather(), b=BAIT[S.baitSel]||BAIT.worm, dm={rare
   if(statSec==='gear'){ const g=k=>GEAR[k].fmt(gv(k));
     return `<div class="st-grid"><div class="tile"><h4>Tackle</h4>${statRow('Rod length',g('rod'),'Level '+S.gear.rod+' of '+(GEAR.rod.lv.length-1))}${statRow('Reel',g('reel'),'Level '+S.gear.reel+' of '+(GEAR.reel.lv.length-1))}${statRow('Line',g('line'),'Level '+S.gear.line+' of '+(GEAR.line.lv.length-1))}${statRow('Angler strength',strTxt(anglerStr()),'Line plus skills that lower tension')}
       ${statRow('Hook',g('hook'),'Level '+S.gear.hook+' of '+(GEAR.hook.lv.length-1))}${statRow('Cooler',g('cooler'))}${statRow('Fish finder',g('finder'))}</div>
-      <div class="tile"><h4>Rod: ${esc(rod().name)}</h4>${statRow('Rod level',rodLvl()+' / 10')}${Object.keys(rod().st).map(k=>{ const n=k==='night'?'rare fish chance at night':(BK[k]||BK2[k]||k); return statRow(n[0].toUpperCase()+n.slice(1), pctS(rodStat(rod(),k,rodLvl()))); }).join('')||'<div class="meta">No stat of its own: the starting rod</div>'}
+      <div class="tile"><h4>Rod: ${esc(rod().name)}</h4>${statRow('Rod level',rodLvl()+' / 10')}${Object.keys(rod().st).map(k=>{ const n=k==='night'?'rare fish chance at night':(BK[k]||BK2[k]||k); return statRow(n[0].toUpperCase()+n.slice(1), pctS(rodStat(rod(),k,rodLvl()))); }).join('')||'<div class="meta">'+(rod().meme?'No stat: funny noises instead':'No stat of its own: the starting rod')+'</div>'}
       ${statRow('Attachments',rodAtts().length?rodAtts().map(a=>esc(ATT_I[a].name)).join(', '):'None')}</div>
       <div class="tile"><h4>Bait</h4>${statRow('In use',esc(b.name)+(S.baitSel!=='worm'?' · '+(S.bait[S.baitSel]||0)+' left':''))}${statRow('Bite speed',mulS(b.speed))}${statRow('Rare fish chance',b.rare?'+'+Math.round(b.rare*100)+'%':'—')}</div></div>`; }
   // overview
@@ -22310,6 +22325,10 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Willow Rod is now the Joystick Rod: minigame chance, so the minigames after a catch come up more often (director).',
+  'Carbon Pro is now the Post Taco Bell Rod: no stat, just rude noises when you cast, get a bite and land a fish, eight kinds picked at random, the longest when you land one (director).',
+  'Every rod’s description now matches its stat.',
+  '## Test build 2026.11.29-0240',
   'Rods are reworked (director): every rod has one stat of its own that no other rod has, and its levels raise only that stat; the better rods carry the more important stats. Bamboo, the starting rod, has none. These are first numbers: tell us how they feel.',
   'New rod stats: new species chance (fish missing from your Fish Log bite more often), rest mode speed (bites come sooner while you rest) and Scales chance (more Scales from catches). Fibreglass Rod is now the Knowledge Rod.',
   '“Junk chance” is now called “oddity chance”: it brings up every kind of oddity, not just junk.',
@@ -23329,14 +23348,14 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
     const keep=S.journal; S.journal={}; const p0=ptsTotal(); const L=LOCS[0], all=SP.filter(s=>s.loc===L.id); all.forEach(s=>S.journal[s.id]={n:1,best:1}); const gain=ptsTotal()-p0, want=Math.floor(all.length/25)+2; S.journal=keep; if(gain!==want) e.push('Fish Log points '+gain+', want '+want);
     return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'5 attachments, 5 skills, Fish Log points'}; });
   T('the rod rework (2026-11-29): one stat a rod and no two share one, levels raise only it, every rod 3 slots, new species, rest mode speed, Scales chance',()=>{ const e=[]; const keep=JSON.parse(JSON.stringify(S.rods)), kj=S.journal, kh=S.hunts; S.hunts={};
-    try{ const seen={}; for(const r of RODS){ if(r.slots!==3) e.push(r.id+' has '+r.slots+' slots'); const ks=Object.keys(r.st); if(r.id==='bamboo'){ if(ks.length) e.push('Bamboo has a stat'); continue; } if(ks.length!==1) e.push(r.id+' has '+ks.length+' stats'); const k=ks[0]; if(seen[k]) e.push(k+' on '+seen[k]+' and '+r.id); seen[k]=r.id; if(['hook','cast','snag','calm','grip','spool','fav'].includes(k)) e.push(r.id+' carries '+k);
+    try{ const seen={}; for(const r of RODS){ if(r.slots!==3) e.push(r.id+' has '+r.slots+' slots'); const ks=Object.keys(r.st); if(r.id==='bamboo'||r.meme){ if(ks.length) e.push(r.id+' should have no stat'); continue; } if(ks.length!==1) e.push(r.id+' has '+ks.length+' stats'); const k=ks[0]; if(seen[k]) e.push(k+' on '+seen[k]+' and '+r.id); seen[k]=r.id; if(['hook','cast','snag','calm','grip','spool','fav'].includes(k)) e.push(r.id+' carries '+k);
         if(!S.rods.owned.includes(r.id)) S.rods.owned.push(r.id); S.rods.eq=r.id; S.rods.att[r.id]=[]; for(const L of [0,10]){ S.rods.lvl[r.id]=L; const want=rodStat(r,k,L), got=k==='night'?null:rodBonus(k); if(got!=null&&Math.abs(got-want)>1e-9) e.push(r.id+' level '+L+' gives '+got+', wants '+want); }
         for(const o of ['reel','tension','rare']) if(o!==k&&rodBonus(o)!==0&&!(o==='rare'&&k==='night')) e.push(r.id+' still gives '+o); }
       const kn=ROD_I.fibre; S.rods.eq='fibre'; S.rods.lvl.fibre=10; const sp=SP.find(s=>s.loc==='pond'); S.journal={}; const w1=catchW(sp,[sp],0,BAIT.worm); S.journal={[sp.id]:{n:1,best:1}}; const w0=catchW(sp,[sp],0,BAIT.worm); if(!(Math.abs(w1/w0-(1+rodStat(kn,'newsp',10)))<1e-6)) e.push('new species x'+(w1/w0).toFixed(3));
       S.journal=kj; S.rods.eq='bamboo'; const t0=restBiteTime(); S.rods.eq='chillrod'; S.rods.lvl.chillrod=10; const t1=restBiteTime(); if(!(Math.abs(t0/t1-3)<.01)) e.push('rest x'+(t0/t1).toFixed(2)); S.rods.eq='bamboo'; if(restBiteTime()!==restBiteTime()) e.push('rest wait is not one number');
       if(BK.treasure!=='oddity chance') e.push('junk chance not renamed'); if(ROD_I.fibre.name!=='Knowledge Rod') e.push('Knowledge Rod');
     } finally{ S.rods=keep; S.journal=kj; S.hunts=kh; }
-    return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'17 rods with one stat each, Bamboo none, 3 slots, new species, rest x3'}; });
+    return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'16 rods with one stat each, Bamboo none, the Post Taco Bell Rod noises only, 3 slots, new species, rest x3'}; });
   T('top bar fits with the longest bait name and a big count (a long bait pushed Search and Settings off the screen)',()=>{ const mob=typeof MOB==='function'&&MOB(); if(!mob) return {ok:true,detail:'phones only'}; const e=[]; const ks=Object.keys(BAIT).filter(k=>k!=='worm'), long=ks.reduce((a,b)=>BAIT[b].name.length>BAIT[a].name.length?b:a), k0=S.baitSel, n0=S.bait[long];
     S.baitSel=long; S.bait[long]=999; closeMenu(); try{ const bb=document.querySelector('#mbbait > b'); if(bb) bb.textContent=BAIT[long].name+' · 999'; for(const q of ['#settingsbtn','.hud > .st-log','#mbbait']){ const el=document.querySelector(q); if(!el||!el.offsetParent) continue; const r=el.getBoundingClientRect(); if(r.right>innerWidth+.5) e.push(q+' off screen ('+Math.round(r.right)+' > '+innerWidth+')'); } }
     finally{ S.baitSel=k0; S.bait[long]=n0; } return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:BAIT[long].name+' · 999 fits at '+innerWidth}; });

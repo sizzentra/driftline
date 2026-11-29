@@ -7,7 +7,7 @@ const MG_NEW = ['knot','memory','skip'];
 let MG=null;
 function afterCard(){ catchesSinceEvent++; if(pendingEvent){ const ev=pendingEvent; pendingEvent=null; openEvent(ev); return; }
   if(S.settings.minigames===false) return;
-  if(S.stats.caught>=5 && catchesSinceEvent>=6 && Math.random()<.12){ catchesSinceEvent=0; openEvent(pick(['frenzy','chests','frenzy','chests',...MG_NEW])); } };
+  if(S.stats.caught>=5 && catchesSinceEvent>=6 && Math.random()<.12*(1+rodBonus('mini')) /* Joystick Rod: minigame chance (2026-11-29) */){ catchesSinceEvent=0; openEvent(pick(['frenzy','chests','frenzy','chests',...MG_NEW])); } };
 const _openEvent0 = openEvent;
 openEvent = function(kind){ if(!MG_NEW.includes(kind)) return _openEvent0(kind); const box=$('evin'); G.st='event'; clearInterval(MG&&MG.iv); MG={kind};
   const head=(t,s)=>`<div class="rar" style="color:var(--gold)">Mini-game</div><h3>${t}</h3><p class="sub">${s}</p>`, skip='<button class="btn alt" data-ev="skip">Not now</button>';

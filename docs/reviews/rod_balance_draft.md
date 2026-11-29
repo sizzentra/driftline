@@ -6,6 +6,7 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 - "i want them all to be good in there own way ... so ... nothing is useless"
 - "the important thing, is the better rods need to have better things" ... **"not supposed to give more, but more important things go on the better rods"**
 - **"hook window, cast distance, snag strain, are all useless"**: none of the three is on a rod
+- **Joystick Rod and Post Taco Bell Rod** (director, 2026-11-29): Willow Rod's night-only stat broke the rule against conditions and line tension "sucks", so "they need there own stats"; the director's own ideas: "a rod that gives minigame chance" and "a meme rod that makes funny noises", then "Post taco bell rod-fart noises and a new nickname for the willow one and mini games". Joystick Rod: minigame chance raises the 12% chance of a minigame after a catch (once 6 catches have passed), +50% to +150%. Post Taco Bell Rod: no stat; the cast, the bite and the catch play rude noises while it is in use. Bait saver was ruled out ("baits in the game suck"), faster fights and streak keeper too.
 - **Rest mode speed** (director, 2026-11-29: "rest mode speed is a good one"): heavier fish is dropped (director: "heavier fish is also the same as trophy chance no?"; yes: trophy chance tilts every weight roll toward the heavy end and a trophy is a fish in the top tenth of its size range, so it already means bigger fish and more coins; renaming it "bigger fish" is open). Chill Rod ("Fish relax around it") gets rest mode speed, bites coming sooner while the angler rests; Storm Rod takes bite speed. Up to +200% at level 10 (director, 2026-11-29: "chill rod should go at least up to 200%"): resting today brings a bite every 3 to 10 minutes (30 s to 3 min with the Lazy Days skill at full rank, `restBiteTime`, `r_rest.js`); bite speed does not touch it. +200% means bites three times as soon: 1 to 3.3 minutes, or 10 s to 1 min with Lazy Days.
 - **New species chance on Fibreglass Rod, oddity chance on Rusty Old Rod** (director, 2026-11-29: "i like oddity chance, no reason for one to be better"; "yes update the draft"): treasure chance is dropped; junk chance is renamed oddity chance (it raises every kind of oddity, not only junk); Fibreglass Rod gets new species chance, built like a hunt: each fish missing from your Fish Log gets its weight raised in `catchW`, the one weighting the catch roll and the on-screen odds share, so it never makes an unavailable fish bite and stacks with hunts. Renamed **Knowledge Rod**, description **"Mmmmm, indubitably."** (director, 2026-11-29: a higher-class joke; "Wisdom Rod" was set aside, Wisdom already names the pearls and the Boon). Rod of Tides gets hotspots back ("The water itself points you to the good spots") and Abyssal Spire takes Scales chance.
 - **"i mean the first rod probably doesnt need anything"** (2026-11-29): Bamboo Rod carries no stat, and bait saver, the weakest of the new stats, is dropped.
@@ -30,11 +31,11 @@ For the director and Cam to change. Nothing here is in the game. The director's 
 | # | Rod | Its one stat | Level 0 | Level 10 | Today |
 |---|---|---|---|---|---|
 | 1 | Bamboo Rod | none: the free starting rod | | | nothing |
-| 2 | Willow Rod | rare fish chance at night | +33% | +98% | +5% rare, −5% tension |
+| 2 | Joystick Rod (was Willow Rod) | minigame chance (new: the minigames after a catch come up more often) | +50% | +150% | +5% rare, −5% tension |
 | 3 | Pondmaster | Nibble chance | +13% | +38% | +10% bite, +10% trophy |
 | 4 | Knowledge Rod (renamed from Fibreglass Rod) | new species chance (new: fish missing from your Fish Log bite more often) | +50% | +150% | +8% reel, −8% tension |
 | 5 | Rusty Old Rod | oddity chance (today called junk chance) | +65% | +195% | +60% junk, +10% trophy |
-| 6 | Carbon Pro | line tension | −14% | −42% | +10% cast, +10% rare, +10% reel |
+| 6 | Post Taco Bell Rod (was Carbon Pro) | no stat: rude noises on cast, bite and catch | | | +10% cast, +10% rare, +10% reel |
 | 7 | Reef Runner | reel speed | +18% | +54% | +30% shiny, +15% bite |
 | 8 | Frostbite Rod | hybrid chance | +45% | +135% | −15% tension, +10% rare, −15% temper |
 | 9 | Coral Caster | XP | +16% | +48% | +50% shiny, +15% rare, +10% bite |

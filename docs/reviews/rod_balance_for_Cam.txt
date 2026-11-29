@@ -8,11 +8,11 @@ The idea: one stat per rod, no two rods share one. Every rod is equally strong i
 
 Rod -> stat (level 0 to level 10), first rod to best:
 1 Bamboo: none (the free starting rod)
-2 Willow: rare fish chance at night 33% to 98%
+2 Joystick Rod (was Willow): minigame chance (minigames after a catch come up more often) 50% to 150%
 3 Pondmaster: Nibble chance 13% to 38%
 4 Knowledge Rod (was Fibreglass, description "Mmmmm, indubitably."): new species chance (new: fish missing from your Fish Log bite more often) 50% to 150%
 5 Rusty Old Rod: oddity chance (today called junk chance) 65% to 195%
-6 Carbon Pro: line tension -14% to -42%
+6 Post Taco Bell Rod (was Carbon Pro): no stat, rude noises when you cast, get a bite and land a fish
 7 Reef Runner: reel speed 18% to 54%
 8 Frostbite: hybrid chance 45% to 135%
 9 Coral Caster: XP 16% to 48%

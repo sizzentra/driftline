@@ -212,15 +212,30 @@ function applyVolumes(){ if(!BUS) return; const s=S.settings, t=AC.currentTime; 
   set(BUS.master,s.master); set(BUS.sfx,s.sfx); set(BUS.music,s.musicOn?s.music*.7:0); set(BUS.amb,s.ambient?s.amb*.6:0); }
 function tone(f,dur,type='sine',vol=.12,slide=0,delay=0){ if(!S.settings.sfx||!S.settings.master) return; const a=ac(); if(!a) return; const t=a.currentTime+delay; const o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.setValueAtTime(f,t); if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(30,f+slide),t+dur); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); o.connect(g).connect(BUS.sfx); o.start(t); o.stop(t+dur+.02); }
 function noise(dur,vol=.2,freq=900){ if(!S.settings.sfx||!S.settings.master) return; const a=ac(); if(!a) return; const n=a.sampleRate*dur, b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*(1-i/n); const s=a.createBufferSource(); s.buffer=b; const f=a.createBiquadFilter(); f.type='bandpass'; f.frequency.value=freq; const g=a.createGain(); g.gain.value=vol; s.connect(f).connect(g).connect(BUS.sfx); s.start(); }
+/* the Post Taco Bell Rod (director, 2026-11-29: "Post taco bell rod-fart noises"): while it is the rod in use, the cast, the bite and the catch
+   are rude noises instead. Plenty of variety (director: "add variety in the farts please a decent bit at that"): every noise picks one of
+   eight kinds at random, each with its own pitch, length and rhythm, and n makes it longer for a bigger moment (a catch is the grand finale) */
+const memeRod = () => { try{ return !!(S.rods&&typeof ROD_I!=='undefined'&&ROD_I[S.rods.eq]&&ROD_I[S.rods.eq].meme); }catch(e){ oops('c_logic:memeRod',e); return false; } };
+const FARTS = [
+  n=>{ let at=0; for(let i=0;i<n;i++){ const d=.05+Math.random()*.06; tone(80+Math.random()*45,d,'sawtooth',.13,(Math.random()-.5)*40,at); at+=d*.85; } noise(at+.08,.08,160); }, /* the classic: a wobbly brrrt */
+  n=>{ tone(70,.12+.03*n,'sawtooth',.15,-25); noise(.15+.03*n,.12,120); }, /* the low rumbler */
+  n=>{ tone(260+Math.random()*80,.25+.04*n,'square',.06,420); }, /* the squeaker: rises like a balloon letting go */
+  n=>{ for(let i=0;i<n+3;i++) tone(110+Math.random()*30,.03,'sawtooth',.12,0,i*.045); }, /* the machine gun: rapid little pops */
+  n=>{ tone(140,.3+.05*n,'sawtooth',.11,-110); tone(90,.2,'triangle',.06,-40,.2+.05*n); }, /* the sad trombone: slides down and gives up */
+  n=>{ noise(.25+.04*n,.18,260); tone(95,.12,'sawtooth',.08,-20,.05); }, /* the wet one */
+  n=>{ tone(100,.06,'sawtooth',.14); tone(180,.06,'square',.06,0,.1); tone(75,.18+.03*n,'sawtooth',.13,-15,.22); }, /* the hiccup: a pause, then the real thing */
+  n=>{ let at=0; for(let i=0;i<Math.max(2,n>>1);i++){ const d=.12+Math.random()*.1; tone(60+i*12,d,'sawtooth',.13,25,at); at+=d+.04; } } /* the stairs: each one higher than the last */
+];
+function fart(n){ FARTS[Math.floor(Math.random()*FARTS.length)](n); }
 const sfx = {
-  cast(){ tone(500,.25,'triangle',.05,600); },
+  cast(){ if(memeRod()) return fart(3); tone(500,.25,'triangle',.05,600); },
   splash(){ noise(.35,.25,700); },
   nibble(){ tone(320,.06,'sine',.05); },
-  bite(){ noise(.25,.3,500); tone(880,.08,'square',.06); tone(1180,.1,'square',.06,0,.09); },
+  bite(){ if(memeRod()) return fart(5); noise(.25,.3,500); tone(880,.08,'square',.06); tone(1180,.1,'square',.06,0,.09); },
   tick(){ tone(1400+Math.random()*200,.02,'square',.015); },
   snap(){ tone(220,.35,'sawtooth',.12,-160); noise(.15,.2,2400); },
   lost(){ tone(400,.3,'triangle',.08,-200); },
-  catch(r){ const base=[523,659,784,988,1175]; for(let i=0;i<=2+r;i++) tone(base[i%5],.22,'triangle',.08,0,i*.08); },
+  catch(r){ if(memeRod()) return fart(8+2*(r|0)); const base=[523,659,784,988,1175]; for(let i=0;i<=2+r;i++) tone(base[i%5],.22,'triangle',.08,0,i*.08); },
   shiny(){ for(let i=0;i<6;i++) tone(1568+i*220,.18,'sine',.06,0,.4+i*.06); },
   gulp(){ tone(90,.35,'sine',.12,-30); tone(60,.5,'triangle',.08,0,.12); tone(140,.12,'square',.03,0,.05); },
   coin(){ tone(1320,.08,'square',.05); tone(1760,.12,'square',.05,0,.07); },

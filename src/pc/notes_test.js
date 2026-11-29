@@ -2,6 +2,10 @@
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Willow Rod is now the Joystick Rod: minigame chance, so the minigames after a catch come up more often (director).',
+  'Carbon Pro is now the Post Taco Bell Rod: no stat, just rude noises when you cast, get a bite and land a fish, eight kinds picked at random, the longest when you land one (director).',
+  'Every rod’s description now matches its stat.',
+  '## Test build 2026.11.29-0240',
   'Rods are reworked (director): every rod has one stat of its own that no other rod has, and its levels raise only that stat; the better rods carry the more important stats. Bamboo, the starting rod, has none. These are first numbers: tell us how they feel.',
   'New rod stats: new species chance (fish missing from your Fish Log bite more often), rest mode speed (bites come sooner while you rest) and Scales chance (more Scales from catches). Fibreglass Rod is now the Knowledge Rod.',
   '“Junk chance” is now called “oddity chance”: it brings up every kind of oddity, not just junk.',

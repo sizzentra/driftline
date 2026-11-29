@@ -92,6 +92,7 @@ D24 The Rods page in the director's layout, PC and phones: one page, presets sho
 D25 Every rod has 3 attachment slots (was 1 to 3).
 D26 The rod rework: one stat per rod, better rods carry the more important stats, levels raise only that stat, new stats (new species, rest mode speed, Scales chance), Knowledge Rod, "oddity chance", no "Epic or better here" on rods.
 D27 Resting at a steady pace: a bite every 6 min 30 s (1 min 45 s with Lazy Days maxed).
+D28 Joystick Rod (minigame chance) and Post Taco Bell Rod (no stat, fart noises); every rod description matches its stat.
 
 E. PETS, LOOKS AND CUSTOMIZING
 E1 Second hand turns the reel, the rod sways.
