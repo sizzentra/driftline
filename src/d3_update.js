@@ -633,7 +633,8 @@ function actClick(a,i,k){ const P=document.getElementById('panel')||document.bod
 
 // ---------- patch notes ----------
 function patchHTML(p){ return `<div class="rar" style="color:var(--gold)">${p.label?esc(p.label):"Update "+p.v}</div><h3>${esc(p.name)}</h3><ul style="text-align:left;margin:8px 0 0;padding-left:20px;line-height:1.55">${p.items.map(i=>i.startsWith("## ")?`<li class="pn-h">${esc(i.slice(3))}</li>`:`<li>${esc(i)}</li>`).join('')}</ul>`; }
-function showPatchNotes(p=PATCHES[0], after){ G.st='event'; $('evin').innerHTML=patchHTML(p)+`<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
+const NOTES_SHOWN=new Set(); /* notes shown since the game opened: the test notes card skips notes the What’s new card just showed (director, 2026-11-29, qc 280: on iPhone "Let’s fish" seemed to do nothing at start, because the same notes opened again right after) */
+function showPatchNotes(p=PATCHES[0], after){ NOTES_SHOWN.add(p); G.st='event'; $('evin').innerHTML=patchHTML(p)+`<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
   if(after) setTimeout(()=>toast(after),400); }
 // Everything a returning player missed, in one card, newest first (a player away for several updates used to see only the newest).
 // Old saves may hold the pre-0.3 numbering (1.x / 2.x = 0.1.x / 0.2.x).
@@ -641,7 +642,7 @@ function verParts(v){ let p=String(v||'').split('.').map(n=>parseInt(n,10)||0); 
 function verNewer(a,b){ const x=verParts(a), y=verParts(b); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d>0; } return false; }
 function missedPatches(seen){ return PATCHES.filter(p=>!seen||verNewer(p.v,seen)); }
 function showWhatsNew(seen, after){ const all=missedPatches(seen); if(all.length<=1) return showPatchNotes(PATCHES[0],after); G.st='event';
-  const list=all.slice(0,20), more=all.length-list.length; // a very old save: the oldest notes stay in Settings, and the card says so
+  const list=all.slice(0,20), more=all.length-list.length; list.forEach(p=>NOTES_SHOWN.add(p)); // a very old save: the oldest notes stay in Settings, and the card says so
   $('evin').innerHTML=`<div class="rar" style="color:var(--gold)">${all.length} updates since you last played</div><h3>What’s new</h3><p class="sub" style="margin:4px 0 0">Everything that arrived while you were away, newest first.${more?` The ${more} oldest are in Patch notes under Settings.`:''}</p>`+list.map((p,i)=>`<div style="margin-top:${i?18:12}px;${i?'padding-top:14px;border-top:1px solid var(--line)':''}">${patchHTML(p).replace('<ul style="','<ul style="max-height:none;overflow:visible;')}</div>`).join('')+`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
   if(after) setTimeout(()=>toast(after),400); }
 function allPatchesHTML(){ return (S.owned.pets.includes("lily")?[LILY_PATCH]:[]).concat(S.owned.pets.includes("daxniko")?[PAIR_PATCH]:[]).concat(PATCHES).map(p=>`<details ${p===PATCHES[0]?'open':''} style="margin:6px 0"><summary style="cursor:pointer"><b>${p.label?esc(p.label):"Update "+p.v}</b> · ${esc(p.name)}</summary><ul style="margin:6px 0;padding-left:20px;line-height:1.5">${p.items.map(i=>i.startsWith("## ")?`<li class="pn-h">${esc(i.slice(3))}</li>`:`<li class="meta" style="color:var(--ink)">${esc(i)}</li>`).join('')}</ul></details>`).join(''); }

@@ -15,6 +15,7 @@ const TAB_LAND_H=540, TAB_UP_W=600;
 const TAB_VIEW=/[?&]test\b/.test(location.search)&&/[?&]tabletview\b/.test(location.search); /* test builds: show a tablet-sized window as a tablet would */
 function tabletTarget(rw,rh){ const touch=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||navigator.maxTouchPoints>0||/[?&]tablet\b/.test(location.search);
   if(!touch||Math.min(rw,rh)<600) return null;
+  if(!/[?&]tablet\b/.test(location.search)&&window.screen&&Math.min(screen.width,screen.height)<600) return null; /* qc 281 (director's iPhone, 2026-11-29): while iOS switches to full screen the window can briefly report a wrong size; the physical screen never does, and a phone's shorter side is at most about 440, so a phone is never taken for a tablet (that rescaled the page and left a tablet's status-bar band at the top) */
   const land=rw>rh, s=land?rh/TAB_LAND_H:rw/TAB_UP_W; if(s<=1.05) return null;
   return {w:Math.round(rw/s), s:+s.toFixed(4), land}; }
 { const meta=document.querySelector('meta[name="viewport"]'); const BASE=meta?meta.getAttribute('content'):'';

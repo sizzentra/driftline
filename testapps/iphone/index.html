@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-1834';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-1950';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -4155,7 +4155,8 @@ function actClick(a,i,k){ const P=document.getElementById('panel')||document.bod
 
 // ---------- patch notes ----------
 function patchHTML(p){ return `<div class="rar" style="color:var(--gold)">${p.label?esc(p.label):"Update "+p.v}</div><h3>${esc(p.name)}</h3><ul style="text-align:left;margin:8px 0 0;padding-left:20px;line-height:1.55">${p.items.map(i=>i.startsWith("## ")?`<li class="pn-h">${esc(i.slice(3))}</li>`:`<li>${esc(i)}</li>`).join('')}</ul>`; }
-function showPatchNotes(p=PATCHES[0], after){ G.st='event'; $('evin').innerHTML=patchHTML(p)+`<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
+const NOTES_SHOWN=new Set(); /* notes shown since the game opened: the test notes card skips notes the What’s new card just showed (director, 2026-11-29, qc 280: on iPhone "Let’s fish" seemed to do nothing at start, because the same notes opened again right after) */
+function showPatchNotes(p=PATCHES[0], after){ NOTES_SHOWN.add(p); G.st='event'; $('evin').innerHTML=patchHTML(p)+`<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
   if(after) setTimeout(()=>toast(after),400); }
 // Everything a returning player missed, in one card, newest first (a player away for several updates used to see only the newest).
 // Old saves may hold the pre-0.3 numbering (1.x / 2.x = 0.1.x / 0.2.x).
@@ -4163,7 +4164,7 @@ function verParts(v){ let p=String(v||'').split('.').map(n=>parseInt(n,10)||0); 
 function verNewer(a,b){ const x=verParts(a), y=verParts(b); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if(d) return d>0; } return false; }
 function missedPatches(seen){ return PATCHES.filter(p=>!seen||verNewer(p.v,seen)); }
 function showWhatsNew(seen, after){ const all=missedPatches(seen); if(all.length<=1) return showPatchNotes(PATCHES[0],after); G.st='event';
-  const list=all.slice(0,20), more=all.length-list.length; // a very old save: the oldest notes stay in Settings, and the card says so
+  const list=all.slice(0,20), more=all.length-list.length; list.forEach(p=>NOTES_SHOWN.add(p)); // a very old save: the oldest notes stay in Settings, and the card says so
   $('evin').innerHTML=`<div class="rar" style="color:var(--gold)">${all.length} updates since you last played</div><h3>What’s new</h3><p class="sub" style="margin:4px 0 0">Everything that arrived while you were away, newest first.${more?` The ${more} oldest are in Patch notes under Settings.`:''}</p>`+list.map((p,i)=>`<div style="margin-top:${i?18:12}px;${i?'padding-top:14px;border-top:1px solid var(--line)':''}">${patchHTML(p).replace('<ul style="','<ul style="max-height:none;overflow:visible;')}</div>`).join('')+`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
   if(after) setTimeout(()=>toast(after),400); }
 function allPatchesHTML(){ return (S.owned.pets.includes("lily")?[LILY_PATCH]:[]).concat(S.owned.pets.includes("daxniko")?[PAIR_PATCH]:[]).concat(PATCHES).map(p=>`<details ${p===PATCHES[0]?'open':''} style="margin:6px 0"><summary style="cursor:pointer"><b>${p.label?esc(p.label):"Update "+p.v}</b> · ${esc(p.name)}</summary><ul style="margin:6px 0;padding-left:20px;line-height:1.5">${p.items.map(i=>i.startsWith("## ")?`<li class="pn-h">${esc(i.slice(3))}</li>`:`<li class="meta" style="color:var(--ink)">${esc(i)}</li>`).join('')}</ul></details>`).join(''); }
@@ -14727,9 +14728,10 @@ html body.phone-land .dlprev{top:4px!important}
 { const ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(ios){ const vp=document.querySelector('meta[name=viewport]'); let q=0;
     const refresh=()=>{ try{ if(vp){ const c=vp.getAttribute('content'); vp.setAttribute('content',c+' '); vp.setAttribute('content',c); }
+        try{ if(window.scrollY||document.documentElement.scrollTop) window.scrollTo(0,0); }catch(e){ oops('ios/ui_homescreen:scrollTo',e); } /* qc 281: a page left scrolled after the switch sat lower than the screen */
         const r=document.documentElement; r.classList.add('sa-recalc'); void r.offsetHeight; r.classList.remove('sa-recalc'); try{ resize(); }catch(e){ oops('ios/ui_homescreen:resize',e); } }catch(e){ oops('ios/ui_homescreen:vp.getAttribute',e); } };
-    const soon=()=>{ clearTimeout(q); [80,400,1000].forEach(ms=>setTimeout(refresh,ms)); };
-    addEventListener('orientationchange',soon); addEventListener('resize',soon); addEventListener('pageshow',soon); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) soon(); });
+    const soon=()=>{ const a=document.activeElement; if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')) return; /* the keyboard resizes the view too: never re-measure while typing */ clearTimeout(q); [80,400,1000].forEach(ms=>setTimeout(refresh,ms)); };
+    addEventListener('orientationchange',soon); addEventListener('resize',soon); addEventListener('pageshow',soon); if(window.visualViewport) visualViewport.addEventListener('resize',soon); document.addEventListener('fullscreenchange',soon); document.addEventListener('webkitfullscreenchange',soon); /* qc 281: the switch to full screen is measured again too */ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) soon(); });
     soon(); }
   document.head.insertAdjacentHTML('beforeend','<style>html.sa-recalc body{padding-bottom:calc(env(safe-area-inset-bottom) + 0.01px)}</style>'); }
 
@@ -19852,7 +19854,8 @@ function addTestNotes(n){ try{ if(!window.DL_PREVIEW||!n||!Array.isArray(n.items
     const txt=n.name+'|'+n.items.join('|'); let hsh=0; for(let i=0;i<txt.length;i++) hsh=(hsh*31+txt.charCodeAt(i))|0; /* any change to the text opens the card again (2026-11-18: lines added to an existing item never re-opened it) */
     const id='dl-test-notes:'+(window.DL_BUILD||'')+':'+hsh; let seen=''; try{ seen=localStorage.getItem('dl-test-notes')||''; }catch(e){ oops('bt_testnotes:localStorage.getItem',e); }
     if(seen===id) return; let tries=0;
-    const go=()=>{ if(G.st!=='idle'||(typeof MENU_OPEN!=='undefined'&&MENU_OPEN)){ if(++tries<20) setTimeout(go,1500); return; }
+    const go=()=>{ if(NOTES_SHOWN.has(n)){ try{ localStorage.setItem('dl-test-notes',id); }catch(e){ oops('bt_testnotes:seen',e); } return; } /* already shown in What’s new (qc 280) */
+      if(G.st!=='idle'||(typeof MENU_OPEN!=='undefined'&&MENU_OPEN)){ if(++tries<20) setTimeout(go,1500); return; }
       try{ localStorage.setItem('dl-test-notes',id); }catch(e){ oops('bt_testnotes:localStorage.setItem',e); } try{ showPatchNotes(n); }catch(e){ oops('bt_testnotes:showPatchNotes',e); } };
     setTimeout(go,3500); }catch(e){ oops('bt_testnotes:Array.isArray',e); } }
 // =====================================================================
@@ -20801,6 +20804,7 @@ const TAB_LAND_H=540, TAB_UP_W=600;
 const TAB_VIEW=/[?&]test\b/.test(location.search)&&/[?&]tabletview\b/.test(location.search); /* test builds: show a tablet-sized window as a tablet would */
 function tabletTarget(rw,rh){ const touch=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||navigator.maxTouchPoints>0||/[?&]tablet\b/.test(location.search);
   if(!touch||Math.min(rw,rh)<600) return null;
+  if(!/[?&]tablet\b/.test(location.search)&&window.screen&&Math.min(screen.width,screen.height)<600) return null; /* qc 281 (director's iPhone, 2026-11-29): while iOS switches to full screen the window can briefly report a wrong size; the physical screen never does, and a phone's shorter side is at most about 440, so a phone is never taken for a tablet (that rescaled the page and left a tablet's status-bar band at the top) */
   const land=rw>rh, s=land?rh/TAB_LAND_H:rw/TAB_UP_W; if(s<=1.05) return null;
   return {w:Math.round(rw/s), s:+s.toFixed(4), land}; }
 { const meta=document.querySelector('meta[name="viewport"]'); const BASE=meta?meta.getAttribute('content'):'';
@@ -22410,9 +22414,11 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
-  'Scales sit in the top bar beside your coins, and your level shows its XP numbers (director, his picture of the header).',
+  'Scales sit in the top bar beside your coins, and your level shows how far you are to the next one as a percentage (director, his picture of the header).',
   'Rods: Scales moved from the row of pages into the rod card; the presets sit in a card that lines up with the rod card; empty presets say “Save current rod”.',
   'Rods on phones: the top part fills exactly one screen, so the attachments start just below it.',
+  'At start, “Let’s fish!” closes the notes for good: the same notes no longer open a second time right after What’s new.',
+  ...(window.DL_BUILD==='ios'?['iPhone app: switching to full screen should no longer leave the game sitting too low with squeezed menus (tell us if it still happens).']:[]),
   '## Test build 2026.11.29-1642',
   'The Rods page fits one screen: on PC the rod, its slots, the presets and all 19 attachments without scrolling; on phones the rod and all three slots, and the attachments show exactly three full rows (director).',
   'Every tackle upgrade costs the same, up to 35 million for the last step, and Line now tops out at 200 lb (director).',
@@ -24026,7 +24032,7 @@ function hud(){
   const p=phase(), nf=nextFlip(), wx=weather(), wl=wxLeft(); const key=[S.money,S.scales,S.lvl,S.xp,S.loc,S.cooler.length,tod(p),nf.s,wx.k,wl,G.st,ptsFree(),lastBuffN].join('|');
   setHint();
   if(key===lastHud) return; lastHud=key;
-  $('money').textContent=fmtShort(S.money); $('money').title=fmt(S.money)+' coins'; { const sc=$('hudscales'); if(sc){ const t=fmt(S.scales|0); if(sc.textContent!==t) sc.textContent=t; } } /* director, 2026-11-29: Scales in the top bar beside coins */ $('lvl').textContent=S.lvl; { const xt=$('xptxt'); if(xt){ const n=v=>Math.floor(v).toLocaleString('en-US'), t=n(S.xp)+' / '+n(xpNeed(S.lvl))+' XP'; if(xt.textContent!==t) xt.textContent=t; } } $('xpfill').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
+  $('money').textContent=fmtShort(S.money); $('money').title=fmt(S.money)+' coins'; { const sc=$('hudscales'); if(sc){ const t=fmt(S.scales|0); if(sc.textContent!==t) sc.textContent=t; } } /* director, 2026-11-29: Scales in the top bar beside coins */ $('lvl').textContent=S.lvl; { const xt=$('xptxt'); if(xt){ const n=v=>Math.floor(v).toLocaleString('en-US'), need=xpNeed(S.lvl), t=Math.min(99,Math.floor(S.xp/need*100))+'%', full=n(S.xp)+' / '+n(need)+' XP'; if(xt.textContent!==t){ xt.textContent=t; xt.title=full; const st=xt.closest('.stat'); if(st) st.dataset.xp=full; } } } /* director, 2026-11-29: a percentage, the numbers grow too long at high levels; the exact numbers on hover */ $('xpfill').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
   $('locname').textContent=curLoc().name; $('tod').textContent=tod(p); $('todnext').textContent=nf.label+' '+mmss(nf.s);
   $('wx').textContent=wxName(wx.k); $('wxnext').textContent='Changes in '+mmss(wl); $('wxchip').title=wx.note; $('wx').style.color = wx.k==='Gilded'?'var(--gold)':wx.k==='Storm'?'#9fb4ff':'';
   /* no weather notice on the fishing screen (director, 2026-11-21, TEXT_STANDARD: the scene chip and the badges already show it) */

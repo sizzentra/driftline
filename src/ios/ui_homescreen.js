@@ -13,8 +13,9 @@ html body.phone-land .dlprev{top:4px!important}
 { const ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(ios){ const vp=document.querySelector('meta[name=viewport]'); let q=0;
     const refresh=()=>{ try{ if(vp){ const c=vp.getAttribute('content'); vp.setAttribute('content',c+' '); vp.setAttribute('content',c); }
+        try{ if(window.scrollY||document.documentElement.scrollTop) window.scrollTo(0,0); }catch(e){ oops('ios/ui_homescreen:scrollTo',e); } /* qc 281: a page left scrolled after the switch sat lower than the screen */
         const r=document.documentElement; r.classList.add('sa-recalc'); void r.offsetHeight; r.classList.remove('sa-recalc'); try{ resize(); }catch(e){ oops('ios/ui_homescreen:resize',e); } }catch(e){ oops('ios/ui_homescreen:vp.getAttribute',e); } };
-    const soon=()=>{ clearTimeout(q); [80,400,1000].forEach(ms=>setTimeout(refresh,ms)); };
-    addEventListener('orientationchange',soon); addEventListener('resize',soon); addEventListener('pageshow',soon); document.addEventListener('visibilitychange',()=>{ if(!document.hidden) soon(); });
+    const soon=()=>{ const a=document.activeElement; if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA')) return; /* the keyboard resizes the view too: never re-measure while typing */ clearTimeout(q); [80,400,1000].forEach(ms=>setTimeout(refresh,ms)); };
+    addEventListener('orientationchange',soon); addEventListener('resize',soon); addEventListener('pageshow',soon); if(window.visualViewport) visualViewport.addEventListener('resize',soon); document.addEventListener('fullscreenchange',soon); document.addEventListener('webkitfullscreenchange',soon); /* qc 281: the switch to full screen is measured again too */ document.addEventListener('visibilitychange',()=>{ if(!document.hidden) soon(); });
     soon(); }
   document.head.insertAdjacentHTML('beforeend','<style>html.sa-recalc body{padding-bottom:calc(env(safe-area-inset-bottom) + 0.01px)}</style>'); }
