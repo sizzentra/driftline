@@ -2,7 +2,7 @@
 // Homes: every water has ONE fixed building, the platform the angler stands on and one seat (homes are fixed since 2026-11-24; the
 // customisation options were removed on 2026-11-25). Every home shares the same footprint, standing line, light spot, seat spot and pet
 // spots (HF below). A home is either built from the kit with a fixed look (cw_homes.js, hfMake) or draws itself (HOMEF.<id>.fixed with
-// draw, like Maplewood Hollow's treehouse in w_maple.js).
+// draw, like Maplewoods's treehouse in w_maple.js).
 // Performance: the still home is painted once into a stored picture and pasted every frame; it is repainted only when the screen size
 // or the light of the day (in small steps) changes. Drawn live each frame: the light's glow, its pool and its reflection, the ripples at
 // the supports, and the bob of floating homes.

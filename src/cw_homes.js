@@ -39,7 +39,7 @@ function hfMake(id,d){ d.seatH=HK.seatH(d.seat);
       ['roof',(o,s,c)=>MH.roof(o,MH.geo(o),['tiles','shakes','thatch'][s],c)],
       ['dormer',(o,s,c)=>{ const g=MH.geo(o), ws=hfStyle('river','walls'); MH.dormer(o,g,s,c,['stone','stone','plaster'][ws],ws===1?mix('#f6f2ea',hfColor('river','walls'),.1):hfColor('river','walls'),null,hfColor('river','roof')); HK.deck(o,'#7a5a3e','boards'); }],
       ['seat']] }); }
-/* 3. Maplewood Hollow (was Cherry Blossom Lake until 2026-11-25): the treehouse draws itself, src/w_maple.js (its tea house, cw_teahouse.js, is gone) */
+/* 3. Maplewoods (was Cherry Blossom Lake until 2026-11-25): the treehouse draws itself, src/w_maple.js (its tea house, cw_teahouse.js, is gone) */
 /* 4. Saltmarsh Coast: the lobster shack (overnight, 2026-11-23; its own design, src/cw_saltshack.js): a tall saltbox shack at the end of a long
    weathered pier, seen from its gable end, with a stovepipe; buoys on its wall, lobster pots or a drying net; the pier's tarred pilings with
    bracing, barnacles and weed, a ladder with a dory tied to it and a gull on the mooring piling */

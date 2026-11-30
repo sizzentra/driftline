@@ -1,7 +1,7 @@
 // =====================================================================
 // 0.4.9 [3]-[7] [69] scenes for the ten new waters (data in cm_waters.js). Each water: a palette for day, dusk and night, still land
 // (cached like every other water), a live layer (kept light: a few dozen shapes a frame) and a foreground corner.
-//  Maplewood Hollow (was Cherry Blossom Lake until 2026-11-25): its own file, src/w_maple.js.
+//  Maplewoods (was Cherry Blossom Lake until 2026-11-25): its own file, src/w_maple.js.
 //  Canadian Rockies: peaks and Shield granite, pines and birches, a waterfall, beaver dam and lodge, cabin and flag; beavers, moose, geese, a canoe, starry nights (C34).
 //  Florida Keys: low islands with palms and a long arched bridge over turquoise flats; pelicans diving, gulls.
 //  Amazon Rainforest: a waterfall pouring off a jungle cliff; mist, parrots, fireflies at night, hanging vines.
@@ -14,7 +14,7 @@
 // =====================================================================
 const WA_BASE={blossom:'pond', rockies:'pond', keys:'coast', amazon:'river', farm:'pond', buffet:'coast', corporate:'coast', nile:'reef', circuit:'starfall', olympus:'pond'};
 const WA_PAL={
- blossom:{day:{top:'#7fa6b0',mid:'#cfd3b0',bot:'#f3dcae',far:'#9a8a78',farHaze:'#e6d2b4',snow:'#ffffff',hill:'#8a7a3e',back:'#7a4a2e',front:'#4a3424',bank:'#7a7a3a',wTop:'#8aa098',wMid:'#3e5a5e',wBot:'#18282c',leaf:'#c8642a',leafHi:'#f0a040'}, /* Maplewood Hollow (2026-11-25): dusty teal sky to apricot cream, olive and rust, a sage-teal lake */
+ blossom:{day:{top:'#7fa6b0',mid:'#cfd3b0',bot:'#f3dcae',far:'#9a8a78',farHaze:'#e6d2b4',snow:'#ffffff',hill:'#8a7a3e',back:'#7a4a2e',front:'#4a3424',bank:'#7a7a3a',wTop:'#8aa098',wMid:'#3e5a5e',wBot:'#18282c',leaf:'#c8642a',leafHi:'#f0a040'}, /* Maplewoods (2026-11-25): dusty teal sky to apricot cream, olive and rust, a sage-teal lake */
    dusk:{top:'#2e1e3a',mid:'#a04a3e',bot:'#f0a058',far:'#6a4048',farHaze:'#e08a5a',snow:'#f0c8a8',hill:'#5a3a2e',back:'#5a2a22',front:'#33221c',bank:'#5a4a2a',wTop:'#c8785a',wMid:'#4a3440',wBot:'#1a1420',leaf:'#a84a2a',leafHi:'#f08a40'},
    night:{top:'#0a0810',mid:'#1a1424',bot:'#2e2230',far:'#241c26',farHaze:'#3a2c36',snow:'#3a3440',hill:'#1c1618',back:'#181014',front:'#100a0c',bank:'#1e1a16',wTop:'#2a2a36',wMid:'#141420',wBot:'#06060c',leaf:'#3a2420',leafHi:'#6a4430'}},
  rockies:{day:{top:'#3a86d8',mid:'#8cc4ec',bot:'#e8f4fa',far:'#7a8ca8',farHaze:'#c8dcec',snow:'#ffffff',hill:'#3e6450',back:'#2e5040',front:'#1e3a2e',bank:'#4a6a48',wTop:'#7ad8d8',wMid:'#2a9aa8',wBot:'#0a4858'},
@@ -164,7 +164,7 @@ function keysFastBoat(x,y,s,dir,kind,P,t){ const N=c0=>mix(c0,P.wMid,P.night*.55
 function waRing(x,y,s,k,a){ g.strokeStyle='rgba(255,255,255,'+(a*(1-k))+')'; g.lineWidth=1.2; g.beginPath(); g.ellipse(x,y,s*(1+k*4),s*(.3+k*1.2),0,0,7); g.stroke(); }
 const WA_MORE={}; /* each newer water's extra life and its moment: src/w_<id>.js (Clean Scenes 5, 2026-11-22) */
 // music, depth motes and search words for the new waters
-try{ Object.assign(MUS_AREA,{blossom:null /* Maplewood Hollow plays the cozy home tune for now; its own fall music is a later job */, rockies:'glacier', keys:'flats', amazon:'canopy', farm:'fair', buffet:'dinner', corporate:'lounge', nile:'nile', circuit:'neon', olympus:'thunder'}); }catch(e){ oops('cn_waterart:Object.assign',e); } /* batch 5: every water its own theme (j_music.js) */
+try{ Object.assign(MUS_AREA,{blossom:null /* Maplewoods plays the cozy home tune for now; its own fall music is a later job */, rockies:'glacier', keys:'flats', amazon:'canopy', farm:'fair', buffet:'dinner', corporate:'lounge', nile:'nile', circuit:'neon', olympus:'thunder'}); }catch(e){ oops('cn_waterart:Object.assign',e); } /* batch 5: every water its own theme (j_music.js) */
 try{ Object.assign(DEPTH_MOTE,{blossom:'255,220,170', rockies:'255,255,255', keys:'255,255,240', amazon:'220,240,200', farm:'255,250,230', buffet:'255,240,200', corporate:'220,230,255', nile:'255,240,210', circuit:'120,240,255', olympus:'255,240,200'}); }catch(e){ oops('cn_waterart:Object.assign#2',e); }
 try{ const s=SEARCH_IDX.find(e=>e[0]==='Waters'); if(s) s[3]+=' maplewood hollow autumn fall leaves rockies canada keys florida amazon farm buffet corporate nile egypt circuit cyber olympus'; }catch(e){ oops('cn_waterart:SEARCH_IDX.find',e); }
 // end-game waters: open them for anyone with enough voyages (start-up, any load, and after setting sail)

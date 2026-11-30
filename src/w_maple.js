@@ -2,7 +2,7 @@
 // MAPLEWOOD HOLLOW (director, 2026-11-25: "we're missing a fall themed map... go with that concept"; it replaces Cherry Blossom Lake and
 // keeps its id 'blossom', its fish, prices and place on the journey, so saves carry on untouched). Drawn in the game's own style, not painted.
 // Its personality: a sleepy autumn hollow where the squirrels are up to something. Colours no other water leans on: burnt orange, burgundy,
-// mustard, olive and a dusty teal lake under a cream-apricot sky (docs/MAP_THEMES.md, "3. Maplewood Hollow").
+// mustard, olive and a dusty teal lake under a cream-apricot sky (docs/MAP_THEMES.md, "3. Maplewoods").
 // Its pieces, back to front: hazy ridges dotted with autumn trees; olive hills; a red covered bridge over the creek that feeds the lake; a
 // pumpkin patch with hay bales and a scarecrow holding a fishing rod (a crow keeps landing on it); big maples along the shore; a raked leaf
 // pile by the right-hand maple with a rake leaning on it. Moving life: falling leaves that land and float, geese heading south, the
