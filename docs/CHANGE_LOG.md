@@ -659,3 +659,12 @@ Director, 2026-11-30: "make sure all of the feats have 15 total if they dont alr
 | Feat cards found by `data-fid`, not their name: a just-finished feat's "New" badge put it in a group "More" | `e_ui.js`, `bm_ui04.js` | qc 289 |
 | PC Feats: the group column reaches the bottom of the screen (groups share the height), cards three across and larger (title 20 px, the PC type scale) | `pc/ui_feats.js` | director: "fit the whole screen", "cards to be bigger" |
 | The list page is made from the game (`tools/measure.ps1 -Script feats`), every feat in page order with its status | `docs/reviews/feats_proposal.html`, `tools/measure/feats.js` | |
+
+## Feats on phones and clear test notes (2026-11-30, test builds)
+Director, 2026-11-30: "Mobile still has the old load out for feats, any chance we can update it to match the pc version? And can make it work for mobile?" and "the patch notes are absolutely horrendously organized and worded".
+| Piece | Defined in | Note |
+|---|---|---|
+| The Feats layout is shared: groups on the left, the chosen group's feats on the right, no To do / Done tabs, no count strip (the page engine builds no strip for Feats); the group column reaches the bottom of the page area and scrolls when the groups do not fit | `cw_feats_view.js` (new, core; moved from `pc/ui_feats.js`), `cx_pages.js` (Feats: no strip), `bm_ui04.js` (every feat shown on every platform) | |
+| Phone looks: held sideways a 208 px group column (168 px on phones under 780 px wide, long names on two lines) and cards two across (one on small phones); a narrow window: the groups as one row of chips above one column | `mobile/feats08.js` (new phone layer) | 956×440, 915×412, 667×375, 440×460 looked at |
+| PC keeps only its looks; the group column scrolls if it ever runs out of room | `pc/ui_feats.js` | |
+| The test notes' "New in this build" rewritten as one current list in three headed parts (Feats, Top bar and Rods, Fixes); lines from earlier publishes that later changes overrode are merged | `pc/notes_test.js`, `mobile/notes_test.js` | publish-test skill: the section is reread and rewritten before every publish |

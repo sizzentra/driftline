@@ -1267,7 +1267,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>#fpsbox{position:absolute;r
       h.innerHTML=`<span>${esc(cat)}</span><span class="meta">${nd} of ${list.length} done${featBonusText(cat)?` · finish all: ${esc(featBonusText(cat))}`:""}</span>`; /* the category bonus (it showed only in the old PC rail) */ grid.appendChild(h); list.forEach(x=>{ x.t.dataset.cat=cat; grid.appendChild(x.t); }); }
     const sync=()=>grid.querySelectorAll('.feat-cat').forEach(h=>{ const any=[...grid.querySelectorAll('.tile[data-cat="'+CSS.escape(h.dataset.cat)+'"]')].some(t=>t.style.display!=='none'); h.style.display=any?'':'none'; });
     sync(); const nav=P.querySelector('.sect-nav'); if(nav) nav.addEventListener('click',()=>setTimeout(sync,0)); const more=grid.nextElementSibling; if(more&&more.tagName==='BUTTON') more.addEventListener('click',()=>setTimeout(sync,0)); };
-  panelStep({ before(){ if(S.tab==='feats'&&document.body.classList.contains('pch-on')) featsAll=true; }, after(){ try{ if(S.tab==='feats') organize($('panel')); }catch(e){ oops('bm_ui04:organize',e); } } }); }
+  panelStep({ before(){ if(S.tab==='feats') featsAll=true; }, after(){ try{ if(S.tab==='feats') organize($('panel')); }catch(e){ oops('bm_ui04:organize',e); } } }); }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #panel .grid > .feat-cat{grid-column:1 / -1;display:flex;align-items:baseline;gap:10px;margin:10px 2px 0;padding-bottom:4px;border-bottom:1px solid #ffffff14;font:800 13px var(--display,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#cfe0f2}
 #panel .grid > .feat-cat:first-child{margin-top:0}
