@@ -12,7 +12,7 @@ const NOSES = [['button','Button'],['small','Small'],['straight','Straight'],['p
 const BROWS = [['soft','Soft'],['bold','Bold'],['arched','Arched'],['straight','Straight'],['thin','Thin']];
 const MOUTHS = [['smile','Smile'],['calm','Calm'],['smirk','Smirk'],['grin','Grin']];
 const BLUSHES = [['on','Rosy'],['soft','A little'],['off','None']];
-const EYES = [['#3a2416','Brown'],['#6b4a22','Hazel'],['#2f6fb0','Blue'],['#3f8f5c','Green'],['#7f8f9c','Grey'],['#c8962a','Amber'],['#8a5ad0','Violet'],['#c83a4a','Ruby'],['#30b8c8','Sea glass']];
+const EYES = [['#3a2416','Brown'],['#6b4a22','Hazel'],['#2f6fb0','Blue'],['#3f8f5c','Green'],['#7f8f9c','Gray'],['#c8962a','Amber'],['#8a5ad0','Violet'],['#c83a4a','Ruby'],['#30b8c8','Sea glass']];
 const SHOES = [['boots','Work boots',0,'start'],['sneakers','Sneakers',0,'start'],['sandals','Sandals',400,'shop'],['flipflops','Flip-flops',300,'shop'],['wellies','Rain wellies',900,'shop'],
   ['hiking','Hiking boots',1200,'shop'],['cowboyb','Cowboy boots',2200,'shop'],['loafers','Loafers',1400,'shop'],['hightops','High-tops',1600,'shop'],['clogs','Garden clogs',700,'shop'],
   ['slippers','Bunny slippers',1100,'shop'],['flippers','Swim flippers',1800,'shop'],['moonboots','Moon boots',2600,'shop'],['snowboots','Snow boots',1500,'shop'],['combat','Combat boots',2000,'shop'],

@@ -77,9 +77,9 @@ actOn('xfsend redeem xfget xfgo xfcancel sharelink copylink maillink linkload li
     case 'petedit': { const k=b.dataset.k; if(k!==S.pet&&k!==S.pet2) return 'skip'; PET_EDIT=k; PET_PV=null; return 'render'; }
   } return undefined; });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target&&e.target.id==='xfin'){ e.preventDefault(); xfGet(e.target.value); } });
-// a new favourite: the old one becomes the companion if that spot is free (or if they simply swap places)
+// a new favorite: the old one becomes the companion if that spot is free (or if they simply swap places)
 function setFav(k){ if(!PETI[k]||k===S.pet) return; const old=S.pet; if(S.pet2===k||!S.pet2) S.pet2=old; S.pet=k; if(S.pet2===S.pet) S.pet2=null; PET_EDIT=null;
-  toast(petName(k)+' is your favourite now'+(S.pet2===old?', and '+petName(old)+' tags along.':'.')); }
+  toast(petName(k)+' is your favorite now'+(S.pet2===old?', and '+petName(old)+' tags along.':'.')); }
 // show a "load this progress?" prompt for a code that arrived (link, device code)
 let pendingLink=null;
 async function offerCode(code,title='From your other device'){

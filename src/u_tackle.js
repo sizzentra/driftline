@@ -13,9 +13,9 @@ function baitRow([k,b]){ const using=S.baitSel===k;
   return `<div class="tk-row ${using?'on':''}"><div class="tk-main"><div class="row" style="gap:8px;align-items:baseline"><b>${b.name}</b><span class="meta">You have ${S.bait[k]||0}</span>${using?'<span class="badge g">In use</span>':''}</div>
     <div class="meta">${esc(b.note)}</div><div class="badges" style="justify-content:flex-start;margin-top:4px">${baitChips(b)}</div></div>
     <div class="tk-acts">${buy}<button class="btn alt sm" data-act="usebait" data-k="${k}" ${S.bait[k]>0&&!using?'':'disabled'}>${using?'In use':'Use'}</button></div></div>`; }
-/* C16 (director + Cam, 2026-11-20): bait in three groups (Everyday bait, Water baits, Favourite foods), each sorted by purchase price
+/* C16 (director + Cam, 2026-11-20): bait in three groups (Everyday bait, Water baits, Favorite foods), each sorted by purchase price
    (coins first, then Scales), each group folds, and the page opens folded. One place for phones, PC windows and full-screen PC. */
-const BAIT_GROUPS=[['Everyday bait','Works at every water'],['Water baits','Each one is best at its own water'],['Favourite foods','Every fish loves one food and dislikes one: the Fish Log shows which']];
+const BAIT_GROUPS=[['Everyday bait','Works at every water'],['Water baits','Each one is best at its own water'],['Favorite foods','Every fish loves one food and dislikes one: the Fish Log shows which']];
 const baitGrp=b=>b.junk?3:b.food?2:b.loc?1:0, baitCost=b=>b.scales?1e15+b.scales:(b.price||0);
 const baitSorted=list=>list.slice().sort((x,y)=>baitGrp(x[1])-baitGrp(y[1])||baitCost(x[1])-baitCost(y[1]));
 let baitFold=[true,true,true];

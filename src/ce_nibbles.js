@@ -1,6 +1,6 @@
 // =====================================================================
 // 0.4.9 [19] Fish Nibbles (director, 2026-11-19: "make even fish from earlier zones reasonable to keep longer term ... Scrapping gives
-// Fish Nibbles - a type of candy that can be used to level up your favourite fish"). Shared by every platform.
+// Fish Nibbles - a type of candy that can be used to level up your favorite fish"). Shared by every platform.
 //  - Scrap a fish in the Cooler: Nibbles of its RARITY (since C27; they were per species). Common/uncommon always, rare 50%, epic 1 in 3, legendary/mythic 25%.
 //    1 Nibble, +2 shiny, +2 hybrid, +2 titled (prismatic): at most 7.
 //  - Feed them in the Aquarium only, to any fish of that rarity: a Nibble in the fish's colors drops into the tank and the fish

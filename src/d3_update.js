@@ -369,7 +369,7 @@ const PATCHES = [
  {v:'0.2.1', name:'More of Everything', items:[
   '21 new fish across every water. A few of them are very chill. One is an absolute unit.',
   '10 new pets: some in the pet shop, some in crates, one at the Prize Counter.',
-  'Two pets at once: pick a ★ favourite that is always with you and bonds faster, plus a companion that tags along. Pet either one on the dock.',
+  'Two pets at once: pick a ★ favorite that is always with you and bonds faster, plus a companion that tags along. Pet either one on the dock.',
   'Petting in the Pets tab now has a little animation, and the bond hearts update right away.',
   '6 new rods. Not all of them can be bought.',
   '4 new attachments.',
@@ -482,7 +482,7 @@ const ATTS = [
  ['whistle','Calm Whistle','calm',[.08,.15,.25,.35,.45],'A soothing little tune. Tempers cool.'],
  /* 0.4.9 [14] (director: "a few more rod attachments that represent some of the newer fishing systems") */
  ['snagguard','Snag Guard','snag',[.15,.3,.5,.65,.8],'Oddities snag and strain the line less.'],
- ['scentbead','Scent Bead','fav',[.1,.2,.35,.5,.65],'A fish’s favourite food pulls even harder.'],
+ ['scentbead','Scent Bead','fav',[.1,.2,.35,.5,.65],'A fish’s favorite food pulls even harder.'],
  ['twinhook','Twin Hook','hybrid',[.15,.3,.5,.7,.9],'More hybrids bite.'],
  ['nibpouch','Nibble Pouch','nib',[.05,.1,.15,.2,.25],'Scrapping a fish gives Nibbles more often.'],
  ['grip','Fighter’s Grip','grip',[.08,.15,.25,.35,.45],'Rare fish hold back less while you reel.'],
@@ -585,7 +585,7 @@ function petHit(e){ if(!e||!PET_BOX) return false; const m=canvasXY(e); const hi
   const now=performance.now(); if(now-lastPetAt<300) return true; lastPetAt=now; const bx=hit===S.pet?PET_BOX:PET_BOX2; if(hit===S.pet) petT=now; else petT2=now;
   for(let i=0;i<3;i++) hearts.push({x:(bx.x0+bx.x1)/2+rnd(-8,8), y:bx.y0+rnd(0,8), t:-i*.12, s:rnd(4,7)});
   tone(880,.08,'sine',.05); tone(1320,.12,'sine',.04,0,.08); petTap(hit); return true; }
-// one pet (on the dock or in the Pets tab). The favourite bonds twice as fast.
+// one pet (on the dock or in the Pets tab). The favorite bonds twice as fast.
 function petTap(id){ const today=dayKey(); const b=S.bond[id]||(S.bond[id]={xp:0,day:today,today:0}); if(b.day!==today){ b.day=today; b.today=0; }
   const before=bondLevel(id); if(b.today<25){ b.today++; b.xp+=id===S.pet?2:1; } S.gstats.pets++;
   if(maxed('petpal') && Date.now()-(S.petGiftT||0)>3600000 && Math.random()<.35){ S.petGiftT=Date.now(); const r=Math.random(); let gift;
@@ -594,7 +594,7 @@ function petTap(id){ const today=dayKey(); const b=S.bond[id]||(S.bond[id]={xp:0
   refreshPetInfo(); const after=bondLevel(id); if(after>before){ toast(petName(id)+' feels closer to you. Bond level '+after+'! (+'+after*5+'% pet bonus)'); sfx.shiny(); } else if(Math.random()<.25) toast(petName(id)+' '+pick(QUIPS.pet.filter(q=>q!=='purrs'||/cat|kitten|tiger|lynx/.test(id)))+'.'); /* C10: only cats purr (Lily is a dog) */
   checkFeats(); save(); }
 function petBondText(id){ const bl=bondLevel(id), b=S.bond[id], p=PETI[id], fav=id===S.pet; const val=fav?petVal(id):petVal(id)*compShare();
-  return `Bonus: <span class="aq">${fmtB(p.k,val)}</span>${bl?' (bond +'+bl*5+'%)':''}${fav?'':' ('+Math.round(compShare()*100)+'% as your companion, rising with bond)'}. ${bl<10?`Pet them to grow closer: ${b?b.xp:0} / ${Math.pow(bl+1,2)*4}. Up to 25 pets a day count${b&&b.today>=25?' (that’s today’s 25!)':''}${fav?', and favourites bond twice as fast':''}.`:'You’re best friends.'}`; }
+  return `Bonus: <span class="aq">${fmtB(p.k,val)}</span>${bl?' (bond +'+bl*5+'%)':''}${fav?'':' ('+Math.round(compShare()*100)+'% as your companion, rising with bond)'}. ${bl<10?`Pet them to grow closer: ${b?b.xp:0} / ${Math.pow(bl+1,2)*4}. Up to 25 pets a day count${b&&b.today>=25?' (that’s today’s 25!)':''}${fav?', and favorites bond twice as fast':''}.`:'You’re best friends.'}`; }
 function petCustomHTML(){ const id=editPet(), lk=petLook(id), p=PETI[id], bl=bondLevel(id);
   const pvOn=(kind,id)=>PET_PV&&PET_PV.kind===kind&&PET_PV.id===id;
   const tints=PET_TINTS.filter(x=>x[2]||S.petTints.includes(x[0])||!(x[0] in PRIZE_TINT)).map(x=>{ const own=S.petTints.includes(x[0]); return `<button class="chipb" data-act="${own?'pettint':'petpv'}" data-k="${own?x[0]:'tint:'+x[0]}" aria-pressed="${lk.tint===x[0]||pvOn('tint',x[0])}"><span class="tint-dot" style="${x[3]==='rainbow'?'background:linear-gradient(90deg,#ff6a6a,#ffd84a,#6aff8a,#5ab8ff,#b88aff)':'background:#c8945a;'+(x[3]?'filter:'+x[3]:'')}"></span>${x[1]}${own?'':' · '+fmt(x[2])}</button>`; }).join('');
@@ -603,7 +603,7 @@ function petCustomHTML(){ const id=editPet(), lk=petLook(id), p=PETI[id], bl=bon
   const cols=[...FREE_COLS,...S.owned.cols]; const sw=(k,off)=>`<div class="chips"${off?' style="opacity:.35"':''}>${cols.map(cl=>`<button class="sw" data-act="petcol" data-k="${k}" data-v="${cl}" aria-pressed="${!off&&lk[k]===cl}" ${off?'disabled ':''}style="background:${cl};--swc:${cl}" title="${cl}"></button>`).join('')}</div>`; /* the color rows stay in place (greyed out) when the pick has its own colors, so the page never changes height under the pointer (PC 1024×640: the page jumped back to its top) */
   const pick2 = S.pet2 ? `<div class="chips" style="margin-bottom:8px"><span class="meta" style="align-self:center">Dressing up:</span><button class="chipb" data-act="petedit" data-k="${S.pet}" aria-pressed="${id===S.pet}">★ ${esc(petName(S.pet))}</button><button class="chipb" data-act="petedit" data-k="${S.pet2}" aria-pressed="${id===S.pet2}">${esc(petName(S.pet2))}</button></div>` : '';
   return `<div class="tile" style="margin-top:10px">${petPvBarHTML()}${pick2}<div class="stylewrap petwrap" style="margin-top:0"><div class="preview"><canvas id="petcv" width="400" height="300" style="cursor:pointer" title="Pet me!"></canvas></div><div>
-    <div class="row spread"><h4>${id===S.pet?'<span title="Favourite" style="color:#ffc94d">★</span> ':''}${esc(petName(id))} <span class="meta">the ${(id==="lily"||id==="daxniko")?p.name:p.name.toLowerCase()}${S.pet2?(id===S.pet?' · favourite':' · companion'):''}</span></h4><span id="petbond"><span class="meta">Bond ${'♥'.repeat(bl)}${'♡'.repeat(10-bl)}</span></span></div>
+    <div class="row spread"><h4>${id===S.pet?'<span title="Favorite" style="color:#ffc94d">★</span> ':''}${esc(petName(id))} <span class="meta">the ${(id==="lily"||id==="daxniko")?p.name:p.name.toLowerCase()}${S.pet2?(id===S.pet?' · favorite':' · companion'):''}</span></h4><span id="petbond"><span class="meta">Bond ${'♥'.repeat(bl)}${'♡'.repeat(10-bl)}</span></span></div>
     <div class="meta" id="petbondinfo">${petBondText(id)}</div>
     <div class="meta" style="color:#ff9ac0">${PLAT.touch()?"Tap":"Click"} ${esc(petName(id))} in the picture to pet them.</div>
     <h5>Name</h5><input id="petname" maxlength="16" value="${esc(lk.name)}" placeholder="${esc(p.name)}" style="width:100%;background:#0a161d;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px">

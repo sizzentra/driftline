@@ -45,7 +45,7 @@ const MASTERY_FX = {
   nightowl:'Night fish also bite at dawn.',
   grappler:'Legendary and mythic surges are 30% shorter.',
   snagwise:'Snags last half as long.',
-  gourmet:'Every Fish Log favourite food is shown.',
+  gourmet:'Every Fish Log favorite food is shown.',
   nibbler:'+1 Nibble from every successful scrap.',
   prismkeeper:'The titled lift can reach +40% instead of +30%.',
 };

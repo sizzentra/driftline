@@ -14,7 +14,7 @@ Object.assign(STYLES, {
   celestial:{bpm:60,  swing:0,   key:69, progs:[[[45,[0,4,7,11,14]],[41,[0,4,7,11]],[43,[0,4,7,14]],[48,[0,4,7,11]]],[[38,[0,3,7,10]],[41,[0,4,7,11]],[40,[0,3,7,10]],[43,[0,4,7,14]]]], mel:.0}
 });
 const MUS_AREA = {pond:null, river:null, coast:'shanty', frost:'musicbox', reef:'island', shelf:'strings', deep:'cello', trench:'abyss', ember:'taiko', starfall:'celestial'};
-const MUS_NAMES = [['auto','Follow the water'],['shanty','Sea shanty'],['musicbox','Music box'],['island','Island breeze'],['strings','Harbour strings'],['cello','Storm cello'],['abyss','Deep dreams'],['taiko','Hot spring drums'],['celestial','Starlight'],['lofi','Cozy lo-fi'],['acoustic','Harbour acoustic'],['night','Dreamy night']];
+const MUS_NAMES = [['auto','Follow the water'],['shanty','Sea shanty'],['musicbox','Music box'],['island','Island breeze'],['strings','Harbor strings'],['cello','Storm cello'],['abyss','Deep dreams'],['taiko','Hot spring drums'],['celestial','Starlight'],['lofi','Cozy lo-fi'],['acoustic','Harbor acoustic'],['night','Dreamy night']];
 function curStyle3(){ const s=S.settings.style; if(s!=='auto') return STYLES[s]?s:'lofi'; const L=curLoc(), a=MUS_AREA[L.id]; if(a) return a; const t=tod(); if(L.id==='river') return t==='Night'?'night':'acoustic'; return t==='Day'?'lofi':t==='Dawn'?'acoustic':'night'; }
 
 // ---- small instruments built from oscillators and noise ----

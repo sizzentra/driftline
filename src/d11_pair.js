@@ -148,7 +148,7 @@ function drawPairGear(c,lk,t){ if(!lk||lk===S.petLook.daxniko_niko) lk=_petLook_
 const PAIR_PATCH = {v:'DaxNiko', label:'A gift for Zac 🐾', name:'Dax & Niko have joined you!', items:[
   'Dax and Niko are here, drawn from a photo of the real pair: Dax with his black scruffy coat, folded ear tips, greying muzzle and little white chest blaze, and Niko with his cream coat, big pink-lined ears, white blaze and white paws.',
   'They are the first double pet in Driftline: one of a kind and only for you. Nobody else can get them.',
-  'They sit side by side on the dock facing you, just like in their photo, and count as one pet: they are your ★ favourite and give +12% XP together.',
+  'They sit side by side on the dock facing you, just like in their photo, and count as one pet: they are your ★ favorite and give +12% XP together.',
   'Watch Niko’s ear twitch, Dax’s head tilt, and the moment they boop noses (look for the little heart).',
   'Pet them and their ears go back and their tongues come out. Every third pet, they do a play bow together.',
   'Dax gives you his paw now and then. When you land a fish, Niko yips and Dax hops.',

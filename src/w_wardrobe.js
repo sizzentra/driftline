@@ -6,7 +6,7 @@
 // =====================================================================
 GLASSES.push(['aviator','Aviators',1800],['cateye','Cat-eye frames',2200],['starshades','Star shades',2600],['visor','Sport visor',1400],['reading','Half-moon readers',900],['wrap','Wraparound shades',2000],['tinted','Rose-tinted rounds',1600],['shutter','Shutter shades',3100]);
 OUTFITS.push(['tracksuit','Tracksuit',2600,'shop'],['kimono','Kimono',5200,'shop'],['denim','Denim jacket',3400,'shop'],['sailor','Sailor suit',3800,'shop'],['aloha','Open aloha shirt',2200,'shop'],['suit','Sharp suit',8500,'shop']);
-SHOP_COLS.push(['#ff6a4a','Coral',600],['#ffd0e0','Blush Pink',700],['#c8e86a','Lime',600],['#5a7a3a','Olive',500],['#3a4a8a','Navy',600],['#a8d8ff','Ice Blue',700],['#e8c8a0','Sand',500],['#6a3a2a','Chocolate',600],['#b8a0e8','Lavender',800],['#2ad8c8','Turquoise',900],['#f2a03a','Amber',700],['#e8e8f0','Silver Grey',800]);
+SHOP_COLS.push(['#ff6a4a','Coral',600],['#ffd0e0','Blush Pink',700],['#c8e86a','Lime',600],['#5a7a3a','Olive',500],['#3a4a8a','Navy',600],['#a8d8ff','Ice Blue',700],['#e8c8a0','Sand',500],['#6a3a2a','Chocolate',600],['#b8a0e8','Lavender',800],['#2ad8c8','Turquoise',900],['#f2a03a','Amber',700],['#e8e8f0','Silver Gray',800]);
 const _drawFace_0 = drawFace;
 drawFace = function(c,lk,D,hair){ const gl=lk.glasses||'none', ex=4.4, ey=-57, arm=(col)=>{ c.strokeStyle=col; c.lineWidth=.6; c.beginPath(); c.moveTo(ex-2.1,ey-.2); c.lineTo(-1,ey-.6); c.stroke(); };
   const NEW=['aviator','cateye','starshades','visor','reading','wrap','tinted','shutter']; if(!NEW.includes(gl)) return _drawFace_0(c,lk,D,hair);

@@ -54,6 +54,6 @@ if(/[?&]test\b/.test(location.search)) window.__fightSim=(opts)=>{ const B=__bal
  }catch(e){ oops('r_rest:feelSim',e); out.push(String(e.stack).slice(0,300)); } finally { window.save=os; const o=JSON.parse(snap); for(const k of Object.keys(S)) delete S[k]; Object.assign(S,o); for(const k in gsnap) G[k]=gsnap[k]; G.st='idle'; G.fish=null; }
  return out; };
 /* Pet Nap (Rest path, batch 5, replaces Homebody with the decorations): while you rest, each pet with you gains a bond point every
-   minute (the favourite two), up to 20 a day from napping. First version; the amount is tuned in the balance batch. */
+   minute (the favorite two), up to 20 a day from napping. First version; the amount is tuned in the balance batch. */
 function petNap(dt){ if(!pathChosen().includes('petnap')) return; RST.nap=(RST.nap||0)+dt; if(RST.nap<60) return; RST.nap=0; const today=dayKey();
   for(const id of [S.pet,S.pet2]){ if(!id||!PETI[id]) continue; const b=S.bond[id]||(S.bond[id]={xp:0,day:today,today:0}); if(b.napDay!==today){ b.napDay=today; b.nap=0; } if(b.nap>=20) continue; b.nap++; b.xp+=id===S.pet?2:1; } }

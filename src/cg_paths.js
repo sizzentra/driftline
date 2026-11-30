@@ -20,7 +20,7 @@ SPEC_TIERS.push(
    ['skywatcher','Sky Watcher','Rainbow, Gilded and Aurora weather are 50% stronger.','']]},
  {lvl:26, name:'Bait', opts:[
    ['thrifty','Thrifty','25% chance a bait is not used up.',''],
-   ['gourmand','Gourmand','A fish’s favourite food pulls it in 40% more often.',''],
+   ['gourmand','Gourmand','A fish’s favorite food pulls it in 40% more often.',''],
    ['chummer','Chummer','+15% bite speed with any bait except worms.','']]},
  {lvl:30, name:'Boardwalk', opts:[
    ['ticketmaster','Ticket Master','+30% tickets from Boardwalk games and prizes.',''],

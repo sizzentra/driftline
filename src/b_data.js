@@ -18,7 +18,7 @@ const LOCS = [
    sky:['#86bcd9','#f2dcb6'], water:['#3f827b','#173e42'], hill:'#2d5a3e', amp:.07, freq:2.3, depth:'1–3 m', loot:40},
   {id:'river', name:'Stonebrook River', cost:600,    bonus:4000,   plat:'dock',  blurb:'Fast cold water over stones. Trout and pike that fight back.',
    sky:['#8cc2e0','#e9e2c4'], water:['#3a7690','#143547'], hill:'#3b5a4a', amp:.12, freq:3.4, depth:'2–6 m', loot:120},
-  {id:'coast', name:'Saltmarsh Coast',  cost:2500,   bonus:15000,  plat:'pier',  blurb:'Grey dunes and a long pier. Strong saltwater fish and the first tuna.',
+  {id:'coast', name:'Saltmarsh Coast',  cost:2500,   bonus:15000,  plat:'pier',  blurb:'Gray dunes and a long pier. Strong saltwater fish and the first tuna.',
    sky:['#9ec9df','#f4e2c0'], water:['#2f6f93','#0f2e48'], hill:'#8a8263', amp:.035, freq:5.5, depth:'4–20 m', loot:400},
   {id:'frost', name:'Frostbite Lake',   cost:6000,   bonus:35000,  plat:'ice',   blurb:'A frozen lake far north. Open leads in the ice, snow on the pines, and fish that like the cold.',
    sky:['#a9c6dc','#eef2f5'], water:['#2a6a86','#07202e'], hill:'#e3ebf0', amp:.09, freq:2.8, depth:'5–40 m', loot:800},
@@ -92,7 +92,7 @@ const SP = [
  ['walleye','river','Walleye',1,1,5,50,4.5,'night',.4,'#a59a4a','#efe6b0',.3,'calm',.3,'f',1,'Glassy eyes made for the dark.'],
  ['browntrout','river','Brown Trout',1,.8,4,48,4,'any',.45,'#8a6a3a','#f0d3a0',.32,'run',.4,'f',2,'Wary and clever. Spots like rust.'],
  ['cutthroat','river','Cutthroat Trout',1,.5,3,46,4,'any',.5,'#8a8a4a','#ff6a5a',.32,'run',.5,'f',2,'A red slash under its jaw. Sounds scarier than it is.'],
- ['zander','river','Zander',1,1,6,52,4.6,'night',.4,'#8a9a7a','#e8e8d0',.28,'thrash',.6,'f',1,'Glass-eyed hunter of the dusk.'],
+ ['zander','river','Zander',1,1,6,52,4.6,'night',.4,'#8a9a7a','#e8e8d0',.28,'thrash',.6,'f',1,'Glass-eyed hunter of the night.'],
  ['barbel','river','Barbel',1,1,5,44,4.4,'any',.35,'#a08a5a','#f0dcb0',.3,'sulk',.4,'f',0,'Four whiskers and a stubborn streak.'],
  ['pike','river','Silver Pike',2,2,10,140,6,'any',.5,'#9aa6a8','#eef0ee',.24,'thrash',.7,'e',2,'A long ambusher with a mouth full of teeth.'],
  ['muskie','river','Muskellunge',2,4,18,180,7,'any',.6,'#7b8f5a','#e1e6b8',.24,'thrash',.8,'e',1,'The fish of ten thousand casts.'],
@@ -103,7 +103,7 @@ const SP = [
  ['paddlefish','river','Paddlefish',3,15,60,700,8.5,'night',.4,'#6a7c88','#d5dde2',.26,'sulk',.4,'s',0,'A snout like a canoe paddle.'],
  ['golddorado','river','Palomino Trout',3,5,18,650,8.2,'day',.7,'#f0b030','#fff0a0',.34,'jump',.8,'f',0,'A golden rainbow trout. Glows like a sunset in the shallows.'], /* was Golden Dorado, a South American fish; id kept */
  ['arapaima','river','Flathead Catfish',3,30,100,750,9,'any',.4,'#6a5a3a','#d8c8a0',.3,'sulk',.7,'f',0,'Hides under sunken logs and eats whatever wanders past.'], /* was Arapaima, an Amazon fish (2026-11-30 fish check); id kept */
- ['sturgeon','river','Sturgeon Elder',4,30,90,2800,10,'night',.4,'#5b6066','#c9cbc6',.24,'sulk',.6,'s',0,'Armoured, ancient, and enormous.'],
+ ['sturgeon','river','Sturgeon Elder',4,30,90,2800,10,'night',.4,'#5b6066','#c9cbc6',.24,'sulk',.6,'s',0,'Armored, ancient, and enormous.'],
  ['goldfin','river','Goldfin Ghost',4,20,50,3400,10,'day',.6,'#ffd55a','#fff3c4',.3,'jump',.8,'f',2,'A golden trout that only shows itself in the rapids.'],
  ['riverspirit','river','The River Spirit',4,10,30,3800,10.5,'night',.6,'#aaf0ff','#ffffff',.3,'dart',.9,'f',0,'Made of moonlight and current. Is it even real?'],
  // Saltmarsh Coast
@@ -119,9 +119,9 @@ const SP = [
  ['seabass','coast','Sea Bass',1,1,5,120,7,'any',.45,'#536d7a','#e3e8ea',.38,'run',.4,'f',0,'Silver and steady. A coastal staple.'],
  ['snapper','coast','Red Snapper',1,1,7,140,7,'day',.4,'#d9473a','#ffc7b8',.4,'thrash',.5,'f',0,'Bright red, found near rocks by day.'],
  ['bluefish','coast','Bluefish',1,1,6,110,7.5,'any',.6,'#3a6f9a','#dbe9f2',.32,'thrash',.9,'f',0,'Teeth like a sewing machine.'],
- ['cod','coast','Harbour Cod',1,2,9,115,6.5,'any',.3,'#7d7a5a','#ece8d5',.36,'sulk',.3,'f',2,'Whiskered, solid, dependable.'],
+ ['cod','coast','Harbor Cod',1,2,9,115,6.5,'any',.3,'#7d7a5a','#ece8d5',.36,'sulk',.3,'f',2,'Whiskered, solid, dependable.'],
  ['bream','coast','Black Bream',1,.5,3,100,6.5,'any',.4,'#4a4a50','#c0c0c8',.45,'thrash',.6,'f',0,'Shimmers like oil on a puddle.'],
- ['mullet','coast','Grey Mullet',1,1,5,105,6.8,'day',.5,'#8a9aa0','#e8eef0',.3,'jump',.5,'f',1,'Business at the front, party at the back.'],
+ ['mullet','coast','Gray Mullet',1,1,5,105,6.8,'day',.5,'#8a9aa0','#e8eef0',.3,'jump',.5,'f',1,'Business at the front, party at the back.'],
  ['conger','coast','Conger Eel',1,3,20,130,7.5,'night',.4,'#3a3a3a','#a0a0a0',.14,'dive',.6,'e',0,'Lives in shipwrecks. Holds grudges.'],
  ['halibut','coast','Ghost Halibut',2,5,30,420,9.5,'night',.35,'#cfd6d6','#f8fbfb',.48,'dive',.4,'f',0,'Pale as moonlight. Rises only at night.'],
  ['stingray','coast','Stingray',2,5,25,450,9,'any',.4,'#6b6a5a','#d6d4c4',.6,'dive',.5,'r',2,'Glides off the sand like a kite.'],
@@ -149,7 +149,7 @@ const SP = [
  ['char','frost','Arctic Char',1,1,6,200,10,'day',.5,'#5a6a8a','#ff8a6a',.32,'jump',.5,'f',2,'Its belly glows sunset red.'],
  ['whitefish','frost','Lake Whitefish',1,1,5,170,9,'any',.3,'#c0c8cc','#f6f8fa',.32,'calm',.2,'f',0,'A gentle silver forager.'],
  ['icepike','frost','Glacier Pike',1,3,14,220,11,'any',.55,'#5a7a8a','#d8e8ee',.24,'thrash',.8,'e',1,'Pale as old ice, mean as winter.'],
- ['muksun','frost','Muksun',1,1,5,175,9.5,'any',.4,'#8a9aa8','#f0f4f8',.32,'run',.4,'f',0,'A whitefish that travels a thousand kilometres.'],
+ ['muksun','frost','Muksun',1,1,5,175,9.5,'any',.4,'#8a9aa8','#f0f4f8',.32,'run',.4,'f',0,'A whitefish that travels a thousand kilometers.'],
  ['nelma','frost','Nelma',1,3,15,210,10.5,'day',.5,'#a0b0b8','#f0f4f8',.3,'run',.5,'f',0,'A predatory whitefish. Unusually bossy.'],
  ['polarcod','frost','Polar Cod',1,.2,1,190,9.8,'any',.4,'#7a8a9a','#e0e8f0',.3,'calm',.3,'f',2,'Antifreeze in its blood. Literally.'],
  ['taimen','frost','Taimen',2,10,40,600,13,'any',.6,'#8a4a3a','#f0c0a0',.28,'run',.7,'f',2,'The river wolf of Siberia. Eats ducks.'],
@@ -197,7 +197,7 @@ const SP = [
  ['yellowtail','shelf','Yellowtail',0,3,12,130,10,'any',.5,'#5d7f9e','#f2d24b',.32,'run',.5,'f',0,'A hard-pulling everyday catch out here.'],
  ['bonito','shelf','Atlantic Bonito',0,2,7,120,10,'any',.6,'#3a5a7a','#e0e8f0',.32,'run',.5,'f',1,'A small tuna with big ambition.'],
  ['amberjack','shelf','Amberjack',0,5,20,140,11,'any',.5,'#8a7a4a','#f0e0a0',.32,'dive',.5,'f',0,'Bulldogs straight for the bottom.'],
- ['flyingfish','shelf','Flying Fish',0,.2,.8,110,9,'day',.8,'#4a7ab8','#dceaf8',.28,'jump',.5,'f',0,'Glides out of the water for 50 metres at a time.'],
+ ['flyingfish','shelf','Flying Fish',0,.2,.8,110,9,'day',.8,'#4a7ab8','#dceaf8',.28,'jump',.5,'f',0,'Glides out of the water for 50 meters at a time.'],
  ['sardine','shelf','Sardine',0,.05,.2,100,9,'any',.6,'#5a8aaa','#f0f4f8',.28,'dart',.5,'f',2,'One of a million. You got the bold one.'],
  ['scad','shelf','Mackerel Scad',0,.3,1,115,9.5,'any',.6,'#6a8aa0','#e8f0f4',.3,'dart',.4,'f',0,'Always in a hurry.'],
  ['oceantrigger','shelf','Ocean Triggerfish',0,1,4,125,10,'day',.5,'#5a6a7a','#d0d8e0',.5,'thrash',.6,'f',0,'Clicks its fin like a seatbelt.'],
@@ -214,7 +214,7 @@ const SP = [
  ['mako','shelf','Mako Shark',2,60,300,1500,19,'any',.7,'#3a4a6a','#e8eef4',.3,'jump',.9,'s',0,'Leaps out of the water when hooked.'],
  ['molamola','shelf','Ocean Sunfish',2,200,900,1400,15,'day',.2,'#9aa8b0','#e8eef0',.75,'sulk',.2,'p',0,'A giant swimming head. Sunbathes at the surface.'],
  ['bigeye','shelf','Bigeye Tuna',2,40,200,1350,17,'any',.6,'#1a3060','#d0e0f0',.4,'run',.7,'f',0,'Huge eyes, huge appetite, huge fight.'],
- ['tigershark','shelf','Tiger Shark',2,150,600,1500,19.5,'night',.5,'#7a7a5a','#e8e8d8',.3,'thrash',.9,'s',1,'Eats anything. Number plates. Boots. Your bait.'],
+ ['tigershark','shelf','Tiger Shark',2,150,600,1500,19.5,'night',.5,'#7a7a5a','#e8e8d8',.3,'thrash',.9,'s',1,'Eats anything. License plates. Boots. Your bait.'],
  ['oarfish','shelf','Ribbon Oarfish',3,20,80,4200,17,'night',.45,'#c8d3df','#ff5b6e',.13,'calm',.4,'e',0,'A silver ribbon from the deep. Night only.'],
  ['marlin','shelf','Blue Marlin',3,100,450,5200,20,'day',.7,'#203f73','#e8eef6',.3,'jump',.8,'f',0,'The fight of a lifetime, under the sun.'],
  ['whaleshark','shelf','Whale Shark',3,800,3000,5000,21,'day',.2,'#3a4a6a','#e8eef4',.32,'sulk',.4,'s',2,'The biggest fish in the sea. Gentle. Very heavy.'],
@@ -245,8 +245,8 @@ const SP = [
  ['broadbill','deep','Broadbill Swordfish',2,150,500,2500,23.5,'night',.6,'#3a4050','#c8d0d8',.28,'thrash',.9,'f',0,'Feeds at night and fights all of it.'],
  ['humboldt','deep','Humboldt Squid',2,20,50,2300,22,'night',.6,'#d84040','#ffb0a0',.32,'dive',.9,'q',0,'The red devil. Hunts in packs.'],
  ['goblinshark','deep','Goblin Shark',3,100,400,8000,25,'night',.5,'#d8a8a8','#f8e0e0',.28,'thrash',.9,'s',0,'Its jaw shoots out like a slingshot.'],
- ['colossal','deep','Colossal Squid',3,200,500,8500,26,'any',.5,'#8a2a4a','#ffd0e0',.32,'dive',.9,'q',0,'Its suckers have swivelling hooks. Delightful.'],
- ['kingoar','deep','King of Herrings',3,100,300,8200,25.5,'night',.4,'#e0e8f0','#ff4a5a',.12,'calm',.6,'e',0,'Ten metres of silver ribbon and a red crest.'],
+ ['colossal','deep','Colossal Squid',3,200,500,8500,26,'any',.5,'#8a2a4a','#ffd0e0',.32,'dive',.9,'q',0,'Its suckers have swiveling hooks. Delightful.'],
+ ['kingoar','deep','King of Herrings',3,100,300,8200,25.5,'night',.4,'#e0e8f0','#ff4a5a',.12,'calm',.6,'e',0,'Ten meters of silver ribbon and a red crest.'],
  ['greatwhite','deep','Great White',3,600,1800,9000,27,'any',.6,'#6a7888','#f4f6f8',.32,'run',1,'s',0,'You are going to need a bigger boat.'],
  ['megamouth','deep','Megamouth',4,500,1200,30000,28,'night',.4,'#3a3a48','#e8e0d0',.34,'sulk',.9,'s',0,'A shark with a glowing mouth the size of a garage door.'],
  ['sovereign','deep','Midnight Sovereign',4,300,900,35000,29,'day',.7,'#0a1a3a','#6ab0ff',.3,'jump',1,'f',2,'A marlin with stars along its back.'],
@@ -254,7 +254,7 @@ const SP = [
  // Hollow Trench
  ['lantern','trench','Lanternfish',0,.1,.4,420,14,'any',.7,'#20303f','#7ff5ff',.34,'dart',.5,'f',2,'Tiny lights in the dark. Surprisingly strong.'],
  ['bristlemouth','trench','Bristlemouth',0,.02,.1,380,14,'any',.6,'#3a3a4a','#9ab0ff',.28,'dart',.5,'f',0,'The most common vertebrate on Earth. Nobody has heard of it.'],
- ['snailfish','trench','Ghost Snailfish',0,.2,1,400,15,'any',.3,'#e8d8e0','#fff0f8',.4,'calm',.3,'f',0,'Pink, jelly-soft, and fine at 8,000 metres.'],
+ ['snailfish','trench','Ghost Snailfish',0,.2,1,400,15,'any',.3,'#e8d8e0','#fff0f8',.4,'calm',.3,'f',0,'Pink, jelly-soft, and fine at 8,000 meters.'],
  ['dragonfish','trench','Black Dragonfish',0,.1,.5,450,16,'night',.6,'#141018','#ff4a6a',.16,'thrash',.7,'e',0,'Sees in red light nobody else can.'],
  ['hagfish','trench','Hagfish',0,.1,.6,390,14.5,'any',.3,'#c8a0a0','#e8d0d0',.12,'sulk',.4,'e',0,'Made of slime. So much slime.'],
  ['cookiecutter','trench','Cookiecutter Shark',0,.2,.6,430,15.5,'night',.6,'#5a5a60','#a0e0c0',.2,'thrash',.7,'s',0,'Takes round bites out of submarines.'],
@@ -272,7 +272,7 @@ const SP = [
  ['barreleye','trench','Barreleye',2,.5,2,2800,25,'night',.5,'#20304a','#7affb0',.36,'dart',.6,'f',0,'A see-through head with green eyes inside.'],
  ['isopod','trench','Giant Isopod',2,1,3,2500,23,'any',.3,'#c8b8a8','#e8d8c8',.5,'sulk',.5,'c',0,'A pill bug the size of a cat.'],
  ['dumbo','trench','Dumbo Octopus',2,1,5,2700,23.5,'any',.4,'#ff8a5a','#ffd0b0',.5,'calm',.5,'q',0,'Flaps its ear-fins like a tiny elephant.'],
- ['phantomjelly','trench','Giant Phantom Jelly',2,50,200,2900,25.5,'night',.4,'#a01030','#ff4060',.5,'sulk',.6,'j',0,'Ten-metre ribbon arms. Seen fewer than 120 times.'],
+ ['phantomjelly','trench','Giant Phantom Jelly',2,50,200,2900,25.5,'night',.4,'#a01030','#ff4060',.5,'sulk',.6,'j',0,'Ten-meter ribbon arms. Seen fewer than 120 times.'],
  ['coelacanth','trench','Coelacanth',3,30,90,9000,27,'any',.4,'#334a6b','#a9c7e8',.36,'sulk',.5,'f',2,'Thought extinct for 66 million years.'],
  ['crownjelly','trench','Abyss Crown Jelly',3,5,20,9500,28,'night',.4,'#ff3a6a','#ffd0e0',.5,'calm',.6,'j',0,'Rings of light pulse through its bell.'],
  ['chimera','trench','Ghost Chimera',3,10,40,9200,27.5,'any',.5,'#c8c0d8','#f0e8ff',.24,'dart',.7,'e',0,'Part shark, part ghost, all strange.'],
@@ -290,7 +290,7 @@ const SP = [
  ['shovelnose','river','Shovelnose Sturgeon',2,3,12,210,7,'night',.4,'#8a7a6a','#e8e0d0',.22,'sulk',.5,'s',0,'A small sturgeon with a snout like a spade.'],
  ['rapidsking','river','King of the Rapids',5,60,140,14000,12,'day',.7,'#4ad0ff','#ffffff',.3,'jump',1,'f',1,'Leaps waterfalls for fun. Never been caught. Until now?'],
  ['garfish','coast','Garfish',0,.3,1.2,45,5,'any',.6,'#4a8a7a','#e0f0e8',.12,'dart',.5,'e',0,'Green bones and a needle beak.'],
- ['wreckfish','coast','Wreckfish',1,5,30,140,8,'night',.3,'#5a4a3a','#c8b8a0',.42,'dive',.5,'f',0,'Lives in shipwrecks. Smells like old rope.'],
+ ['wreckfish','coast','Wreckfish',1,5,30,140,8,'night',.3,'#5a4a3a','#c8b8a0',.42,'dive',.5,'f',0,'Named after the wrecks it haunts. Smells like old rope.'],
  ['bluelobster','coast','Blue Lobster',2,.5,3,520,9,'night',.4,'#2a5aaa','#8ac0ff',.5,'thrash',.8,'c',0,'One lobster in two million is blue. Lucky you.'],
  ['seaserpent','coast','The Sea Serpent',5,200,500,30000,19,'night',.6,'#1a6a5a','#a0ffd0',.12,'dive',1,'e',1,'Sailors drew it on every old map. They weren’t lying.'],
  ['snowtrout','frost','Snowflake Trout',0,.3,1.5,72,8.5,'any',.4,'#d0e0f0','#ffffff',.32,'calm',.3,'f',2,'Its spots look exactly like snowflakes.'],
@@ -316,7 +316,7 @@ const SP = [
  // the internet got into the water
  ['sixseven','pond','The 6-7 Fish',2,6.7,6.71,67,3,'any',.5,'#8a6aff','#ffd0ff',.38,'dart',.67,'f',0,'Six. Seven. Six. Seven. It will not stop doing the hand thing.'],
  ['touchgrass','pond','Touch Grass Goby',1,.1,.5,25,2,'day',.4,'#4ac04a','#c0ffa0',.36,'calm',.3,'f',2,'Has been outside once. Won’t stop telling you about it.'],
- ['npcfish','river','NPC Fish',0,.3,1,13,2.2,'any',.2,'#a0a8b0','#d8dce0',.34,'calm',.1,'f',0,'“Hello, traveller. Nice weather we’re having.” “Hello, traveller.”'],
+ ['npcfish','river','NPC Fish',0,.3,1,13,2.2,'any',.2,'#a0a8b0','#d8dce0',.34,'calm',.1,'f',0,'“Hello, traveler. Nice weather we’re having.” “Hello, traveler.”'],
  ['goofyahh','river','Goofy Ahh Goby',1,.1,.4,40,3.5,'any',.6,'#ffb04a','#fff0c0',.5,'dart',.8,'p',2,'Makes a cartoon boing sound every time it swims.'],
  ['ohiocarp','river','Only in Ohio Carp',2,5,20,200,7,'night',.5,'#4a7a3a','#ffd0a0',.42,'thrash',.7,'f',2,'Nobody can explain it. It just happened in Ohio.'],
  ['rizzray','coast','Rizz Ray',1,2,8,118,7,'night',.4,'#ff6ab0','#ffd0e8',.6,'calm',.4,'r',2,'Unspoken rizz. You didn’t catch it. It let you.'],
@@ -332,11 +332,11 @@ const SP = [
  ['thisisfine','trench','This Is Fine Fish',1,.5,2,920,19.5,'any',.3,'#ff8a3a','#ffd060',.4,'calm',.2,'f',0,'Its whole vent is on fire. It’s fine. Everything is fine.'],
  // 2.0: Ember Springs
  ['magmaminnow','ember','Magma Minnow',0,.05,.3,560,28,'any',.6,'#ff5a1a','#ffd04a',.32,'dart',.5,'f',0,'Glows like a coal. Don’t hold it too long.'],
- ['ashperch','ember','Ash Perch',0,.3,1.5,600,29,'any',.4,'#5a5050','#c8b8b0',.38,'thrash',.5,'f',1,'Grey as ash, grumpy as a volcano.'],
+ ['ashperch','ember','Ash Perch',0,.3,1.5,600,29,'any',.4,'#5a5050','#c8b8b0',.38,'thrash',.5,'f',1,'Gray as ash, grumpy as a volcano.'],
  ['cinderdace','ember','Cinder Dace',0,.1,.6,580,28,'day',.6,'#e08a4a','#fff0d0',.3,'dart',.4,'f',2,'Leaves tiny sparks when it turns.'],
  ['steamcrab','ember','Steam Crab',0,.3,1.5,620,30,'any',.3,'#d84a2a','#ffb090',.6,'thrash',.7,'c',0,'Already cooked. Very offended about it.'],
  ['pumicepuffer','ember','Pumice Puffer',0,.2,1,610,29,'any',.3,'#a89a8a','#e8e0d8',.7,'sulk',.4,'p',2,'So full of holes it floats.'],
- ['sulfurgoby','ember','Sulphur Goby',0,.05,.3,590,28,'night',.5,'#d8d040','#fff8b0',.36,'calm',.3,'f',0,'Smells like eggs. Looks like sunshine.'],
+ ['sulfurgoby','ember','Sulfur Goby',0,.05,.3,590,28,'night',.5,'#d8d040','#fff8b0',.36,'calm',.3,'f',0,'Smells like eggs. Looks like sunshine.'],
  ['lavaeel','ember','Lava Eel',1,2,8,1500,34,'night',.5,'#ff4a1a','#ffcc4a',.13,'dive',.7,'e',1,'Flows like it’s melting. It isn’t. Probably.'],
  ['obsidiancarp','ember','Obsidian Carp',1,3,12,1550,35,'any',.3,'#1a1a22','#6a5a8a',.42,'sulk',.5,'f',0,'Black glass scales. You can see your face in it.'],
  ['emberfin','ember','Emberfin Trout',1,1,5,1450,33,'day',.6,'#e86a3a','#ffd8a0',.32,'jump',.6,'f',2,'Its fins flicker like little flames.'],
@@ -389,7 +389,7 @@ const SP = [
  ['gloweyegrouper','deep','Glow-eye Grouper',1,20,80,700,18,'night',.4,'#3a3a4a','#7affd0',.42,'sulk',.5,'f',0,'Eyes like two little headlights.'],
  ['absoluteunit','deep','Absolute Unit Grouper',3,400,1200,8800,27,'any',.3,'#6a5a4a','#d8c8a8',.6,'sulk',.9,'f',2,'In awe at the size of this lad. Absolute unit.'],
  ['glasssquid','trench','Glass Squid',1,.2,1,950,20,'night',.5,'#e0f0ff','#ffffff',.3,'dive',.5,'q',0,'Completely see-through, except for its eyes.'],
- ['bobbitworm','trench','Bobbit Worm',2,1,5,2700,24,'night',.6,'#8a4a6a','#ffb0d0',.08,'thrash',.9,'e',1,'Ambush predator. Several metres long. Absolutely not.'],
+ ['bobbitworm','trench','Bobbit Worm',2,1,5,2700,24,'night',.6,'#8a4a6a','#ffb0d0',.08,'thrash',.9,'e',1,'Ambush predator. Several meters long. Absolutely not.'],
  ['marshmallowfish','ember','Toasted Marshmallow Fish',1,.5,2,1550,33,'any',.4,'#f0dcc0','#c8843a',.5,'calm',.3,'p',0,'Perfectly golden on one side. A camping snack, sort of.'],
  ['cinderskate','ember','Cinder Skate',2,5,25,4700,40,'night',.5,'#3a2a2a','#ff7a3a',.6,'dive',.7,'r',2,'Glides along the hot bottom leaving glowing trails.'],
  ['moonjelly','starfall','Moon Jelly',1,1,4,2600,37,'night',.4,'#e8e8ff','#c8d0ff',.5,'calm',.3,'j',0,'Glows softly like a nightlight.'],
@@ -431,7 +431,7 @@ const BAIT = {
   stinky: {name:'Stinky Cheese', speed:2.6, rare:.1,  junk:true, note:'Found as junk. Bites come very fast.'},
   disco:  {name:'Disco Lures',   speed:1.4, rare:.5,  junk:true, shiny:3, note:'Found as junk. Shiny fish ×3.'},
   magnet: {name:'Magnet Lures',  speed:1.2, rare:0,   junk:true, treasure:4, note:'Found as junk. Junk and treasure ×4.'},
-  /* 0.4.9 [12] favourite foods (prices, fans and favourites are worked out in cf_foods.js) */
+  /* 0.4.9 [12] favorite foods (prices, fans and favorites are worked out in cf_foods.js) */
   mayfly:  {name:'Mayflies',       speed:1.25, rare:.1,  pack:10, price:100, food:true, meat:false, note:'Light and lively: bites come a little faster.'},
   leech:   {name:'Leeches',        speed:1.1,  rare:.15, pack:10, price:100, food:true, meat:true, calm:.15, note:'They hold on: tempers rise 15% slower.'},
   krill:   {name:'Krill',          speed:1.2,  rare:.1,  pack:10, price:100, food:true, meat:null, note:'Everyone eats krill: liked by fish of every kind.'},
@@ -469,7 +469,7 @@ const PERKS = {
   /* 0.4.9 [15] (director: "More skills. More ways to get skill points") */
   grappler: {name:'Grappler',       max:5,  per:'Rare fish hold back 4% less while you reel', d:'Strong hands for the big ones.'},
   snagwise: {name:'Snag Sense',     max:5,  per:'Oddities strain the line 8% less', d:'Better at avoiding snags.'},
-  gourmet:  {name:'Gourmet',        max:5,  per:'Favourite foods pull 6% harder; fish caught on them sell for 6% more', d:'You know exactly what every fish likes.'},
+  gourmet:  {name:'Gourmet',        max:5,  per:'Favorite foods pull 6% harder; fish caught on them sell for 6% more', d:'You know exactly what every fish likes.'},
   nibbler:  {name:'Candy Maker',    max:10, per:'+4% chance that scrapping gives Nibbles; +1% chance they are a rarity higher', d:'Nothing goes to waste.'},
   prismkeeper:{name:'Prism Keeper', max:5,  per:'Titled shinies lift your other fish 2% more', d:'Your titled shinies shine for everyone.'},
 };
@@ -491,7 +491,7 @@ const OFFLINE_CAP_MIN = 8*60;
 // bonus keys shared by boosts, aquarium fish and pets
 const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'oddity chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
 const STAT_SHEET = ['bite','rare','shiny','trophy','reel','tension','calm','sell','xp','treasure','tank','hot']; /* the stats on Stats › Bonuses, in its order; a Feats group gives one of them (__qa) */
-const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance', mini:'minigame chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
+const BK2 = {snag:'snag strain', fav:'favorite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance', mini:'minigame chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
 const fmtB = (k,v) => (k==='tension'||k==='calm'||k==='snag'||k==='grip'?'−':'+')+Math.round(v*100)+'% '+(BK[k]||BK2[k]||k);
 const AQ_KEYS = ['bite','rare','shiny','tension','reel','sell','xp','treasure','tank','calm','trophy','hot'];
 const AQ_MAG = [0,.02,.04,.06,.1,.18];

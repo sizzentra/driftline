@@ -127,7 +127,7 @@ pageDone('bounties',P=>waterThumbs(P,'bounties','.bq-layer .bq-w'));
    cooler is with a bar, then Upgrade, Sell all and Scrap all), one row for the Sell all filters and the sorting, the fishmonger's line, the fish.
    Built from what the page engine has drawn (cx_pages.js): the engine's summary strip gives way to the band, the sort chips to one "Sort by" list.
    The game's own drawn fish and panels stay; nothing about what the buttons do changes. Keep stays a button among the others: it mounts the fish in
-   the Trophy Room for good, so a star that reads as "favourite" would mislead. */
+   the Trophy Room for good, so a star that reads as "favorite" would mislead. */
 pageDone('cooler',function ckLayout(P){ const bar=P.querySelector('.pg08-bar'), bank=bar&&bar.querySelector('.pg08-bank'), body=P.querySelector('.pg08-body'); if(!bank||!body) return;
   const n=S.cooler.length, cap=gv('cooler'), sale=Math.round((sellMult()-1)*100), note=body.querySelector('.pg08-note'), head=document.createElement('div'); head.className='ck-head';
   head.innerHTML=`<div class="ck-ti"><h3>Cooler</h3><p>${note?esc(note.textContent):''}</p></div><div class="ck-cap"><b>${n} / ${cap} fish</b><span>+${sale}% sale bonus</span><div class="ck-bar"><i style="width:${Math.min(100,Math.round(n/Math.max(1,cap)*100))}%"></i></div></div><div class="ck-acts"></div>`;

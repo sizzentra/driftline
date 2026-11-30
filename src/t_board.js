@@ -8,7 +8,7 @@ let bwView='games';
 function prizeInfo(p){ const id=p[0], nm=p[1].replace(/\s*\(.*\)\s*$/,''), tag=((p[1].match(/\(([^)]*)\)/)||[])[1]||'').toLowerCase();
   const pet=tag==='pet'?PETI[id]:null, rod=tag==='rod'?ROD_I[id]:null, hat=tag==='hat'?HATI[id]:null, dec=tag.includes('decor')&&DECORI?DECORI[id]:null;
   if(id==='golden'||id==='rainbow') return {cat:'Pet color', d:'Recolors any of your pets in '+nm.toLowerCase().replace(' pet color','')+'.'};
-  if(pet) return {cat:'Pet', d:'A new pet to take fishing: '+fmtB(pet.k,pet.v)+' while it is your favourite.'};
+  if(pet) return {cat:'Pet', d:'A new pet to take fishing: '+fmtB(pet.k,pet.v)+' while it is your favorite.'};
   if(rod) return {cat:'Rod', d:(Object.keys(rod.st||{}).map(k=>statTxt(k,rod.st[k])).join(' · ')||'A new rod')+' · '+rod.slots+' attachment slot'+(rod.slots>1?'s':'')+'.'};
   if(hat) return {cat:'Hat', d:'A hat for your angler, only from the Boardwalk.'};
   if(id==='spacesuit') return {cat:'Outfit', d:'A full space suit for your angler.'};

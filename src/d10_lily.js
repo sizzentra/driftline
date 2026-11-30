@@ -145,7 +145,7 @@ function drawLily(c,t,h){ const {el,ci,rc,ln,blink}=h; const L=LC;
 const LILY_PATCH = {v:'Lily', label:'A gift for Cam 🐾', name:'Lily has joined you!', items:[
   'Lily is here, drawn from a photo of the real Lily: her warm black coat, white blaze, rusty tan eyebrows and cheeks, big brown eyes, floppy ears and that huge fluffy white chest. One of a kind and only for you: nobody else can get her.',
   'She sits facing you on the dock, just like in her photo.',
-  'She’s now your ★ favourite and gives +12% XP, a little more than any shop pup.',
+  'She’s now your ★ favorite and gives +12% XP, a little more than any shop pup.',
   'Watch for her famous head tilt when she’s curious, and her sniffing around the dock.',
   'Pet her and her ears go back, her eyes go happy and her tongue comes out. Every third pet, she rolls over for belly rubs (with sparkles).',
   'She gives you her paw, and every now and then she gets the zoomies (watch for the little paw prints).',

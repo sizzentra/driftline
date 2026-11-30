@@ -64,8 +64,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* the settings button is gold while Settings, Stats or Save is open */
 body.phone-app #menuov .mo-tools .mo-tb.on,body.phone-land #menuov .mo-tools .mo-tb.on{background:var(--mt-gold)!important;border-color:var(--mt-gold-b)!important;color:#2a1c05!important}
 </style>`);
-// Pets: your favourite's "★ Favourite" reads as chosen (gold), not as a greyed-out button
-pageDone('pets',P=>{ if(MOB()) P.querySelectorAll('.tile .btn:disabled').forEach(b=>{ if(/^★\s*Favourite$/.test(b.textContent.trim())) b.classList.add('mt-chosen'); }); }); /* Clean Pages 2: a page step, not a renderPanel layer */
+// Pets: your favorite's "★ Favorite" reads as chosen (gold), not as a greyed-out button
+pageDone('pets',P=>{ if(MOB()) P.querySelectorAll('.tile .btn:disabled').forEach(b=>{ if(/^★\s*Favorite$/.test(b.textContent.trim())) b.classList.add('mt-chosen'); }); }); /* Clean Pages 2: a page step, not a renderPanel layer */
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.phone-app #panel .btn.mt-chosen,body.phone-land #panel .btn.mt-chosen{background:var(--mt-gold)!important;border-color:var(--mt-gold-b)!important;color:#2a1c05!important;opacity:1!important}
 </style>`);
