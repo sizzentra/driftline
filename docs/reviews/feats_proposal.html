@@ -55,9 +55,9 @@ td.rw small{color:var(--sky);font-weight:800}
 </style>
 <div class="wrap">
   <h1>New feats for <b>Driftline</b></h1>
-  <p class="lede">141 proposed feats, so that <strong>every one of the 12 Feats groups ends at 20</strong> (99 today + 141 = 240), for you to mark. <strong>Nothing here is built.</strong> Reply with the numbers to keep, change or cut (for example “cut C11, change H7 to 30 stars”), or say “all of a group”. These are my ideas, so treat every one as a suggestion: your and Cam’s own ideas go in first.</p>
+  <p class="lede">87 proposed feats, so that <strong>every one of the 12 Feats groups has at least 15</strong> (every feat in the game today stays; Collection with 16 and Waters with 20 get none; 99 + 87 = 186), for you to mark. <strong>Nothing here is built.</strong> Reply with the numbers to keep, change or cut (for example “cut C11, change H7 to 30 stars”), or say “all of a group”. These are my ideas, so treat every one as a suggestion: your and Cam’s own ideas go in first.</p>
   <div class="facts">
-    <div class="fact"><b>Rewards</b><span>Five sizes, all Feel calls: 2,000 coins · 25,000 + 1 skill point · 250,000 + 2 · 2.5M + 3 · 25M + 5. Every feat also gives a crate, as today.</span></div>
+    <div class="fact"><b>Rewards</b><span>Coins in five sizes, all Feel calls: 2,000 · 25,000 · 250,000 · 2.5M · 25M. Every new feat gives 1 skill point. Every feat also gives a crate, as today.</span></div>
     <div class="fact"><b>Text</b><span>Each line is what the feat will say in the game, 45 letters at most. “Tap” reads “Click” on PC.</span></div>
     <div class="fact"><b>Building it</b><span>Green ones count something the game already keeps. Coral ones need a new counter (they start at 0 for everyone). Blue ones need a check that the goal can be reached.</span></div>
   </div>
@@ -68,7 +68,7 @@ td.rw small{color:var(--sky);font-weight:800}
 </div>
 <script>
 /* tier: 1 = 2,000 · 2 = 25,000 +1 pt · 3 = 250,000 +2 · 4 = 2,500,000 +3 · 5 = 25,000,000 +5 ; k: y tracked, n new counter, c check */
-const R={1:['2,000',''],2:['25,000','+1 pt'],3:['250,000','+2 pts'],4:['2,500,000','+3 pts'],5:['25,000,000','+5 pts']};
+const R={1:['2,000','+1 pt'],2:['25,000','+1 pt'],3:['250,000','+1 pt'],4:['2,500,000','+1 pt'],5:['25,000,000','+1 pt']}; /* director, 2026-11-30: "can they all give 1" */
 const G=[
 ['Catching','C','+10% bite speed','10 feats today',[
 [1,'First bite','Land your very first fish','fish landed','1','y'],
@@ -336,10 +336,22 @@ const CUT=new Set(['First bite','Lifelong angler','Snap happy','Early bird','Rai
  'Spare rod','Saved setup','Bait shop regular','Picky eater','Lucky find',
  'Coin flipper','Bronze age','Ticket stub','Counter regular','Join the fun',
  'Level 10','Level 75','Level 100','Star angler','Billionaire','Big spender','Scale saver','Scale hoard','Bounty legend','Variety hunter','Full pass','Market darling','Ten voyages','Pearl diver',
- 'Seasoned traveller','Path XP','Road scholar','Fresh start']);
+ 'Seasoned traveller','Path XP','Road scholar','Fresh start',
+ /* 15 a group (director, 2026-11-30: "make sure all of the feats have 15 total") */
+ 'Fifty and counting','Quarter thousand','Reflex master','Night shift','Heavyweight',
+ 'Frenzy feast','Glitter frenzy','Rainbow’s end','Aurora angler','Blood moon rising',
+ 'Fish nerd','Half the book','Three-quarters there','Curator',
+ 'Old friends','Shiny legend','Shiny myth','Legend on the wall','Epic encyclopedia',
+ 'Pet whisperer','Crate surprise','Rare companions','Dynamic duo','Dog days',
+ 'Spoiled rotten','Nibble jar','Tank income','Tank tycoon','Stronger together',
+ 'Shoe collector','Accessorised','Caped angler','Paint the town','Pattern play',
+ 'Workshop master','Two hundred pound test','Three presets','Boost addict','Champion’s rack',
+ 'Heads I win','Scratch that','Scratch winner','Event regular','Jackpot',
+ 'Level 25','Level 50','Big money','Bounty regular','Riding high',
+ 'Change of heart','Try them all','Explorer of roads','Fast learner','Steady at the top']);
 G.forEach(g=>{ g[4]=g[4].filter(r=>!CUT.has(r[1])); });
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('chips').innerHTML=G.map(g=>`<a href="#g-${g[1]}">${esc(g[0])}</a>`).join('');
-document.getElementById('groups').innerHTML=G.map(([name,L,rw,now,rows])=>`<section id="g-${L}"><div class="ghead"><h2>${esc(name)}</h2><span class="rw">Finish all: ${esc(rw)} forever</span><span class="now">${esc(now)} · ${rows.length?`${rows.length} proposed (${L}1 to ${L}${rows.length})`:'already 20: nothing to add'}</span></div>
+document.getElementById('groups').innerHTML=G.map(([name,L,rw,now,rows])=>`<section id="g-${L}"><div class="ghead"><h2>${esc(name)}</h2><span class="rw">Finish all: ${esc(rw)} forever</span><span class="now">${esc(now)} · ${rows.length?`${rows.length} proposed (${L}1 to ${L}${rows.length})`:'already 15 or more: nothing to add'}</span></div>
 <div class="tblwrap"${rows.length?'':' hidden'}><table><thead><tr><th>#</th><th>Name</th><th>What it says in the game</th><th>Counts</th><th>Target</th><th>Reward</th><th>Building it</th></tr></thead><tbody>${rows.map((r,i)=>{ const [t,nm,d,ct,tg,k]=r, rr=R[t]; return `<tr><td class="id">${L}${i+1}</td><td class="nm">${esc(nm)}</td><td>${esc(d)}</td><td class="ct">${esc(ct)}</td><td class="tg">${esc(tg)}</td><td class="rw">${rr[0]}${rr[1]?` <small>${rr[1]}</small>`:''}</td><td class="tr"><i class="pill ${K[k][0]}">${K[k][1]}</i></td></tr>`; }).join('')}</tbody></table></div></section>`).join('');
 </script>
