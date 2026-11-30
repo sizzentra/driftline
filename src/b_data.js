@@ -485,6 +485,11 @@ const WEATHERS = [
   {k:'Spawning Run', w:3, bite:2.5, rare:.2, note:'Shoals are running up from the deep. Fish leap everywhere: bites ×2.5 and a few more rare fish.'},
 ];
 const WX_LEN = 240;
+/* weather that fits the water (director, 2026-11-30: "make sure only weather that makes sense appears in the right maps"; a Feel call):
+   a weather a water leaves out is clear weather there. WX_ONLY: the only waters a weather appears at; WX_NOT: weather a water never has. */
+const WX_ONLY={Aurora:['frost','rockies','deep','starfall']};
+const WX_NOT={nile:['Rain','Storm','Rainbow'], frost:['Rainbow']};
+function wxFits(loc,k){ const only=WX_ONLY[k]; if(only&&!only.includes(loc)) return false; return !(WX_NOT[loc]||[]).includes(k); }
 const TANK_COST = [0,0,0,400,1500,5000,15000,45000,120000,300000,700000,1500000,3000000,6000000,12000000,25000000];
 const TANK_RATE = .015;
 const OFFLINE_CAP_MIN = 8*60;

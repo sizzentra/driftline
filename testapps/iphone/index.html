@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-1456';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-1529';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -990,6 +990,11 @@ const WEATHERS = [
   {k:'Spawning Run', w:3, bite:2.5, rare:.2, note:'Shoals are running up from the deep. Fish leap everywhere: bites ×2.5 and a few more rare fish.'},
 ];
 const WX_LEN = 240;
+/* weather that fits the water (director, 2026-11-30: "make sure only weather that makes sense appears in the right maps"; a Feel call):
+   a weather a water leaves out is clear weather there. WX_ONLY: the only waters a weather appears at; WX_NOT: weather a water never has. */
+const WX_ONLY={Aurora:['frost','rockies','deep','starfall']};
+const WX_NOT={nile:['Rain','Storm','Rainbow'], frost:['Rainbow']};
+function wxFits(loc,k){ const only=WX_ONLY[k]; if(only&&!only.includes(loc)) return false; return !(WX_NOT[loc]||[]).includes(k); }
 const TANK_COST = [0,0,0,400,1500,5000,15000,45000,120000,300000,700000,1500000,3000000,6000000,12000000,25000000];
 const TANK_RATE = .015;
 const OFFLINE_CAP_MIN = 8*60;
@@ -3028,6 +3033,8 @@ function drawPet(c,id,x,y,s,t,night=0,lk=null){ if(V3ON && id!=='lily' && id!=='
 }
 
 // ---------- drawing: the scene ----------
+/* the angler's size on the water (with his pets, shadow and resting pose): one place, so every screen follows the same rule */
+function anglerSc(){ return clamp(H/420,.7,1.25); }
 let stars=null, drops=null, flakes=null, WXA=1;
 /* rain that fits the water (map standard rule 9): what falls instead of rain drops where rain makes no sense */
 const WX_SNOW=new Set(['frost']); /* rain falls as snow on the frozen lake (director, 2026-11-22: rain makes no sense there) */
@@ -3099,7 +3106,7 @@ function drawHotspot(t){ const hs=G.hot; if(!hs) return; const fade=Math.min(1,h
 function draw(now){
   const L=curLoc(), p=phase(), t=now/1000, hz=HZ(), wx=weather(); const night=nightness(p);
   const dusk = Math.max(0, 1-Math.abs(p-.5)/.06) + Math.max(0,1-Math.min(Math.abs(p-1),p)/.06)*.7;
-  const wa=wxAmt(); WXA=wa; const gloom = (wx.k==='Storm' ? .7 : wx.k==='Rain' ? .38 : wx.k==='Fog' ? .3 : 0)*wa + (L.id==='deep'?.1:0);
+  const wa=wxAmt(); WXA=wa; const gloom = (wx.k==='Storm' ? .7 : wx.k==='Rain' ? .55 : wx.k==='Fog' ? .3 : 0)*wa + (L.id==='deep'?.1:0);
   if(!v3Scene(L,t,p,night,dusk,gloom,hz,wx)){
   const sg=g.createLinearGradient(0,0,0,hz);
   let top=mix(L.sky[0],'#0b1430',night), bot=mix(L.sky[1],'#24305a',night); if(dusk>0) bot=mix(bot,'#f2875a',clamp(dusk,0,1)*.8);
@@ -3142,8 +3149,8 @@ function draw(now){
       g.globalAlpha=1; } }
   const dockY=H*.6, pb = (L.plat==='boat'||L.plat==='trawler'||L.plat==='raft') ? Math.sin(t*1.1)*2.5*(L.plat==='trawler'?1.6:1) : 0;
   v3Platform(L,t,night,dockY,pb);
-  { const scH=clamp(H/420,.7,1.25); g.fillStyle='rgba(0,0,0,.22)'; g.beginPath(); g.ellipse(W*.12,dockY+pb+1,11*scH,2.4*scH,0,0,7); g.fill(); }
-  const sc=clamp(H/420,.7,1.25); let ax=W*.12, ay=dockY+pb;
+  { const scH=anglerSc(); g.fillStyle='rgba(0,0,0,.22)'; g.beginPath(); g.ellipse(W*.12,dockY+pb+1,11*scH,2.4*scH,0,0,7); g.fill(); }
+  const sc=anglerSc(); let ax=W*.12, ay=dockY+pb;
   const pax=ax, pay=ay; /* pets are drawn after the angler (below), so clothes and the angler never hide them */
   const RP=G.st==='rest'?restPose(dockY,pb,sc):null; if(RP){ ax=RP.ax; ay=RP.ay; }
   let hx=9, hy=-35; if(G.st==='idle'||G.st==='waiting'){ hx+=Math.sin(t*1.3)*.5; hy+=Math.sin(t*1.9+.5)*.45; } /* [10] a gentle sway in the hands */ if(G.st==='reeling'&&G.hold){ hx=9+Math.cos(t*14)*2.2; hy=-34+Math.sin(t*14)*2.2; } if(G.st==='charging'){ hx=7-G.power*3; hy=-38-G.power*3; } if(RP){ hx=RP.hx; hy=RP.hy+Math.sin(t*.8)*.6; }
@@ -3180,14 +3187,22 @@ function draw(now){
   if(!v3Fore(L,t,night)) drawFore(L,t,night);
   drawEvents(t);
   const FX=S.settings.effects;
-  if(FX && (wx.k==='Rain'||wx.k==='Storm') && wa>.01){ const N = wx.k==='Storm'?140:80; if(!drops||drops.length!==140) drops=Array.from({length:140},()=>[Math.random(),Math.random(),.6+Math.random()*.6]);
+  if(FX && (wx.k==='Rain'||wx.k==='Storm') && wa>.01){ const N = Math.min(220,Math.round((wx.k==='Storm'?200:120)*gfxK())); if(!drops||drops.length!==220) { const r=v3rng(4417); drops=Array.from({length:220},()=>[r(),r(),.6+r()*.6]); } /* its own random numbers: the shared ones stay as they were for everything else */
     // rain starts as a few light drops and picks up (and thins out again before it stops)
     const n=Math.round(N*wa), slant = wx.k==='Storm'? 10 : 4, RL=WX_RAINLOOK[L.id];
     if(WX_SNOW.has(L.id)){ g.fillStyle='rgba(255,255,255,.85)'; for(let i=0;i<n;i++){ const d=drops[i], r=1+d[2]*1.6, x=((d[0]*W + t*slant*5*d[2] + Math.sin(t*1.3+i)*W*.012)%W+W)%W, y=((d[1]*H + t*(45+d[2]*55))%H); g.globalAlpha=(.45+.45*wa)*(.6+.4*d[2]); g.beginPath(); g.arc(x,y,r,0,7); g.fill(); } g.globalAlpha=1; }
     else if(RL){ /* map standard rule 9 (weather that fits the water): sprinkles at the Buffet, falling stardust above the clouds; slower and tumbling */
       for(let i=0;i<n;i++){ const d=drops[i], x=((d[0]*W + t*slant*6*d[2] + Math.sin(t*2+i)*6)%W+W)%W, y=((d[1]*H + t*160*d[2])%H); g.globalAlpha=.35+.5*wa; g.fillStyle=RL[i%RL.length]; if(i%2) g.fillRect(x,y,2.2,2.2); else { g.save(); g.translate(x,y); g.rotate(t*3+i); g.fillRect(-3,-1,6,2); g.restore(); } } g.globalAlpha=1; }
-    else { g.strokeStyle='rgba(200,220,235,'+(.12+.23*wa)+')'; g.lineWidth=1; g.beginPath();
-      for(let i=0;i<n;i++){ const d=drops[i]; const x=((d[0]*W + t*slant*20*d[2])%W), y=((d[1]*H + t*700*d[2])%H); g.moveTo(x,y); g.lineTo(x-slant,y+14); } g.stroke(); } }
+    else { /* rain in three depths (director, 2026-11-30: "Rain is facing the wrong way"): every streak lies along the way its drop moves
+         (down and with the wind, like the clouds), far drops fine, faint and slow, near ones longer, brighter and faster; dimmer at night */
+      const wind=wx.k==='Storm'?.34:.14, hs=H/700, lw=Math.max(1,hs), nt=v3palette.v?(v3palette.v.night||0):0, rgb=nt>.5?'170,190,215':'210,225,238';
+      for(let band=0;band<3;band++){ g.strokeStyle='rgba('+rgb+','+((.1+band*.09)*(.45+.55*wa)*(1-nt*.25))+')'; g.lineWidth=lw*(.8+band*.45); g.beginPath();
+        for(let i=band;i<n;i+=3){ const d=drops[i], k=(d[2]-.6)/.6, v=H*(1.05+band*.45+k*.3), len=H*(.018+band*.014+k*.01), x=(((d[0]*1.2-.1)*W + t*v*wind)%(W*1.2)+W*1.2)%(W*1.2)-W*.1, y=((d[1]*H + t*v)%(H*1.1))-H*.05;
+          g.moveTo(x,y); g.lineTo(x+len*wind,y+len); } g.stroke(); }
+      /* the rain lands: tiny splashes jump off the dock or deck, each a short-lived pair of droplets */
+      { const pw=HF.pw(), sy=H*.6, m=Math.round((wx.k==='Storm'?14:8)*wa); g.strokeStyle='rgba('+rgb+','+(.45*(1-nt*.3))+')'; g.lineWidth=lw; g.beginPath();
+        for(let i=0;i<m;i++){ const per=.32+(i%4)*.05, ph=(t/per+i*.37)%1, cyc=Math.floor(t/per+i*.37), r=((Math.sin((cyc*7+i)*12.9898)*43758.5)%1+1)%1, x=W*.01+r*(pw-W*.02), u=H*.006*Math.sin(ph*Math.PI), s=H*.004*(.6+ph);
+          if(ph>.85) continue; g.moveTo(x-s,sy-u); g.lineTo(x-s*.4,sy-u*.4); g.moveTo(x+s,sy-u); g.lineTo(x+s*.4,sy-u*.4); } g.stroke(); } } }
   if(FX && L.id==='frost' && !V3ON){ if(!flakes) flakes=Array.from({length:70},()=>[Math.random(),Math.random(),.5+Math.random()]); g.fillStyle='rgba(255,255,255,.8)';
     for(const f of flakes){ const x=((f[0]*W + Math.sin(t*.8+f[1]*9)*20 + t*8*f[2])%W+W)%W, y=((f[1]*H + t*30*f[2])%H); g.fillRect(x,y,1.6*f[2],1.6*f[2]); } }
   if(wx.k==='Fog'&&wa>.01){ const fg=g.createLinearGradient(0,hz-60,0,H); fg.addColorStop(0,'rgba(210,220,225,0)'); fg.addColorStop(.25,'rgba(210,220,225,'+(.38*wa)+')'); fg.addColorStop(1,'rgba(210,220,225,'+(.12*wa)+')'); g.fillStyle=fg; g.fillRect(0,0,W,H); }
@@ -6097,8 +6112,13 @@ function wx3Sky(P,t,hz){ const k=wx3k(), a=wx3A(); if(a<.01) return; const night
     // so the land in front covers it just like the normal moon
     if(wx3sun(hz).up){ const bm=wx3BloodMoon(hz); wx3BloodMoonDisc(bm.x,bm.y,a); } }
   if(k==='Gilded'){ const s=wx3sun(hz), A=a*(1-night*.8)*.14; if(s.up&&A>.01){ g.save(); g.globalCompositeOperation='lighter'; for(let i=0;i<7;i++){ const ang=Math.PI*.15+i*Math.PI*.1+Math.sin(t*.12+i)*.03, L=H*1.2, w=.05+(i%3)*.02; g.fillStyle='rgba(255,210,120,'+(A*(.6+.4*Math.sin(t*.6+i*1.7)))+')'; g.beginPath(); g.moveTo(s.x,s.y); g.lineTo(s.x+Math.cos(ang-w)*L,s.y+Math.sin(ang-w)*L); g.lineTo(s.x+Math.cos(ang+w)*L,s.y+Math.sin(ang+w)*L); g.closePath(); g.fill(); } g.restore(); } }
-  if(k==='Storm'||k==='Rain'){ const A=a*(k==='Storm'?.55:.32); g.fillStyle=k==='Storm'?'rgba(40,46,56,'+A+')':'rgba(70,78,90,'+A+')';
-    for(let i=0;i<6;i++){ const sp=k==='Storm'?.025:.012, cw=W*(.22+(i%3)*.08), cx=((i*.31+t*sp*(1+i%2*.4))%1.4)*W-W*.2, cy=hz*(.12+(i%3)*.14); g.beginPath(); g.ellipse(cx,cy,cw*.5,hz*.05,0,0,7); g.ellipse(cx+cw*.25,cy+hz*.02,cw*.35,hz*.045,0,0,7); g.ellipse(cx-cw*.28,cy+hz*.025,cw*.3,hz*.04,0,0,7); g.fill(); } }
+  if(k==='Storm'||k==='Rain'){ /* an overcast sky (director, 2026-11-30: "make weather effects look better"; rain fell from a clear starry sky):
+      a cloud cover thickest at the top, thinning toward the horizon, in the sky's own light (grey by day, near black at night), over the sun,
+      moon and stars, then two rows of low ragged cloud racing with the wind */
+    const st=k==='Storm', col=mix(st?'#4e5662':'#7c8694',P.top||'#101830',night*.75), dk=mix(col,'#000000',.3);
+    const og=g.createLinearGradient(0,0,0,hz); og.addColorStop(0,v3rgba(col,a*(st?.86:.66))); og.addColorStop(.7,v3rgba(col,a*(st?.62:.42))); og.addColorStop(1,v3rgba(col,a*(st?.4:.22))); g.fillStyle=og; g.fillRect(0,0,W,hz+1);
+    for(let row=0;row<2;row++){ g.fillStyle=v3rgba(row?dk:mix(col,'#ffffff',.08),a*(st?.75:.55)*(row?1:.8));
+      for(let i=0;i<6;i++){ const sp=(st?.025:.012)*(1+row*.6), cw=W*(.22+(i%3)*.08), cx=((i*.31+row*.17+t*sp*(1+i%2*.4))%1.4)*W-W*.2, cy=hz*(.1+(i%3)*.13+row*.12); g.beginPath(); g.ellipse(cx,cy,cw*.5,hz*.05,0,0,7); g.ellipse(cx+cw*.25,cy+hz*.02,cw*.35,hz*.045,0,0,7); g.ellipse(cx-cw*.28,cy+hz*.025,cw*.3,hz*.04,0,0,7); g.fill(); } } }
 }
 function wx3SkyLayer(id){ m33wrap(id,'skyBack',function(P,t,hz){ wx3Sky(P,t,hz); }); } /* each older water file adds it (src/w_<id>.js); 'skyBack' is drawn behind the clouds (director, 2026-11-22: the aurora covered them) */
 
@@ -6460,7 +6480,7 @@ function m34chop(P,t,hz,mult){ const st=seaStormK()*mult; if(st<.02) return; con
   // rain squalls: grey curtains sweeping across, hiding the horizon as they pass
   const SQ=mult>1.2?4:3; for(let i=0;i<SQ;i++){ const sp=.012+i*.004, cx=(((i*.37+t*sp)%1.5)-.25)*W, cw=W*(.14+i*.05), A=.16*Math.min(1.2,st)*(.7+.3*Math.sin(t*.4+i));
     const gr=g.createLinearGradient(cx-cw,0,cx+cw,0); gr.addColorStop(0,'rgba(150,160,172,0)'); gr.addColorStop(.5,'rgba(150,160,172,'+A+')'); gr.addColorStop(1,'rgba(150,160,172,0)'); g.fillStyle=gr;
-    g.beginPath(); g.moveTo(cx-cw+W*.04,0); g.lineTo(cx+cw+W*.04,0); g.lineTo(cx+cw-W*.02,hz+H*.06); g.lineTo(cx-cw-W*.02,hz+H*.06); g.closePath(); g.fill(); }
+    g.beginPath(); g.moveTo(cx-cw-W*.02,0); g.lineTo(cx+cw-W*.02,0); g.lineTo(cx+cw+W*.04,hz+H*.06); g.lineTo(cx-cw+W*.04,hz+H*.06); g.closePath(); g.fill(); } /* leaning with the wind and the rain, top behind (2026-11-30) */
   // the horizon itself goes soft
   const hg=g.createLinearGradient(0,hz-H*.06,0,hz+H*.07); hg.addColorStop(0,'rgba(140,150,162,0)'); hg.addColorStop(.5,'rgba(140,150,162,'+(.32*Math.min(1,st))+')'); hg.addColorStop(1,'rgba(140,150,162,0)'); g.fillStyle=hg; g.fillRect(0,hz-H*.06,W,H*.13); }
 
@@ -7422,8 +7442,8 @@ V3SCENES.deep = {
         if(FX){ g.fillStyle=v3rgba(foam,.7*up); for(let i=0;i<9;i++){ const kk=((t*2+i*.27)%1); g.fillRect(wx+(i-4)*s*.9,wy-s*3*up+kk*s*3,1.3,2.4); } }
         g.strokeStyle=v3rgba(foam,.5*up); g.lineWidth=1.4; g.beginPath(); g.ellipse(wx,wy,s*3*(1+e),s*.5,0,0,7); g.stroke(); } }
     // rain sheets slanting in the wind, in two depths
-    if(FX){ for(let L=0;L<2;L++){ const n=L?70:50, len=H*(L?.05:.03), sl=W*.012*(L?1.5:1), al=L?.32:.2; g.strokeStyle=v3rgba(mix('#c8d4e8',P.rim,.3),al+fl*.3); g.lineWidth=L?1.1:.8; g.beginPath();
-      for(let i=0;i<n;i++){ const sp=(L?1.6:1.1)*(.8+((i*37)%10)/25), X=((i*83.7+t*W*.25*sp)%(W+sl*4))-sl*2, Y=((i*61.3+t*H*1.4*sp)%(H+len))-len; g.moveTo(X,Y); g.lineTo(X-sl,Y+len); } g.stroke(); } }
+    if(FX){ for(let L=0;L<2;L++){ const n=L?70:50, len=H*(L?.05:.03), sl=len*(W*.25)/(H*1.4), al=L?.32:.2; g.strokeStyle=v3rgba(mix('#c8d4e8',P.rim,.3),al+fl*.3); g.lineWidth=L?1.1:.8; g.beginPath();
+      for(let i=0;i<n;i++){ const sp=(L?1.6:1.1)*(.8+((i*37)%10)/25), X=((i*83.7+t*W*.25*sp)%(W+sl*4))-sl*2, Y=((i*61.3+t*H*1.4*sp)%(H+len))-len; g.moveTo(X,Y); g.lineTo(X+sl,Y+len); } g.stroke(); } } /* each streak lies along its own fall, down and with the wind (2026-11-30) */
     // the flash lights the whole sea for a moment
     if(fl>0){ g.fillStyle=v3rgba('#dfe8ff',fl*.14); g.fillRect(0,hz,W,H-hz); }
     v3fishRing(P,t,hz,8.3,.45,.88);
@@ -11489,7 +11509,7 @@ function testerClock(k){ const keep=()=>{ try{ localStorage.setItem('dl-test-tof
   const find=(pre,ok)=>{ for(let i=1;i<200000;i++){ window.__tOff=base+i*13000; if(pre()&&ok()) return true; /* 13 s steps: not a divisor of the 6-minute day, so every time of day comes round */ } window.__tOff=base; return false; };
   const steady=()=>wxLeft()>45&&wxAmt()>=1; let found;
   if(k.startsWith('tod:')){ const t=+k.slice(4), cur=weather().k; found=find(()=>near(ph(),t,.015)&&raw()===cur,()=>weather().k===cur&&steady())||find(()=>near(ph(),t,.015),()=>true); }
-  else { const w=k.slice(3), p0=ph(); found=find(()=>raw()===w&&near(ph(),p0,.05),()=>weather().k===w&&steady())||find(()=>raw()===w,()=>weather().k===w&&steady()); }
+  else { const w=k.slice(3), p0=ph(); if(!wxFits(S.loc,w)) return w+' never comes to this water (only weather that fits it does).'; found=find(()=>raw()===w&&near(ph(),p0,.05),()=>weather().k===w&&steady())||find(()=>raw()===w,()=>weather().k===w&&steady()); }
   keep(); return found?'Clock moved: '+testerNow()+'.':'That moment could not be found.'; }
 function testerUnlock(k){ if(!window.DL_PREVIEW) return; if(k.startsWith('tod:')||k.startsWith('wx:')) return testerClock(k); const o=S.owned, U=(arr,ids)=>{ for(const id of ids) if(!arr.includes(id)) arr.push(id); };
   if(k.startsWith('feelp:')||k.startsWith('feel:')){ if(G.st==='reeling'||G.st==='bite') return 'Finish this fish first.'; if(k.startsWith('feelp:')){ const p=k.slice(6); feelPreset(p); return ({old:'Old fishing: the fight before Cam’s changes.',current:'Current: Cam’s update as it was.',middle:'Middle: shorter fights, warnings, rewards, perfect pulls and combos.',arcade:'Arcade: the snappiest fights with the biggest rewards.'})[p]; } const [,kn,d]=k.split(':'); feelNudge(kn,+d); return ''; } /* Feel lab */
@@ -14837,13 +14857,13 @@ let weather, wxLeft, wxAmt, wxForecast; // set just below (weather that fits the
   try{ const add={Rainbow:3,Gilded:6,Aurora:4,'Blood Moon':3}; let took=0; for(const k in add){ const w=W(k); if(w){ w.w+=add[k]; took+=add[k]; } } if(CLEAR) CLEAR.w-=took; }catch(e){ oops('bm_ui04:W',e); }
   const slotW=weatherAt; // the raw schedule: one roll every WX_LEN seconds
   const night=t=>nightness((((t%CYCLE)+CYCLE)%CYCLE)/CYCLE)>.5;
-  const kindAt=t=>{ const w=slotW(Math.floor(t/WX_LEN)), r=RULE[w.k]; return !r||(r==='night')===night(t)?w:CLEAR; };
+  const kindAt=t=>{ const w=slotW(Math.floor(t/WX_LEN)), r=RULE[w.k]; return (!r||(r==='night')===night(t))&&wxFits(S&&S.loc,w.k)?w:CLEAR; }; /* and only weather that fits the water you are at (wxFits, b_data.js) */
   // the stretch of time around t with the same weather: [start, end)
   let memo=null; const STEP=2;
-  const seg=t=>{ if(memo&&t>=memo.start&&t<memo.end) return memo; const w=kindAt(t); let a=Math.floor(t), b=Math.floor(t)+1;
+  const seg=t=>{ if(memo&&memo.loc===(S&&S.loc)&&t>=memo.start&&t<memo.end) return memo; const loc=S&&S.loc; const w=kindAt(t); let a=Math.floor(t), b=Math.floor(t)+1;
     for(let i=0;i<600&&kindAt(a-STEP).k===w.k;i++) a-=STEP; for(let i=0;i<600&&kindAt(b).k===w.k;i++) b+=STEP;
     while(a>0&&kindAt(a-1).k===w.k) a--; while(b>a&&kindAt(b-1).k!==w.k) b--; // tighten to the second
-    return memo={w,start:a,end:b}; };
+    return memo={w,start:a,end:b,loc}; };
   const now=()=>Date.now()/1000;
   weather=function(){ return seg(now()).w; };
   wxLeft=function(){ return Math.max(1,Math.ceil(seg(now()).end-now())); };
@@ -16228,7 +16248,10 @@ const WA_PAL={
 };
 // palettes: every field any water uses (so platforms and helpers always find a color), then the base water's look, then this water's
 { const ph=['day','dusk','night'], union={}; for(const p of ph){ union[p]={}; for(const id in V3PAL) Object.assign(union[p],V3PAL[id][p]||{}); }
-  for(const id in WA_PAL){ const b=V3PAL[WA_BASE[id]]||V3PAL.pond, o={}; for(const p of ph) o[p]=Object.assign({},union[p],b[p]||{},WA_PAL[id].day,p==='day'?{}:WA_PAL[id][p]||{}); V3PAL[id]=o; } }
+  /* a day color a water gives no dusk or night version of no longer stays day-bright after dark (2026-11-30, the night check: the Amazon jungle,
+     the Buffet broccoli and clouds, the Olympus cloud): it is taken most of the way to the base water's color for that time. Light colors keep theirs. */
+  const later=(id,p,b)=>{ const d=WA_PAL[id].day, own=WA_PAL[id][p]||{}, f={}; for(const k in d){ if(k in own||k==='glow'||k==='rim') continue; const ref=(b[p]&&b[p][k])||union[p][k]; f[k]=ref?mix(d[k],ref,p==='night'?.8:.55):mix(d[k],p==='night'?'#0a1020':'#5a3a5a',p==='night'?.75:.4); } return f; };
+  for(const id in WA_PAL){ const b=V3PAL[WA_BASE[id]]||V3PAL.pond, o={}; for(const p of ph) o[p]=Object.assign({},union[p],b[p]||{},WA_PAL[id].day,p==='day'?{}:later(id,p,b),p==='day'?{}:WA_PAL[id][p]||{}); V3PAL[id]=o; } }
 // ---------- small drawing kit ----------
 const wa = {
   hills(x,hz,col,pts){ x.fillStyle=col; x.beginPath(); x.moveTo(0,hz+1); for(const [px,py] of pts) x.lineTo(W*px,hz-H*py); x.lineTo(W,hz+1); x.closePath(); x.fill(); },
@@ -16611,6 +16634,8 @@ V3SCENES.rockies={
   fore(P,t){ rkOtterNook(P,t); /* the near corners (the boulders and the right corner's granite are in rkNookStatic) and a clump of fireweed swaying at the right */ const b=H+2, N=c0=>mix(c0,P.top,P.night*.45);
     for(let i=0;i<8;i++){ const x0=W*(.885+i*.008), sw=Math.sin(t*1.1+i)*H*.005, h=H*(.09+((i*7)%4)*.015); g.strokeStyle=N('#4a6a3a'); g.lineWidth=Math.max(1.2,H*.003); g.beginPath(); g.moveTo(x0,b); g.quadraticCurveTo(x0+sw*.4,b-h*.6,x0+sw,b-h); g.stroke(); g.fillStyle=N('#d8508a'); for(let k=0;k<5;k++){ g.beginPath(); g.ellipse(x0+sw*(1-k*.08),b-h+k*H*.009,H*.004,H*.0045,0,0,7); g.fill(); } } }
 };
+wx3SkyLayer('rockies'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
+wx3WaterLayer('rockies'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */
 // =====================================================================
 // Florida Keys: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene, then its extra life and its own moment
 // (WA_MORE). Its colours (WA_PAL) and the newer waters' shared drawing helpers stay in cn_waterart.js.
@@ -16667,6 +16692,8 @@ WA_MORE.keys={
       { const q=((t*.006)%1), sx=W*(.25+.5*(.5+.5*Math.sin(q*Math.PI*2))), sy=hz+H*.035, s=H*.012, N=c0=>mix(c0,P.wMid,P.night*.55); g.fillStyle=N('#f4f0ea'); g.beginPath(); g.moveTo(sx-s*1.6,sy); g.lineTo(sx+s*1.6,sy); g.lineTo(sx+s*1.2,sy+s*.5); g.lineTo(sx-s*1.2,sy+s*.5); g.fill(); g.beginPath(); g.moveTo(sx,sy-s*.1); g.lineTo(sx,sy-s*3.2); g.lineTo(sx+s*1.5,sy-s*.3); g.fill(); g.fillStyle=N('#e8e0d0'); g.beginPath(); g.moveTo(sx-s*.15,sy-s*.2); g.lineTo(sx-s*.15,sy-s*2.6); g.lineTo(sx-s*1.3,sy-s*.3); g.fill(); }
       if(P.night>.3){ const lx=W*.885, ly=hz-H*.014-H*.085-H*.01, a=t*.8, len=W*.35; for(const d of [0,Math.PI]){ const an=a+d, dx=Math.cos(an); if(dx*dx<.02) continue; const gr=g.createLinearGradient(lx,ly,lx+dx*len,ly); gr.addColorStop(0,'rgba(255,240,180,'+(.35*P.night)+')'); gr.addColorStop(1,'rgba(255,240,180,0)'); g.fillStyle=gr; g.beginPath(); g.moveTo(lx,ly); g.lineTo(lx+dx*len,ly-H*.03*Math.abs(dx)); g.lineTo(lx+dx*len,ly+H*.03*Math.abs(dx)); g.closePath(); g.fill(); } }
       if(FX){ const q=(t%29)/29; if(q<.12){ const e=q/.12; for(let i=0;i<2;i++){ const ee=e-i*.18; if(ee<0||ee>1) continue; const y=hz+H*.1, s=H*.01; waLeaper(W*(.58+i*.03),y,s,ee,mix('#7a8ea0',P.wMid,P.night*.5)); if(ee<.12||ee>.88) waRing(W*.58+(ee<.5?-1:1)*s*7+i*W*.03,y,s,ee<.5?ee/.12:(ee-.88)/.12,.8); } } } } };
+wx3SkyLayer('keys'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
+wx3WaterLayer('keys'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */
 // =====================================================================
 // Amazon River: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene, then its extra life and its own moment
 // (WA_MORE). Its colours (WA_PAL) and the newer waters' shared drawing helpers stay in cn_waterart.js.
@@ -16684,8 +16711,8 @@ V3SCENES.amazon={
     x.fillStyle=mix(P.back,'#000000',.3); for(const [bx,bs] of [[.2,.022],[.3,.03],[.33,.02],[.04,.025]]){ x.beginPath(); x.ellipse(W*bx,hz,H*bs*1.4,H*bs,0,Math.PI,0); x.fill(); } /* boulders at the water */
     v3bushes(x,0,cx1+W*.04,top+H*.02,H*.05,P,61,{leaf:P.back});
     // the waterfall: a curtain that ends at the water line in a foaming pool (it no longer runs past the water)
-    { const fx=W*.24, fw=W*.05; const gr=x.createLinearGradient(0,top,0,hz); gr.addColorStop(0,v3rgba(mix('#ffffff',P.wTop,.25),.9)); gr.addColorStop(1,v3rgba(mix('#ffffff',P.wTop,.4),.7)); x.fillStyle=gr; x.beginPath(); x.moveTo(fx,top+H*.015); x.lineTo(fx+fw,top+H*.015); x.quadraticCurveTo(fx+fw*1.08,(top+hz)/2,fx+fw*1.12,hz); x.lineTo(fx-fw*.12,hz); x.quadraticCurveTo(fx-fw*.08,(top+hz)/2,fx,top+H*.015); x.fill();
-      { const rr=v3rng(17); for(let i=0;i<16;i++){ const sx=fx+fw*(.05+rr()*.9), sy=top+H*(.02+rr()*.05); x.strokeStyle=v3rgba(i%3?'#ffffff':mix(P.wTop,'#ffffff',.3),.35+rr()*.4); x.lineWidth=Math.max(1,fw*(.03+rr()*.05)); x.beginPath(); x.moveTo(sx,sy); x.lineTo(sx+fw*.04,hz-H*.006); x.stroke(); } } /* falling streaks, so the fall is water and not a white block */
+    { const fx=W*.24, fw=W*.05, wh=mix("#ffffff",P.farHaze||"#3a4478",P.night*.6); /* white water takes the night light (2026-11-30) */ const gr=x.createLinearGradient(0,top,0,hz); gr.addColorStop(0,v3rgba(mix(wh,P.wTop,.25),.9)); gr.addColorStop(1,v3rgba(mix(wh,P.wTop,.4),.7)); x.fillStyle=gr; x.beginPath(); x.moveTo(fx,top+H*.015); x.lineTo(fx+fw,top+H*.015); x.quadraticCurveTo(fx+fw*1.08,(top+hz)/2,fx+fw*1.12,hz); x.lineTo(fx-fw*.12,hz); x.quadraticCurveTo(fx-fw*.08,(top+hz)/2,fx,top+H*.015); x.fill();
+      { const rr=v3rng(17); for(let i=0;i<16;i++){ const sx=fx+fw*(.05+rr()*.9), sy=top+H*(.02+rr()*.05); x.strokeStyle=v3rgba(i%3?wh:mix(P.wTop,wh,.3),.35+rr()*.4); x.lineWidth=Math.max(1,fw*(.03+rr()*.05)); x.beginPath(); x.moveTo(sx,sy); x.lineTo(sx+fw*.04,hz-H*.006); x.stroke(); } } /* falling streaks, so the fall is water and not a white block */
       x.fillStyle=v3rgba('#ffffff',.85); for(let i=0;i<9;i++){ x.beginPath(); x.ellipse(fx-fw*.2+i*fw*.18,hz,fw*.16,H*.008,0,Math.PI,0); x.fill(); } }
     // the island that keeps the channel narrow (Cam: "keep the channels thinner"): sand, dense brush and two tall trees, its roots in the water
     { const ix0=W*.56, ix1=W*.98, ib=hz+H*.024; x.fillStyle=N('#8a7a52',.2); x.beginPath(); x.ellipse((ix0+ix1)/2,ib,(ix1-ix0)/2,H*.006,0,Math.PI,0); x.fill();
@@ -16700,7 +16727,7 @@ V3SCENES.amazon={
         x.fillStyle=mix(i%3?'#3f8a3a':'#5aa040',P.wMid,.25+P.night*.4); x.beginPath(); x.ellipse(px,py,s*2,s*.45,0,.25,Math.PI*2-.25); x.lineTo(px,py); x.fill(); if(i%5===0){ x.fillStyle=mix('#f4a8c8',P.wMid,.2+P.night*.5); x.beginPath(); x.ellipse(px+s*.4,py-s*.4,s*.45,s*.35,0,0,7); x.fill(); } } } },
   live(P,t,hz,sun){ waMore('amazon','live',null,P,hz,t); const FX=S.settings.effects, top=hz-H*.2+H*.015;
     // falling water streaks and mist at the foot of the falls
-    if(FX){ g.save(); g.globalAlpha=.6; g.strokeStyle='rgba(255,255,255,.7)'; g.lineWidth=1.2; for(let i=0;i<10;i++){ const x=W*(.243+i*.0045), q=((t*1.2+i*.37)%1), y=top+q*(hz-top-H*.03); g.beginPath(); g.moveTo(x,y); g.lineTo(x,y+H*.03); g.stroke(); } g.restore();
+    if(FX){ g.save(); g.globalAlpha=.6*(1-P.night*.5); g.strokeStyle='rgba(255,255,255,.7)'; g.lineWidth=1.2; for(let i=0;i<10;i++){ const x=W*(.243+i*.0045), q=((t*1.2+i*.37)%1), y=top+q*(hz-top-H*.03); g.beginPath(); g.moveTo(x,y); g.lineTo(x,y+H*.03); g.stroke(); } g.restore();
       for(let i=0;i<7;i++){ const q=((t*.3+i*.14)%1), x=W*.265+(i-3)*W*.012+q*W*.02, y=hz-q*H*.05; g.fillStyle='rgba(240,248,255,'+(.25*(1-q))+')'; g.beginPath(); g.arc(x,y,H*(.012+q*.02),0,7); g.fill(); } }
     v3glitter(P,t,hz,sun);
     const day=P.night<.5, s=H;
@@ -16737,6 +16764,8 @@ WA_MORE.amazon={
       { const tx=W*.14, ty=hz-H*.2+H*.005, s=H*.006; x.fillStyle=N('#141414'); x.beginPath(); x.ellipse(tx,ty-s*1.6,s*1,s*1.7,.2,0,7); x.fill(); x.fillStyle=N('#f8f0d8'); x.beginPath(); x.ellipse(tx+s*.4,ty-s*2.6,s*.6,s*.5,0,0,7); x.fill(); x.fillStyle=N('#f08a20'); x.beginPath(); x.moveTo(tx+s*.7,ty-s*3); x.quadraticCurveTo(tx+s*3.2,ty-s*3.1,tx+s*3,ty-s*2.2); x.lineTo(tx+s*.8,ty-s*2.4); x.fill(); x.fillStyle=N('#5a3a20'); x.fillRect(tx-s*2,ty,s*5,s*.4); } },
     live(x,P,hz,t){ const FX=S.settings.effects;
       { const q=(t%60)/60; if(q<.055){ const e=q/.055, /* the dolphin is the minute's first moment (then the anaconda, then the basilisk) */ y=hz+H*.12, s=H*.006, up=Math.sin(e*Math.PI); g.save(); g.beginPath(); g.rect(0,0,W,y); g.clip(); g.fillStyle=mix('#f0a0b0',P.wMid,.15+P.night*.5); g.beginPath(); g.ellipse(W*.55+e*W*.03,y+s*2*(1-up),s*3,s*1.6*up+.1,0,Math.PI,0); g.fill(); g.beginPath(); g.ellipse(W*.55+e*W*.03+s*3,y-s*.6*up+s*2*(1-up),s*1.4,s*.6*up+.05,.1,0,7); g.fill(); g.restore(); if(FX) waRing(W*.55+e*W*.03,y+1,s,e,.5); } } } };
+wx3SkyLayer('amazon'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
+wx3WaterLayer('amazon'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */
 // =====================================================================
 // Animal Farm: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene, then its extra life and its own moment
 // (WA_MORE). Its colours (WA_PAL) and the newer waters' shared drawing helpers stay in cn_waterart.js.
@@ -16779,6 +16808,8 @@ WA_MORE.farm={
       if(P.night>.5){ const q=(t%34)/34; if(q<.4){ const e=q/.4, ox=W*(1.06-e*1.14), oy=hz-H*(.19+.03*Math.sin(e*Math.PI*2)), s=H*.0065; v3owlFly(ox,oy,s,t,mix('#e8dcc0',P.hill,.45),mix('#d8c8a0',P.hill,.4),mix('#fff8ec',P.hill,.3),'#1a1410'); } }
       { const per=70, q=(t%per)/per, lap=Math.floor(t/per)%2, dir=lap?1:-1; if(q<.6){ const e=q/.6; for(let i=0;i<2;i++){ const y=hz+H*(.06+i*.02), s=H*(.006+waK(y,hz)*.012), xx=lap?W*(-.06+e*1.12)-i*s*3:W*(1.06-e*1.12)+i*s*3; g.save(); if(dir>0){ g.translate(xx,0); g.scale(-1,1); g.translate(-xx,0); } pondWake(xx+s*.4,y-s*.2,s,t,P,i); g.restore(); waDuck(xx,y,s,dir,P,t,i,false); } } } /* ducks cross the whole pond with a real wake */
       { const q=(t%55)/55; if(q<.4){ const e=q/.4, tx=W*(-.05+e*1.1), ty=hz-H*.038-Math.sin(e*3.1)*H*.004, s=H*.0045, N=c0=>mix(c0,P.hill,P.night*.55); g.fillStyle=N('#2a8a3a'); g.fillRect(tx-s*2,ty-s*2.2,s*3.2,s*1.4); g.fillRect(tx-s*.4,ty-s*4,s*1.6,s*1.9); g.fillStyle=N('#bfe0f0'); g.fillRect(tx-s*.1,ty-s*3.7,s*1,s*1); g.fillStyle=N('#1a1a1a'); g.beginPath(); g.arc(tx-s*1.2,ty-s*.9,s*1.1,0,7); g.moveTo(tx+s*1.6,ty-s*.6); g.arc(tx+s*1,ty-s*.6,s*.6,0,7); g.fill(); if(S.settings.effects){ g.fillStyle='rgba(90,90,90,.35)'; g.beginPath(); g.arc(tx+s*1.5,ty-s*5-((t*2)%1)*s*2,s*.6,0,7); g.fill(); } } } } };
+wx3SkyLayer('farm'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
+wx3WaterLayer('farm'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */
 // =====================================================================
 // The Buffet: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene, then its extra life and its own moment
 // (WA_MORE). Its colours (WA_PAL) and the newer waters' shared drawing helpers stay in cn_waterart.js.
@@ -16786,13 +16817,13 @@ WA_MORE.farm={
 V3SCENES.buffet={
   land(x,P,hz,cnv){
     // mashed potato mountains with gravy running down
-    for(const [cx,w,h] of [[.2,.2,.16],[.52,.24,.2],[.85,.18,.13]]){ x.fillStyle=mix('#fff4dc',P.farHaze,.2+P.night*.5); x.beginPath(); x.moveTo(W*(cx-w),hz+1); x.quadraticCurveTo(W*(cx-w*.4),hz-H*h*1.3,W*cx,hz-H*h); x.quadraticCurveTo(W*(cx+w*.4),hz-H*h*1.3,W*(cx+w),hz+1); x.closePath(); x.fill();
-      x.save(); x.beginPath(); x.moveTo(W*(cx-w),hz+1); x.quadraticCurveTo(W*(cx-w*.4),hz-H*h*1.3,W*cx,hz-H*h); x.quadraticCurveTo(W*(cx+w*.4),hz-H*h*1.3,W*(cx+w),hz+1); x.closePath(); x.clip(); const gv=mix('#9a5a24',P.farHaze,P.night*.5); x.fillStyle=gv; x.beginPath(); x.moveTo(W*(cx-w*.5),hz-H*h*.6); for(let k=0;k<=8;k++){ const u=k/8; x.lineTo(W*(cx-w*.5+u*w),hz-H*h*(.62+.06*Math.sin(u*9))+(k%2?H*h*.12:0)); } x.lineTo(W*(cx+w*.5),hz-H*h*1.4); x.lineTo(W*(cx-w*.5),hz-H*h*1.4); x.closePath(); x.fill(); x.fillStyle=v3rgba('#ffffff',.25*(1-P.night)); x.beginPath(); x.ellipse(W*(cx-w*.08),hz-H*h*.9,W*w*.08,H*h*.05,-.2,0,7); x.fill(); x.restore(); }
-/* the potato mountains were flat cut-outs (Claude's review): each is lit from the left and shaded on the right, with a pat of butter melting on the tallest */    for(const [cx,w,h] of [[.2,.2,.16],[.52,.24,.2],[.85,.18,.13]]){ x.save(); x.beginPath(); x.moveTo(W*(cx-w),hz+1); x.quadraticCurveTo(W*(cx-w*.4),hz-H*h*1.3,W*cx,hz-H*h); x.quadraticCurveTo(W*(cx+w*.4),hz-H*h*1.3,W*(cx+w),hz+1); x.closePath(); x.clip(); const sg=x.createLinearGradient(W*(cx-w),0,W*(cx+w),0); sg.addColorStop(0,'rgba(255,255,255,.18)'); sg.addColorStop(.45,'rgba(255,255,255,0)'); sg.addColorStop(1,'rgba(90,50,20,'+(.22+P.night*.1)+')'); x.fillStyle=sg; x.fillRect(W*(cx-w),hz-H*h*1.4,W*w*2,H*h*1.4+2); x.restore(); }    { const bx=W*.52, by=hz-H*.2*1.02; x.fillStyle=mix('#f8e070',P.farHaze,P.night*.5); x.beginPath(); x.moveTo(bx-H*.014,by); x.lineTo(bx+H*.012,by-H*.004); x.lineTo(bx+H*.016,by+H*.008); x.lineTo(bx-H*.01,by+H*.012); x.closePath(); x.fill(); x.fillStyle=v3rgba(mix('#f8e070',P.farHaze,P.night*.5),.7); x.beginPath(); x.ellipse(bx+H*.004,by+H*.016,H*.012,H*.006,0,0,7); x.fill(); }
+    for(const [cx,w,h] of [[.2,.2,.16],[.52,.24,.2],[.85,.18,.13]]){ x.fillStyle=mix('#fff4dc',P.farHaze,.2+P.night*.8); x.beginPath(); x.moveTo(W*(cx-w),hz+1); x.quadraticCurveTo(W*(cx-w*.4),hz-H*h*1.3,W*cx,hz-H*h); x.quadraticCurveTo(W*(cx+w*.4),hz-H*h*1.3,W*(cx+w),hz+1); x.closePath(); x.fill();
+      x.save(); x.beginPath(); x.moveTo(W*(cx-w),hz+1); x.quadraticCurveTo(W*(cx-w*.4),hz-H*h*1.3,W*cx,hz-H*h); x.quadraticCurveTo(W*(cx+w*.4),hz-H*h*1.3,W*(cx+w),hz+1); x.closePath(); x.clip(); const gv=mix('#9a5a24',P.farHaze,P.night*.8); x.fillStyle=gv; x.beginPath(); x.moveTo(W*(cx-w*.5),hz-H*h*.6); for(let k=0;k<=8;k++){ const u=k/8; x.lineTo(W*(cx-w*.5+u*w),hz-H*h*(.62+.06*Math.sin(u*9))+(k%2?H*h*.12:0)); } x.lineTo(W*(cx+w*.5),hz-H*h*1.4); x.lineTo(W*(cx-w*.5),hz-H*h*1.4); x.closePath(); x.fill(); x.fillStyle=v3rgba('#ffffff',.25*(1-P.night)); x.beginPath(); x.ellipse(W*(cx-w*.08),hz-H*h*.9,W*w*.08,H*h*.05,-.2,0,7); x.fill(); x.restore(); }
+/* the potato mountains were flat cut-outs (Claude's review): each is lit from the left and shaded on the right, with a pat of butter melting on the tallest */    for(const [cx,w,h] of [[.2,.2,.16],[.52,.24,.2],[.85,.18,.13]]){ x.save(); x.beginPath(); x.moveTo(W*(cx-w),hz+1); x.quadraticCurveTo(W*(cx-w*.4),hz-H*h*1.3,W*cx,hz-H*h); x.quadraticCurveTo(W*(cx+w*.4),hz-H*h*1.3,W*(cx+w),hz+1); x.closePath(); x.clip(); const sg=x.createLinearGradient(W*(cx-w),0,W*(cx+w),0); sg.addColorStop(0,'rgba(255,255,255,.18)'); sg.addColorStop(.45,'rgba(255,255,255,0)'); sg.addColorStop(1,'rgba(90,50,20,'+(.22+P.night*.1)+')'); x.fillStyle=sg; x.fillRect(W*(cx-w),hz-H*h*1.4,W*w*2,H*h*1.4+2); x.restore(); }    { const bx=W*.52, by=hz-H*.2*1.02; x.fillStyle=mix('#f8e070',P.farHaze,P.night*.8); x.beginPath(); x.moveTo(bx-H*.014,by); x.lineTo(bx+H*.012,by-H*.004); x.lineTo(bx+H*.016,by+H*.008); x.lineTo(bx-H*.01,by+H*.012); x.closePath(); x.fill(); x.fillStyle=v3rgba(mix('#f8e070',P.farHaze,P.night*.8),.7); x.beginPath(); x.ellipse(bx+H*.004,by+H*.016,H*.012,H*.006,0,0,7); x.fill(); }
     // broccoli forest
-    for(let i=1;i<10;i++){ /* from the second: the first stood right behind the gingerbread house, and its top looked planted on the roof (2026-11-30) */ const bx=W*(.05+i*.1), by=hz-H*.01, s=H*(.025+((i*7)%3)*.006); x.fillStyle=mix('#9ac868',P.front,P.night*.5); x.fillRect(bx-s*.15,by-s,s*.3,s); x.fillStyle=mix('#3a8a3a',P.front,P.night*.5); for(const [dx,dy] of [[-.5,-1],[.5,-1],[0,-1.4],[-.3,-1.6],[.3,-1.6]]){ x.beginPath(); x.arc(bx+dx*s,by+dy*s,s*.5,0,7); x.fill(); } }
+    for(let i=1;i<10;i++){ /* from the second: the first stood right behind the gingerbread house, and its top looked planted on the roof (2026-11-30) */ const bx=W*(.05+i*.1), by=hz-H*.01, s=H*(.025+((i*7)%3)*.006); x.fillStyle=mix('#9ac868',P.front,P.night*.8); x.fillRect(bx-s*.15,by-s,s*.3,s); x.fillStyle=mix('#3a8a3a',P.front,P.night*.8); for(const [dx,dy] of [[-.5,-1],[.5,-1],[0,-1.4],[-.3,-1.6],[.3,-1.6]]){ x.beginPath(); x.arc(bx+dx*s,by+dy*s,s*.5,0,7); x.fill(); } }
     // a giant layer cake on the right shore
-    { const cx=W*.72, cb=hz-H*.01, cw=H*.1; for(let k=0;k<3;k++){ x.fillStyle=k%2?mix('#f8e0e8',P.farHaze,P.night*.5):mix('#8a4a2a',P.farHaze,P.night*.5); x.fillRect(cx-cw*(1-k*.25)/2,cb-H*.02*(k+1),cw*(1-k*.25),H*.02); } x.fillStyle='#d8302a'; x.beginPath(); x.arc(cx,cb-H*.065,H*.008,0,7); x.fill(); }
+    { const cx=W*.72, cb=hz-H*.01, cw=H*.1; for(let k=0;k<3;k++){ x.fillStyle=k%2?mix('#f8e0e8',P.farHaze,P.night*.8):mix('#8a4a2a',P.farHaze,P.night*.8); x.fillRect(cx-cw*(1-k*.25)/2,cb-H*.02*(k+1),cw*(1-k*.25),H*.02); } x.fillStyle='#d8302a'; x.beginPath(); x.arc(cx,cb-H*.065,H*.008,0,7); x.fill(); }
     waMore('buffet','shore',x,P,hz); v3water(x,P,hz,cnv,.3); },
   live(P,t,hz,sun){ waMore('buffet','live',null,P,hz,t); v3glitter(P,t,hz,sun); if(!S.settings.effects) return;
     for(let i=0;i<6;i++){ const q=((t*.2+i*.17)%1), x=W*(.15+i*.14)+Math.sin(t+i)*6, y=hz+H*.02-q*H*.12; g.fillStyle='rgba(255,255,255,'+(.22*(1-q))+')'; g.beginPath(); g.arc(x,y,H*(.008+q*.015),0,7); g.fill(); } /* steam off the soup */
@@ -16813,6 +16844,8 @@ WA_MORE.buffet={
       { const jx=W*.9, jy=hz-H*.004, w=Math.sin(t*3.2)*.06; g.fillStyle=v3rgba(N('#e83a5a'),.85); g.beginPath(); g.ellipse(jx,jy-H*.02*(1-w),H*.03*(1+w),H*.02*(1-w),0,Math.PI,0); g.fill(); g.fillStyle='rgba(255,255,255,.35)'; g.beginPath(); g.ellipse(jx-H*.01,jy-H*.03*(1-w),H*.008,H*.004,-.3,0,7); g.fill(); }
       for(let i=0;i<3;i++){ const cx=W*.72+(i-1)*H*.02, cy=hz-H*.01-H*.07; g.fillStyle=N('#f4e8d0'); g.fillRect(cx-1,cy,2,H*.01); const fl=1+Math.sin(t*12+i*2)*.15; v3glow(g,cx,cy-H*.004,H*.014,'rgba(255,200,100,.9)',.35+P.night*.3); g.fillStyle='#ffd060'; g.beginPath(); g.ellipse(cx,cy-H*.004,H*.0025,H*.005*fl,0,0,7); g.fill(); }
       { const q=(t%33)/33; if(q<.2){ const e=q/.2, px=W*(.2+e*.2), py=e<.85?hz-H*.16*(1-Math.pow(e/.85,1.6))+H*.004:hz+H*.01, r=H*.02; if(e<.85){ g.save(); g.translate(px,py-r); g.rotate(e*14); g.fillStyle=N('#7a3a1a'); g.beginPath(); g.arc(0,0,r,0,7); g.fill(); g.fillStyle=N('#5a2a10'); g.beginPath(); g.arc(r*.3,r*.2,r*.3,0,7); g.arc(-r*.4,-r*.3,r*.22,0,7); g.fill(); g.restore(); } else if(FX){ const k=(e-.85)/.15; g.fillStyle=v3rgba(N('#9a5a24'),1-k); for(let i=0;i<6;i++){ const a=-Math.PI*(i+.5)/6; g.beginPath(); g.arc(px+Math.cos(a)*k*H*.04,py+Math.sin(a)*k*H*.03-k*k*H*.0,H*.004,0,7); g.fill(); } waRing(px,py,H*.008,k,.7); } } } } };
+wx3SkyLayer('buffet'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
+wx3WaterLayer('buffet'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */
 // =====================================================================
 // Corporate Pond: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene, then its extra life and its own moment
 // (WA_MORE). Its colours (WA_PAL) and the newer waters' shared drawing helpers stay in cn_waterart.js.
@@ -16851,6 +16884,8 @@ WA_MORE.corporate={
       if(FX){ g.fillStyle='rgba(230,245,255,.7)'; for(let i=0;i<16;i++){ const q=((t*.9+i/16)%1), a=(i/16-.5)*1.4, px=fx+Math.sin(a)*q*H*.05, py=fy-Math.sin(q*Math.PI)*H*.06*(1-Math.abs(a)*.4); g.fillRect(px,py,1.6,1.6); } }
       { const q=(t%25)/25; if(q<.3){ const e=q/.3, px=W*(.2+e*.55), py=hz*.35+e*hz*.5+Math.sin(e*12)*H*.012, s=H*.014; g.save(); g.translate(px,py); g.rotate(.25+Math.cos(e*12)*.25); g.fillStyle='#f8f8f4'; g.beginPath(); g.moveTo(s*1.6,0); g.lineTo(-s,-s*.6); g.lineTo(-s*.6,0); g.lineTo(-s,s*.4); g.closePath(); g.fill(); g.restore(); } }
       { const q=(t%53)/53; if(q<.35){ const e=q/.35, px=W*(1.05-e*1.15), py=hz*.22, s=H*.006; g.fillStyle=P.night>.5?'#1a1e28':'#3a404a'; g.beginPath(); g.ellipse(px,py,s*2,s*.9,0,0,7); g.fill(); g.fillRect(px,py-s*.2,s*3.4,s*.35); g.strokeStyle=g.fillStyle; g.lineWidth=1; const r=Math.sin(t*40)*s*3; g.beginPath(); g.moveTo(px-r,py-s*1.3); g.lineTo(px+r,py-s*1.3); g.stroke(); if(P.night>.3){ g.fillStyle=Math.sin(t*6)>0?'#ff4040':'#40ff60'; g.fillRect(px+s*3.2,py-s*.3,1.5,1.5); } } } } };
+wx3SkyLayer('corporate'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
+wx3WaterLayer('corporate'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */
 // =====================================================================
 // The Nile: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene, then its extra life and its own moment
 // (WA_MORE). Its colours (WA_PAL) and the newer waters' shared drawing helpers stay in cn_waterart.js.
@@ -16886,6 +16921,8 @@ WA_MORE.nile={
       { const per=110, q=(t%per)/per, base=W*(1.08-q*1.25); for(let i=0;i<4;i++){ const cx=base+i*H*.035, cy=hz-H*.027, s=H*.0035, st=Math.sin(t*3+i)*s*.5; g.fillStyle=N('#a07a4a'); g.strokeStyle=g.fillStyle; g.lineWidth=Math.max(1,s*.5); g.beginPath(); g.moveTo(cx-s*1.5,cy); g.lineTo(cx-s*1.5+st,cy+s*3.4); g.moveTo(cx+s*1.4,cy); g.lineTo(cx+s*1.4-st,cy+s*3.4); g.stroke(); g.beginPath(); g.ellipse(cx,cy-s*.4,s*2.2,s*1.2,0,0,7); g.fill(); g.beginPath(); g.ellipse(cx,cy-s*1.5,s*.9,s*.8,0,0,7); g.fill(); g.beginPath(); g.moveTo(cx-s*2,cy-s*.6); g.quadraticCurveTo(cx-s*3.4,cy-s*2.5,cx-s*3.2,cy-s*3.2); g.lineTo(cx-s*3.8,cy-s*3.2); g.quadraticCurveTo(cx-s*3,cy-s*1.6,cx-s*1.6,cy); g.fill(); if(i===0){ g.fillStyle=N('#f4f0e8'); g.fillRect(cx-s*.4,cy-s*3.8,s*.9,s*1.8); } } }
       if(FX&&P.night<.5) for(let i=0;i<3;i++){ const q=((t*.03+i*.3)%1), bx=W*(-.05+q*1.1), by=hz*(.3+i*.08)+Math.sin(t+i)*5, f=Math.sin(t*5+i)*.6, s=H*.007; g.strokeStyle='rgba(250,250,250,.9)'; g.lineWidth=1.3; g.beginPath(); g.moveTo(bx-s*2,by-s*f); g.quadraticCurveTo(bx-s,by-s,bx,by); g.quadraticCurveTo(bx+s,by-s,bx+s*2,by-s*f); g.stroke(); g.strokeStyle='#1a1a1a'; g.beginPath(); g.moveTo(bx,by); g.quadraticCurveTo(bx+s*1.2,by+s*.2,bx+s*1.6,by+s*.8); g.stroke(); }
       { const q=(t%21)/21; if(q<.25){ const e=q/.25, up=Math.min(1,Math.sin(e*Math.PI)*1.6), y=hz+H*.09, s=H*.006, cx=W*.46+e*W*.04, col=mix('#4a5a3a',P.wMid,.25+P.night*.5); g.save(); g.beginPath(); g.rect(0,0,W,y); g.clip(); g.fillStyle=col; g.beginPath(); g.ellipse(cx,y+s*(1-up)*1.5,s*4,s*.7*up+.05,0,Math.PI,0); g.fill(); for(const ox of [-1.6,-1.1]){ g.beginPath(); g.arc(cx+ox*s*2,y-s*.5*up+s*(1-up),s*.45,0,7); g.fill(); g.fillStyle='#e8d040'; g.fillRect(cx+ox*s*2-.6,y-s*.6*up+s*(1-up),1.3,1.3); g.fillStyle=col; } for(let i=0;i<5;i++){ g.beginPath(); g.arc(cx+s*(.6+i*.8),y-s*.3*up+s*(1-up),s*.25,0,7); g.fill(); } g.restore(); if(FX) waRing(cx,y+1,s*2,e,.4); } } } };
+wx3SkyLayer('nile'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
+wx3WaterLayer('nile'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */
 // =====================================================================
 // Circuit Lake: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene, then its extra life and its own moment
 // (WA_MORE). Its colours (WA_PAL) and the newer waters' shared drawing helpers stay in cn_waterart.js.
@@ -16914,6 +16951,8 @@ WA_MORE.circuit={
       for(let i=0;i<14;i++){ const cx=W*((i*.0731+.03)%1), sp=.25+(i%4)*.08, q=((t*sp+i*.37)%1), y0=q*hz*1.1; for(let j=0;j<6;j++){ const y=y0-j*H*.018; if(y<0||y>hz) continue; g.fillStyle=v3rgba(neon[i%3],(1-j/6)*.5); g.fillRect(cx,y,2,H*.008); } }
       { const a=t*.35, cx=W*.3+Math.cos(a)*W*.08, cy=hz*.45+Math.sin(a*1.3)*hz*.06; for(let i=0;i<5;i++){ const dx=cx+(i-2)*H*.025, dy=cy+Math.abs(i-2)*H*.01; g.fillStyle='#1a1a2a'; g.fillRect(dx-3,dy-1,6,2); g.fillStyle=(Math.sin(t*5+i)>0)?'#ff4060':'#40ff80'; g.fillRect(dx-.8,dy+1,1.6,1.6); } }
       { const q=t%31; if(q<.4){ const r=v3rng(Math.floor(t*20)); for(let i=0;i<7;i++){ const y=r()*H, h=H*(.008+r()*.03); g.fillStyle=v3rgba(neon[i%3],.18+r()*.2); g.fillRect((r()-.5)*W*.06,y,W,h); } g.fillStyle='rgba(255,255,255,.06)'; g.fillRect(0,0,W,H); } } } };
+wx3SkyLayer('circuit'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
+wx3WaterLayer('circuit'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */
 // =====================================================================
 // Mount Olympus: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene, then its extra life and its own moment
 // (WA_MORE). Its colours (WA_PAL) and the newer waters' shared drawing helpers stay in cn_waterart.js.
@@ -16950,6 +16989,8 @@ WA_MORE.olympus={
       { const q=(t%41)/41; if(q<.3){ const e=q/.3, px=W*(-.08+e*1.16), py=hz*(.42-.18*Math.sin(e*Math.PI)), s=H*.007, f=Math.sin(t*5); g.save(); g.translate(px,py); g.fillStyle='#fbf8f0'; g.beginPath(); g.ellipse(0,0,s*2.4,s*1,0,0,7); g.fill(); g.beginPath(); g.moveTo(s*1.6,-s*.4); g.lineTo(s*2.6,-s*1.8); g.lineTo(s*3.4,-s*1.6); g.lineTo(s*2.4,-s*.2); g.fill(); g.beginPath(); g.ellipse(s*3.2,-s*1.9,s*.9,s*.45,.3,0,7); g.fill();
         g.strokeStyle='#fbf8f0'; g.lineWidth=Math.max(1,s*.35); g.beginPath(); g.moveTo(s*1.3,s*.6); g.lineTo(s*2.4,s*1.4); g.moveTo(s*.9,s*.6); g.lineTo(s*1.4,s*1.8); g.moveTo(-s*1.4,s*.6); g.lineTo(-s*2.2,s*1.5); g.moveTo(-s*1.8,s*.5); g.lineTo(-s*2.4,s*1.9); g.stroke();
         g.fillStyle='rgba(255,255,255,.95)'; g.beginPath(); g.moveTo(-s*.2,-s*.6); g.quadraticCurveTo(-s*1.6,-s*(2.6+f*1.4),-s*3,-s*(2+f*2)); g.quadraticCurveTo(-s*1.4,-s*(1+f*.6),s*.8,-s*.6); g.fill(); g.strokeStyle='#e8d090'; g.lineWidth=1; g.beginPath(); g.moveTo(-s*2.4,0); g.quadraticCurveTo(-s*3.2,s*.2,-s*3.6,s*1); g.stroke(); g.restore(); v3glow(g,px,py,H*.04,'rgba(255,230,160,.9)',.25); } } } };
+wx3SkyLayer('olympus'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
+wx3WaterLayer('olympus'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */
 // =====================================================================
 // Homes: every water has ONE fixed building, the platform the angler stands on and one seat (homes are fixed since 2026-11-24; the
 // customisation options were removed on 2026-11-25). Every home shares the same footprint, standing line, light spot, seat spot and pet
@@ -22624,6 +22665,12 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
+  '## New in this build · Weather',
+  'Rain falls the right way: every streak leans the way it falls, with the wind, at every water (it leaned backwards before).',
+  'Rain and storms look like rain and storms: the sky clouds over and hides the sun, moon and stars, the rain comes in three depths and is heavier, and splashes jump off the dock or deck.',
+  'Only weather that fits a water comes there: Aurora only at Frostbite, the Rockies, Midnight Deep and Starfall; no rain, storms or rainbows on the Nile; no rainbow on frozen Frostbite. Where a weather doesn’t fit, that water has clear weather at that time.',
+  'Nine waters (Rockies, Keys, Amazon, Barnyard, Buffet, Corporate, Nile, Circuit, Olympus) now show weather in the sky and on the water like the others: aurora, rainbow, blood moon, golden rays, rain rings and storm waves.',
+  'At night the newer waters really get dark: the Amazon jungle and waterfall, the Buffet hills and broccoli, and the clouds no longer keep their daytime colors.',
   '## New in this build · Waters',
   'Maplewood Hollow is now called Maplewoods.',
   'Maplewoods has its own fish: 52 autumn pond and creek fish, from the Golden Leaf Shiner and Yellow Perch up to the Scarecrow Catfish and a mythic sturgeon. Fish you already caught stay in your Fish Log under their new names.',
@@ -23802,6 +23849,8 @@ T('page tabs: a part hidden by a page tab never stays on screen (a forced style 
     for(const f of FEATS) if(!seen[f.id]) e.push(f.id+' ('+f.name+') has no group');
     for(const cat in FEAT_CAT_BONUS) if(!FEAT_CATS_REF.some(c=>c[0]===cat)) e.push(cat+' has a reward but no group');
     return e.length?{ok:false,detail:e.slice(0,6).join(' | ')}:{ok:true,detail:FEAT_CATS_REF.length+' groups, '+FEATS.length+' feats'}; });
+  T('weather fits the water: over two days every water sees only the weather wxFits allows it, and Aurora still comes where it fits',()=>{ const e=[], keep=S.loc, off0=window.__off||0; try{ for(const L of LOCS){ S.loc=L.id; const seen=new Set(); for(let i=0;i<3000;i++){ window.__off=off0+i*97000; seen.add(weather().k); } for(const k of seen) if(!wxFits(L.id,k)) e.push(L.id+' had '+k); if(wxFits(L.id,'Aurora')&&!seen.has('Aurora')) e.push(L.id+' never had Aurora'); } } finally{ S.loc=keep; window.__off=off0; }
+    return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:LOCS.length+' waters'}; });
   T('weather forecast matches the real weather schedule, in order and in the future',()=>{ const e=[]; const f=wxForecast(6), now=Date.now()/1000; let last=0; for(const x of f){ const t=x.at+now+1, real=(window.__wxTime?__wxTime.kindAt(t):weatherAt(Math.floor(t/WX_LEN))).k; if(real!==x.k) e.push(x.k+' forecast, '+real+' real at +'+Math.round(x.at)+' s'); if(window.__wxTime){ const R=__wxTime.RULE[x.k]; if(R&&(R==='night')!==__wxTime.night(t)) e.push(x.k+' at the wrong time of day'); } if(x.at<=0||x.at<last) e.push('order '+x.at); last=x.at; } if(!f.length) e.push('empty'); return e.length?{ok:false,detail:e.join('; ')}:{ok:true,detail:f.map(x=>x.k).join(', ')}; });
   T('no Menu button: the category bar opens the pages; "Collapse panel" shrinks both side panels and is remembered',()=>{ const e=[]; if($('menubtn')&&$('menubtn').isConnected) e.push('Menu button still on screen'); if(!$('catdock')||!$('catdock').querySelector('.cdb[data-cd]')) e.push('no category bar');
     const tg=document.querySelectorAll('.cdmini'); if(tg.length!==2) e.push(tg.length+' collapse buttons'); if(!matchMedia('(orientation:landscape) and (max-height:560px)').matches){ openMenu('rods'); tg.forEach(b=>{ if(getComputedStyle(b).display!=='none') e.push('collapse button shown outside landscape phones'); }); closeMenu(); } const was=!!(S.settings&&S.settings.dockMini);
@@ -24142,7 +24191,7 @@ const MAP_STD={
   olympus:{m:[41,0,12.3], life:['pegasus','owl','sparkles','thunderbolts'], night:['owl','sparkles']},
 };
 const MAP_COST_CEIL=3.2; // rule 13: no water may cost more than this many times the median water (measured 2026-11-21; heaviest today below it)
-window.__mapQC=async(o={})=>{ const keep={loc:S.loc,off:window.__off,np:window.__noPar}; window.__noPar=true; const cv=document.getElementById('cv'), oc=document.createElement('canvas'), w=Math.max(240,Math.round(innerWidth/4)), h=Math.max(110,Math.round(innerHeight/4)), cellK=w*h/(240*135); /* a quarter of the screen: thin strokes survive at every size */ oc.width=w; oc.height=h; const ox=oc.getContext('2d',{willReadFrequently:true});
+window.__mapQC=async(o={})=>{ const keep={rnd:Math.random,loc:S.loc,off:window.__off,np:window.__noPar}; window.__noPar=true; const cv=document.getElementById('cv'), oc=document.createElement('canvas'), w=Math.max(240,Math.round(innerWidth/4)), h=Math.max(110,Math.round(innerHeight/4)), cellK=w*h/(240*135); /* a quarter of the screen: thin strokes survive at every size */ oc.width=w; oc.height=h; const ox=oc.getContext('2d',{willReadFrequently:true});
   const errs=[], oe=console.error; console.error=(...a)=>{ errs.push(String((a[0]&&a[0].stack)||a[0]).slice(0,160)); };
   const frame=T=>{ M33.err=0; draw(T*1000); ox.drawImage(cv,0,0,w,h); return ox.getImageData(0,0,w,h).data; };
   const out=[], costs={}, ids=o.ids||LOCS.map(l=>l.id);
@@ -24153,7 +24202,7 @@ window.__mapQC=async(o={})=>{ const keep={loc:S.loc,off:window.__off,np:window._
       for(const ph of [.98,.3,.5,.85]){ await window.__setPhase(ph); for(const T of [101,137.3]){ errs.length=0; try{ frame(T); }catch(e){ errs.push(e.message); } if(errs.length) R.issues.push('error at phase '+ph+': '+errs[0]); } }
       for(const W0 of WEATHERS){ if(window.__setWeather(W0.k)==='none') continue; errs.length=0; try{ frame(120); }catch(e){ errs.push(e.message); } if(errs.length) R.issues.push('error in '+W0.k+': '+errs[0]); }
       // the moment: frames outside its window make an envelope of what normally moves; the frame inside it must clearly break out
-      try{ if(D.none) R.moment={none:D.none}; else { await window.__setPhase(.3); const per=D.m?D.m[0]:0, n0=10, inT=D.inT?D.inT():n0*per+(D.m[1]+D.m[2])/2, outT=j=>D.outT?D.outT(j):n0*per+D.m[2]+(per-D.m[2]+D.m[1])*(j+.5)/10;
+      try{ if(D.none) R.moment={none:D.none}; else { Math.random=v3rng(20261130); /* the same random numbers every run, whatever drew before (2026-11-30: the rain rework moved them and the Keys result with it) */ await window.__setPhase(.3); V3CACHE=null; v3palette.k=null; /* start from settled scenery, not one still fading back from the weather just drawn */ const per=D.m?D.m[0]:0, n0=10, inT=D.inT?D.inT():n0*per+(D.m[1]+D.m[2])/2, outT=j=>D.outT?D.outT(j):n0*per+D.m[2]+(per-D.m[2]+D.m[1])*(j+.5)/10;
       const lo=new Uint8ClampedArray(w*h*4).fill(255), hi=new Uint8ClampedArray(w*h*4); for(let j=0;j<16;j++){ const d=frame(outT(j*10/16)); for(let i=0;i<d.length;i++){ if(d[i]<lo[i]) lo[i]=d[i]; if(d[i]>hi[i]) hi[i]=d[i]; } }
       /* score = the most changed pixels in any 12x9 cell: a moment is one solid new shape, ordinary motion is scattered */
       const over=d=>{ const cells=new Uint16Array(400); for(let y=0;y<h;y++) for(let x=0;x<w;x++){ const i=(y*w+x)*4; let m=0; for(let k=0;k<3;k++){ const v=d[i+k]; m=Math.max(m,v-hi[i+k],lo[i+k]-v); } if(m>36) cells[Math.min(14,Math.floor(y/h*15))*20+Math.min(19,Math.floor(x/w*20))]++; } const top=[...cells].sort((a,b)=>b-a); return Math.round((top[0]+top[1]+top[2])/cellK); }; /* the three busiest cells: a compact shape or a spread one like a gust of petals */
@@ -24161,7 +24210,7 @@ window.__mapQC=async(o={})=>{ const keep={loc:S.loc,off:window.__off,np:window._
       const bs=[.33,2.4,5.33,7.1,9.1].map(f=>over(frame(outT(f)))).sort((a,b)=>a-b), base=bs[2], mom=Math.max(...ins.map(T=>over(frame(T)))); R.moment={base,mom}; if(D.eye) R.moment.eye=D.eye; else if(!(mom>=Math.max(14,base*1.6+3))) R.issues.push('moment not visible ('+mom+' vs '+base+' normally, changed pixels in one spot)'); }
       { let best=1e9; for(let rep=0;rep<2;rep++){ const t0=performance.now(); for(let i=0;i<12;i++) draw((200+i*.1)*1000); best=Math.min(best,(performance.now()-t0)/12); } costs[id]=best; } }catch(e){ R.issues.push('error while checking the moment: '+e.message); } }
     const cs=Object.values(costs).sort((a,b)=>a-b), med=cs[cs.length>>1]||1; for(const R of out){ if(costs[R.id]==null) continue; R.cost=+(costs[R.id]/med).toFixed(2); if(R.cost>MAP_COST_CEIL) R.issues.push('frame cost '+R.cost+'x the median water (ceiling '+MAP_COST_CEIL+'x)'); }
-  } finally { console.error=oe; S.loc=keep.loc; window.__off=keep.off; window.__noPar=keep.np; }
+  } finally { console.error=oe; Math.random=keep.rnd; S.loc=keep.loc; window.__off=keep.off; window.__noPar=keep.np; }
   const bad=out.filter(R=>R.issues.length); return {ok:!bad.length, n:out.length, bad, all:o.all?out:undefined}; };
 // test builds: __shot(name, water, rest, full) draws the scene at that water (resting or fishing) and saves a picture through the local
 // server's /shot/<name> (tools/shots/<name>.png): the home area enlarged, or the whole screen with full=true (director, 2026-11-22: Claude

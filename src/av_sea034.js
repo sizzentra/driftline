@@ -95,7 +95,7 @@ function m34chop(P,t,hz,mult){ const st=seaStormK()*mult; if(st<.02) return; con
   // rain squalls: grey curtains sweeping across, hiding the horizon as they pass
   const SQ=mult>1.2?4:3; for(let i=0;i<SQ;i++){ const sp=.012+i*.004, cx=(((i*.37+t*sp)%1.5)-.25)*W, cw=W*(.14+i*.05), A=.16*Math.min(1.2,st)*(.7+.3*Math.sin(t*.4+i));
     const gr=g.createLinearGradient(cx-cw,0,cx+cw,0); gr.addColorStop(0,'rgba(150,160,172,0)'); gr.addColorStop(.5,'rgba(150,160,172,'+A+')'); gr.addColorStop(1,'rgba(150,160,172,0)'); g.fillStyle=gr;
-    g.beginPath(); g.moveTo(cx-cw+W*.04,0); g.lineTo(cx+cw+W*.04,0); g.lineTo(cx+cw-W*.02,hz+H*.06); g.lineTo(cx-cw-W*.02,hz+H*.06); g.closePath(); g.fill(); }
+    g.beginPath(); g.moveTo(cx-cw-W*.02,0); g.lineTo(cx+cw-W*.02,0); g.lineTo(cx+cw+W*.04,hz+H*.06); g.lineTo(cx-cw+W*.04,hz+H*.06); g.closePath(); g.fill(); } /* leaning with the wind and the rain, top behind (2026-11-30) */
   // the horizon itself goes soft
   const hg=g.createLinearGradient(0,hz-H*.06,0,hz+H*.07); hg.addColorStop(0,'rgba(140,150,162,0)'); hg.addColorStop(.5,'rgba(140,150,162,'+(.32*Math.min(1,st))+')'); hg.addColorStop(1,'rgba(140,150,162,0)'); g.fillStyle=hg; g.fillRect(0,hz-H*.06,W,H*.13); }
 

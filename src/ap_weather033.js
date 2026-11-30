@@ -42,8 +42,13 @@ function wx3Sky(P,t,hz){ const k=wx3k(), a=wx3A(); if(a<.01) return; const night
     // so the land in front covers it just like the normal moon
     if(wx3sun(hz).up){ const bm=wx3BloodMoon(hz); wx3BloodMoonDisc(bm.x,bm.y,a); } }
   if(k==='Gilded'){ const s=wx3sun(hz), A=a*(1-night*.8)*.14; if(s.up&&A>.01){ g.save(); g.globalCompositeOperation='lighter'; for(let i=0;i<7;i++){ const ang=Math.PI*.15+i*Math.PI*.1+Math.sin(t*.12+i)*.03, L=H*1.2, w=.05+(i%3)*.02; g.fillStyle='rgba(255,210,120,'+(A*(.6+.4*Math.sin(t*.6+i*1.7)))+')'; g.beginPath(); g.moveTo(s.x,s.y); g.lineTo(s.x+Math.cos(ang-w)*L,s.y+Math.sin(ang-w)*L); g.lineTo(s.x+Math.cos(ang+w)*L,s.y+Math.sin(ang+w)*L); g.closePath(); g.fill(); } g.restore(); } }
-  if(k==='Storm'||k==='Rain'){ const A=a*(k==='Storm'?.55:.32); g.fillStyle=k==='Storm'?'rgba(40,46,56,'+A+')':'rgba(70,78,90,'+A+')';
-    for(let i=0;i<6;i++){ const sp=k==='Storm'?.025:.012, cw=W*(.22+(i%3)*.08), cx=((i*.31+t*sp*(1+i%2*.4))%1.4)*W-W*.2, cy=hz*(.12+(i%3)*.14); g.beginPath(); g.ellipse(cx,cy,cw*.5,hz*.05,0,0,7); g.ellipse(cx+cw*.25,cy+hz*.02,cw*.35,hz*.045,0,0,7); g.ellipse(cx-cw*.28,cy+hz*.025,cw*.3,hz*.04,0,0,7); g.fill(); } }
+  if(k==='Storm'||k==='Rain'){ /* an overcast sky (director, 2026-11-30: "make weather effects look better"; rain fell from a clear starry sky):
+      a cloud cover thickest at the top, thinning toward the horizon, in the sky's own light (grey by day, near black at night), over the sun,
+      moon and stars, then two rows of low ragged cloud racing with the wind */
+    const st=k==='Storm', col=mix(st?'#4e5662':'#7c8694',P.top||'#101830',night*.75), dk=mix(col,'#000000',.3);
+    const og=g.createLinearGradient(0,0,0,hz); og.addColorStop(0,v3rgba(col,a*(st?.86:.66))); og.addColorStop(.7,v3rgba(col,a*(st?.62:.42))); og.addColorStop(1,v3rgba(col,a*(st?.4:.22))); g.fillStyle=og; g.fillRect(0,0,W,hz+1);
+    for(let row=0;row<2;row++){ g.fillStyle=v3rgba(row?dk:mix(col,'#ffffff',.08),a*(st?.75:.55)*(row?1:.8));
+      for(let i=0;i<6;i++){ const sp=(st?.025:.012)*(1+row*.6), cw=W*(.22+(i%3)*.08), cx=((i*.31+row*.17+t*sp*(1+i%2*.4))%1.4)*W-W*.2, cy=hz*(.1+(i%3)*.13+row*.12); g.beginPath(); g.ellipse(cx,cy,cw*.5,hz*.05,0,0,7); g.ellipse(cx+cw*.25,cy+hz*.02,cw*.35,hz*.045,0,0,7); g.ellipse(cx-cw*.28,cy+hz*.025,cw*.3,hz*.04,0,0,7); g.fill(); } } }
 }
 function wx3SkyLayer(id){ m33wrap(id,'skyBack',function(P,t,hz){ wx3Sky(P,t,hz); }); } /* each older water file adds it (src/w_<id>.js); 'skyBack' is drawn behind the clouds (director, 2026-11-22: the aurora covered them) */
 

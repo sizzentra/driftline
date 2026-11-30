@@ -1305,13 +1305,13 @@ let weather, wxLeft, wxAmt, wxForecast; // set just below (weather that fits the
   try{ const add={Rainbow:3,Gilded:6,Aurora:4,'Blood Moon':3}; let took=0; for(const k in add){ const w=W(k); if(w){ w.w+=add[k]; took+=add[k]; } } if(CLEAR) CLEAR.w-=took; }catch(e){ oops('bm_ui04:W',e); }
   const slotW=weatherAt; // the raw schedule: one roll every WX_LEN seconds
   const night=t=>nightness((((t%CYCLE)+CYCLE)%CYCLE)/CYCLE)>.5;
-  const kindAt=t=>{ const w=slotW(Math.floor(t/WX_LEN)), r=RULE[w.k]; return !r||(r==='night')===night(t)?w:CLEAR; };
+  const kindAt=t=>{ const w=slotW(Math.floor(t/WX_LEN)), r=RULE[w.k]; return (!r||(r==='night')===night(t))&&wxFits(S&&S.loc,w.k)?w:CLEAR; }; /* and only weather that fits the water you are at (wxFits, b_data.js) */
   // the stretch of time around t with the same weather: [start, end)
   let memo=null; const STEP=2;
-  const seg=t=>{ if(memo&&t>=memo.start&&t<memo.end) return memo; const w=kindAt(t); let a=Math.floor(t), b=Math.floor(t)+1;
+  const seg=t=>{ if(memo&&memo.loc===(S&&S.loc)&&t>=memo.start&&t<memo.end) return memo; const loc=S&&S.loc; const w=kindAt(t); let a=Math.floor(t), b=Math.floor(t)+1;
     for(let i=0;i<600&&kindAt(a-STEP).k===w.k;i++) a-=STEP; for(let i=0;i<600&&kindAt(b).k===w.k;i++) b+=STEP;
     while(a>0&&kindAt(a-1).k===w.k) a--; while(b>a&&kindAt(b-1).k!==w.k) b--; // tighten to the second
-    return memo={w,start:a,end:b}; };
+    return memo={w,start:a,end:b,loc}; };
   const now=()=>Date.now()/1000;
   weather=function(){ return seg(now()).w; };
   wxLeft=function(){ return Math.max(1,Math.ceil(seg(now()).end-now())); };

@@ -47,7 +47,10 @@ const WA_PAL={
 };
 // palettes: every field any water uses (so platforms and helpers always find a color), then the base water's look, then this water's
 { const ph=['day','dusk','night'], union={}; for(const p of ph){ union[p]={}; for(const id in V3PAL) Object.assign(union[p],V3PAL[id][p]||{}); }
-  for(const id in WA_PAL){ const b=V3PAL[WA_BASE[id]]||V3PAL.pond, o={}; for(const p of ph) o[p]=Object.assign({},union[p],b[p]||{},WA_PAL[id].day,p==='day'?{}:WA_PAL[id][p]||{}); V3PAL[id]=o; } }
+  /* a day color a water gives no dusk or night version of no longer stays day-bright after dark (2026-11-30, the night check: the Amazon jungle,
+     the Buffet broccoli and clouds, the Olympus cloud): it is taken most of the way to the base water's color for that time. Light colors keep theirs. */
+  const later=(id,p,b)=>{ const d=WA_PAL[id].day, own=WA_PAL[id][p]||{}, f={}; for(const k in d){ if(k in own||k==='glow'||k==='rim') continue; const ref=(b[p]&&b[p][k])||union[p][k]; f[k]=ref?mix(d[k],ref,p==='night'?.8:.55):mix(d[k],p==='night'?'#0a1020':'#5a3a5a',p==='night'?.75:.4); } return f; };
+  for(const id in WA_PAL){ const b=V3PAL[WA_BASE[id]]||V3PAL.pond, o={}; for(const p of ph) o[p]=Object.assign({},union[p],b[p]||{},WA_PAL[id].day,p==='day'?{}:later(id,p,b),p==='day'?{}:WA_PAL[id][p]||{}); V3PAL[id]=o; } }
 // ---------- small drawing kit ----------
 const wa = {
   hills(x,hz,col,pts){ x.fillStyle=col; x.beginPath(); x.moveTo(0,hz+1); for(const [px,py] of pts) x.lineTo(W*px,hz-H*py); x.lineTo(W,hz+1); x.closePath(); x.fill(); },

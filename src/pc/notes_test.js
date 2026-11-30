@@ -1,6 +1,12 @@
 // PC test notes (preview builds only; the live game never shows them). Grouped by test build, newest first: new lines go under '## New in this build',
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
+  '## New in this build · Weather',
+  'Rain falls the right way: every streak leans the way it falls, with the wind, at every water (it leaned backwards before).',
+  'Rain and storms look like rain and storms: the sky clouds over and hides the sun, moon and stars, the rain comes in three depths and is heavier, and splashes jump off the dock or deck.',
+  'Only weather that fits a water comes there: Aurora only at Frostbite, the Rockies, Midnight Deep and Starfall; no rain, storms or rainbows on the Nile; no rainbow on frozen Frostbite. Where a weather doesn’t fit, that water has clear weather at that time.',
+  'Nine waters (Rockies, Keys, Amazon, Barnyard, Buffet, Corporate, Nile, Circuit, Olympus) now show weather in the sky and on the water like the others: aurora, rainbow, blood moon, golden rays, rain rings and storm waves.',
+  'At night the newer waters really get dark: the Amazon jungle and waterfall, the Buffet hills and broccoli, and the clouds no longer keep their daytime colors.',
   '## New in this build · Waters',
   'Maplewood Hollow is now called Maplewoods.',
   'Maplewoods has its own fish: 52 autumn pond and creek fish, from the Golden Leaf Shiner and Yellow Perch up to the Scarecrow Catfish and a mythic sturgeon. Fish you already caught stay in your Fish Log under their new names.',

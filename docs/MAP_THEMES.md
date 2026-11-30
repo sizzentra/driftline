@@ -13,6 +13,8 @@ Written 2026-11-22 at the director's request ("more details, so you have better 
 - **One water, one world:** materials, colours, creatures and sounds come from that water's place and culture. A palm tree doesn't go on Frostbite Lake; a neon sign doesn't go at Willow Pond.
 - **Inspiration, never copies:** real places, crafts, art styles and music traditions are the inspiration. Nothing copies a specific film, game, song or artwork.
 
+- **Aurora only where it fits** (director, 2026-11-30: "only weather that makes sense"): Frostbite, the Rockies, Midnight Deep and Starfall (`WX_ONLY` in b_data.js); every other water has clear weather in its slot.
+
 ## How each entry is laid out
 - **On the card:** the player's description and depth, word for word.
 - **Place and story:** where it is and what it feels like.
@@ -102,7 +104,7 @@ Written 2026-11-22 at the director's request ("more details, so you have better 
 - **Materials:** snow, ice blocks, birch, fur and wool, canvas ice-hut walls, iron stove pipe.
 - **Life:** an arctic fox, an owl, a seal, drifting ice floes, tip-up flags; at night the owl, fox and seal. Fish: Ice Cisco, Burbot · Taimen, Frostbloom Jelly · Yeti Carp, Glacier Leviathan · The Winter Heart.
 - **Belongs:** ice-fishing tip-ups, a stove's warmth, knitted things, sleds, lanterns, aurora.
-- **Doesn't belong:** green summer plants, sand, open-water boats, anything tropical.
+- **Doesn't belong:** green summer plants, sand, open-water boats, anything tropical, rainbows (rain falls as snow here: `WX_NOT`, 2026-11-30).
 - **Music and ambience:** sparse celesta, music box and soft bowed strings with long, quiet notes (Nordic winter feel). Ambience: wind, creaking ice, snow crunch, a crackling stove.
 - **Home today:** the ice (no deck). **Direction:** an ice-fishing hut on the ice: canvas or timber walls in side view, a stove pipe with a little smoke, a lantern, snow on the roof; the seat a bucket stool or a fur-covered sled. (It stands on the ice rather than on posts into the water.)
 
@@ -310,7 +312,7 @@ Written 2026-11-22 at the director's request ("more details, so you have better 
 - **Materials:** sandstone, papyrus reed, palm wood, linen, gold leaf, painted hieroglyphs.
 - **Life:** a crocodile, a felucca, a caravan, birds; at night bats and the felucca. Fish: Nile Tilapia, Bolti · Pharaoh Perch, Anubis Eel · Osiris Lungfish, Isis Moonfish · Ra, the Sun Barque.
 - **Belongs:** papyrus, lotus, scarabs, hieroglyphs, linen awnings, sandstone columns.
-- **Doesn't belong:** snow, pines, neon, modern machines.
+- **Doesn't belong:** snow, pines, neon, modern machines, rain, storms and rainbows (a desert river: never in its weather, `WX_NOT`, 2026-11-30).
 - **Music and ambience:** oud, ney flute and frame drum over a slow, warm groove, in a Middle Eastern scale. Ambience: reeds in the wind, river water, a distant camel, temple bells.
 - **Home today:** a felucca. **Direction:** a papyrus reed boat home: a bundled-reed hull in side view, a linen sail or awning, a lotus lamp; the seat a carved wooden stool. (It floats.)
 

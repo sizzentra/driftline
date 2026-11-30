@@ -254,3 +254,5 @@ V3SCENES.rockies={
   fore(P,t){ rkOtterNook(P,t); /* the near corners (the boulders and the right corner's granite are in rkNookStatic) and a clump of fireweed swaying at the right */ const b=H+2, N=c0=>mix(c0,P.top,P.night*.45);
     for(let i=0;i<8;i++){ const x0=W*(.885+i*.008), sw=Math.sin(t*1.1+i)*H*.005, h=H*(.09+((i*7)%4)*.015); g.strokeStyle=N('#4a6a3a'); g.lineWidth=Math.max(1.2,H*.003); g.beginPath(); g.moveTo(x0,b); g.quadraticCurveTo(x0+sw*.4,b-h*.6,x0+sw,b-h); g.stroke(); g.fillStyle=N('#d8508a'); for(let k=0;k<5;k++){ g.beginPath(); g.ellipse(x0+sw*(1-k*.08),b-h+k*H*.009,H*.004,H*.0045,0,0,7); g.fill(); } } }
 };
+wx3SkyLayer('rockies'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
+wx3WaterLayer('rockies'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */

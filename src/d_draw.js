@@ -244,6 +244,8 @@ function drawPet(c,id,x,y,s,t,night=0,lk=null){ if(V3ON && id!=='lily' && id!=='
 }
 
 // ---------- drawing: the scene ----------
+/* the angler's size on the water (with his pets, shadow and resting pose): one place, so every screen follows the same rule */
+function anglerSc(){ return clamp(H/420,.7,1.25); }
 let stars=null, drops=null, flakes=null, WXA=1;
 /* rain that fits the water (map standard rule 9): what falls instead of rain drops where rain makes no sense */
 const WX_SNOW=new Set(['frost']); /* rain falls as snow on the frozen lake (director, 2026-11-22: rain makes no sense there) */
@@ -315,7 +317,7 @@ function drawHotspot(t){ const hs=G.hot; if(!hs) return; const fade=Math.min(1,h
 function draw(now){
   const L=curLoc(), p=phase(), t=now/1000, hz=HZ(), wx=weather(); const night=nightness(p);
   const dusk = Math.max(0, 1-Math.abs(p-.5)/.06) + Math.max(0,1-Math.min(Math.abs(p-1),p)/.06)*.7;
-  const wa=wxAmt(); WXA=wa; const gloom = (wx.k==='Storm' ? .7 : wx.k==='Rain' ? .38 : wx.k==='Fog' ? .3 : 0)*wa + (L.id==='deep'?.1:0);
+  const wa=wxAmt(); WXA=wa; const gloom = (wx.k==='Storm' ? .7 : wx.k==='Rain' ? .55 : wx.k==='Fog' ? .3 : 0)*wa + (L.id==='deep'?.1:0);
   if(!v3Scene(L,t,p,night,dusk,gloom,hz,wx)){
   const sg=g.createLinearGradient(0,0,0,hz);
   let top=mix(L.sky[0],'#0b1430',night), bot=mix(L.sky[1],'#24305a',night); if(dusk>0) bot=mix(bot,'#f2875a',clamp(dusk,0,1)*.8);
@@ -358,8 +360,8 @@ function draw(now){
       g.globalAlpha=1; } }
   const dockY=H*.6, pb = (L.plat==='boat'||L.plat==='trawler'||L.plat==='raft') ? Math.sin(t*1.1)*2.5*(L.plat==='trawler'?1.6:1) : 0;
   v3Platform(L,t,night,dockY,pb);
-  { const scH=clamp(H/420,.7,1.25); g.fillStyle='rgba(0,0,0,.22)'; g.beginPath(); g.ellipse(W*.12,dockY+pb+1,11*scH,2.4*scH,0,0,7); g.fill(); }
-  const sc=clamp(H/420,.7,1.25); let ax=W*.12, ay=dockY+pb;
+  { const scH=anglerSc(); g.fillStyle='rgba(0,0,0,.22)'; g.beginPath(); g.ellipse(W*.12,dockY+pb+1,11*scH,2.4*scH,0,0,7); g.fill(); }
+  const sc=anglerSc(); let ax=W*.12, ay=dockY+pb;
   const pax=ax, pay=ay; /* pets are drawn after the angler (below), so clothes and the angler never hide them */
   const RP=G.st==='rest'?restPose(dockY,pb,sc):null; if(RP){ ax=RP.ax; ay=RP.ay; }
   let hx=9, hy=-35; if(G.st==='idle'||G.st==='waiting'){ hx+=Math.sin(t*1.3)*.5; hy+=Math.sin(t*1.9+.5)*.45; } /* [10] a gentle sway in the hands */ if(G.st==='reeling'&&G.hold){ hx=9+Math.cos(t*14)*2.2; hy=-34+Math.sin(t*14)*2.2; } if(G.st==='charging'){ hx=7-G.power*3; hy=-38-G.power*3; } if(RP){ hx=RP.hx; hy=RP.hy+Math.sin(t*.8)*.6; }
@@ -396,14 +398,22 @@ function draw(now){
   if(!v3Fore(L,t,night)) drawFore(L,t,night);
   drawEvents(t);
   const FX=S.settings.effects;
-  if(FX && (wx.k==='Rain'||wx.k==='Storm') && wa>.01){ const N = wx.k==='Storm'?140:80; if(!drops||drops.length!==140) drops=Array.from({length:140},()=>[Math.random(),Math.random(),.6+Math.random()*.6]);
+  if(FX && (wx.k==='Rain'||wx.k==='Storm') && wa>.01){ const N = Math.min(220,Math.round((wx.k==='Storm'?200:120)*gfxK())); if(!drops||drops.length!==220) { const r=v3rng(4417); drops=Array.from({length:220},()=>[r(),r(),.6+r()*.6]); } /* its own random numbers: the shared ones stay as they were for everything else */
     // rain starts as a few light drops and picks up (and thins out again before it stops)
     const n=Math.round(N*wa), slant = wx.k==='Storm'? 10 : 4, RL=WX_RAINLOOK[L.id];
     if(WX_SNOW.has(L.id)){ g.fillStyle='rgba(255,255,255,.85)'; for(let i=0;i<n;i++){ const d=drops[i], r=1+d[2]*1.6, x=((d[0]*W + t*slant*5*d[2] + Math.sin(t*1.3+i)*W*.012)%W+W)%W, y=((d[1]*H + t*(45+d[2]*55))%H); g.globalAlpha=(.45+.45*wa)*(.6+.4*d[2]); g.beginPath(); g.arc(x,y,r,0,7); g.fill(); } g.globalAlpha=1; }
     else if(RL){ /* map standard rule 9 (weather that fits the water): sprinkles at the Buffet, falling stardust above the clouds; slower and tumbling */
       for(let i=0;i<n;i++){ const d=drops[i], x=((d[0]*W + t*slant*6*d[2] + Math.sin(t*2+i)*6)%W+W)%W, y=((d[1]*H + t*160*d[2])%H); g.globalAlpha=.35+.5*wa; g.fillStyle=RL[i%RL.length]; if(i%2) g.fillRect(x,y,2.2,2.2); else { g.save(); g.translate(x,y); g.rotate(t*3+i); g.fillRect(-3,-1,6,2); g.restore(); } } g.globalAlpha=1; }
-    else { g.strokeStyle='rgba(200,220,235,'+(.12+.23*wa)+')'; g.lineWidth=1; g.beginPath();
-      for(let i=0;i<n;i++){ const d=drops[i]; const x=((d[0]*W + t*slant*20*d[2])%W), y=((d[1]*H + t*700*d[2])%H); g.moveTo(x,y); g.lineTo(x-slant,y+14); } g.stroke(); } }
+    else { /* rain in three depths (director, 2026-11-30: "Rain is facing the wrong way"): every streak lies along the way its drop moves
+         (down and with the wind, like the clouds), far drops fine, faint and slow, near ones longer, brighter and faster; dimmer at night */
+      const wind=wx.k==='Storm'?.34:.14, hs=H/700, lw=Math.max(1,hs), nt=v3palette.v?(v3palette.v.night||0):0, rgb=nt>.5?'170,190,215':'210,225,238';
+      for(let band=0;band<3;band++){ g.strokeStyle='rgba('+rgb+','+((.1+band*.09)*(.45+.55*wa)*(1-nt*.25))+')'; g.lineWidth=lw*(.8+band*.45); g.beginPath();
+        for(let i=band;i<n;i+=3){ const d=drops[i], k=(d[2]-.6)/.6, v=H*(1.05+band*.45+k*.3), len=H*(.018+band*.014+k*.01), x=(((d[0]*1.2-.1)*W + t*v*wind)%(W*1.2)+W*1.2)%(W*1.2)-W*.1, y=((d[1]*H + t*v)%(H*1.1))-H*.05;
+          g.moveTo(x,y); g.lineTo(x+len*wind,y+len); } g.stroke(); }
+      /* the rain lands: tiny splashes jump off the dock or deck, each a short-lived pair of droplets */
+      { const pw=HF.pw(), sy=H*.6, m=Math.round((wx.k==='Storm'?14:8)*wa); g.strokeStyle='rgba('+rgb+','+(.45*(1-nt*.3))+')'; g.lineWidth=lw; g.beginPath();
+        for(let i=0;i<m;i++){ const per=.32+(i%4)*.05, ph=(t/per+i*.37)%1, cyc=Math.floor(t/per+i*.37), r=((Math.sin((cyc*7+i)*12.9898)*43758.5)%1+1)%1, x=W*.01+r*(pw-W*.02), u=H*.006*Math.sin(ph*Math.PI), s=H*.004*(.6+ph);
+          if(ph>.85) continue; g.moveTo(x-s,sy-u); g.lineTo(x-s*.4,sy-u*.4); g.moveTo(x+s,sy-u); g.lineTo(x+s*.4,sy-u*.4); } g.stroke(); } } }
   if(FX && L.id==='frost' && !V3ON){ if(!flakes) flakes=Array.from({length:70},()=>[Math.random(),Math.random(),.5+Math.random()]); g.fillStyle='rgba(255,255,255,.8)';
     for(const f of flakes){ const x=((f[0]*W + Math.sin(t*.8+f[1]*9)*20 + t*8*f[2])%W+W)%W, y=((f[1]*H + t*30*f[2])%H); g.fillRect(x,y,1.6*f[2],1.6*f[2]); } }
   if(wx.k==='Fog'&&wa>.01){ const fg=g.createLinearGradient(0,hz-60,0,H); fg.addColorStop(0,'rgba(210,220,225,0)'); fg.addColorStop(.25,'rgba(210,220,225,'+(.38*wa)+')'); fg.addColorStop(1,'rgba(210,220,225,'+(.12*wa)+')'); g.fillStyle=fg; g.fillRect(0,0,W,H); }
