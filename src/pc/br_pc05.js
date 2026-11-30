@@ -171,7 +171,7 @@ html body.pc-fhd #pchead .pch-cats #catdock{width:100%!important;position:static
 html body.pc-fhd #pchead #catdock .cdb{padding:0 14px!important}
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>
-html body.pch-on.pc-fhd.dl-fish #pchead{grid-template-columns:190px minmax(0,1fr) auto!important} /* PC Reborn: the sections fill the space between your coins and the header chips */
+html body.pch-on.pc-fhd.dl-fish #pchead{grid-template-columns:var(--pcMe,290px) minmax(0,1fr) auto!important} /* PC Reborn: the sections fill the space between your coins and the header chips */
 html body.pch-on.pc-fhd #pchead #catdock{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;width:100%!important;gap:6px!important;container-type:inline-size}
 html body.pch-on.pc-fhd #pchead #catdock .cdb{flex-direction:column!important;gap:1px!important;padding:2px 4px!important} /* icon over its name: all 7 names fit (PC Reborn) */
 html body.pch-on.pc-fhd #pchead #catdock .cdb svg{width:19px;height:19px}

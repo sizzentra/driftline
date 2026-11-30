@@ -114,10 +114,10 @@ html body.phone-app .hud > #mbgoal > .lbl,html body.phone-land .hud > #mbgoal > 
    nothing: Stats and the Waters have their own buttons on the side panel. The chips to its right stay the tappable shortcuts. */
 { const group=()=>{ if(!MOB()) return; const hud=document.querySelector('.hud'); if(!hud) return; let g=hud.querySelector(':scope > .mb-stat8');
     const coins=hud.querySelector('.st-coins'), lvl=hud.querySelector('.st-lvl'), loc=hud.querySelector('.stat.loc'); if(!coins||!lvl||!loc) return;
-    if(!g){ g=document.createElement('div'); g.className='mb-stat8'; g.setAttribute('role','group'); g.setAttribute('aria-label','Coins, level and where you are fishing'); coins.before(g);
+    if(!g){ g=document.createElement('div'); g.className='mb-stat8'; g.setAttribute('role','group'); g.setAttribute('aria-label','Level, coins, Scales and where you are fishing'); coins.before(g);
       /* not a link: taps on it stop here (the old Level and Fishing at shortcuts) */
       ['click','pointerdown','pointerup','touchstart'].forEach(ev=>g.addEventListener(ev,e=>{ e.stopPropagation(); if(ev==='click') e.preventDefault(); },true)); }
-    for(const el of [coins,lvl,loc]) if(el.parentElement!==g){ g.appendChild(el); el.classList.remove('hud-link'); el.removeAttribute('role'); el.removeAttribute('tabindex'); el.title=''; }
+    const sc=hud.querySelector('.st-scales'); for(const el of [lvl,coins,sc,loc].filter(Boolean)) if(el.parentElement!==g){ g.appendChild(el); el.classList.remove('hud-link'); el.removeAttribute('role'); el.removeAttribute('tabindex'); el.title=''; }
     lvl.removeAttribute('data-mbtap'); };
   setTimeout(group,0); setTimeout(group,1600); addEventListener('resize',()=>setTimeout(group,250)); }
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -128,6 +128,8 @@ html body.phone-land .hud > .mb-stat8 > .stat + .stat,html body.phone-app .hud >
 html body.phone-land .hud > .mb-stat8 > .stat .lbl,html body.phone-app .hud > .mb-stat8 > .stat .lbl{color:#8fa6bf!important}
 html body.phone-land .hud > .mb-stat8 > .stat b,html body.phone-app .hud > .mb-stat8 > .stat b{color:#fff!important}
 html body.phone-land .hud > .mb-stat8 > .stat.loc .lbl::after,html body.phone-app .hud > .mb-stat8 > .stat.loc .lbl::after{content:none!important}
+html body.phone-land .hud > .mb-stat8 > .stat .xptxt,html body.phone-app .hud > .mb-stat8 > .stat .xptxt{display:block;font:700 9px/1.1 var(--display,system-ui);color:#cfd9e4;white-space:nowrap;margin-top:1px} /* director, 2026-11-29: the XP numbers under the level bar, as his picture */
+html body.phone-land .hud > .mb-stat8 > .st-scales b,html body.phone-app .hud > .mb-stat8 > .st-scales b{white-space:nowrap}
 </style>`);
 /* round 8 (director, 2026-11-18: "Tide pass doesn't need to be on the top header"): no Tide Pass chip (it lives in Challenges). The Home chip went with homes (director, 2026-11-24). */
 { const ensure=()=>{ if(!MOB()) return; const pz=document.getElementById('mbpass'); if(pz&&!pz.hidden) pz.hidden=true; };

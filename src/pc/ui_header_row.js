@@ -21,8 +21,8 @@
 document.head.insertAdjacentHTML('beforeend',`<style>
 #pchead{display:none}
 html body.pch-on.dl-fish .wrap{padding-left:4px!important;padding-right:4px!important;box-sizing:border-box}
-html body.pch-on.dl-fish #pchead{display:grid;grid-template-columns:190px minmax(0,1fr) auto;column-gap:14px;align-items:stretch;height:46px;margin:2px 0 0;flex:0 0 auto}
-body.pch-on #menuov .mo-back{width:190px;justify-content:flex-start;box-sizing:border-box}
+html body.pch-on.dl-fish #pchead{display:grid;grid-template-columns:var(--pcMe,290px) minmax(0,1fr) auto;column-gap:14px;align-items:stretch;height:46px;margin:2px 0 0;flex:0 0 auto}
+body.pch-on #menuov .mo-back{width:var(--pcMe,290px);justify-content:flex-start;box-sizing:border-box}
 #pchead .pch-brand{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;border:1px solid #7fe3c433;background:linear-gradient(180deg,#132c3c,#0e2131);color:#dff7ef;font:800 16px var(--display,system-ui);letter-spacing:.01em;box-shadow:inset 0 1px 0 #ffffff12;user-select:none}
 #pchead .pch-brand svg{color:#7fe3c4;flex:0 0 auto}
 #pchead .pch-cats{margin-left:14px;min-width:0}
@@ -44,7 +44,7 @@ html body.pch-on #pchead #catdock .cdb.live::before{top:6px!important;left:8px!i
 html body.pch-on.dl-fish .hud{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;grid-template-areas:none!important;gap:8px!important;height:50px;margin:-2px 0 0!important;padding:0!important;flex:0 0 auto}
 html body.pch-on.dl-fish .hud > *{height:50px!important;grid-area:auto!important}
 html body.pch-on.dl-fish .hud > .st-coins,html body.pch-on.dl-fish .hud > .hudbtns,html body.pch-on.dl-fish .hud > .brand,html body.pch-on.dl-fish .hud > .st-buff,html body.pch-on.dl-fish .hud > .st-bait{display:none!important}
-html body.pch-on.dl-fish .hud > .st-lvl{flex:0 0 190px!important;max-width:none!important;box-sizing:border-box}
+html body.pch-on.dl-fish .hud > .st-lvl{flex:0 0 var(--pcMe,290px)!important;max-width:none!important;box-sizing:border-box}
 html body.pch-on.dl-fish .hud > .stat.loc{flex:0 0 auto!important;max-width:none!important}
 html body.pch-on.dl-fish .hud > #goalchip{flex:1 1 0!important;min-width:140px!important;max-width:none!important}
 html body.pch-on.dl-fish .hud > .st-cool,html body.pch-on.dl-fish .hud > .st-aq,html body.pch-on.dl-fish .hud > .st-log{flex:0 0 auto!important;max-width:none!important;min-width:96px}

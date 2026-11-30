@@ -2,7 +2,7 @@
 // The Rods page laid out after the director's sketches of 2026-11-28 (docs/reference/ui_layouts/rods_page.webp and rods_change_rod.webp;
 // director: "build the rods page now", phones: "yes build it"): one page in place of three tabs (Your rods, Rod rack, Attachments).
 //  - Top: the rod in use (picture, name, level, what it gives, Upgrade or Max level, Change rod) with its attachment slots (one picker a
-//    slot) and Clear all, beside the three presets. Scales sit at the end of the row of Upgrades pages.
+//    slot) and Clear all, beside the three presets. Scales sit in the rod card (2026-11-29).
 //  - Below: every attachment as a card with its stat, tier and Buy or Upgrade, filtered by All, Owned or Not owned.
 //  - Change rod opens a layer over the page with every rod (search, All, Owned, Not owned) and Equip, Buy or how to get it.
 // Built from what renderRods (d3_update.js) and the presets box (cx_pages.js) draw: their buttons are moved, never copied, so what they do
@@ -24,11 +24,11 @@ pageDone('rods',function rdLayout(P){ const body=P.querySelector('.pg08-body'); 
   /* one page: the section tabs, the strip and the intro give way */
   const nav=P.querySelector('.pg08-sheet > .bwx-nav'); if(nav) nav.remove(); const bar=P.querySelector(':scope > .pg08-bar'); if(bar) bar.remove(); P.classList.add('pg08-nobar');
   body.querySelectorAll(':scope > .pg08-note, :scope > p.sub').forEach(x=>x.remove()); [...body.children].forEach(c=>{ c.style.display=''; });
-  /* Scales at the right of the row of Upgrades pages */
-  const crumb=document.querySelector('#menuov #tabs .subbar'); if(crumb&&!crumb.querySelector('.rd-scales')) crumb.insertAdjacentHTML('beforeend',`<span class="rd-scales" title="Scales: rod and attachment upgrades">${RD_SC}<span>Scales</span><b>${fmt(S.scales)}</b></span>`);
   /* the rod in use: the level and its button on the right, with Change rod */
   const r=rod(), L=rodLvl(), right=now.querySelector('.row.spread > :last-child');
   if(right) right.insertAdjacentHTML('beforeend',`<button type="button" class="btn alt rd-change" data-rd="open">${RD_SW}<span>Change rod</span></button>`);
+  /* Scales in the rod card, where they are spent (director, 2026-11-29: "yes put scales in the rod card"; they sat at the end of the row of Upgrades pages) */
+  if(right) right.insertAdjacentHTML('afterbegin',`<span class="rd-scales" title="Scales: rod levels and attachments">${RD_SC}<span>Scales</span><b>${fmt(S.scales)}</b></span>`);
   const lab=now.querySelector('.rar'); if(lab) lab.textContent='In use';
   const h5=now.querySelector('h5'), used=rodAtts().filter(Boolean).length; if(h5) h5.outerHTML=`<div class="rd-ah"><h5>Attachments (${used} / ${r.slots})</h5>${used?'<button type="button" class="btn alt sm" data-rd="clear">Clear all</button>':''}</div>`;
   const top=document.createElement('div'); top.className='rd-top'; body.insertBefore(top,now); top.appendChild(now); if(box) top.appendChild(box);
@@ -44,8 +44,6 @@ pageDone('rods',function rdLayout(P){ const body=P.querySelector('.pg08-body'); 
   rack.classList.add('rd-rg'); [...rack.children].forEach((t,i)=>{ const x=RODS[i]; if(!x) return; t.dataset.own=S.rods.owned.includes(x.id)?'1':'0'; t.dataset.k=(t.textContent||'').toLowerCase(); }); lay.appendChild(rack); P.appendChild(lay); rdFilter(P);
   /* the height the page has to show things in, for a platform that sizes rows to fit it exactly (phones: three rows of attachments, director 2026-11-29) */
   P.style.setProperty("--rd-h",body.clientHeight+"px"); });
-/* the Scales pill sits in the row of Upgrades pages, which every Upgrades page shares: each draw takes it away first, and the Rods page puts it back */
-panelStep({ before(){ document.querySelectorAll('#menuov .rd-scales').forEach(x=>x.remove()); } });
 function rdFilter(P){ const rack=P.querySelector('.rd-rg'); if(!rack) return; const w=RD.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   for(const t of rack.children){ const own=t.dataset.own==='1'; t.hidden=(RD.own==='own'&&!own)||(RD.own==='not'&&own)||!w.every(x=>(t.dataset.k||'').includes(x)); } }
 { const inR=e=>{ const P=$('panel'); return P&&S.tab==='rods'&&P.contains(e.target)&&P.querySelector('.rd-top')?P:null; };

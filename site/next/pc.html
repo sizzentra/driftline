@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test">
 <script>
-window.DL_BUILD='pc'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-1642';
+window.DL_BUILD='pc'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-1834';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -97,6 +97,8 @@ h2{letter-spacing:-.01em}
 .stat .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
 .stat b{font-family:var(--display);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .coin::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--gold);margin-right:5px;vertical-align:.02em;box-shadow:inset -2px -2px 0 #c9902a}
+.scl::before{content:"";display:inline-block;width:.75em;height:.75em;border-radius:50% 50% 50% 8%;background:radial-gradient(circle at 35% 30%,#efe2ff,#b48cff 45%,#7a56d6);margin-right:5px;vertical-align:.02em;transform:rotate(-45deg);box-shadow:inset -2px -2px 0 #5a3aa8}
+.xptxt{display:none}
 .xpbar{height:5px;border-radius:3px;background:#0a161d;margin-top:4px;overflow:hidden;min-width:90px}
 .xpbar i{display:block;height:100%;background:var(--kelp);width:0}
 .baitsel select{background:transparent;border:0;font-family:var(--display);font-weight:700;font-size:15px;padding:0;cursor:pointer;width:100%;min-width:0}
@@ -285,7 +287,8 @@ body.side-wide .wrap{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}}
   <header class="hud">
     <div class="brand"><i></i>Driftline</div>
     <div class="stat"><span class="lbl">Coins</span><b class="coin" id="money">0</b></div>
-    <div class="stat"><span class="lbl">Level <b id="lvl" style="font-size:12px">1</b></span><div class="xpbar"><i id="xpfill"></i></div></div>
+    <div class="stat st-scales" title="Your Scales: rod levels and attachments"><span class="lbl">Scales</span><b class="scl" id="hudscales">0</b></div>
+    <div class="stat"><span class="lbl">Level <b id="lvl" style="font-size:12px">1</b></span><div class="xpbar"><i id="xpfill"></i></div><small class="xptxt" id="xptxt"></small></div>
     <div class="stat loc"><span class="lbl">Fishing at</span><b id="locname">Willow Pond</b></div>
     <div class="stat opt"><span class="lbl" id="todnext">Time</span><b id="tod">Day</b></div>
     <div class="stat opt" id="wxchip" title=""><span class="lbl" id="wxnext">Weather</span><b id="wx">Clear</b></div>
@@ -14395,8 +14398,8 @@ body.phone-app.dl-fish .hud > #goalchip{grid-column:3 / 6!important;grid-row:2!i
 document.head.insertAdjacentHTML('beforeend',`<style>
 #pchead{display:none}
 html body.pch-on.dl-fish .wrap{padding-left:4px!important;padding-right:4px!important;box-sizing:border-box}
-html body.pch-on.dl-fish #pchead{display:grid;grid-template-columns:190px minmax(0,1fr) auto;column-gap:14px;align-items:stretch;height:46px;margin:2px 0 0;flex:0 0 auto}
-body.pch-on #menuov .mo-back{width:190px;justify-content:flex-start;box-sizing:border-box}
+html body.pch-on.dl-fish #pchead{display:grid;grid-template-columns:var(--pcMe,290px) minmax(0,1fr) auto;column-gap:14px;align-items:stretch;height:46px;margin:2px 0 0;flex:0 0 auto}
+body.pch-on #menuov .mo-back{width:var(--pcMe,290px);justify-content:flex-start;box-sizing:border-box}
 #pchead .pch-brand{display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:14px;border:1px solid #7fe3c433;background:linear-gradient(180deg,#132c3c,#0e2131);color:#dff7ef;font:800 16px var(--display,system-ui);letter-spacing:.01em;box-shadow:inset 0 1px 0 #ffffff12;user-select:none}
 #pchead .pch-brand svg{color:#7fe3c4;flex:0 0 auto}
 #pchead .pch-cats{margin-left:14px;min-width:0}
@@ -14418,7 +14421,7 @@ html body.pch-on #pchead #catdock .cdb.live::before{top:6px!important;left:8px!i
 html body.pch-on.dl-fish .hud{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;grid-template-areas:none!important;gap:8px!important;height:50px;margin:-2px 0 0!important;padding:0!important;flex:0 0 auto}
 html body.pch-on.dl-fish .hud > *{height:50px!important;grid-area:auto!important}
 html body.pch-on.dl-fish .hud > .st-coins,html body.pch-on.dl-fish .hud > .hudbtns,html body.pch-on.dl-fish .hud > .brand,html body.pch-on.dl-fish .hud > .st-buff,html body.pch-on.dl-fish .hud > .st-bait{display:none!important}
-html body.pch-on.dl-fish .hud > .st-lvl{flex:0 0 190px!important;max-width:none!important;box-sizing:border-box}
+html body.pch-on.dl-fish .hud > .st-lvl{flex:0 0 var(--pcMe,290px)!important;max-width:none!important;box-sizing:border-box}
 html body.pch-on.dl-fish .hud > .stat.loc{flex:0 0 auto!important;max-width:none!important}
 html body.pch-on.dl-fish .hud > #goalchip{flex:1 1 0!important;min-width:140px!important;max-width:none!important}
 html body.pch-on.dl-fish .hud > .st-cool,html body.pch-on.dl-fish .hud > .st-aq,html body.pch-on.dl-fish .hud > .st-log{flex:0 0 auto!important;max-width:none!important;min-width:96px}
@@ -14875,17 +14878,17 @@ body.pch-on #panel .pc-set .pc-keys span{font-size:12.5px;color:#cfdcea}
   const marks=new Map(); // element -> comment that marks its home in the info row
   const park=(el,host,before)=>{ if(!el||!host) return; if(!marks.has(el)){ const c=document.createComment('pc-home'); el.parentNode.insertBefore(c,el); marks.set(el,c); } if(el.parentElement!==host||(before!==undefined&&el.nextSibling!==before)) host.insertBefore(el,before||null); };
   const home=el=>{ const c=marks.get(el); if(c&&c.parentNode&&el.previousSibling!==c) c.parentNode.insertBefore(el,c.nextSibling); };
-  const parts=()=>{ const st=id=>{ const e=$(id); return e&&e.closest('.stat'); }; return { lv:st('lvl'), co:st('money'), cool:st('coolerct'), aq:document.querySelector('.stat.st-aq'), log:document.querySelector('.stat.st-log'), loc:document.querySelector('.stat.loc'), goal:$('goalchip') }; };
+  const parts=()=>{ const st=id=>{ const e=$(id); return e&&e.closest('.stat'); }; return { lv:st('lvl'), co:st('money'), sc:st('hudscales'), cool:st('coolerct'), aq:document.querySelector('.stat.st-aq'), log:document.querySelector('.stat.st-log'), loc:document.querySelector('.stat.loc'), goal:$('goalchip') }; };
   const build=()=>{ if(built) return true; const tools=document.querySelector('#pchead .pch-tools'), stg=$('stage'); if(!tools||!stg) return false;
     stats=document.createElement('div'); stats.className='pch-stats'; tools.prepend(stats);
     // the strip directly above the water (director, 2026-11-17: nothing may cover the fishing scene)
     scene=document.createElement('div'); scene.id='pcscene'; scene.innerHTML='<div class="pcs-wx"><span class="lbl"></span><b></b></div><span class="pcs-gap"></span><span class="pcs-boosts"></span><span class="pcs-streak"></span>'; wx=scene.firstChild; stg.parentNode.insertBefore(scene,stg);
     built=true; return true; };
   const apply=()=>{ if(!build()) return; const p=parts(), br=document.querySelector('#pchead .pch-brand');
-    if(pc()){ if(br){ br.classList.add('pch-me'); br.removeAttribute('aria-hidden'); park(p.lv,br); park(p.co,br); }
+    if(pc()){ if(br){ br.classList.add('pch-me'); br.removeAttribute('aria-hidden'); park(p.lv,br); park(p.co,br); park(p.sc,br); }
       park(p.cool,stats); park(p.aq,stats); park(p.log,stats);
       park(p.loc,scene,wx); park(p.goal,scene,scene.querySelector('.pcs-gap')); park($('resttog'),scene); tick(); }
-    else [p.lv,p.co,p.cool,p.aq,p.log,p.loc,p.goal,$('hint'),$('resttog')].forEach(e=>e&&home(e)); };
+    else [p.lv,p.co,p.sc,p.cool,p.aq,p.log,p.loc,p.goal,$('hint'),$('resttog')].forEach(e=>e&&home(e)); };
   // the day and weather ("Day · Rain  bites +35% · 0:58"), boosts and streak, as the canvas drew them on the water
   const tick=()=>{ if(!built||!pc()) return; try{ const w=weather(), tag=WX_TAG[w.k], l=tod(phase())+' · '+wxName(w.k), v=(tag?tag+' · ':'changes in ')+mmss(wxLeft());
       const a=wx.firstChild, b=wx.lastChild; if(a.textContent!==l) a.textContent=l; if(b.textContent!==v) b.textContent=v; wx.classList.toggle('special',!!tag); wx.classList.toggle('gilded',w.k==='Gilded');
@@ -14897,21 +14900,23 @@ body.pch-on #panel .pc-set .pc-keys span{font-size:12.5px;color:#cfdcea}
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init(); }
 document.head.insertAdjacentHTML('beforeend',`<style>
 /* the tabs' width, shared by the header and the menus: as wide as fits between the left block and the right block, at most 700 */
-html body.pch-on{--pcTabs:min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 500px - 56px))}
+html body.pch-on{--pcTabs:min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 500px - 56px))}
 html body.pch-on.dl-fish .hud{display:none!important}
-html body.pch-on.dl-fish #pchead{grid-template-columns:190px calc(var(--pcTabs) + 14px) minmax(0,1fr) auto!important;column-gap:14px!important;grid-template-rows:46px!important;height:46px!important}
+html body.pch-on.dl-fish #pchead{grid-template-columns:var(--pcMe,290px) calc(var(--pcTabs) + 14px) minmax(0,1fr) auto!important;column-gap:14px!important;grid-template-rows:46px!important;height:46px!important}
 html body.pch-on #pchead .pch-brand{grid-column:1!important;grid-row:1!important}
 html body.pch-on #pchead .pch-cats{grid-column:2!important;grid-row:1!important;margin-left:14px!important}
 html body.pch-on #pchead .pch-tools{grid-column:4!important;grid-row:1!important}
-html body.pch-on #menuov .mo-in{grid-template-columns:190px 0 var(--pcTabs) minmax(0,1fr) auto!important;grid-template-areas:"back home secs . tools" "sub sub sub sub sub" "body body body body body"!important}
+html body.pch-on #menuov .mo-in{grid-template-columns:var(--pcMe,290px) 0 var(--pcTabs) minmax(0,1fr) auto!important;grid-template-areas:"back home secs . tools" "sub sub sub sub sub" "body body body body body"!important}
 /* left block: Level and coins */
-html body.pch-on #pchead .pch-brand.pch-me{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding:0;overflow:hidden;cursor:default}
+html body.pch-on #pchead .pch-brand.pch-me{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr); /* director, 2026-11-29: Level, Coins and Scales, as his picture of the header */padding:0;overflow:hidden;cursor:default}
 html body.pch-on #pchead .pch-me > *:not(.stat){display:none}
 html body.pch-on #pchead .pch-me > .stat{display:flex!important;flex-direction:column;justify-content:center;gap:3px;min-width:0;padding:4px 12px;margin:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;flex:none!important;max-width:none!important;height:auto!important}
 html body.pch-on #pchead .pch-me > .stat + .stat{border-left:1px solid #7fe3c42a!important}
 html body.pch-on #pchead .pch-me .st-lvl .lbl{display:flex;align-items:baseline;gap:6px}
 html body.pch-on #pchead .pch-me #lvl{font-size:15px!important;color:#fff}
 html body.pch-on #pchead .pch-me #money{font-size:15px}
+html body.pch-on #pchead .pch-me #hudscales{font-size:15px;color:#fff}
+html body.pch-on #pchead .pch-me .st-lvl .xpbar{height:14px!important;border-radius:7px!important}html body.pch-on #pchead .pch-me .st-lvl .xpbar i{border-radius:7px!important}html body.pch-on #pchead .pch-me .xptxt{display:block;position:relative;z-index:1;height:14px;margin-top:-17px;font:800 9.5px/14px var(--display,system-ui);color:#fff;text-align:center;white-space:nowrap;overflow:hidden;text-shadow:0 1px 2px #000c} /* the XP numbers inside the bar, as the director's picture */
 /* right block: cooler, aquarium, Fish Log as compact counters */
 html body.pch-on #pchead .pch-stats{display:flex;gap:6px;height:46px}
 html body.pch-on #pchead .pch-stats > .stat{display:flex!important;flex-direction:column;justify-content:center;gap:2px;height:46px!important;box-sizing:border-box;padding:4px 12px!important;margin:0!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;border-radius:14px!important}
@@ -14941,7 +14946,7 @@ html body.pch-on #pcscene .pcs-boosts:empty,html body.pch-on #pcscene .pcs-strea
 html body.pch-on #pcscene > #resttog{position:static!important;inset:auto!important;transform:none!important;margin:0 0 0 6px!important;flex:0 0 auto}
 /* narrower PC windows: icon-only section tabs (names on hover) in both rows, and a tighter right block */
 @media (max-width:1320px){
-  html body.pch-on{--pcTabs:max(240px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 480px - 56px)))}
+  html body.pch-on{--pcTabs:max(240px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 480px - 56px)))}
   html body.pch-on #pchead #catdock .cdb,html body.pch-on #menuov #tabs .secb{padding:4px 6px!important}
   html body.pch-on #pchead .pch-stats > .stat{padding:4px 9px!important}
 }
@@ -15050,7 +15055,7 @@ body.ev-open #hint{visibility:hidden!important}
 try{ [800,1000,1320].forEach(w=>matchMedia('(min-width:'+w+'px)').addEventListener('change',()=>dispatchEvent(new Event('resize')))); }catch(e){ oops('pc/ui_header_narrow:forEach',e); }
 document.head.insertAdjacentHTML('beforeend',`<style>
 @media (max-width:1000px){
-  html body.pch-on{--pcTabs:max(200px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 330px - 56px)))}
+  html body.pch-on{--pcTabs:max(200px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 330px - 56px)))}
   html body.pch-on #pchead .pch-stats{gap:4px}
   html body.pch-on #pchead .pch-stats > .stat{padding:4px 8px!important;flex-direction:row!important;align-items:center;gap:5px}
   html body.pch-on #pchead .pch-stats > .st-cool::before{content:"🧊";font-size:13px}
@@ -15064,7 +15069,7 @@ body.pch-on #evin .pnr-grid .pn-sec:only-child ul{columns:2 300px;column-gap:28p
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>
 @media (max-width:1000px){
-  html body.pch-on{--pcTabs:max(176px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 400px - 56px)))}
+  html body.pch-on{--pcTabs:max(176px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 400px - 56px)))}
   html body.pch-on #pchead .pch-tools{gap:4px!important}
   html body.pch-on #pchead .pch-stats > .stat{padding:4px 6px!important;gap:3px}
   html body.pch-on #pchead .pch-stats > .stat b{font-size:12.5px!important}
@@ -15227,9 +15232,9 @@ html body.pch-on #menuov .mo-tools > .pch-stats{display:flex;gap:6px;height:46px
 /* hide the game header behind an open menu (it was covered anyway, and drawing it cost time) */
 html body.pch-on.menu-open #pchead{visibility:hidden}
 /* tabs' width now leaves room for four header buttons */
-html body.pch-on{--pcTabs:min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 720px - 56px))}
+html body.pch-on{--pcTabs:min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 720px - 56px))}
 @media (max-width:1580px){
-  html body.pch-on{--pcTabs:max(200px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 600px - 56px)))}
+  html body.pch-on{--pcTabs:max(200px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 600px - 56px)))}
   html body.pch-on #pchead #catdock .cdl,html body.pch-on #menuov #tabs .secl{display:none!important}
   html body.pch-on .pch-stats > .stat .lbl{display:none!important}
   html body.pch-on .pch-stats > .stat{padding:4px 9px!important}
@@ -15247,7 +15252,7 @@ html body.pch-on #pchead .pch-stats > .stat.on,html body.pch-on #menuov .pch-sta
 document.head.insertAdjacentHTML('beforeend',`<style>
 /* narrower PC windows: the right side (four header buttons + tools) must always fit */
 @media (max-width:1580px){
-  html body.pch-on{--pcTabs:max(180px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 690px - 70px)))}
+  html body.pch-on{--pcTabs:max(180px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 690px - 70px)))}
   html body.pch-on #pchead [data-pch="settings"]::after,html body.pch-on #menuov [data-mo="settings"]::after{content:none!important}
   html body.pch-on #pchead [data-pch="settings"],html body.pch-on #menuov [data-mo="settings"]{width:42px!important;min-width:42px!important;padding:0!important;justify-content:center}
   html body.pch-on #pchead .pch-stats > .stat,html body.pch-on #menuov .pch-stats > .stat{padding:4px 9px!important;column-gap:7px}
@@ -15265,7 +15270,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   html body.pch-on #menuov .mo-in{grid-template-columns:150px 0 var(--pcTabs) minmax(0,1fr) auto!important}
   html body.pch-on #menuov .mo-back{font-size:12.5px!important;padding-left:10px!important;padding-right:10px!important;gap:6px!important}
   html body.pch-on #pchead .pch-me > .stat{padding:4px 8px!important}
-  html body.pch-on #pchead .pch-me #lvl,html body.pch-on #pchead .pch-me #money{font-size:13.5px!important}
+  html body.pch-on #pchead .pch-me #lvl,html body.pch-on #pchead .pch-me #money,html body.pch-on #pchead .pch-me #hudscales{font-size:13.5px!important}
 }
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>@media (max-width:1100px){ html body.pch-on #menuov .mo-back{width:150px!important;min-width:0!important;max-width:150px!important;box-sizing:border-box;white-space:nowrap;overflow:hidden} }</style>`);
@@ -15697,7 +15702,7 @@ function rpClear(i){ S.rodPresets[i]=null; if(S.rodPreset===i) S.rodPreset=-1; s
 rpLive=true; /* from here on every save() runs rpSync first (c_logic.js) */
 panelStep({ before(){ if(S.tab==='rods') rpSync(); } });
 function rodPresetsHTML(){ return `<div class="rp-box"><div class="rp-head"><b>Presets</b><span>Three presets: a rod and its attachments. The one in use updates as you change it.</span></div><div class="rp-list">${[0,1,2].map(i=>{ const p=S.rodPresets[i], on=S.rodPreset===i, R=p&&ROD_I[p.rod];
-    if(!R) return `<div class="rp-card empty"><span class="rp-n">Preset ${i+1}</span><em>Empty</em><button type="button" class="btn alt sm" data-rp="save:${i}">Save the rod in your hands here</button></div>`;
+    if(!R) return `<div class="rp-card empty"><span class="rp-n">Preset ${i+1}</span><em>Empty</em><button type="button" class="btn alt sm" data-rp="save:${i}">Save current rod</button></div>`;
     const atts=p.att.filter(a=>a&&ATT_I[a]).map(a=>`<span class="rp-att"><b>${esc(ATT_I[a].name)}</b> ${esc(statTxt(ATT_I[a].k,attVal(a)))}</span>`) /* what each attachment does, at the tier you own (director, 2026-11-28: "in presets, you cant see what the attachments do") */.join('')||'<span class="rp-att none">No attachments</span>';
     return `<div class="rp-card${on?' on':''}"><span class="rp-n">Preset ${i+1}${on?' · in use':''}</span><b>${esc(R.name)}</b><span class="rp-lv">Level ${(S.rods.lvl&&S.rods.lvl[p.rod])||0} / 10 · ${R.slots} slot${R.slots>1?'s':''}</span><div class="rp-atts">${atts}</div><div class="rp-acts">${on?'<span class="badge g">In use</span>':`<button type="button" class="btn sm" data-rp="use:${i}">Use</button>`}<button type="button" class="btn alt sm" data-rp="save:${i}">${on?'Saved':'Replace with current'}</button><button type="button" class="btn alt sm" data-rp="clear:${i}">Clear</button></div></div>`; }).join('')}</div></div>`; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-rp]'); if(!b) return; e.stopPropagation(); const [a,n]=b.dataset.rp.split(':'), i=+n; if(!(i>=0&&i<3)) return;
@@ -20316,7 +20321,7 @@ function qpFilter(P){ const words=s=>s.trim().toLowerCase().split(/\s+/).filter(
 // The Rods page laid out after the director's sketches of 2026-11-28 (docs/reference/ui_layouts/rods_page.webp and rods_change_rod.webp;
 // director: "build the rods page now", phones: "yes build it"): one page in place of three tabs (Your rods, Rod rack, Attachments).
 //  - Top: the rod in use (picture, name, level, what it gives, Upgrade or Max level, Change rod) with its attachment slots (one picker a
-//    slot) and Clear all, beside the three presets. Scales sit at the end of the row of Upgrades pages.
+//    slot) and Clear all, beside the three presets. Scales sit in the rod card (2026-11-29).
 //  - Below: every attachment as a card with its stat, tier and Buy or Upgrade, filtered by All, Owned or Not owned.
 //  - Change rod opens a layer over the page with every rod (search, All, Owned, Not owned) and Equip, Buy or how to get it.
 // Built from what renderRods (d3_update.js) and the presets box (cx_pages.js) draw: their buttons are moved, never copied, so what they do
@@ -20338,11 +20343,11 @@ pageDone('rods',function rdLayout(P){ const body=P.querySelector('.pg08-body'); 
   /* one page: the section tabs, the strip and the intro give way */
   const nav=P.querySelector('.pg08-sheet > .bwx-nav'); if(nav) nav.remove(); const bar=P.querySelector(':scope > .pg08-bar'); if(bar) bar.remove(); P.classList.add('pg08-nobar');
   body.querySelectorAll(':scope > .pg08-note, :scope > p.sub').forEach(x=>x.remove()); [...body.children].forEach(c=>{ c.style.display=''; });
-  /* Scales at the right of the row of Upgrades pages */
-  const crumb=document.querySelector('#menuov #tabs .subbar'); if(crumb&&!crumb.querySelector('.rd-scales')) crumb.insertAdjacentHTML('beforeend',`<span class="rd-scales" title="Scales: rod and attachment upgrades">${RD_SC}<span>Scales</span><b>${fmt(S.scales)}</b></span>`);
   /* the rod in use: the level and its button on the right, with Change rod */
   const r=rod(), L=rodLvl(), right=now.querySelector('.row.spread > :last-child');
   if(right) right.insertAdjacentHTML('beforeend',`<button type="button" class="btn alt rd-change" data-rd="open">${RD_SW}<span>Change rod</span></button>`);
+  /* Scales in the rod card, where they are spent (director, 2026-11-29: "yes put scales in the rod card"; they sat at the end of the row of Upgrades pages) */
+  if(right) right.insertAdjacentHTML('afterbegin',`<span class="rd-scales" title="Scales: rod levels and attachments">${RD_SC}<span>Scales</span><b>${fmt(S.scales)}</b></span>`);
   const lab=now.querySelector('.rar'); if(lab) lab.textContent='In use';
   const h5=now.querySelector('h5'), used=rodAtts().filter(Boolean).length; if(h5) h5.outerHTML=`<div class="rd-ah"><h5>Attachments (${used} / ${r.slots})</h5>${used?'<button type="button" class="btn alt sm" data-rd="clear">Clear all</button>':''}</div>`;
   const top=document.createElement('div'); top.className='rd-top'; body.insertBefore(top,now); top.appendChild(now); if(box) top.appendChild(box);
@@ -20358,8 +20363,6 @@ pageDone('rods',function rdLayout(P){ const body=P.querySelector('.pg08-body'); 
   rack.classList.add('rd-rg'); [...rack.children].forEach((t,i)=>{ const x=RODS[i]; if(!x) return; t.dataset.own=S.rods.owned.includes(x.id)?'1':'0'; t.dataset.k=(t.textContent||'').toLowerCase(); }); lay.appendChild(rack); P.appendChild(lay); rdFilter(P);
   /* the height the page has to show things in, for a platform that sizes rows to fit it exactly (phones: three rows of attachments, director 2026-11-29) */
   P.style.setProperty("--rd-h",body.clientHeight+"px"); });
-/* the Scales pill sits in the row of Upgrades pages, which every Upgrades page shares: each draw takes it away first, and the Rods page puts it back */
-panelStep({ before(){ document.querySelectorAll('#menuov .rd-scales').forEach(x=>x.remove()); } });
 function rdFilter(P){ const rack=P.querySelector('.rd-rg'); if(!rack) return; const w=RD.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   for(const t of rack.children){ const own=t.dataset.own==='1'; t.hidden=(RD.own==='own'&&!own)||(RD.own==='not'&&own)||!w.every(x=>(t.dataset.k||'').includes(x)); } }
 { const inR=e=>{ const P=$('panel'); return P&&S.tab==='rods'&&P.contains(e.target)&&P.querySelector('.rd-top')?P:null; };
@@ -20641,7 +20644,7 @@ html body.pc-fhd #pchead .pch-cats #catdock{width:100%!important;position:static
 html body.pc-fhd #pchead #catdock .cdb{padding:0 14px!important}
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>
-html body.pch-on.pc-fhd.dl-fish #pchead{grid-template-columns:190px minmax(0,1fr) auto!important} /* PC Reborn: the sections fill the space between your coins and the header chips */
+html body.pch-on.pc-fhd.dl-fish #pchead{grid-template-columns:var(--pcMe,290px) minmax(0,1fr) auto!important} /* PC Reborn: the sections fill the space between your coins and the header chips */
 html body.pch-on.pc-fhd #pchead #catdock{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;width:100%!important;gap:6px!important;container-type:inline-size}
 html body.pch-on.pc-fhd #pchead #catdock .cdb{flex-direction:column!important;gap:1px!important;padding:2px 4px!important} /* icon over its name: all 7 names fit (PC Reborn) */
 html body.pch-on.pc-fhd #pchead #catdock .cdb svg{width:19px;height:19px}
@@ -20964,6 +20967,9 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:[
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Scales sit in the top bar beside your coins, and your level shows its XP numbers (director, his picture of the header).',
+  'Rods: Scales moved from the row of pages into the rod card; the presets sit in a card that lines up with the rod card; empty presets say “Save current rod”.',
+  '## Test build 2026.11.29-1642',
   'The Rods page fits one screen: on PC the rod, its slots, the presets and all 19 attachments without scrolling; on phones the rod and all three slots, and the attachments show exactly three full rows (director).',
   'Every tackle upgrade costs the same, up to 35 million for the last step, and Line now tops out at 200 lb (director).',
   'Rod levels cost the same for every rod: coins up to 35 million for the last level, and Scales five times more (10 up to 1,000) (director).',
@@ -21549,7 +21555,7 @@ if(/[?&]test\b/.test(location.search)) window.__pcSpec=async()=>{ const w=ms=>ne
 { const link=(sel,tab,tip)=>{ const el=document.querySelector(sel); if(!el||el.dataset.pcLink) return; el.dataset.pcLink=tab; el.classList.add('hud-link'); el.setAttribute('role','button'); el.tabIndex=0; el.title=tip; el.style.cursor='pointer';
     ['pointerdown','mousedown'].forEach(ev=>el.addEventListener(ev,e=>e.stopPropagation(),{passive:true})); const go=e=>{ e.preventDefault(); e.stopPropagation(); try{ startAudio(); }catch(er){ oops('pc/pages_pc:startAudio',er); } openMenu(tab); };
     el.addEventListener('click',go); el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' ') go(e); }); };
-  const wire=()=>{ link('#pchead .stat.st-lvl','skills','Your level. Click for Skills, where your skill points go.'); link('#pchead .stat.st-coins','stats','Your coins. Click for Stats: what you earn and why.'); };
+  const wire=()=>{ link('#pchead .stat.st-lvl','skills','Your level. Click for Skills, where your skill points go.'); link('#pchead .stat.st-coins','stats','Your coins. Click for Stats: what you earn and why.'); link('#pchead .stat.st-scales','rods','Your Scales. Click for Rods, where they are spent.'); };
   setTimeout(wire,0); setTimeout(wire,1200); }
 // Fishmonger's Gamble on PC (batch 2, 2026-11-21): in the eight-column games grid the card was 226 px wide, so a long fish name wrapped
 // its button onto two lines (41 px, off the button standard). The card takes two columns and lists one fish per row, on one line.
@@ -21879,10 +21885,10 @@ body.pch-on #menuov #panel .rd-slots .slotrow{display:grid!important;grid-templa
 body.pch-on #menuov #panel .rd-slots .slotrow > b{font:800 12px var(--display,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#8fa6bf}
 body.pch-on #menuov #panel .rd-sel{width:100%;height:34px;padding:0 10px;border-radius:10px;border:1px solid #7fe3c466;background:#0a1424;color:#e6f2ff;font:700 13px var(--display,system-ui);cursor:pointer}
 body.pch-on #menuov #panel .rd-sel:hover{border-color:#7fe3c4}
-body.pch-on #menuov .subbar .rd-scales{margin-left:auto;display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border:1px solid #ffd36a88;border-radius:999px;background:#0e1a2c;color:#ffd36a;font:700 14px var(--display,system-ui)}
-body.pch-on #menuov .subbar .rd-scales span{color:#cfd9e4}
-body.pch-on #menuov .subbar .rd-scales b{font:800 20px var(--display,system-ui);color:#fff}
-body.pch-on #menuov #panel .rd-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:16px;align-items:start;margin:0 0 16px}
+body.pch-on #menuov #panel .rd-scales{display:inline-flex;align-items:center;gap:6px;margin-right:auto;padding:4px 12px;border:1px solid #b48cff66;border-radius:999px;background:#0e1a2c;font:700 12px var(--display,system-ui);color:#cfd9e4} /* director, 2026-11-29: Scales in the rod card */
+body.pch-on #menuov #panel .rd-scales svg{width:15px;height:15px;color:#c9a8ff}
+body.pch-on #menuov #panel .rd-scales b{font:800 15px var(--display,system-ui);color:#fff}
+body.pch-on #menuov #panel .rd-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:16px;align-items:stretch;margin:0 0 16px}
 body.pch-on #menuov #panel .rd-top > .rodnow{margin:0!important;padding:12px 16px!important;border-radius:16px}
 body.pch-on #menuov #panel .rodnow h4{font-size:22px}
 body.pch-on #menuov #panel .rodnow .rar{font-size:12px}
@@ -21895,6 +21901,14 @@ body.pch-on #menuov #panel .rd-top .rp-list{display:flex;flex-direction:column;g
 body.pch-on #menuov #panel .rd-top .rp-card{margin:0;padding:10px 14px}
 body.pch-on #menuov #panel .rd-top .rp-card.empty{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;text-align:left}
 body.pch-on #menuov #panel .rd-top .rp-card.empty .btn{margin-left:auto}
+body.pch-on #menuov #panel .rd-top > .rp-box{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#14223a,#0f1a2c)} /* director, 2026-11-29: the presets in a card like the rod's, the same height ("make it look a little neater") */
+body.pch-on #menuov #panel .rd-top .rp-head{flex-direction:row;align-items:center;gap:8px}
+body.pch-on #menuov #panel .rd-top .rp-head b{display:flex;align-items:center;gap:8px;font:800 12px var(--display,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#8fa6bf}
+body.pch-on #menuov #panel .rd-top .rp-head b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold,#ffd36a);box-shadow:0 0 8px #ffd36aaa}
+body.pch-on #menuov #panel .rd-top .rp-head span{display:none}
+body.pch-on #menuov #panel .rd-top .rp-list{flex:1 1 auto;justify-content:space-between}
+body.pch-on #menuov #panel .rd-top .rp-card{padding:8px 12px;border-radius:12px}
+body.pch-on #menuov #panel .rd-top .rp-card.on{padding:10px 12px}
 body.pch-on #menuov #panel .rd-sh{display:flex;align-items:center;gap:16px;margin:4px 0 10px}
 body.pch-on #menuov #panel .rd-sh h3{margin:0 auto 0 0;font:800 20px var(--display,system-ui);color:#fff}
 body.pch-on #menuov #panel .rd-sh h3 span{margin-left:10px;font:700 14px var(--display,system-ui);color:#cfd9e4}
@@ -23080,10 +23094,10 @@ setInterval(()=>{ if(S.tank.length||S.buffs.length) save(); }, 30000);
 // ---------- HUD / hint ----------
 let lastHud='';
 function hud(){
-  const p=phase(), nf=nextFlip(), wx=weather(), wl=wxLeft(); const key=[S.money,S.lvl,S.xp,S.loc,S.cooler.length,tod(p),nf.s,wx.k,wl,G.st,ptsFree(),lastBuffN].join('|');
+  const p=phase(), nf=nextFlip(), wx=weather(), wl=wxLeft(); const key=[S.money,S.scales,S.lvl,S.xp,S.loc,S.cooler.length,tod(p),nf.s,wx.k,wl,G.st,ptsFree(),lastBuffN].join('|');
   setHint();
   if(key===lastHud) return; lastHud=key;
-  $('money').textContent=fmtShort(S.money); $('money').title=fmt(S.money)+' coins'; $('lvl').textContent=S.lvl; $('xpfill').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
+  $('money').textContent=fmtShort(S.money); $('money').title=fmt(S.money)+' coins'; { const sc=$('hudscales'); if(sc){ const t=fmt(S.scales|0); if(sc.textContent!==t) sc.textContent=t; } } /* director, 2026-11-29: Scales in the top bar beside coins */ $('lvl').textContent=S.lvl; { const xt=$('xptxt'); if(xt){ const n=v=>Math.floor(v).toLocaleString('en-US'), t=n(S.xp)+' / '+n(xpNeed(S.lvl))+' XP'; if(xt.textContent!==t) xt.textContent=t; } } $('xpfill').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
   $('locname').textContent=curLoc().name; $('tod').textContent=tod(p); $('todnext').textContent=nf.label+' '+mmss(nf.s);
   $('wx').textContent=wxName(wx.k); $('wxnext').textContent='Changes in '+mmss(wl); $('wxchip').title=wx.note; $('wx').style.color = wx.k==='Gilded'?'var(--gold)':wx.k==='Storm'?'#9fb4ff':'';
   /* no weather notice on the fishing screen (director, 2026-11-21, TEXT_STANDARD: the scene chip and the badges already show it) */

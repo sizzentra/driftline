@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-1642';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-1834';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -97,6 +97,8 @@ h2{letter-spacing:-.01em}
 .stat .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
 .stat b{font-family:var(--display);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .coin::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--gold);margin-right:5px;vertical-align:.02em;box-shadow:inset -2px -2px 0 #c9902a}
+.scl::before{content:"";display:inline-block;width:.75em;height:.75em;border-radius:50% 50% 50% 8%;background:radial-gradient(circle at 35% 30%,#efe2ff,#b48cff 45%,#7a56d6);margin-right:5px;vertical-align:.02em;transform:rotate(-45deg);box-shadow:inset -2px -2px 0 #5a3aa8}
+.xptxt{display:none}
 .xpbar{height:5px;border-radius:3px;background:#0a161d;margin-top:4px;overflow:hidden;min-width:90px}
 .xpbar i{display:block;height:100%;background:var(--kelp);width:0}
 .baitsel select{background:transparent;border:0;font-family:var(--display);font-weight:700;font-size:15px;padding:0;cursor:pointer;width:100%;min-width:0}
@@ -285,7 +287,8 @@ body.side-wide .wrap{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}}
   <header class="hud">
     <div class="brand"><i></i>Driftline</div>
     <div class="stat"><span class="lbl">Coins</span><b class="coin" id="money">0</b></div>
-    <div class="stat"><span class="lbl">Level <b id="lvl" style="font-size:12px">1</b></span><div class="xpbar"><i id="xpfill"></i></div></div>
+    <div class="stat st-scales" title="Your Scales: rod levels and attachments"><span class="lbl">Scales</span><b class="scl" id="hudscales">0</b></div>
+    <div class="stat"><span class="lbl">Level <b id="lvl" style="font-size:12px">1</b></span><div class="xpbar"><i id="xpfill"></i></div><small class="xptxt" id="xptxt"></small></div>
     <div class="stat loc"><span class="lbl">Fishing at</span><b id="locname">Willow Pond</b></div>
     <div class="stat opt"><span class="lbl" id="todnext">Time</span><b id="tod">Day</b></div>
     <div class="stat opt" id="wxchip" title=""><span class="lbl" id="wxnext">Weather</span><b id="wx">Clear</b></div>
@@ -15083,7 +15086,7 @@ function rpClear(i){ S.rodPresets[i]=null; if(S.rodPreset===i) S.rodPreset=-1; s
 rpLive=true; /* from here on every save() runs rpSync first (c_logic.js) */
 panelStep({ before(){ if(S.tab==='rods') rpSync(); } });
 function rodPresetsHTML(){ return `<div class="rp-box"><div class="rp-head"><b>Presets</b><span>Three presets: a rod and its attachments. The one in use updates as you change it.</span></div><div class="rp-list">${[0,1,2].map(i=>{ const p=S.rodPresets[i], on=S.rodPreset===i, R=p&&ROD_I[p.rod];
-    if(!R) return `<div class="rp-card empty"><span class="rp-n">Preset ${i+1}</span><em>Empty</em><button type="button" class="btn alt sm" data-rp="save:${i}">Save the rod in your hands here</button></div>`;
+    if(!R) return `<div class="rp-card empty"><span class="rp-n">Preset ${i+1}</span><em>Empty</em><button type="button" class="btn alt sm" data-rp="save:${i}">Save current rod</button></div>`;
     const atts=p.att.filter(a=>a&&ATT_I[a]).map(a=>`<span class="rp-att"><b>${esc(ATT_I[a].name)}</b> ${esc(statTxt(ATT_I[a].k,attVal(a)))}</span>`) /* what each attachment does, at the tier you own (director, 2026-11-28: "in presets, you cant see what the attachments do") */.join('')||'<span class="rp-att none">No attachments</span>';
     return `<div class="rp-card${on?' on':''}"><span class="rp-n">Preset ${i+1}${on?' · in use':''}</span><b>${esc(R.name)}</b><span class="rp-lv">Level ${(S.rods.lvl&&S.rods.lvl[p.rod])||0} / 10 · ${R.slots} slot${R.slots>1?'s':''}</span><div class="rp-atts">${atts}</div><div class="rp-acts">${on?'<span class="badge g">In use</span>':`<button type="button" class="btn sm" data-rp="use:${i}">Use</button>`}<button type="button" class="btn alt sm" data-rp="save:${i}">${on?'Saved':'Replace with current'}</button><button type="button" class="btn alt sm" data-rp="clear:${i}">Clear</button></div></div>`; }).join('')}</div></div>`; }
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('[data-rp]'); if(!b) return; e.stopPropagation(); const [a,n]=b.dataset.rp.split(':'), i=+n; if(!(i>=0&&i<3)) return;
@@ -19702,7 +19705,7 @@ function qpFilter(P){ const words=s=>s.trim().toLowerCase().split(/\s+/).filter(
 // The Rods page laid out after the director's sketches of 2026-11-28 (docs/reference/ui_layouts/rods_page.webp and rods_change_rod.webp;
 // director: "build the rods page now", phones: "yes build it"): one page in place of three tabs (Your rods, Rod rack, Attachments).
 //  - Top: the rod in use (picture, name, level, what it gives, Upgrade or Max level, Change rod) with its attachment slots (one picker a
-//    slot) and Clear all, beside the three presets. Scales sit at the end of the row of Upgrades pages.
+//    slot) and Clear all, beside the three presets. Scales sit in the rod card (2026-11-29).
 //  - Below: every attachment as a card with its stat, tier and Buy or Upgrade, filtered by All, Owned or Not owned.
 //  - Change rod opens a layer over the page with every rod (search, All, Owned, Not owned) and Equip, Buy or how to get it.
 // Built from what renderRods (d3_update.js) and the presets box (cx_pages.js) draw: their buttons are moved, never copied, so what they do
@@ -19724,11 +19727,11 @@ pageDone('rods',function rdLayout(P){ const body=P.querySelector('.pg08-body'); 
   /* one page: the section tabs, the strip and the intro give way */
   const nav=P.querySelector('.pg08-sheet > .bwx-nav'); if(nav) nav.remove(); const bar=P.querySelector(':scope > .pg08-bar'); if(bar) bar.remove(); P.classList.add('pg08-nobar');
   body.querySelectorAll(':scope > .pg08-note, :scope > p.sub').forEach(x=>x.remove()); [...body.children].forEach(c=>{ c.style.display=''; });
-  /* Scales at the right of the row of Upgrades pages */
-  const crumb=document.querySelector('#menuov #tabs .subbar'); if(crumb&&!crumb.querySelector('.rd-scales')) crumb.insertAdjacentHTML('beforeend',`<span class="rd-scales" title="Scales: rod and attachment upgrades">${RD_SC}<span>Scales</span><b>${fmt(S.scales)}</b></span>`);
   /* the rod in use: the level and its button on the right, with Change rod */
   const r=rod(), L=rodLvl(), right=now.querySelector('.row.spread > :last-child');
   if(right) right.insertAdjacentHTML('beforeend',`<button type="button" class="btn alt rd-change" data-rd="open">${RD_SW}<span>Change rod</span></button>`);
+  /* Scales in the rod card, where they are spent (director, 2026-11-29: "yes put scales in the rod card"; they sat at the end of the row of Upgrades pages) */
+  if(right) right.insertAdjacentHTML('afterbegin',`<span class="rd-scales" title="Scales: rod levels and attachments">${RD_SC}<span>Scales</span><b>${fmt(S.scales)}</b></span>`);
   const lab=now.querySelector('.rar'); if(lab) lab.textContent='In use';
   const h5=now.querySelector('h5'), used=rodAtts().filter(Boolean).length; if(h5) h5.outerHTML=`<div class="rd-ah"><h5>Attachments (${used} / ${r.slots})</h5>${used?'<button type="button" class="btn alt sm" data-rd="clear">Clear all</button>':''}</div>`;
   const top=document.createElement('div'); top.className='rd-top'; body.insertBefore(top,now); top.appendChild(now); if(box) top.appendChild(box);
@@ -19744,8 +19747,6 @@ pageDone('rods',function rdLayout(P){ const body=P.querySelector('.pg08-body'); 
   rack.classList.add('rd-rg'); [...rack.children].forEach((t,i)=>{ const x=RODS[i]; if(!x) return; t.dataset.own=S.rods.owned.includes(x.id)?'1':'0'; t.dataset.k=(t.textContent||'').toLowerCase(); }); lay.appendChild(rack); P.appendChild(lay); rdFilter(P);
   /* the height the page has to show things in, for a platform that sizes rows to fit it exactly (phones: three rows of attachments, director 2026-11-29) */
   P.style.setProperty("--rd-h",body.clientHeight+"px"); });
-/* the Scales pill sits in the row of Upgrades pages, which every Upgrades page shares: each draw takes it away first, and the Rods page puts it back */
-panelStep({ before(){ document.querySelectorAll('#menuov .rd-scales').forEach(x=>x.remove()); } });
 function rdFilter(P){ const rack=P.querySelector('.rd-rg'); if(!rack) return; const w=RD.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   for(const t of rack.children){ const own=t.dataset.own==='1'; t.hidden=(RD.own==='own'&&!own)||(RD.own==='not'&&own)||!w.every(x=>(t.dataset.k||'').includes(x)); } }
 { const inR=e=>{ const P=$('panel'); return P&&S.tab==='rods'&&P.contains(e.target)&&P.querySelector('.rd-top')?P:null; };
@@ -21087,10 +21088,10 @@ try{ for(let i=SEARCH_IDX.length-1;i>=0;i--){ const e=SEARCH_IDX[i]; if(e[1]==='
 { const Q=(sel,css)=>sel.split(',').map(s=>'html body.phone-land #menuov '+s.trim()+',html body.phone-app #menuov '+s.trim()).join(',')+'{'+css+'}';
   document.head.insertAdjacentHTML('beforeend','<style>'+[
   Q('#panel[data-pg-tab="rods"]','position:relative'),
-  Q('.subbar .rd-scales','display:inline-flex;align-items:center;gap:6px;align-self:center;padding:3px 10px;border:1px solid #ffd36a88;border-radius:999px;background:#0e1a2c;color:#ffd36a;font:700 11px var(--display,system-ui);white-space:nowrap'),
-  Q('.subbar .rd-scales svg','width:14px;height:14px'),
-  Q('.subbar .rd-scales span','color:#cfd9e4'),
-  Q('.subbar .rd-scales b','font:800 14px var(--display,system-ui);color:#fff'),
+  Q('#panel .rd-scales','display:inline-flex;align-items:center;gap:5px;margin-right:auto;padding:2px 8px;border:1px solid #b48cff66;border-radius:999px;background:#0e1a2c;color:#cfd9e4;font:700 11px var(--display,system-ui);white-space:nowrap') /* director, 2026-11-29: Scales in the rod card, out of the row of pages */,
+  Q('#panel .rd-scales svg','width:13px;height:13px;color:#c9a8ff'),
+  Q('#panel .rd-scales > span','display:none'),
+  Q('#panel .rd-scales b','font:800 13px var(--display,system-ui);color:#fff'),
   Q('#panel .rd-top','display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px;align-items:start;margin:0 0 8px'),
   Q('#panel .rd-top > .rodnow','margin:0!important;padding:8px 10px!important;border-radius:12px'),
   Q('#panel .rodnow h4','font-size:15px'),
@@ -21138,9 +21139,9 @@ try{ for(let i=SEARCH_IDX.length-1;i>=0;i--){ const e=SEARCH_IDX[i]; if(e[1]==='
   Q('#panel .rd-top > .rd-slots','margin:0!important;padding:6px 10px!important'),
   Q('#panel .rd-slots > .row.spread','align-items:center;gap:4px 8px'),
   Q('#panel .rd-slots > .row.spread > .row','min-width:0'),
-  Q('#panel .rd-slots > .row.spread > :last-child','display:flex;flex:1 1 100%;flex-direction:row!important;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:6px!important'),
+  Q('#panel .rd-slots > .row.spread > :last-child','display:flex;flex:1 1 100%;flex-direction:row!important;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px!important'),
   Q('#panel .rd-slots > .meta','margin:2px 0 0'),
-  Q('#panel .rd-slots > .row.spread > :last-child > .meta','margin-right:auto'),
+  Q('#panel .rd-slots > .row.spread > :last-child > .meta','margin-right:0'),
   Q('#panel .rd-change','min-height:28px!important'),
   Q('#panel .rd-ah','margin:4px 0 0;padding-top:4px'),
   Q('#panel .rd-ah .btn','min-height:26px!important;padding:0 10px!important'),
@@ -21151,15 +21152,24 @@ try{ for(let i=SEARCH_IDX.length-1;i>=0;i--){ const e=SEARCH_IDX[i]; if(e[1]==='
   Q('#panel .rd-sh','height:32px;margin:0 0 6px'),
   Q('#panel .rd-ag','margin:0!important'),
   Q('#panel .rd-ag > .tile','overflow:hidden;min-height:0'),
-  Q('#panel .rd-ag > .tile > *','flex-shrink:0'),
+  Q('#panel .rd-top','align-items:stretch') /* director, 2026-11-29: the presets line up with the rod card, top and bottom */,
+  Q('#panel .rd-top > .rp-box.rp8','display:flex;flex-direction:column;margin:0!important') /* beats polish08's 14 px top margin for presets elsewhere */,
+  Q('#panel .rd-top .rp-list > .rp-card','flex:1 1 0;justify-content:center'),
+  Q('#panel .rd-top .rp-list','flex:1 1 auto'),
+  Q('#panel .rd-ag > .tile','display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-content:center;column-gap:6px;row-gap:3px') /* the stat and its button side by side, so a card is two short lines and three rows fit on every phone (the sweep: a two-line stat pushed Buy out of the card at 915 and 667 wide) */,
+  Q('#panel .rd-ag > .tile > .row','grid-column:1 / -1'),
+  Q('#panel .rd-ag > .tile > .val','font-size:12px!important;line-height:1.25;min-width:0'),
+  Q('#panel .rd-ag > .tile > .btn,#panel .rd-ag > .tile > .badge','grid-column:2;margin:0!important;align-self:center!important;min-height:26px!important;padding:0 8px!important;font-size:11px!important;white-space:nowrap'),
   Q('#panel .rd-ag > .tile > .pips','display:none'),
   Q('#panel .rd-ag > .tile > .meta','display:none') /* the flavour line gives way so a two-line stat ("+X → +Y", or a long one like Glow Bead) still fits; the stat says what it does */
   ].join('\n')+'\n'+
   /* three rows fill the page exactly: its height (from the shared layout) less the heading and two gaps */
   'html body.phone-land #menuov #panel .rd-ag{grid-auto-rows:calc((var(--rd-h,348px) - 48px) / 3)}'+
+  /* the top part fills exactly one screen, so the attachments start just below it (director: "Mobile still doesn't fit") */
+  'html body.phone-land #menuov #panel .rd-top{min-height:var(--rd-h,348px);margin-bottom:0}html body.phone-land #menuov #panel .rd-sh{margin-top:6px}'+
   /* small phones (667 by 375 and the like): three across; a narrow window: one column on top, two across */
-  '@media (max-width:760px){html body.phone-land #menuov #panel .rd-top{grid-template-columns:minmax(0,1fr)}html body.phone-land #menuov #panel .rd-ag,html body.phone-land #menuov #panel .rd-rg{grid-template-columns:repeat(3,minmax(0,1fr))!important}html body.phone-land #menuov .subbar .rd-scales span{display:none}}'+
-  'html body.phone-app #menuov #panel .rd-top{grid-template-columns:minmax(0,1fr)}html body.phone-app #menuov #panel .rd-ag,html body.phone-app #menuov #panel .rd-rg{grid-template-columns:repeat(2,minmax(0,1fr))!important}html body.phone-app #menuov .subbar .rd-scales span{display:none}'+
+  '@media (max-width:760px){html body.phone-land #menuov #panel .rd-top{grid-template-columns:minmax(0,1fr)}html body.phone-land #menuov #panel .rd-ag,html body.phone-land #menuov #panel .rd-rg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}'+
+  'html body.phone-app #menuov #panel .rd-top{grid-template-columns:minmax(0,1fr)}html body.phone-app #menuov #panel .rd-ag,html body.phone-app #menuov #panel .rd-rg{grid-template-columns:repeat(2,minmax(0,1fr))!important}'+
   '</style>'); }
 // =====================================================================
 // Phones and tablets, round 8: every page is organised like the aquarium and the Dock (director, 2026-11-18: "Docks and aquarium
@@ -21455,10 +21465,10 @@ html body.phone-app .hud > #mbgoal > .lbl,html body.phone-land .hud > #mbgoal > 
    nothing: Stats and the Waters have their own buttons on the side panel. The chips to its right stay the tappable shortcuts. */
 { const group=()=>{ if(!MOB()) return; const hud=document.querySelector('.hud'); if(!hud) return; let g=hud.querySelector(':scope > .mb-stat8');
     const coins=hud.querySelector('.st-coins'), lvl=hud.querySelector('.st-lvl'), loc=hud.querySelector('.stat.loc'); if(!coins||!lvl||!loc) return;
-    if(!g){ g=document.createElement('div'); g.className='mb-stat8'; g.setAttribute('role','group'); g.setAttribute('aria-label','Coins, level and where you are fishing'); coins.before(g);
+    if(!g){ g=document.createElement('div'); g.className='mb-stat8'; g.setAttribute('role','group'); g.setAttribute('aria-label','Level, coins, Scales and where you are fishing'); coins.before(g);
       /* not a link: taps on it stop here (the old Level and Fishing at shortcuts) */
       ['click','pointerdown','pointerup','touchstart'].forEach(ev=>g.addEventListener(ev,e=>{ e.stopPropagation(); if(ev==='click') e.preventDefault(); },true)); }
-    for(const el of [coins,lvl,loc]) if(el.parentElement!==g){ g.appendChild(el); el.classList.remove('hud-link'); el.removeAttribute('role'); el.removeAttribute('tabindex'); el.title=''; }
+    const sc=hud.querySelector('.st-scales'); for(const el of [lvl,coins,sc,loc].filter(Boolean)) if(el.parentElement!==g){ g.appendChild(el); el.classList.remove('hud-link'); el.removeAttribute('role'); el.removeAttribute('tabindex'); el.title=''; }
     lvl.removeAttribute('data-mbtap'); };
   setTimeout(group,0); setTimeout(group,1600); addEventListener('resize',()=>setTimeout(group,250)); }
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -21469,6 +21479,8 @@ html body.phone-land .hud > .mb-stat8 > .stat + .stat,html body.phone-app .hud >
 html body.phone-land .hud > .mb-stat8 > .stat .lbl,html body.phone-app .hud > .mb-stat8 > .stat .lbl{color:#8fa6bf!important}
 html body.phone-land .hud > .mb-stat8 > .stat b,html body.phone-app .hud > .mb-stat8 > .stat b{color:#fff!important}
 html body.phone-land .hud > .mb-stat8 > .stat.loc .lbl::after,html body.phone-app .hud > .mb-stat8 > .stat.loc .lbl::after{content:none!important}
+html body.phone-land .hud > .mb-stat8 > .stat .xptxt,html body.phone-app .hud > .mb-stat8 > .stat .xptxt{display:block;font:700 9px/1.1 var(--display,system-ui);color:#cfd9e4;white-space:nowrap;margin-top:1px} /* director, 2026-11-29: the XP numbers under the level bar, as his picture */
+html body.phone-land .hud > .mb-stat8 > .st-scales b,html body.phone-app .hud > .mb-stat8 > .st-scales b{white-space:nowrap}
 </style>`);
 /* round 8 (director, 2026-11-18: "Tide pass doesn't need to be on the top header"): no Tide Pass chip (it lives in Challenges). The Home chip went with homes (director, 2026-11-24). */
 { const ensure=()=>{ if(!MOB()) return; const pz=document.getElementById('mbpass'); if(pz&&!pz.hidden) pz.hidden=true; };
@@ -22398,6 +22410,10 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Scales sit in the top bar beside your coins, and your level shows its XP numbers (director, his picture of the header).',
+  'Rods: Scales moved from the row of pages into the rod card; the presets sit in a card that lines up with the rod card; empty presets say “Save current rod”.',
+  'Rods on phones: the top part fills exactly one screen, so the attachments start just below it.',
+  '## Test build 2026.11.29-1642',
   'The Rods page fits one screen: on PC the rod, its slots, the presets and all 19 attachments without scrolling; on phones the rod and all three slots, and the attachments show exactly three full rows (director).',
   'Every tackle upgrade costs the same, up to 35 million for the last step, and Line now tops out at 200 lb (director).',
   'Rod levels cost the same for every rod: coins up to 35 million for the last level, and Scales five times more (10 up to 1,000) (director).',
@@ -24007,10 +24023,10 @@ setInterval(()=>{ if(S.tank.length||S.buffs.length) save(); }, 30000);
 // ---------- HUD / hint ----------
 let lastHud='';
 function hud(){
-  const p=phase(), nf=nextFlip(), wx=weather(), wl=wxLeft(); const key=[S.money,S.lvl,S.xp,S.loc,S.cooler.length,tod(p),nf.s,wx.k,wl,G.st,ptsFree(),lastBuffN].join('|');
+  const p=phase(), nf=nextFlip(), wx=weather(), wl=wxLeft(); const key=[S.money,S.scales,S.lvl,S.xp,S.loc,S.cooler.length,tod(p),nf.s,wx.k,wl,G.st,ptsFree(),lastBuffN].join('|');
   setHint();
   if(key===lastHud) return; lastHud=key;
-  $('money').textContent=fmtShort(S.money); $('money').title=fmt(S.money)+' coins'; $('lvl').textContent=S.lvl; $('xpfill').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
+  $('money').textContent=fmtShort(S.money); $('money').title=fmt(S.money)+' coins'; { const sc=$('hudscales'); if(sc){ const t=fmt(S.scales|0); if(sc.textContent!==t) sc.textContent=t; } } /* director, 2026-11-29: Scales in the top bar beside coins */ $('lvl').textContent=S.lvl; { const xt=$('xptxt'); if(xt){ const n=v=>Math.floor(v).toLocaleString('en-US'), t=n(S.xp)+' / '+n(xpNeed(S.lvl))+' XP'; if(xt.textContent!==t) xt.textContent=t; } } $('xpfill').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
   $('locname').textContent=curLoc().name; $('tod').textContent=tod(p); $('todnext').textContent=nf.label+' '+mmss(nf.s);
   $('wx').textContent=wxName(wx.k); $('wxnext').textContent='Changes in '+mmss(wl); $('wxchip').title=wx.note; $('wx').style.color = wx.k==='Gilded'?'var(--gold)':wx.k==='Storm'?'#9fb4ff':'';
   /* no weather notice on the fishing screen (director, 2026-11-21, TEXT_STANDARD: the scene chip and the badges already show it) */

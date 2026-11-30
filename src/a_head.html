@@ -79,6 +79,8 @@ h2{letter-spacing:-.01em}
 .stat .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);white-space:nowrap}
 .stat b{font-family:var(--display);font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .coin::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--gold);margin-right:5px;vertical-align:.02em;box-shadow:inset -2px -2px 0 #c9902a}
+.scl::before{content:"";display:inline-block;width:.75em;height:.75em;border-radius:50% 50% 50% 8%;background:radial-gradient(circle at 35% 30%,#efe2ff,#b48cff 45%,#7a56d6);margin-right:5px;vertical-align:.02em;transform:rotate(-45deg);box-shadow:inset -2px -2px 0 #5a3aa8}
+.xptxt{display:none}
 .xpbar{height:5px;border-radius:3px;background:#0a161d;margin-top:4px;overflow:hidden;min-width:90px}
 .xpbar i{display:block;height:100%;background:var(--kelp);width:0}
 .baitsel select{background:transparent;border:0;font-family:var(--display);font-weight:700;font-size:15px;padding:0;cursor:pointer;width:100%;min-width:0}
@@ -267,7 +269,8 @@ body.side-wide .wrap{grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}}
   <header class="hud">
     <div class="brand"><i></i>Driftline</div>
     <div class="stat"><span class="lbl">Coins</span><b class="coin" id="money">0</b></div>
-    <div class="stat"><span class="lbl">Level <b id="lvl" style="font-size:12px">1</b></span><div class="xpbar"><i id="xpfill"></i></div></div>
+    <div class="stat st-scales" title="Your Scales: rod levels and attachments"><span class="lbl">Scales</span><b class="scl" id="hudscales">0</b></div>
+    <div class="stat"><span class="lbl">Level <b id="lvl" style="font-size:12px">1</b></span><div class="xpbar"><i id="xpfill"></i></div><small class="xptxt" id="xptxt"></small></div>
     <div class="stat loc"><span class="lbl">Fishing at</span><b id="locname">Willow Pond</b></div>
     <div class="stat opt"><span class="lbl" id="todnext">Time</span><b id="tod">Day</b></div>
     <div class="stat opt" id="wxchip" title=""><span class="lbl" id="wxnext">Weather</span><b id="wx">Clear</b></div>

@@ -14,17 +14,17 @@
   const marks=new Map(); // element -> comment that marks its home in the info row
   const park=(el,host,before)=>{ if(!el||!host) return; if(!marks.has(el)){ const c=document.createComment('pc-home'); el.parentNode.insertBefore(c,el); marks.set(el,c); } if(el.parentElement!==host||(before!==undefined&&el.nextSibling!==before)) host.insertBefore(el,before||null); };
   const home=el=>{ const c=marks.get(el); if(c&&c.parentNode&&el.previousSibling!==c) c.parentNode.insertBefore(el,c.nextSibling); };
-  const parts=()=>{ const st=id=>{ const e=$(id); return e&&e.closest('.stat'); }; return { lv:st('lvl'), co:st('money'), cool:st('coolerct'), aq:document.querySelector('.stat.st-aq'), log:document.querySelector('.stat.st-log'), loc:document.querySelector('.stat.loc'), goal:$('goalchip') }; };
+  const parts=()=>{ const st=id=>{ const e=$(id); return e&&e.closest('.stat'); }; return { lv:st('lvl'), co:st('money'), sc:st('hudscales'), cool:st('coolerct'), aq:document.querySelector('.stat.st-aq'), log:document.querySelector('.stat.st-log'), loc:document.querySelector('.stat.loc'), goal:$('goalchip') }; };
   const build=()=>{ if(built) return true; const tools=document.querySelector('#pchead .pch-tools'), stg=$('stage'); if(!tools||!stg) return false;
     stats=document.createElement('div'); stats.className='pch-stats'; tools.prepend(stats);
     // the strip directly above the water (director, 2026-11-17: nothing may cover the fishing scene)
     scene=document.createElement('div'); scene.id='pcscene'; scene.innerHTML='<div class="pcs-wx"><span class="lbl"></span><b></b></div><span class="pcs-gap"></span><span class="pcs-boosts"></span><span class="pcs-streak"></span>'; wx=scene.firstChild; stg.parentNode.insertBefore(scene,stg);
     built=true; return true; };
   const apply=()=>{ if(!build()) return; const p=parts(), br=document.querySelector('#pchead .pch-brand');
-    if(pc()){ if(br){ br.classList.add('pch-me'); br.removeAttribute('aria-hidden'); park(p.lv,br); park(p.co,br); }
+    if(pc()){ if(br){ br.classList.add('pch-me'); br.removeAttribute('aria-hidden'); park(p.lv,br); park(p.co,br); park(p.sc,br); }
       park(p.cool,stats); park(p.aq,stats); park(p.log,stats);
       park(p.loc,scene,wx); park(p.goal,scene,scene.querySelector('.pcs-gap')); park($('resttog'),scene); tick(); }
-    else [p.lv,p.co,p.cool,p.aq,p.log,p.loc,p.goal,$('hint'),$('resttog')].forEach(e=>e&&home(e)); };
+    else [p.lv,p.co,p.sc,p.cool,p.aq,p.log,p.loc,p.goal,$('hint'),$('resttog')].forEach(e=>e&&home(e)); };
   // the day and weather ("Day · Rain  bites +35% · 0:58"), boosts and streak, as the canvas drew them on the water
   const tick=()=>{ if(!built||!pc()) return; try{ const w=weather(), tag=WX_TAG[w.k], l=tod(phase())+' · '+wxName(w.k), v=(tag?tag+' · ':'changes in ')+mmss(wxLeft());
       const a=wx.firstChild, b=wx.lastChild; if(a.textContent!==l) a.textContent=l; if(b.textContent!==v) b.textContent=v; wx.classList.toggle('special',!!tag); wx.classList.toggle('gilded',w.k==='Gilded');
@@ -36,21 +36,23 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init(); }
 document.head.insertAdjacentHTML('beforeend',`<style>
 /* the tabs' width, shared by the header and the menus: as wide as fits between the left block and the right block, at most 700 */
-html body.pch-on{--pcTabs:min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 500px - 56px))}
+html body.pch-on{--pcTabs:min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 500px - 56px))}
 html body.pch-on.dl-fish .hud{display:none!important}
-html body.pch-on.dl-fish #pchead{grid-template-columns:190px calc(var(--pcTabs) + 14px) minmax(0,1fr) auto!important;column-gap:14px!important;grid-template-rows:46px!important;height:46px!important}
+html body.pch-on.dl-fish #pchead{grid-template-columns:var(--pcMe,290px) calc(var(--pcTabs) + 14px) minmax(0,1fr) auto!important;column-gap:14px!important;grid-template-rows:46px!important;height:46px!important}
 html body.pch-on #pchead .pch-brand{grid-column:1!important;grid-row:1!important}
 html body.pch-on #pchead .pch-cats{grid-column:2!important;grid-row:1!important;margin-left:14px!important}
 html body.pch-on #pchead .pch-tools{grid-column:4!important;grid-row:1!important}
-html body.pch-on #menuov .mo-in{grid-template-columns:190px 0 var(--pcTabs) minmax(0,1fr) auto!important;grid-template-areas:"back home secs . tools" "sub sub sub sub sub" "body body body body body"!important}
+html body.pch-on #menuov .mo-in{grid-template-columns:var(--pcMe,290px) 0 var(--pcTabs) minmax(0,1fr) auto!important;grid-template-areas:"back home secs . tools" "sub sub sub sub sub" "body body body body body"!important}
 /* left block: Level and coins */
-html body.pch-on #pchead .pch-brand.pch-me{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);padding:0;overflow:hidden;cursor:default}
+html body.pch-on #pchead .pch-brand.pch-me{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr); /* director, 2026-11-29: Level, Coins and Scales, as his picture of the header */padding:0;overflow:hidden;cursor:default}
 html body.pch-on #pchead .pch-me > *:not(.stat){display:none}
 html body.pch-on #pchead .pch-me > .stat{display:flex!important;flex-direction:column;justify-content:center;gap:3px;min-width:0;padding:4px 12px;margin:0;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;flex:none!important;max-width:none!important;height:auto!important}
 html body.pch-on #pchead .pch-me > .stat + .stat{border-left:1px solid #7fe3c42a!important}
 html body.pch-on #pchead .pch-me .st-lvl .lbl{display:flex;align-items:baseline;gap:6px}
 html body.pch-on #pchead .pch-me #lvl{font-size:15px!important;color:#fff}
 html body.pch-on #pchead .pch-me #money{font-size:15px}
+html body.pch-on #pchead .pch-me #hudscales{font-size:15px;color:#fff}
+html body.pch-on #pchead .pch-me .st-lvl .xpbar{height:14px!important;border-radius:7px!important}html body.pch-on #pchead .pch-me .st-lvl .xpbar i{border-radius:7px!important}html body.pch-on #pchead .pch-me .xptxt{display:block;position:relative;z-index:1;height:14px;margin-top:-17px;font:800 9.5px/14px var(--display,system-ui);color:#fff;text-align:center;white-space:nowrap;overflow:hidden;text-shadow:0 1px 2px #000c} /* the XP numbers inside the bar, as the director's picture */
 /* right block: cooler, aquarium, Fish Log as compact counters */
 html body.pch-on #pchead .pch-stats{display:flex;gap:6px;height:46px}
 html body.pch-on #pchead .pch-stats > .stat{display:flex!important;flex-direction:column;justify-content:center;gap:2px;height:46px!important;box-sizing:border-box;padding:4px 12px!important;margin:0!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;border-radius:14px!important}
@@ -80,7 +82,7 @@ html body.pch-on #pcscene .pcs-boosts:empty,html body.pch-on #pcscene .pcs-strea
 html body.pch-on #pcscene > #resttog{position:static!important;inset:auto!important;transform:none!important;margin:0 0 0 6px!important;flex:0 0 auto}
 /* narrower PC windows: icon-only section tabs (names on hover) in both rows, and a tighter right block */
 @media (max-width:1320px){
-  html body.pch-on{--pcTabs:max(240px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 480px - 56px)))}
+  html body.pch-on{--pcTabs:max(240px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 480px - 56px)))}
   html body.pch-on #pchead #catdock .cdb,html body.pch-on #menuov #tabs .secb{padding:4px 6px!important}
   html body.pch-on #pchead .pch-stats > .stat{padding:4px 9px!important}
 }

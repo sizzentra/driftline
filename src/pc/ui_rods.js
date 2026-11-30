@@ -8,10 +8,10 @@ body.pch-on #menuov #panel .rd-slots .slotrow{display:grid!important;grid-templa
 body.pch-on #menuov #panel .rd-slots .slotrow > b{font:800 12px var(--display,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#8fa6bf}
 body.pch-on #menuov #panel .rd-sel{width:100%;height:34px;padding:0 10px;border-radius:10px;border:1px solid #7fe3c466;background:#0a1424;color:#e6f2ff;font:700 13px var(--display,system-ui);cursor:pointer}
 body.pch-on #menuov #panel .rd-sel:hover{border-color:#7fe3c4}
-body.pch-on #menuov .subbar .rd-scales{margin-left:auto;display:inline-flex;align-items:center;gap:10px;padding:6px 16px;border:1px solid #ffd36a88;border-radius:999px;background:#0e1a2c;color:#ffd36a;font:700 14px var(--display,system-ui)}
-body.pch-on #menuov .subbar .rd-scales span{color:#cfd9e4}
-body.pch-on #menuov .subbar .rd-scales b{font:800 20px var(--display,system-ui);color:#fff}
-body.pch-on #menuov #panel .rd-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:16px;align-items:start;margin:0 0 16px}
+body.pch-on #menuov #panel .rd-scales{display:inline-flex;align-items:center;gap:6px;margin-right:auto;padding:4px 12px;border:1px solid #b48cff66;border-radius:999px;background:#0e1a2c;font:700 12px var(--display,system-ui);color:#cfd9e4} /* director, 2026-11-29: Scales in the rod card */
+body.pch-on #menuov #panel .rd-scales svg{width:15px;height:15px;color:#c9a8ff}
+body.pch-on #menuov #panel .rd-scales b{font:800 15px var(--display,system-ui);color:#fff}
+body.pch-on #menuov #panel .rd-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(320px,1fr);gap:16px;align-items:stretch;margin:0 0 16px}
 body.pch-on #menuov #panel .rd-top > .rodnow{margin:0!important;padding:12px 16px!important;border-radius:16px}
 body.pch-on #menuov #panel .rodnow h4{font-size:22px}
 body.pch-on #menuov #panel .rodnow .rar{font-size:12px}
@@ -24,6 +24,14 @@ body.pch-on #menuov #panel .rd-top .rp-list{display:flex;flex-direction:column;g
 body.pch-on #menuov #panel .rd-top .rp-card{margin:0;padding:10px 14px}
 body.pch-on #menuov #panel .rd-top .rp-card.empty{display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 12px;text-align:left}
 body.pch-on #menuov #panel .rd-top .rp-card.empty .btn{margin-left:auto}
+body.pch-on #menuov #panel .rd-top > .rp-box{display:flex;flex-direction:column;gap:8px;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#14223a,#0f1a2c)} /* director, 2026-11-29: the presets in a card like the rod's, the same height ("make it look a little neater") */
+body.pch-on #menuov #panel .rd-top .rp-head{flex-direction:row;align-items:center;gap:8px}
+body.pch-on #menuov #panel .rd-top .rp-head b{display:flex;align-items:center;gap:8px;font:800 12px var(--display,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#8fa6bf}
+body.pch-on #menuov #panel .rd-top .rp-head b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold,#ffd36a);box-shadow:0 0 8px #ffd36aaa}
+body.pch-on #menuov #panel .rd-top .rp-head span{display:none}
+body.pch-on #menuov #panel .rd-top .rp-list{flex:1 1 auto;justify-content:space-between}
+body.pch-on #menuov #panel .rd-top .rp-card{padding:8px 12px;border-radius:12px}
+body.pch-on #menuov #panel .rd-top .rp-card.on{padding:10px 12px}
 body.pch-on #menuov #panel .rd-sh{display:flex;align-items:center;gap:16px;margin:4px 0 10px}
 body.pch-on #menuov #panel .rd-sh h3{margin:0 auto 0 0;font:800 20px var(--display,system-ui);color:#fff}
 body.pch-on #menuov #panel .rd-sh h3 span{margin-left:10px;font:700 14px var(--display,system-ui);color:#cfd9e4}

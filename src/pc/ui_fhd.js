@@ -98,9 +98,9 @@ html body.pch-on #menuov .mo-tools > .pch-stats{display:flex;gap:6px;height:46px
 /* hide the game header behind an open menu (it was covered anyway, and drawing it cost time) */
 html body.pch-on.menu-open #pchead{visibility:hidden}
 /* tabs' width now leaves room for four header buttons */
-html body.pch-on{--pcTabs:min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 720px - 56px))}
+html body.pch-on{--pcTabs:min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 720px - 56px))}
 @media (max-width:1580px){
-  html body.pch-on{--pcTabs:max(200px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 600px - 56px)))}
+  html body.pch-on{--pcTabs:max(200px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 600px - 56px)))}
   html body.pch-on #pchead #catdock .cdl,html body.pch-on #menuov #tabs .secl{display:none!important}
   html body.pch-on .pch-stats > .stat .lbl{display:none!important}
   html body.pch-on .pch-stats > .stat{padding:4px 9px!important}
@@ -118,7 +118,7 @@ html body.pch-on #pchead .pch-stats > .stat.on,html body.pch-on #menuov .pch-sta
 document.head.insertAdjacentHTML('beforeend',`<style>
 /* narrower PC windows: the right side (four header buttons + tools) must always fit */
 @media (max-width:1580px){
-  html body.pch-on{--pcTabs:max(180px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - 190px - 690px - 70px)))}
+  html body.pch-on{--pcTabs:max(180px,min(700px,calc(calc(100*var(--uvw,1vw)) - 32px - var(--pcMe,290px) - 690px - 70px)))}
   html body.pch-on #pchead [data-pch="settings"]::after,html body.pch-on #menuov [data-mo="settings"]::after{content:none!important}
   html body.pch-on #pchead [data-pch="settings"],html body.pch-on #menuov [data-mo="settings"]{width:42px!important;min-width:42px!important;padding:0!important;justify-content:center}
   html body.pch-on #pchead .pch-stats > .stat,html body.pch-on #menuov .pch-stats > .stat{padding:4px 9px!important;column-gap:7px}
@@ -136,7 +136,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   html body.pch-on #menuov .mo-in{grid-template-columns:150px 0 var(--pcTabs) minmax(0,1fr) auto!important}
   html body.pch-on #menuov .mo-back{font-size:12.5px!important;padding-left:10px!important;padding-right:10px!important;gap:6px!important}
   html body.pch-on #pchead .pch-me > .stat{padding:4px 8px!important}
-  html body.pch-on #pchead .pch-me #lvl,html body.pch-on #pchead .pch-me #money{font-size:13.5px!important}
+  html body.pch-on #pchead .pch-me #lvl,html body.pch-on #pchead .pch-me #money,html body.pch-on #pchead .pch-me #hudscales{font-size:13.5px!important}
 }
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>@media (max-width:1100px){ html body.pch-on #menuov .mo-back{width:150px!important;min-width:0!important;max-width:150px!important;box-sizing:border-box;white-space:nowrap;overflow:hidden} }</style>`);
