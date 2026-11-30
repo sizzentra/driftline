@@ -285,3 +285,4 @@
 "284","2026-11-29","Feats: 'Storm chaser' said Epic or Legendary while a Mythic counts too; 'Make a wish', 'Sharp eye', 'On a roll' and others did not say what to do (director: the falling star never said to tap it)","text","director","real_iphone","3","none","fixed","unknown","next test build"
 "285","2026-11-29","Feats intro said two feats bring a new pet; three bring a pet and two a rod","text","claude","local","3","none","fixed","unknown","next test build"
 "286","2026-11-29","Feats: Master of the six voyage waters (Animal Farm to Mount Olympus) paid 0 coins: the reward was half the water's bonus, and those waters have none","balance","claude","local","3","none","fixed","unknown","next test build"
+"287","2026-11-30","Feats: the hotspot feats were reworded to say fish (2026-11-29) while they also count oddities and hats reeled in from a hotspot","text","claude","local","3","none","fixed","unknown","next test build"

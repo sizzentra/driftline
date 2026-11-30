@@ -637,3 +637,4 @@ Director, 2026-11-29: "are all of them attaineable and good?", "double them", "a
 | Market Rush: a true +30% on every save (its formula left out the Feats sale-price bonus; 29.4% on an end-game save, 28.8% once that bonus doubled) | `bk_events036.js` | qc 257 |
 | The sweep's PC-versus-phones check knows PC Feats has its own layout (no To do / Done tabs, as on live) | `tools/sweep.html` PC_EXCEPT | |
 | Master of the voyage waters paid 0 coins: now 4M (Animal Farm) to 9M (Mount Olympus), a Feel call; under 10M keeps the pop-up within 80 letters | `c_logic.js` FEATS | qc 286 |
+| Hotspot feats: "Land 10 catches in hotspots (oddities count)": the counter takes every catch from a hotspot | `c_logic.js` | qc 287 |

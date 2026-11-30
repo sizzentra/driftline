@@ -2,6 +2,7 @@
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Feats: the two hotspot feats say “catches” again: oddities reeled in from a hotspot count too.',
   'Feats: “Master of” the six voyage waters (Animal Farm to Mount Olympus) paid 0 coins; they now pay 4 to 9 million.',
   'Feats: finishing a whole group now gives twice as much (+5% became +10%, +10% became +20%), and every group gives a different stat (director).',
   'Feats: twelve groups, one for each stat in Stats, Bonuses: new Hotspots & surprises (hotspots) and Paths (fish temper; the three feats that sat under “More”); Progress gives line tension; “Aquarium & home” is now “Aquarium”.',
