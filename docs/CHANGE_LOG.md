@@ -618,3 +618,4 @@ Director, over the evening: one stat a rod, no two sharing one, every rod good i
 | The level's XP shows as a percentage (exact numbers on hover) | `e_ui.js` | director: "numbers are gonna get too cramped at higher levels" |
 | iPhone: the test notes no longer open a second time right after What's new showed them (`NOTES_SHOWN`) | `d3_update.js`, `bt_testnotes.js`, `pc/ui_patch_reader.js` | qc 280: "Let's fish" seemed to do nothing at start |
 | iPhone full screen: a phone is never taken for a tablet (physical screen size), scroll reset and re-measure on the full-screen switch and view resize, never while typing | `mobile/tablet08.js`, `ios/ui_homescreen.js` | qc 281; not verified on the iPhone |
+| Phone presets: each at least as tall as its words, the empty ones share the rest; preset text 12 px | `mobile/rods08.js` | director: "Presets don't fit the menu on mobile" (three attachments cut off) |
