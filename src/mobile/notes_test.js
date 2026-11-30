@@ -10,6 +10,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   ...(window.DL_BUILD==='ios'?['iPhone app: switching to full screen should no longer leave the game sitting too low with squeezed menus (tell us if it still happens).']:[]),
   'Rods: a preset with three attachments shows all its words, and the three presets always fit their box.',
   'Presets show the rod level as “Lv 10” in their top-right corner, so their words have more room (director).',
+  'Top bar: Bounties stays; when the bar runs out of room the water’s name is shortened first (director).',
   '## Test build 2026.11.29-1642',
   'The Rods page fits one screen: on PC the rod, its slots, the presets and all 19 attachments without scrolling; on phones the rod and all three slots, and the attachments show exactly three full rows (director).',
   'Every tackle upgrade costs the same, up to 35 million for the last step, and Line now tops out at 200 lb (director).',

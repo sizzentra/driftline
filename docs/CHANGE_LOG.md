@@ -620,3 +620,4 @@ Director, over the evening: one stat a rod, no two sharing one, every rod good i
 | iPhone full screen: a phone is never taken for a tablet (physical screen size), scroll reset and re-measure on the full-screen switch and view resize, never while typing | `mobile/tablet08.js`, `ios/ui_homescreen.js` | qc 281; not verified on the iPhone |
 | Phone presets: each at least as tall as its words, the empty ones share the rest; preset text 12 px | `mobile/rods08.js` | director: "Presets don't fit the menu on mobile" (three attachments cut off) |
 | Presets: the rod level as "Lv N" in the card's top-right corner, out of the text (PC and phones) | `bz_rods06.js`, `mobile/polish08.js` | director: "You can say LV instead of level and potentially move it into the top right of preset cards" |
+| Phones, top bar: when out of room the water's name is shortened (…) before Bounties steps aside | `mobile/header08.js` | director: "Bounties need to be on the top header on mobile" |

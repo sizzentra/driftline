@@ -67,7 +67,7 @@ html body.phone-app .hud > #mblive .lbl,html body.phone-land .hud > #mblive .lbl
   const tasks=()=>{ try{ const ready=bountyReady(); return {ready, txt:ready?ready+' ready':S.bounties.filter(b=>b.loc===S.loc).length+' here'}; }catch(e){ oops('mobile/header08:quests-chip',e); return {ready:0,txt:'—'}; } };
   const pass=()=>{ try{ const pl=S.pass.lvl|0, un=pl-(S.pass.claimed|0); return {ready:un>0, txt:'Lv '+pl+(un>0?' · claim':'')}; }catch(e){ oops('mobile/header08:pass-chip',e); return {ready:false,txt:'—'}; } };
   const fit=()=>{ const hud=document.querySelector('.hud'); if(!hud||!T) return; const land=document.body.classList.contains('phone-land');
-    T.hidden=!land; Pz.hidden=true; hud.classList.remove('mb-compact'); if(!land) return;
+    T.hidden=!land; Pz.hidden=true; hud.classList.remove('mb-compact','mb-loc-tight'); if(!land) return;
     /* when the bar runs out of room: Live shrinks to its icon and time, then Live steps aside, then Bounties (it went first until 2026-11-27); Bait, Cooler,
        Aquarium, Home and Fish Log always stay */
     /* "out of room" also means the Bait name is being cut: the Bait chip is allowed to shrink (polish08), so without this it soaked up all
@@ -76,6 +76,7 @@ html body.phone-app .hud > #mblive .lbl,html body.phone-land .hud > #mblive .lbl
     if(L&&has){ L.hidden=false; const b=L.querySelector(':scope > b'); if(b&&b.dataset.full){ if(b.textContent===b.dataset.tight) b.textContent=b.dataset.full; delete b.dataset.full; delete b.dataset.tight; } /* (a newer event text written meanwhile wins) */ L.classList.remove('mb-tight'); }
     if(over()&&L&&has){ const b=L.querySelector(':scope > b'); if(b){ const p=b.textContent.trim().split(' '); if(p.length>2){ b.dataset.full=b.textContent; b.textContent=p[0]+' '+p[p.length-1]; b.dataset.tight=b.textContent; } } L.classList.add('mb-tight'); }
     if(over()&&L&&has) L.hidden=true;
+    if(over()) hud.classList.add('mb-loc-tight'); /* director, 2026-11-29: "Bounties need to be on the top header": the water name is shortened first */
     if(over()) T.hidden=true; /* Bounties goes last (director, 2026-11-27: the chip was missing while an event ran; bounties are the thing to chase) */
     /* last step (2026-11-20, director's iPhone at 667×375: "BAIT Worms" cut, 44 px of text in 39, with nothing left to step aside): every
        chip gives up a little of its padding before any word is cut; the info box keeps its words (rule) */
@@ -130,6 +131,7 @@ html body.phone-land .hud > .mb-stat8 > .stat b,html body.phone-app .hud > .mb-s
 html body.phone-land .hud > .mb-stat8 > .stat.loc .lbl::after,html body.phone-app .hud > .mb-stat8 > .stat.loc .lbl::after{content:none!important}
 html body.phone-land .hud > .mb-stat8 > .stat .xptxt,html body.phone-app .hud > .mb-stat8 > .stat .xptxt{display:block;font:700 9px/1.1 var(--display,system-ui);color:#cfd9e4;white-space:nowrap;margin-top:1px} /* director, 2026-11-29: the XP numbers under the level bar, as his picture */
 html body.phone-land .hud > .mb-stat8 > .st-scales b,html body.phone-app .hud > .mb-stat8 > .st-scales b{white-space:nowrap}
+html body.phone-land .hud.mb-loc-tight > .mb-stat8 > .stat.loc b{display:block;max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>`);
 /* round 8 (director, 2026-11-18: "Tide pass doesn't need to be on the top header"): no Tide Pass chip (it lives in Challenges). The Home chip went with homes (director, 2026-11-24). */
 { const ensure=()=>{ if(!MOB()) return; const pz=document.getElementById('mbpass'); if(pz&&!pz.hidden) pz.hidden=true; };
