@@ -9,7 +9,7 @@ const pctS = v => (v>=0?'+':'−')+Math.round(Math.abs(v)*1000)/10+'%';
 const mulS = v => '×'+(Math.round(v*100)/100).toFixed(2);
 function statRow(label,val,note){ return `<div class="st-row"><span>${label}${note?`<small>${note}</small>`:''}</span><b>${val}</b></div>`; }
 function statsHTML(){ const wx=weather(), b=BAIT[S.baitSel]||BAIT.worm, dm={rare:0,weight:1};
-  const keys=['bite','rare','shiny','trophy','reel','tension','calm','sell','xp','treasure','tank','hot'].filter(k=>BK[k]);
+  const keys=STAT_SHEET;
   if(statSec==='bonuses'){ const rows=keys.map(k=>{ const parts=[buffSum(k),aqSum(k),petSum(k),rodBonus(k)], raw=parts.reduce((a,c)=>a+c,0), tot=bonus(k), cap=BONUS_CAP[k];
       const cell=v=>v?`<td>${(k==='tension'||k==='calm'?'−':'+')+Math.round(v*1000)/10}%</td>`:'<td class="z">·</td>';
       return `<tr><th>${BK[k][0].toUpperCase()+BK[k].slice(1)}</th>${parts.map(cell).join('')}<td class="t">${tot?(k==='tension'||k==='calm'?'−':'+')+Math.round(tot*1000)/10+'%':'·'}${cap&&raw>cap?' <small>(max)</small>':''}</td></tr>`; }).join('');

@@ -2,6 +2,10 @@
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Feats: finishing a whole group now gives twice as much (+5% became +10%, +10% became +20%), and every group gives a different stat (director).',
+  'Feats: twelve groups, one for each stat in Stats, Bonuses: new Hotspots & surprises (hotspots) and Paths (fish temper; the three feats that sat under “More”); Progress gives line tension; “Aquarium & home” is now “Aquarium”.',
+  'Feats: every description says exactly what to do (for example “Click a falling star in the night sky”); the bounty feats are “Bounty hunter” and “Most wanted”; “Find all oddities” counts all 300; “Master of tides” left the Waters group. Feats you finished stay finished.',
+  'Market Rush adds a true 30% to sale prices on every save (with every Feats group finished it gave a little less).',
   'Scales sit in the top bar beside your coins, and your level shows how far you are to the next one as a percentage (director, his picture of the header).',
   'Rods: Scales moved from the row of pages into the rod card; the presets sit in a card that lines up with the rod card; empty presets say “Save current rod”.',
   'At start, “Let’s fish!” closes the notes for good: the same notes no longer open a second time right after What’s new.',

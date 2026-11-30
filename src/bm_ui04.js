@@ -1239,18 +1239,22 @@ document.head.insertAdjacentHTML('beforeend',`<style>#fpsbox{position:absolute;r
 { const _mm=menuMode; menuMode=function(){ const was=MENU_OPEN, r=_mm.apply(this,arguments); if(was!==MENU_OPEN) requestAnimationFrame(()=>{ try{ resize(); }catch(e){ oops('bm_ui04:resize#4',e); } }); return r; }; }
 // Feats, organized (director, 2026-11-17: hard to read, not organized): grouped under labelled headings with "x of y done",
 // closest to finishing first inside each group. PC shows every feat at once (no "Show all" button).
-{ const CATS=[['Catching',['c10','c100','c500','c2000','c5000','perfect25','hot10','hot100','frenzy5','frenzy100','snap10','snap50','storm','trench','star1']],
-    ['Collection',['sp10','sp20','sp50','sp100','sp160','spall','shiny','shiny10','shiny50','trophy','trophy50','junk20','junkall','loot5','loot25']],
+/* The Feats batch (director, 2026-11-29): twelve groups, one for every stat on the stat sheet (FEAT_CAT_BONUS, bs_rules05.js), every
+   feat in exactly one group (checked by __qa); the three Paths feats that had no group ("More") are the Paths group. */
+{ const CATS=[['Catching',['c10','c100','c500','c2000','c5000','perfect25','streak10','streak30','snap10','snap50']],
+    ['Hotspots & surprises',['hot10','hot100','frenzy5','frenzy100','star1','storm']],
+    ['Collection',['sp10','sp20','sp50','sp100','sp160','sp250','spall','shiny','shiny10','shiny50','trophy','trophy50','junk20','junkall','loot5','loot25']],
     ['Legends & myths',['leg','leg5','leg12','legall','myth1','myth3','mythall']],
     ['Pets',['pet50','bond10','pets3','petsall']],
-    ['Waters',[]],
-    ['Aquarium & home',['tank6','tank12','decor5','decor15']],
+    ['Waters',FEATS.filter(f=>f.id.startsWith('set_')).map(f=>f.id)], /* by id: "Master of tides" (Tide Pass 50) once landed here by its name */
+    ['Aquarium',['tank6','tank12','decor5','decor15']],
     ['Style',['hats5','hats15','hatsall','style5']],
     ['Gear',['rods4','rods8','rod10','atts10','buff4']],
     ['Boardwalk & events',['derby1','derby10','gold3','claw10','crates10']],
-    ['Progress',['rich','rich1m','rich10m','rank5','rank20','rank50','demand10','tasks10','tasks100','streak10','streak30','pass25','pass50','tide1','tide3','paths5']]];
-  CATS[1][1].push('sp250'); FEAT_CATS_REF=CATS; /* shared with the category completion bonuses (br_pc05.js) */
-  const catOf=f=>{ if(/^Master of /.test(f.name)) return 'Waters'; const c=CATS.find(([,ids])=>ids.includes(f.id)); return c?c[0]:'More'; };
+    ['Progress',['rich','rich1m','rich10m','rank5','rank20','rank50','demand10','tasks10','tasks100','pass25','pass50','trench','tide1','tide3']],
+    ['Paths',['paths5','paths10','paths15','pathrank']]];
+  FEAT_CATS_REF=CATS; /* shared with the group completion bonuses (bs_rules05.js) */
+  const catOf=f=>{ const c=CATS.find(([,ids])=>ids.includes(f.id)); return c?c[0]:'More'; };
   const order=CATS.map(c=>c[0]).concat('More');
   const organize=P=>{ const grid=[...P.children].find(c=>c.classList.contains('grid')); if(!grid) return;
     const byName={}; FEATS.forEach(f=>byName[f.name]=f);

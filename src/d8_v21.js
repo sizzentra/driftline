@@ -59,7 +59,7 @@ PRIZE_PV.clawplush=['hat','clawplush'];
 // ---------- feats ----------
 FEATS.push(
   {id:'rods8', name:'Rod collector', d:'Own 8 rods', p:()=>[S.rods.owned.length,8], coins:200000, pt:2},
-  {id:'gold3', name:'Derby legend', d:'Win 3 gold medals', p:()=>[S.medals.gold,3], coins:80000, pt:2, rod:'champrod'},
+  {id:'gold3', name:'Derby legend', d:'Win 3 derby gold medals', p:()=>[S.medals.gold,3], coins:80000, pt:2, rod:'champrod'},
   {id:'sp250', name:'Fish scholar', d:'Find 250 species', p:()=>[Object.keys(S.journal).length,250], coins:2000000, pt:3},
   {id:'claw10', name:'Claw master', d:'Win 10 claw machine prizes', p:()=>[S.gstats.claw||0,10], coins:20000, pt:1},
   {id:'atts10', name:'Fully kitted', d:'Own 10 different attachments', p:()=>[Object.keys(S.atts).length,10], coins:150000, pt:2},

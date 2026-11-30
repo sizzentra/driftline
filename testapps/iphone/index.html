@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-2102';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.29-2317';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -995,6 +995,7 @@ const TANK_RATE = .015;
 const OFFLINE_CAP_MIN = 8*60;
 // bonus keys shared by boosts, aquarium fish and pets
 const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'oddity chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
+const STAT_SHEET = ['bite','rare','shiny','trophy','reel','tension','calm','sell','xp','treasure','tank','hot']; /* the stats on Stats › Bonuses, in its order; every Feats group gives one of them (__qa) */
 const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance', mini:'minigame chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
 const fmtB = (k,v) => (k==='tension'||k==='calm'||k==='snag'||k==='grip'?'−':'+')+Math.round(v*100)+'% '+(BK[k]||BK2[k]||k);
 const AQ_KEYS = ['bite','rare','shiny','tension','reel','sell','xp','treasure','tank','calm','trophy','hot'];
@@ -2079,20 +2080,20 @@ const FEATS = [
   {id:'sp50',  name:'Marine biologist',       d:'Find 50 species',           p:()=>[Object.keys(S.journal).length,50], coins:25000, pt:1},
   {id:'sp100', name:'Walking encyclopedia',   d:'Find 100 species',          p:()=>[Object.keys(S.journal).length,100], coins:150000, pt:2},
   {id:'sp160', name:'Professor of fish',      d:'Find 160 species',          p:()=>[Object.keys(S.journal).length,160], coins:600000, pt:2},
-  {id:'spall', name:'Complete encyclopedia',  d:'Find all '+SP.length+' species', p:()=>[Object.keys(S.journal).length,SP.length], coins:3000000, pt:5},
+  {id:'spall', name:'Complete encyclopedia',  get d(){ return 'Find all '+SP.length+' species'; }, p:()=>[Object.keys(S.journal).length,SP.length], coins:3000000, pt:5},
   {id:'leg',   name:'Myth made real',         d:'Land a Legendary fish',     p:()=>[nLeg(),1], coins:2000, pt:1},
   {id:'leg5',  name:'Legend hunter',          d:'Land 5 different Legendaries', p:()=>[nLeg(),5], coins:60000, pt:2},
   {id:'leg12', name:'Mythologist',            d:'Land 12 different Legendaries', p:()=>[nLeg(),12], coins:500000, pt:3},
   {id:'legall',name:'Keeper of legends',      d:'Land every Legendary',      p:()=>[nLeg(),SP.filter(s=>s.r===4).length], coins:2500000, pt:5},
-  {id:'myth1', name:'Beyond legend',          d:'Land a fish rarer than Legendary', p:()=>[Object.keys(S.journal).filter(k=>SPI[k].r===5).length,1], coins:50000, pt:2, pet:'narwhal'},
+  {id:'myth1', name:'Beyond legend',          d:'Land a Mythic fish, rarer than Legendary', p:()=>[Object.keys(S.journal).filter(k=>SPI[k].r===5).length,1], coins:50000, pt:2, pet:'narwhal'},
   {id:'myth3', name:'Myth hunter',            d:'Land 3 different Mythic fish', p:()=>[Object.keys(S.journal).filter(k=>SPI[k].r===5).length,3], coins:500000, pt:3, rod:'spine'},
   {id:'mythall',name:'Keeper of myths',       d:'Land every Mythic fish',    p:()=>[Object.keys(S.journal).filter(k=>SPI[k].r===5).length,SP.filter(s=>s.r===5).length], coins:10000000, pt:6},
   {id:'rods4', name:'Rod rack',               d:'Own 4 rods',                p:()=>[S.rods.owned.length,4], coins:20000, pt:1},
   {id:'rod10', name:'Fine-tuned',             d:'Upgrade a rod to level 10', p:()=>[Math.max(0,...Object.values(S.rods.lvl)),10], coins:100000, pt:2},
-  {id:'pet50', name:'Good boy, good girl',    d:'Pet your pets 50 times',    p:()=>[S.gstats.pets,50], coins:3000, pt:1},
+  {id:'pet50', name:'Good boy, good girl',    get d(){ return (PLAT.touch()?'Tap':'Click')+' your pets to pet them 50 times'; }, p:()=>[S.gstats.pets,50], coins:3000, pt:1},
   {id:'bond10',name:'Best friends',           d:'Reach bond level 10 with a pet', p:()=>[Math.max(0,...PETS.map(p=>bondLevel(p.id))),10], coins:50000, pt:2},
-  {id:'tasks10',name:'Daily grind',           d:'Claim 10 bounties',     p:()=>[S.gstats.tasks,10], coins:20000, pt:1},
-  {id:'tasks100',name:'Creature of habit',    d:'Claim 100 bounties',    p:()=>[S.gstats.tasks,100], coins:500000, pt:3},
+  {id:'tasks10',name:'Bounty hunter',         d:'Claim 10 bounties',     p:()=>[S.gstats.tasks,10], coins:20000, pt:1}, /* named after the daily tasks it once counted (director, 2026-11-29) */
+  {id:'tasks100',name:'Most wanted',          d:'Claim 100 bounties',    p:()=>[S.gstats.tasks,100], coins:500000, pt:3},
   ...LOCS.map(L=>({id:'set_'+L.id, name:'Master of '+L.name, d:'Find every fish in '+L.name, p:()=>[caughtAt(L.id),spAt(L.id).length], coins:Math.round(L.bonus*.5), pt:1, pet:L.id==='frost'?'penguin':null})),
   {id:'shiny', name:'Something glittered',    d:'Land a shiny fish',         p:()=>[S.stats.shiny,1],     coins:1000, pt:1},
   {id:'shiny10',name:'Shine collector',       d:'Land 10 shiny fish',        p:()=>[S.stats.shiny,10],    coins:25000, pt:1},
@@ -2101,40 +2102,40 @@ const FEATS = [
   {id:'trophy50',name:'Trophy room',          d:'Land 50 trophy-size fish',  p:()=>[S.stats.trophies,50], coins:40000, pt:1},
   {id:'snap10',name:'Butterfingers',          d:'Snap 10 lines',             p:()=>[S.stats.snapped,10],  coins:250},
   {id:'snap50',name:'Line shop’s best customer', d:'Snap 50 lines',          p:()=>[S.stats.snapped,50],  coins:3000},
-  {id:'loot5', name:'Finders keepers',        d:'Fish up 5 pieces of junk',  p:()=>[S.stats.treasure,5],  coins:800},
-  {id:'loot25',name:'Beachcomber',            d:'Fish up 25 pieces of junk', p:()=>[S.stats.treasure,25], coins:8000, pt:1, pet:'crab'},
+  {id:'loot5', name:'Finders keepers',        d:'Fish up 5 oddities (repeats count)', p:()=>[S.stats.treasure,5],  coins:800},
+  {id:'loot25',name:'Beachcomber',            d:'Fish up 25 oddities (repeats count)', p:()=>[S.stats.treasure,25], coins:8000, pt:1, pet:'crab'},
   {id:'junk20',name:'Cabinet of curiosities', d:'Find 20 different oddities', p:()=>[nJunkKinds(),20], coins:30000, pt:1},
-  {id:'junkall',name:'Museum of the absurd',  d:'Find all '+JUNK.length+' oddities', p:()=>[nJunkKinds(),JUNK.length], coins:800000, pt:3},
+  {id:'junkall',name:'Museum of the absurd',  get d(){ return 'Find all '+JUNK.length+' oddities'; }, p:()=>[nJunkKinds(),JUNK.length], coins:800000, pt:3},
   {id:'hats5', name:'Hat trick',              d:'Own 5 hats',                p:()=>[S.owned.hats.length-1,5], coins:2000},
   {id:'hats15',name:'Milliner',               d:'Own 15 hats',               p:()=>[S.owned.hats.length-1,15], coins:40000, pt:1},
-  {id:'hatsall',name:'Head of the class',     d:'Own all '+(HATS.length-1)+' hats', p:()=>[S.owned.hats.length-1,HATS.length-1], coins:1000000, pt:3},
+  {id:'hatsall',name:'Head of the class',     get d(){ return 'Own all '+(HATS.length-1)+' hats'; }, p:()=>[S.owned.hats.length-1,HATS.length-1], coins:1000000, pt:3},
   {id:'pets3', name:'Menagerie',              d:'Own 3 pets',                p:()=>[S.owned.pets.length,3], coins:5000, pt:1},
-  {id:'petsall',name:'Noah’s dock',           d:'Own all '+PETS.filter(p=>p.src!=='gift').length+' pets', p:()=>[S.owned.pets.filter(id=>PETI[id]&&PETI[id].src!=='gift').length,PETS.filter(p=>p.src!=='gift').length], coins:1500000, pt:3},
+  {id:'petsall',name:'Noah’s dock',           get d(){ return 'Own all '+PETS.filter(p=>p.src!=='gift').length+' pets'; }, p:()=>[S.owned.pets.filter(id=>PETI[id]&&PETI[id].src!=='gift').length,PETS.filter(p=>p.src!=='gift').length], coins:1500000, pt:3},
   {id:'style5',name:'Fashion statement',      d:'Buy 5 clothing items',      p:()=>[S.stats.bought,5], coins:5000},
-  {id:'hot10', name:'Water reader',           d:'Land 10 catches from hotspots', p:()=>[S.stats.hot,10], coins:4000, pt:1},
-  {id:'hot100',name:'Ripple sense',           d:'Land 100 catches from hotspots', p:()=>[S.stats.hot,100], coins:80000, pt:2},
+  {id:'hot10', name:'Water reader',           d:'Land 10 fish from rippling hotspots', p:()=>[S.stats.hot,10], coins:4000, pt:1},
+  {id:'hot100',name:'Ripple sense',           d:'Land 100 fish from rippling hotspots', p:()=>[S.stats.hot,100], coins:80000, pt:2},
   {id:'buff4', name:'Fully boosted',          d:'Have 4 boosts running at once', p:()=>[S.stats.maxBuffs,4], coins:15000, pt:1},
-  {id:'storm', name:'Storm chaser',           d:'Land an Epic or Legendary fish in a storm', p:()=>[S.stats.stormEpic,1], coins:3000, pt:1},
+  {id:'storm', name:'Storm chaser',           d:'Land an Epic or rarer fish in a storm', p:()=>[S.stats.stormEpic,1], coins:3000, pt:1},
   {id:'tank6', name:'Show tank',              d:'Have 6 fish in your aquarium', p:()=>[S.tank.length,6], coins:5000, pt:1},
   {id:'tank12',name:'Public aquarium',        d:'Have 12 fish in your aquarium', p:()=>[S.tank.length,12], coins:200000, pt:2},
   {id:'rich',  name:'Deep pockets',           d:'Earn 100,000 coins in total', p:()=>[S.stats.earned,100000], coins:10000, pt:1},
   {id:'rich1m',name:'Millionaire',            d:'Earn 1,000,000 coins in total', p:()=>[S.stats.earned,1e6], coins:100000, pt:2},
   {id:'rich10m',name:'Tycoon',                d:'Earn 10,000,000 coins in total', p:()=>[S.stats.earned,1e7], coins:1000000, pt:3},
   {id:'trench',name:'Into the dark',          d:'Unlock Hollow Trench',      p:()=>[S.unlocked.includes('trench')||S.tides?1:0,1], coins:10000, pt:1},
-  {id:'perfect25',name:'Sharp eye',           d:'Land 25 perfect hooks',     p:()=>[S.stats.perfect,25],  coins:2500, pt:1},
-  {id:'streak10',name:'On a roll',            d:'Reach a catch streak of 10',p:()=>[S.stats.bestStreak,10], coins:1500},
-  {id:'streak30',name:'Unbroken line',        d:'Reach a catch streak of 30',p:()=>[S.stats.bestStreak,30], coins:15000, pt:1},
-  {id:'demand10',name:'Market regular',       d:'Catch 10 fish the fishmonger wants', p:()=>[S.stats.demand,10], coins:3000},
-  {id:'rank5', name:'Rising angler',          d:'Reach angler rank 5',       p:()=>[anglerRank(),5],      coins:5000, pt:1},
-  {id:'rank20',name:'Master angler',          d:'Reach angler rank 20',      p:()=>[anglerRank(),20],     coins:150000, pt:2},
-  {id:'rank50',name:'Grand master',           d:'Reach angler rank 50',      p:()=>[anglerRank(),50],     coins:2000000, pt:4},
-  {id:'frenzy5',name:'Frenzy fan',            d:'Play 5 fish frenzies',      p:()=>[S.gstats.frenzy,5],   coins:3000},
-  {id:'frenzy100',name:'Fast fingers',        d:'Grab 100 frenzy fish',       p:()=>[S.gstats.frenzyFish,100], coins:20000, pt:1},
-  {id:'star1', name:'Make a wish',            d:'Catch a falling star',      p:()=>[S.gstats.stars,1],    coins:2000, pt:1},
+  {id:'perfect25',name:'Sharp eye',           d:'Hook 25 fish right as the big splash hits', p:()=>[S.stats.perfect,25],  coins:2500, pt:1},
+  {id:'streak10',name:'On a roll',            d:'Land 10 fish in a row, none getting away', p:()=>[S.stats.bestStreak,10], coins:1500},
+  {id:'streak30',name:'Unbroken line',        d:'Land 30 fish in a row, none getting away', p:()=>[S.stats.bestStreak,30], coins:15000, pt:1},
+  {id:'demand10',name:'Market regular',       d:'Land 10 fish the fishmonger is asking for', p:()=>[S.stats.demand,10], coins:3000},
+  {id:'rank5', name:'Rising angler',          d:'Reach angler rank 5 in the Fish Log', p:()=>[anglerRank(),5],      coins:5000, pt:1},
+  {id:'rank20',name:'Master angler',          d:'Reach angler rank 20 in the Fish Log', p:()=>[anglerRank(),20],     coins:150000, pt:2},
+  {id:'rank50',name:'Grand master',           d:'Reach angler rank 50 in the Fish Log', p:()=>[anglerRank(),50],     coins:2000000, pt:4},
+  {id:'frenzy5',name:'Frenzy fan',            d:'Play 5 Fish Frenzy mini-games', p:()=>[S.gstats.frenzy,5],   coins:3000},
+  {id:'frenzy100',name:'Fast fingers',        get d(){ return (PLAT.touch()?'Tap':'Click')+' 100 leaping fish in Fish Frenzies'; }, p:()=>[S.gstats.frenzyFish,100], coins:20000, pt:1},
+  {id:'star1', name:'Make a wish',            get d(){ return (PLAT.touch()?'Tap':'Click')+' a falling star in the night sky'; }, p:()=>[S.gstats.stars,1],    coins:2000, pt:1},
   {id:'crates10',name:'Crate expectations',   d:'Open 10 Mystery Crates',    p:()=>[S.gstats.crates,10],  coins:10000, pt:1},
   {id:'decor5',name:'Interior designer',      d:'Place 5 decorations in your aquarium', p:()=>[S.aq.decor.length,5], coins:8000, pt:1},
   {id:'derby1', name:'Derby day',             d:'Win a gold medal in a fishing derby', p:()=>[S.medals.gold,1], coins:20000, pt:1},
-  {id:'derby10',name:'Derby champion',        d:'Win 10 gold medals',        p:()=>[S.medals.gold,10], coins:300000, pt:2},
+  {id:'derby10',name:'Derby champion',        d:'Win 10 derby gold medals', p:()=>[S.medals.gold,10], coins:300000, pt:2},
   {id:'pass25',name:'Riding the tide',        d:'Reach Tide Pass level 25',  p:()=>[S.pass.lvl,25], coins:100000, pt:2},
   {id:'pass50',name:'Master of tides',        d:'Reach Tide Pass level 50',  p:()=>[S.pass.lvl,50], coins:1000000, pt:3},
   {id:'tide1', name:'Second voyage',          d:'Set sail again once',       p:()=>[S.tides,1],           coins:0, pt:2},
@@ -4776,7 +4777,7 @@ PRIZE_PV.clawplush=['hat','clawplush'];
 // ---------- feats ----------
 FEATS.push(
   {id:'rods8', name:'Rod collector', d:'Own 8 rods', p:()=>[S.rods.owned.length,8], coins:200000, pt:2},
-  {id:'gold3', name:'Derby legend', d:'Win 3 gold medals', p:()=>[S.medals.gold,3], coins:80000, pt:2, rod:'champrod'},
+  {id:'gold3', name:'Derby legend', d:'Win 3 derby gold medals', p:()=>[S.medals.gold,3], coins:80000, pt:2, rod:'champrod'},
   {id:'sp250', name:'Fish scholar', d:'Find 250 species', p:()=>[Object.keys(S.journal).length,250], coins:2000000, pt:3},
   {id:'claw10', name:'Claw master', d:'Win 10 claw machine prizes', p:()=>[S.gstats.claw||0,10], coins:20000, pt:1},
   {id:'atts10', name:'Fully kitted', d:'Own 10 different attachments', p:()=>[Object.keys(S.atts).length,10], coins:150000, pt:2},
@@ -11365,7 +11366,7 @@ const pctS = v => (v>=0?'+':'−')+Math.round(Math.abs(v)*1000)/10+'%';
 const mulS = v => '×'+(Math.round(v*100)/100).toFixed(2);
 function statRow(label,val,note){ return `<div class="st-row"><span>${label}${note?`<small>${note}</small>`:''}</span><b>${val}</b></div>`; }
 function statsHTML(){ const wx=weather(), b=BAIT[S.baitSel]||BAIT.worm, dm={rare:0,weight:1};
-  const keys=['bite','rare','shiny','trophy','reel','tension','calm','sell','xp','treasure','tank','hot'].filter(k=>BK[k]);
+  const keys=STAT_SHEET;
   if(statSec==='bonuses'){ const rows=keys.map(k=>{ const parts=[buffSum(k),aqSum(k),petSum(k),rodBonus(k)], raw=parts.reduce((a,c)=>a+c,0), tot=bonus(k), cap=BONUS_CAP[k];
       const cell=v=>v?`<td>${(k==='tension'||k==='calm'?'−':'+')+Math.round(v*1000)/10}%</td>`:'<td class="z">·</td>';
       return `<tr><th>${BK[k][0].toUpperCase()+BK[k].slice(1)}</th>${parts.map(cell).join('')}<td class="t">${tot?(k==='tension'||k==='calm'?'−':'+')+Math.round(tot*1000)/10+'%':'·'}${cap&&raw>cap?' <small>(max)</small>':''}</td></tr>`; }).join('');
@@ -13028,7 +13029,7 @@ const CATCHES_PER_MIN = 3.6; // a steady pace (about one landed fish every 16 se
 const SCHED=[
   {id:'shoal', name:'Shoal Run',   icon:'🐟', every:90,  len:8, off:0,  col:'#7fe3c4', fx:{bite:.6, rare:.15}, what:'Bites +60% and more rare fish', d:'A great shoal passes through every water: bites come 60% faster and rare fish are more common.'},
   {id:'gold',  name:'Golden Hour', icon:'✨', every:120, len:6, off:50, col:'#ffd36a', fx:{shiny:1},          what:'Shiny fish twice as common',  d:'The light turns gold over every water and shiny fish come out twice as often.'},
-  {id:'market',name:'Market Rush', icon:'💰', every:75,  len:6, off:25, col:'#ffb36a', fx:{sell:()=>.3*(sellBase()+_bonus_036('sell'))}, /* a true +30% of your sale price, whatever your level */          what:'Fish sell for 30% more',      d:'Buyers crowd the harbour: the fishmonger pays 30% more for everything you sell.'},
+  {id:'market',name:'Market Rush', icon:'💰', every:75,  len:6, off:25, col:'#ffb36a', fx:{sell:()=>.3*(sellBase()+_bonus_036('sell')+featCatBonus('sell'))}, /* a true +30% of your sale price, whatever your level */          what:'Fish sell for 30% more',      d:'Buyers crowd the harbour: the fishmonger pays 30% more for everything you sell.'},
 ];
 const schedLeft = e => { const p=e.every*MIN, t=(Date.now()-e.off*MIN)%p, tt=t<0?t+p:t; return tt<e.len*MIN ? e.len*MIN-tt : 0; };
 const schedNext = e => { const p=e.every*MIN, t=(Date.now()-e.off*MIN)%p, tt=t<0?t+p:t; return p-tt; };
@@ -14673,18 +14674,22 @@ document.head.insertAdjacentHTML('beforeend',`<style>#fpsbox{position:absolute;r
 { const _mm=menuMode; menuMode=function(){ const was=MENU_OPEN, r=_mm.apply(this,arguments); if(was!==MENU_OPEN) requestAnimationFrame(()=>{ try{ resize(); }catch(e){ oops('bm_ui04:resize#4',e); } }); return r; }; }
 // Feats, organized (director, 2026-11-17: hard to read, not organized): grouped under labelled headings with "x of y done",
 // closest to finishing first inside each group. PC shows every feat at once (no "Show all" button).
-{ const CATS=[['Catching',['c10','c100','c500','c2000','c5000','perfect25','hot10','hot100','frenzy5','frenzy100','snap10','snap50','storm','trench','star1']],
-    ['Collection',['sp10','sp20','sp50','sp100','sp160','spall','shiny','shiny10','shiny50','trophy','trophy50','junk20','junkall','loot5','loot25']],
+/* The Feats batch (director, 2026-11-29): twelve groups, one for every stat on the stat sheet (FEAT_CAT_BONUS, bs_rules05.js), every
+   feat in exactly one group (checked by __qa); the three Paths feats that had no group ("More") are the Paths group. */
+{ const CATS=[['Catching',['c10','c100','c500','c2000','c5000','perfect25','streak10','streak30','snap10','snap50']],
+    ['Hotspots & surprises',['hot10','hot100','frenzy5','frenzy100','star1','storm']],
+    ['Collection',['sp10','sp20','sp50','sp100','sp160','sp250','spall','shiny','shiny10','shiny50','trophy','trophy50','junk20','junkall','loot5','loot25']],
     ['Legends & myths',['leg','leg5','leg12','legall','myth1','myth3','mythall']],
     ['Pets',['pet50','bond10','pets3','petsall']],
-    ['Waters',[]],
-    ['Aquarium & home',['tank6','tank12','decor5','decor15']],
+    ['Waters',FEATS.filter(f=>f.id.startsWith('set_')).map(f=>f.id)], /* by id: "Master of tides" (Tide Pass 50) once landed here by its name */
+    ['Aquarium',['tank6','tank12','decor5','decor15']],
     ['Style',['hats5','hats15','hatsall','style5']],
     ['Gear',['rods4','rods8','rod10','atts10','buff4']],
     ['Boardwalk & events',['derby1','derby10','gold3','claw10','crates10']],
-    ['Progress',['rich','rich1m','rich10m','rank5','rank20','rank50','demand10','tasks10','tasks100','streak10','streak30','pass25','pass50','tide1','tide3','paths5']]];
-  CATS[1][1].push('sp250'); FEAT_CATS_REF=CATS; /* shared with the category completion bonuses (br_pc05.js) */
-  const catOf=f=>{ if(/^Master of /.test(f.name)) return 'Waters'; const c=CATS.find(([,ids])=>ids.includes(f.id)); return c?c[0]:'More'; };
+    ['Progress',['rich','rich1m','rich10m','rank5','rank20','rank50','demand10','tasks10','tasks100','pass25','pass50','trench','tide1','tide3']],
+    ['Paths',['paths5','paths10','paths15','pathrank']]];
+  FEAT_CATS_REF=CATS; /* shared with the group completion bonuses (bs_rules05.js) */
+  const catOf=f=>{ const c=CATS.find(([,ids])=>ids.includes(f.id)); return c?c[0]:'More'; };
   const order=CATS.map(c=>c[0]).concat('More');
   const organize=P=>{ const grid=[...P.children].find(c=>c.classList.contains('grid')); if(!grid) return;
     const byName={}; FEATS.forEach(f=>byName[f.name]=f);
@@ -14905,11 +14910,11 @@ document.head.insertAdjacentHTML('beforeend','<style>#panel .badge.n{background:
 //  - finishing a water's Fish Log makes every fish from that water worth 10% more, forever
 // =====================================================================
 var FEAT_CATS_REF; // set by the Feats page code (bm_ui04.js)
-const FEAT_CAT_BONUS={'Catching':['bite',.05],'Collection':['sell',.05],'Legends & myths':['rare',.05],'Pets':['trophy',.05],'Waters':['xp',.05],'Aquarium & home':['tank',.1],'Style':['shiny',.05],'Gear':['reel',.05],'Boardwalk & events':['treasure',.1],'Progress':['xp',.05]};
+const FEAT_CAT_BONUS={'Catching':['bite',.1],'Hotspots & surprises':['hot',.1],'Collection':['sell',.1],'Legends & myths':['rare',.1],'Pets':['trophy',.1],'Waters':['xp',.1],'Aquarium':['tank',.2],'Style':['shiny',.1],'Gear':['reel',.1],'Boardwalk & events':['treasure',.2],'Progress':['tension',.1],'Paths':['calm',.1]}; /* the Feats batch (director, 2026-11-29: "double them", a group for every stat on the stat sheet): every amount doubled; Progress (was XP, like Waters) gives line tension, the new Hotspots & surprises and Paths groups hotspots and fish temper (Feel calls) */
 let featBonusCache={n:-1,v:{}};
-function featCatDone(cat){ try{ if(!FEAT_CATS_REF||!S.feats) return false; const ids=cat==='Waters'?FEATS.filter(f=>/^Master of /.test(f.name)).map(f=>f.id):((FEAT_CATS_REF.find(c=>c[0]===cat)||[])[1]||[]).filter(id=>FEATS.some(f=>f.id===id)); return ids.length>0&&ids.every(id=>S.feats[id]); }catch(e){ oops('bs_rules05:featCatDone',e); return false; } }
+function featCatDone(cat){ try{ if(!FEAT_CATS_REF||!S.feats) return false; const ids=((FEAT_CATS_REF.find(c=>c[0]===cat)||[])[1]||[]).filter(id=>FEATS.some(f=>f.id===id)); return ids.length>0&&ids.every(id=>S.feats[id]); }catch(e){ oops('bs_rules05:featCatDone',e); return false; } }
 function featCatBonus(k){ const n=S.feats?Object.keys(S.feats).length:0; if(featBonusCache.n!==n){ const v={}; for(const cat in FEAT_CAT_BONUS) if(featCatDone(cat)){ const [bk,x]=FEAT_CAT_BONUS[cat]; v[bk]=(v[bk]||0)+x; } featBonusCache={n,v}; } return featBonusCache.v[k]||0; }
-function featBonusText(cat){ const b=FEAT_CAT_BONUS[cat]; if(!b) return ''; const n=BK[b[0]]||b[0]; return '+'+Math.round(b[1]*100)+'% '+n+' forever'; }
+function featBonusText(cat){ const b=FEAT_CAT_BONUS[cat]; return b?fmtB(b[0],b[1])+' forever':''; } /* fmtB: line tension and fish temper read −10% */
 stepOn('bonus', function(v,k){ return v+featCatBonus(k); });
 { const _v=specLocValue; specLocValue=function(loc){ return _v(loc)*(S.setDone&&S.setDone[loc]?1.1:1); }; }
 
@@ -15711,9 +15716,9 @@ actOn('specrm', function(b){ const ti=+b.dataset.i, T=SPEC_TIERS[ti]; if(!T||!S.
     const o=T.opts.find(o=>o[0]===S.specs[ti]); S.money-=fee; delete S.specs[ti]; toast('Removed '+(o?o[1]:'the path')+' ('+fmt(fee)+' coins). Pick it again to keep its rank.'); save(); return 'render'; });
 if(typeof ACT_OK==='object') ACT_OK.specrm=(k,i)=>Number.isInteger(i)&&i>=0&&i<SPEC_TIERS.length;
 // feats for the longer road
-try{ const f5=FEATS.find(f=>f.id==='paths5'); if(f5){ f5.name='Five roads'; f5.d='Choose five Paths'; }
-  FEATS.push({id:'paths10', name:'Ten roads', d:'Choose ten Paths at once', p:()=>[pathChosen().length,10], coins:3000000, pt:3},
-             {id:'paths15', name:'Every road taken', d:'Choose all fifteen Paths at once', p:()=>[pathChosen().length,15], coins:50000000, pt:5},
+try{ const f5=FEATS.find(f=>f.id==='paths5'); if(f5){ f5.name='Five roads'; f5.d='Have five Paths chosen at once'; }
+  FEATS.push({id:'paths10', name:'Ten roads', d:'Have ten Paths chosen at once', p:()=>[pathChosen().length,10], coins:3000000, pt:3},
+             {id:'paths15', name:'Every road taken', d:'Have all fifteen Paths chosen at once', p:()=>[pathChosen().length,15], coins:50000000, pt:5},
              {id:'pathrank', name:'Well travelled', d:'Raise a path to rank V', p:()=>[Math.max(0,...pathChosen().map(pathRank),...Object.keys(S.pathXP||{}).map(pathRank)),5], coins:5000000, pt:3}); }catch(e){ oops('cg_paths:FEATS.find',e); }
 document.head.insertAdjacentHTML('beforeend','<style>#panel .path-list{display:grid;gap:10px;margin-top:12px;grid-template-columns:1fr}#panel .path-intro{max-width:760px}@media (min-width:1280px){#panel .path-list{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .path-list .pathgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style>');
 // =====================================================================
@@ -22418,6 +22423,10 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Feats: finishing a whole group now gives twice as much (+5% became +10%, +10% became +20%), and every group gives a different stat (director).',
+  'Feats: twelve groups, one for each stat in Stats, Bonuses: new Hotspots & surprises (hotspots) and Paths (fish temper; the three feats that sat under “More”); Progress gives line tension; “Aquarium & home” is now “Aquarium”.',
+  'Feats: every description says exactly what to do (for example “Tap a falling star in the night sky”); the bounty feats are “Bounty hunter” and “Most wanted”; “Find all oddities” counts all 300; “Master of tides” left the Waters group. Feats you finished stay finished.',
+  'Market Rush adds a true 30% to sale prices on every save (with every Feats group finished it gave a little less).',
   'Scales sit in the top bar beside your coins, and your level shows how far you are to the next one as a percentage (director, his picture of the header).',
   'Rods: Scales moved from the row of pages into the rod card; the presets sit in a card that lines up with the rod card; empty presets say “Save current rod”.',
   'Rods on phones: the top part fills exactly one screen, so the attachments start just below it.',
@@ -23565,6 +23574,13 @@ T('page tabs: a part hidden by a page tab never stays on screen (a forced style 
     } finally{ inspectClose(); save=sv; restore(keep); }
     return e.length?{ok:false,detail:e.join('; ')}:{ok:true,detail:'set place'}; });
   T('every feat’s pop-up fits the pop-up length (it only showed when a random test happened to earn one)',()=>{ const bad=[]; for(const f of FEATS){ const t='Feat: '+f.name+' (+'+fmt(f.coins)+' coins'+(f.pt?', +'+f.pt+' skill point'+(f.pt>1?'s':''):'')+', a '+(f.pt?'big':'small')+' crate)'; if(t.length>TEXT_LIMITS.popup) bad.push(t.length+': '+t); } return bad.length?{ok:false,detail:bad.slice(0,5).join(' | ')}:{ok:true,detail:FEATS.length+' feats'}; });
+  T('Feats groups: every feat in exactly one group, every group a different stat from the stat sheet (the Feats batch, director, 2026-11-29)',()=>{ const e=[], seen={}, stats={};
+    for(const [cat,ids] of FEAT_CATS_REF){ for(const id of ids){ if(!FEATS.some(f=>f.id===id)) e.push(cat+' lists '+id+', no such feat'); if(seen[id]) e.push(id+' in '+seen[id]+' and '+cat); seen[id]=cat; }
+      const b=FEAT_CAT_BONUS[cat]; if(!b) { e.push(cat+' gives nothing'); continue; } if(!STAT_SHEET.includes(b[0])) e.push(cat+' gives '+b[0]+', not on the stat sheet'); if(stats[b[0]]) e.push(cat+' and '+stats[b[0]]+' both give '+b[0]); stats[b[0]]=cat; }
+    for(const f of FEATS) if(!seen[f.id]) e.push(f.id+' ('+f.name+') has no group');
+    for(const cat in FEAT_CAT_BONUS) if(!FEAT_CATS_REF.some(c=>c[0]===cat)) e.push(cat+' has a reward but no group');
+    for(const k of STAT_SHEET) if(!stats[k]) e.push('no group gives '+k);
+    return e.length?{ok:false,detail:e.slice(0,6).join(' | ')}:{ok:true,detail:FEAT_CATS_REF.length+' groups, '+FEATS.length+' feats'}; });
   T('weather forecast matches the real weather schedule, in order and in the future',()=>{ const e=[]; const f=wxForecast(6), now=Date.now()/1000; let last=0; for(const x of f){ const t=x.at+now+1, real=(window.__wxTime?__wxTime.kindAt(t):weatherAt(Math.floor(t/WX_LEN))).k; if(real!==x.k) e.push(x.k+' forecast, '+real+' real at +'+Math.round(x.at)+' s'); if(window.__wxTime){ const R=__wxTime.RULE[x.k]; if(R&&(R==='night')!==__wxTime.night(t)) e.push(x.k+' at the wrong time of day'); } if(x.at<=0||x.at<last) e.push('order '+x.at); last=x.at; } if(!f.length) e.push('empty'); return e.length?{ok:false,detail:e.join('; ')}:{ok:true,detail:f.map(x=>x.k).join(', ')}; });
   T('no Menu button: the category bar opens the pages; "Collapse panel" shrinks both side panels and is remembered',()=>{ const e=[]; if($('menubtn')&&$('menubtn').isConnected) e.push('Menu button still on screen'); if(!$('catdock')||!$('catdock').querySelector('.cdb[data-cd]')) e.push('no category bar');
     const tg=document.querySelectorAll('.cdmini'); if(tg.length!==2) e.push(tg.length+' collapse buttons'); if(!matchMedia('(orientation:landscape) and (max-height:560px)').matches){ openMenu('rods'); tg.forEach(b=>{ if(getComputedStyle(b).display!=='none') e.push('collapse button shown outside landscape phones'); }); closeMenu(); } const was=!!(S.settings&&S.settings.dockMini);
@@ -24200,7 +24216,7 @@ function bountyLayerFit(P){ const box=P.querySelector('.bq-layer'); if(!box) ret
 pageDone('bounties',bountyLayerFit);
 addEventListener('resize',()=>{ if(bPick&&MENU_OPEN&&S.tab==='bounties') renderPanel(); });
 function renderFeats(P){ const done=FEATS.filter(f=>S.feats[f.id]).length;
-  P.innerHTML=`<h2>Feats</h2><p class="sub">${done} of ${FEATS.length} done. Each pays coins, the bigger ones give bonus skill points, and two bring a new pet.</p><div class="grid">`+
+  P.innerHTML=`<h2>Feats</h2><p class="sub">${done} of ${FEATS.length} done. Each feat pays coins and a crate; some add skill points, a pet or a rod.</p><div class="grid">`+
   FEATS.map(f=>{ const [a,b]=f.p(), ok=!!S.feats[f.id]; return `<div class="tile ${ok?'done':''}"><div class="row spread"><h4>${f.name}</h4><span class="meta">${ok?'Done':fmt(Math.min(a,b))+' / '+fmt(b)}</span></div>
     <div class="meta">${f.d}</div><div class="prog"><i style="width:${Math.min(1,a/b)*100}%"></i></div>
     <div class="val" style="font-size:14px"><span class="coin">${fmt(f.coins)}</span>${f.pt?` · +${f.pt} skill point${f.pt>1?'s':''}`:''}${f.pet?' · pet: '+PETI[f.pet].name:''}</div></div>`; }).join('')+'</div>';

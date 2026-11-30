@@ -114,8 +114,8 @@ actOn('specrm', function(b){ const ti=+b.dataset.i, T=SPEC_TIERS[ti]; if(!T||!S.
     const o=T.opts.find(o=>o[0]===S.specs[ti]); S.money-=fee; delete S.specs[ti]; toast('Removed '+(o?o[1]:'the path')+' ('+fmt(fee)+' coins). Pick it again to keep its rank.'); save(); return 'render'; });
 if(typeof ACT_OK==='object') ACT_OK.specrm=(k,i)=>Number.isInteger(i)&&i>=0&&i<SPEC_TIERS.length;
 // feats for the longer road
-try{ const f5=FEATS.find(f=>f.id==='paths5'); if(f5){ f5.name='Five roads'; f5.d='Choose five Paths'; }
-  FEATS.push({id:'paths10', name:'Ten roads', d:'Choose ten Paths at once', p:()=>[pathChosen().length,10], coins:3000000, pt:3},
-             {id:'paths15', name:'Every road taken', d:'Choose all fifteen Paths at once', p:()=>[pathChosen().length,15], coins:50000000, pt:5},
+try{ const f5=FEATS.find(f=>f.id==='paths5'); if(f5){ f5.name='Five roads'; f5.d='Have five Paths chosen at once'; }
+  FEATS.push({id:'paths10', name:'Ten roads', d:'Have ten Paths chosen at once', p:()=>[pathChosen().length,10], coins:3000000, pt:3},
+             {id:'paths15', name:'Every road taken', d:'Have all fifteen Paths chosen at once', p:()=>[pathChosen().length,15], coins:50000000, pt:5},
              {id:'pathrank', name:'Well travelled', d:'Raise a path to rank V', p:()=>[Math.max(0,...pathChosen().map(pathRank),...Object.keys(S.pathXP||{}).map(pathRank)),5], coins:5000000, pt:3}); }catch(e){ oops('cg_paths:FEATS.find',e); }
 document.head.insertAdjacentHTML('beforeend','<style>#panel .path-list{display:grid;gap:10px;margin-top:12px;grid-template-columns:1fr}#panel .path-intro{max-width:760px}@media (min-width:1280px){#panel .path-list{grid-template-columns:repeat(2,minmax(0,1fr))}#panel .path-list .pathgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style>');

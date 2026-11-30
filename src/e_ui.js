@@ -177,7 +177,7 @@ function bountyLayerFit(P){ const box=P.querySelector('.bq-layer'); if(!box) ret
 pageDone('bounties',bountyLayerFit);
 addEventListener('resize',()=>{ if(bPick&&MENU_OPEN&&S.tab==='bounties') renderPanel(); });
 function renderFeats(P){ const done=FEATS.filter(f=>S.feats[f.id]).length;
-  P.innerHTML=`<h2>Feats</h2><p class="sub">${done} of ${FEATS.length} done. Each pays coins, the bigger ones give bonus skill points, and two bring a new pet.</p><div class="grid">`+
+  P.innerHTML=`<h2>Feats</h2><p class="sub">${done} of ${FEATS.length} done. Each feat pays coins and a crate; some add skill points, a pet or a rod.</p><div class="grid">`+
   FEATS.map(f=>{ const [a,b]=f.p(), ok=!!S.feats[f.id]; return `<div class="tile ${ok?'done':''}"><div class="row spread"><h4>${f.name}</h4><span class="meta">${ok?'Done':fmt(Math.min(a,b))+' / '+fmt(b)}</span></div>
     <div class="meta">${f.d}</div><div class="prog"><i style="width:${Math.min(1,a/b)*100}%"></i></div>
     <div class="val" style="font-size:14px"><span class="coin">${fmt(f.coins)}</span>${f.pt?` · +${f.pt} skill point${f.pt>1?'s':''}`:''}${f.pet?' · pet: '+PETI[f.pet].name:''}</div></div>`; }).join('')+'</div>';

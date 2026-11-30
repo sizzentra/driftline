@@ -211,7 +211,7 @@ async function maps(){ const list=DEV()==='pc'?[[PH(),956,440],['pc',1920,1080]]
 /* PC Reborn (director, 2026-11-21): one size on every PC page, at the sizes the director plays (__pcSpec) */
 async function pcSpec(){ if(DEV()!=='pc') return; for(const [w,h] of [[1920,1080],[2560,1440],[1440,900]]) await step('PC sizes (__pcSpec)','PC '+w+'×'+h,async()=>{ const W=await open('pc',w,h); const r=await timed(120000,W.__pcSpec()); return {detail:r.pages+' pages checked', list:r.issues}; }); }
 /* PC has what the phones have: the same sections, page names and page tabs, apart from PC's planned exceptions */
-const PC_EXCEPT={sections:['stats'] /* Stats is the header chip on PC */, labels:['home'] /* PC calls it Your home */, layouts:['journal','aquarium','home','rods'] /* PC's own layouts (Rods: one page, the director's layout of 2026-11-28) */};
+const PC_EXCEPT={sections:['stats'] /* Stats is the header chip on PC */, labels:['home'] /* PC calls it Your home */, layouts:['journal','aquarium','home','rods','feats'] /* PC's own layouts (Rods: one page, the director's layout of 2026-11-28; Feats: groups on the left, no To do / Done tabs, as on live, director 2026-11-29) */};
 async function parity(){ if(DEV()!=='pc') return; await step('PC has what phones have','sections, page names and page tabs',async()=>{
     const P=await (await open('pc',1920,1080,{any:true})).__menuMap(), M=await (await open('ios',956,440,{any:true})).__menuMap(), L=[];
     const ps=P.secs.map(s=>s.id), ms=M.secs.map(s=>s.id).filter(id=>!PC_EXCEPT.sections.includes(id));

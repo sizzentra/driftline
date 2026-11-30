@@ -28,13 +28,15 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
   ftShow(P,cats); },true);
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pch-on #menuov #panel .ft-rd{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
-body.pch-on #menuov #panel .ft-rail{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:16px;background:#0c1626;border:1px solid #ffffff12;position:sticky;top:0}
-body.pch-on #menuov #panel .ft-total{display:grid;gap:4px;padding:4px 8px 12px;margin-bottom:4px;border-bottom:1px solid #ffffff14;color:#9fb2c8;font-size:13px}
+body.pch-on #menuov #panel .ft-rail{display:flex;flex-direction:column;gap:1px;padding:10px 12px;border-radius:16px;background:#0c1626;border:1px solid #ffffff12;position:sticky;top:0}
+body.pch-on #menuov #panel .ft-total{display:grid;gap:4px;padding:2px 8px 8px;margin-bottom:4px;border-bottom:1px solid #ffffff14;color:#9fb2c8;font-size:13px}
 body.pch-on #menuov #panel .ft-total b{font:800 20px var(--display,system-ui);color:#fff}
-body.pch-on #menuov #panel .ft-cat{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:5px;align-items:center;text-align:left;padding:8px 12px;border-radius:11px;border:1px solid transparent;background:none;color:#dbe7f3;font:800 14px var(--display,system-ui);cursor:pointer}
+body.pch-on #menuov #panel .ft-cat{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:3px;align-items:center;text-align:left;padding:6px 12px;border-radius:11px;border:1px solid transparent;background:none;color:#dbe7f3;font:800 14px var(--display,system-ui);cursor:pointer}
 body.pch-on #menuov #panel .ft-cat:hover{background:#ffffff0b}
 body.pch-on #menuov #panel .ft-cat[aria-pressed="true"]{background:#1d3150;border-color:#7fb8ff55;color:#fff;box-shadow:inset 3px 0 0 #7fb8ff}
-body.pch-on #menuov #panel .ft-cat .ft-bar,body.pch-on #menuov #panel .ft-cat small{grid-column:1 / -1}
+body.pch-on #menuov #panel .ft-cat small{grid-column:1 / -1}
+body.pch-on #menuov #panel .ft-cat{position:relative;padding-bottom:9px}
+body.pch-on #menuov #panel .ft-cat .ft-bar{position:absolute;left:12px;right:12px;bottom:3px;height:3px}
 body.pch-on #menuov #panel .ft-cat small{font:700 11px var(--display,system-ui);color:#8fa6bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.pch-on #menuov #panel .ft-cat.got small{color:#7fe3c4}
 body.pch-on #menuov #panel .ft-n{font:700 12.5px var(--display,system-ui);color:#9fb2c8}
