@@ -245,7 +245,7 @@ function drawPet(c,id,x,y,s,t,night=0,lk=null){ if(V3ON && id!=='lily' && id!=='
 
 // ---------- drawing: the scene ----------
 /* the angler's size on the water (with his pets, shadow and resting pose): one place, so every screen follows the same rule */
-function anglerSc(){ return clamp(H/420,.7,1.25); }
+function anglerSc(){ return clamp(H/550,.6,1.25); } /* director, 2026-11-30 ("B"): never more than about 0.115 of the scene's height, so on phones he is smaller beside the buildings; PC full screen keeps 1.25 */
 let stars=null, drops=null, flakes=null, WXA=1;
 /* rain that fits the water (map standard rule 9): what falls instead of rain drops where rain makes no sense */
 const WX_SNOW=new Set(['frost']); /* rain falls as snow on the frozen lake (director, 2026-11-22: rain makes no sense there) */

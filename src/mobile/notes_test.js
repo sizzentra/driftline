@@ -2,6 +2,8 @@
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
+  '## New in this build · Angler size',
+  'The angler, his pets and his shadow are smaller next to the buildings, so homes no longer look like dollhouses beside him.',
   '## New in this build · Weather',
   'Rain falls the right way: every streak leans the way it falls, with the wind, at every water (it leaned backwards before).',
   'Rain and storms look like rain and storms: the sky clouds over and hides the sun, moon and stars, the rain comes in three depths and is heavier, and splashes jump off the dock or deck.',

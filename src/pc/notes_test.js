@@ -1,6 +1,8 @@
 // PC test notes (preview builds only; the live game never shows them). Grouped by test build, newest first: new lines go under '## New in this build',
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
+  '## New in this build · Angler size',
+  'In a smaller window the angler, his pets and his shadow stay in proportion with the buildings (full screen at 1920×1080 is unchanged).',
   '## New in this build · Weather',
   'Rain falls the right way: every streak leans the way it falls, with the wind, at every water (it leaned backwards before).',
   'Rain and storms look like rain and storms: the sky clouds over and hides the sun, moon and stars, the rain comes in three depths and is heavier, and splashes jump off the dock or deck.',
