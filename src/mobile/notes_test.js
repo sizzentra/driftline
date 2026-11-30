@@ -7,6 +7,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Maplewoods has its own fish: 52 autumn pond and creek fish, from the Golden Leaf Shiner and Yellow Perch up to the Scarecrow Catfish and a mythic sturgeon. Fish you already caught stay in your Fish Log under their new names.',
   'Buildings fixed: Willow Pond’s cupola sits properly on the roof, the Maplewoods stovepipe comes up through the roof, the Nile boat’s mast shows, the Circuit Lake sign stands on its posts, and The Buffet’s broccoli no longer grows on the gingerbread roof.',
   'Around the buildings: the Maplewoods tree trunk, the Frostbite ice shelf, the Keys pole, the Buffet fork and the Amazon stilts now carry on under the water instead of stopping at the surface.',
+  'Buildings touched up: a real outboard motor on the Keys skiff, a proper hammock and taller walls on the Amazon hut, leaves on the Maplewoods branch, a burlap sack on the mill’s hoist, the worn ATLANTIS name on the Trench lifeboat, a striped awning on the Nile boat and a detailed wheelhouse on the trawler.',
   '## New in this build · Feats',
   'Feats looks like the PC version now: tap a group on the left to see its feats.',
   'There are 185 feats in 12 groups. Related feats sit together, smallest goal first (10 fish, 100 fish, 500 fish …).',

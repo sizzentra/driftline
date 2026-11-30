@@ -336,7 +336,13 @@ const HK = {
       case 'icechair': { const w=14*s; legs(w,metal); HK.rect(o,x-w/2,top-1.4*s,w,2.4*s,c); back(x-w*.45,10*s,c,.2); break; }
       case 'rocker': HK.curve(o,x-10*s,y-2*s,x,y+3*s,x+10*s,y-2*s,d,2*s); legs(14*s); HK.rect(o,x-7*s,top-1.4*s,14*s,2.4*s,c); back(x-6*s,16*s,c,.25); break;
       case 'beachchair': { const w=16*s; HK.line(o,[x-w/2,y,x+w/2,top],'#b8b06a',1.4*s); HK.line(o,[x+w/2,y,x-w/3,top-6*s],'#b8b06a',1.4*s); HK.poly(o,[x-w/2,top-12*s,x+w/2,top,x+w/2,top+2*s,x-w/2+2*s,top-12*s],c); for(let i=0;i<3;i++) HK.line(o,[x-w/2+i*w/3,top-12*s+i*4*s,x-w/2+i*w/3+2*s,top-12*s+i*4*s+.5],'#f4efe6',1.2); break; }
-      case 'hammock': { const a=x-14*s, b=x+14*s, ty=top-10*s; HK.rect(o,a-1,ty,2,y-ty,d); HK.rect(o,b-1,ty,2,y-ty,d); o.x.fillStyle=HK.n(o,c); o.x.beginPath(); o.x.moveTo(a,ty+2*s); o.x.quadraticCurveTo(x,top+12*s,b,ty+2*s); o.x.quadraticCurveTo(x,top+6*s,a,ty+2*s); o.x.fill(); break; }
+      case 'hammock': { /* wooden posts, tie ropes and a striped woven sling (director, 2026-11-30: the thin red line between two thin posts read
+           as a velvet rope; a person long) */ const a=x-24*s, b=x+24*s, ty=top-16*s, ea=a+4*s, eb=b-4*s, ey=ty+6*s, q=o.x;
+        HK.rect(o,a-1.6*s,ty,3.2*s,y-ty,'#6a4a2e'); HK.rect(o,b-1.6*s,ty,3.2*s,y-ty,'#6a4a2e'); HK.rect(o,a-2*s,ty-1*s,4*s,2*s,'#4a3220'); HK.rect(o,b-2*s,ty-1*s,4*s,2*s,'#4a3220');
+        HK.line(o,[a,ty+1.5*s,ea,ey],'#c8a878',1.2); HK.line(o,[b,ty+1.5*s,eb,ey],'#c8a878',1.2); /* tie ropes */
+        q.fillStyle=HK.n(o,c); q.beginPath(); q.moveTo(ea,ey); q.quadraticCurveTo(x,top+13*s,eb,ey); q.quadraticCurveTo(x,top+5*s,ea,ey); q.fill(); /* the sling */
+        q.strokeStyle=HK.n(o,HK.lt(c,.35)); q.lineWidth=Math.max(1,1.1*s); for(const k of [.35,.7]){ q.beginPath(); q.moveTo(ea,ey); q.quadraticCurveTo(x,top+5*s+8*s*k,eb,ey); q.stroke(); } /* woven stripes */
+        q.strokeStyle=HK.n(o,HK.dk(c,.35)); q.lineWidth=1; for(let i=1;i<6;i++){ const t=i/6, fx=ea+(eb-ea)*t, fy=(1-t)*(1-t)*ey+2*(1-t)*t*(top+13*s)+t*t*ey; /* on the sling's lower edge */ q.beginPath(); q.moveTo(fx,fy); q.lineTo(fx,fy+2.5*s); q.stroke(); } /* fringe */ break; }
       case 'peacock': HK.ell(o,x-3*s,top-12*s,10*s,14*s,c); HK.ell(o,x-3*s,top-12*s,7*s,10*s,HK.dk(c,.15)); HK.rect(o,x-6*s,top-1,12*s,3*s,c); HK.rect(o,x-1,top+2*s,2,sh-2*s,d); break;
       case 'captain': case 'fighting': case 'swivel': case 'executive': case 'gaming': { HK.rect(o,x-1.6*s,top+2*s,3.2*s,sh-2*s,metal); HK.rect(o,x-6*s,y-1.5,12*s,1.5,metal); HK.rect(o,x-7*s,top-1,14*s,3.4*s,c); HK.rect(o,x-7*s,top-(kind==='executive'||kind==='gaming'?18:13)*s,4*s,(kind==='executive'||kind==='gaming'?17:12)*s,c); if(kind==='gaming'){ HK.rect(o,x-7.5*s,top-16*s,1.4*s,10*s,'#ff4ab8'); } if(kind==='fighting') HK.rect(o,x+5*s,top+5*s,6*s,1.6*s,metal); break; }
       case 'coolerseat': HK.block(o,x-8*s,top,16*s,sh,'#f4f6f4'); HK.rect(o,x-8*s,top,16*s,3*s,c); HK.rect(o,x-8*s,top+5*s,16*s,1.5,'#d8483a'); break;

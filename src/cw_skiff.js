@@ -18,7 +18,17 @@ const FK = {
     q.fillStyle=v3rgba(o.P.wMid||'#28c0c8',.55); q.fillRect(g.x0-2,wl,g.len+W*.02,H*.03); q.restore(); /* the sliver under the water, seen through it */
     q.strokeStyle=HK.n(o,'#3a3a40'); q.lineWidth=Math.max(2.5,H*.005); q.beginPath(); q.moveTo(g.x0,y); for(let X=g.x0;X<=g.xb;X+=4) q.lineTo(X,sheer(X)); q.stroke(); HK.line(o,[g.x0,y+H*.004,g.xb-W*.01,sheer(g.xb-W*.01)+H*.004],v3rgba('#ffffff',.25*lit),1); /* rub rail and its highlight */
     q.fillStyle=HK.n(o,HK.dk(c,.45)); q.font=Math.round(H*.011)+'px sans-serif'; q.fillText('FL 7212 KY',g.x0+g.len*.68,y+(wl-y)*.55); /* registration */
-    const mx=g.x0-W*.018, mt=y-H*.045; HK.rect(o,mx+W*.011,y-H*.004,W*.004,wl-y+H*.03,'#2a2a30'); HK.poly(o,[mx,mt,mx+W*.02,mt-H*.006,mx+W*.022,mt+H*.04,mx+W*.004,mt+H*.046],'#2a2a30'); HK.rect(o,mx+W*.002,mt+H*.008,W*.014,H*.004,'#f4f6f4'); HK.rect(o,mx+W*.012,wl+H*.022,W*.008,H*.006,'#2a2a30'); /* the outboard on the transom */
+    /* the outboard on the transom, seen from the side (director, 2026-11-30: the flat box on a post read as a mailbox): a rounded cowling with
+       a highlight and a stripe, a tapering midsection and leg, a clamp on the transom, the cavitation plate, a skeg and a three-blade prop */
+    { const q=o.x, mx=g.x0-W*.02, cx=mx+W*.012, ct=y-H*.05, cb=y-H*.008, cw=W*.012, col='#2e3036', N=c0=>HK.n(o,c0);
+      HK.rect(o,g.x0-W*.004,y-H*.012,W*.006,H*.014,'#4a4c52'); /* the transom clamp */
+      q.fillStyle=N(col); q.beginPath(); q.moveTo(cx-cw*.95,cb); q.bezierCurveTo(cx-cw*1.15,ct+H*.012,cx-cw*.7,ct,cx,ct); q.bezierCurveTo(cx+cw*.75,ct,cx+cw*1.1,ct+H*.01,cx+cw*.95,cb); q.closePath(); q.fill(); /* the cowling */
+      q.fillStyle=v3rgba('#ffffff',.18*HK.lit(o)+.06); q.beginPath(); q.ellipse(cx-cw*.25,ct+H*.012,cw*.45,H*.006,-.2,0,7); q.fill(); /* its highlight */
+      HK.rect(o,cx-cw*.9,ct+H*.022,cw*1.8,H*.004,'#e8eaec'); HK.rect(o,cx-cw*.9,cb-H*.004,cw*1.8,H*.004,'#1a1c20'); /* the stripe and the lower pan */
+      q.fillStyle=N(col); q.beginPath(); q.moveTo(cx-cw*.6,cb); q.lineTo(cx+cw*.6,cb); q.lineTo(cx+cw*.3,wl+H*.012); q.lineTo(cx-cw*.3,wl+H*.012); q.closePath(); q.fill(); /* the midsection and leg */
+      HK.rect(o,cx-cw*.75,wl+H*.01,cw*1.5,H*.003,'#4a4c52'); /* the cavitation plate */
+      q.fillStyle=N(col); q.beginPath(); q.moveTo(cx-cw*.3,wl+H*.013); q.lineTo(cx+cw*.3,wl+H*.013); q.lineTo(cx+cw*.15,wl+H*.03); q.lineTo(cx-cw*.1,wl+H*.03); q.closePath(); q.fill(); /* the gearcase and skeg */
+      HK.ell(o,cx-cw*.45,wl+H*.019,W*.0016,H*.007,'#5a5c62'); HK.circ(o,cx-cw*.38,wl+H*.019,H*.0022,'#2a2a30'); /* the propeller */ }
     o.low=Math.max(o.low==null?-1e9:o.low,y-H*.004); },
   /* center console with a windscreen and grab rail, a poling platform over the motor, or a tiller boat (bench and tiller arm) */
   console(o,s,c){ const g=FK.geo(o), y=g.y, x=g.mid;

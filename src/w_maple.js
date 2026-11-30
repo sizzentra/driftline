@@ -167,6 +167,9 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   /* two big limbs holding the platform, and branches up into the crown */
   x.strokeStyle=bark; x.lineCap='round'; x.lineWidth=H*.016; x.beginPath(); x.moveTo(tx,py+H*.01); x.quadraticCurveTo(tx+W*.04,py+H*.02,c1+W*.012,py-H*.002); x.stroke();
   x.lineWidth=H*.011; x.beginPath(); x.moveTo(tx,py-H*.06); x.quadraticCurveTo(tx+W*.06,py-H*.11,c1+W*.03,py-H*.17); x.moveTo(tx,py-H*.1); x.quadraticCurveTo(tx-W*.02,py-H*.16,-W*.01,py-H*.22); x.stroke(); x.lineCap='butt';
+  /* the right limb ends in a leaf cluster like the crown's (director, 2026-11-30: its bare rounded end read as a brown pipe): shadow, colour, sunlit tops */
+  { const bx=c1+W*.03, by=py-H*.17, r=v3rng(23), R=H*.012, layers=[[N('#6a2a1e'),.004,1],[N('#c8642a'),0,.9],[N('#e08a2a'),-.004,.7]];
+    for(const [col,dy,k] of layers){ x.fillStyle=col; for(let i=0;i<9;i++){ const a=r()*6.28, d=r()*R*1.6; x.beginPath(); x.arc(bx+Math.cos(a)*d*1.3,by+H*dy+Math.sin(a)*d*.8,R*k*(.6+r()*.5),0,7); x.fill(); } } }
   /* the platform: beams on the limbs, plank floor, a short rail */
   x.fillStyle=woodD; x.fillRect(c0-W*.012,py,cw+W*.03,H*.012); x.fillStyle=wood; x.fillRect(c0-W*.014,py-H*.004,cw+W*.034,H*.006);
   x.strokeStyle=woodD; x.lineWidth=Math.max(1,H*.003); x.beginPath(); x.moveTo(c1+W*.016,py); x.lineTo(c1+W*.016,py-H*.026); x.lineTo(c1-W*.002,py-H*.026); x.stroke();

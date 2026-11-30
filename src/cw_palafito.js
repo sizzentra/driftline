@@ -6,7 +6,7 @@
 // of a huge rainforest tree on the left. Parts: walls, roof, door, river gear, lamp, seat.
 // =====================================================================
 const AP = {
-  geo(o){ const C=BH.cab(o,{h:.8,ratio:1.6}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.012, w=Math.min(wh*2.2,o.pw*.46), x1=x0+w; return {x0,x1,vx:x0,w,wh,wallTop:C.wallTop,peak:C.wallTop-w*.75,mid:(x0+x1)/2}; },
+  geo(o){ const C=BH.cab(o,{h:1,ratio:1.6}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.012, w=Math.min(wh*2.2,o.pw*.46), x1=x0+w; return {x0,x1,vx:x0,w,wh,wallTop:C.wallTop,peak:C.wallTop-w*.46,mid:(x0+x1)/2}; }, /* walls a full storey and a lower thatch peak (director, 2026-11-30: the short walls under a huge roof read as a mushroom; was h .8, peak w*.75) */
   walls(o,g,kind,c){ const gap=H*.012; BH.walls(o,{x0:g.x0,x1:g.x1,vx:g.x0,wallTop:g.wallTop+gap},kind,c); HK.rect(o,g.x0,g.wallTop,g.w,gap,'#1a140e'); for(let k=0;k<=4;k++) HK.rect(o,g.x0+g.w*k/4-W*.002,g.wallTop,W*.004,o.dockY-g.wallTop,'#4a3420'); /* the air gap under the eave, posts */ },
   /* the steep A-frame thatch: thick, ragged eaves hanging low, rows of palm, a ridge cap and a vent at the peak */
   roof(o,g,kind,c){ const q=o.x, lit=HK.lit(o), ov=W*.022, eb=g.wallTop+H*.026, L=g.x0-ov, R=g.x1+ov, col=kind===2?'#3a8a3a':c;

@@ -20,7 +20,15 @@ const MT = {
     o.low=Math.max(o.low==null?-1e9:o.low,y-H*.004); },
   /* the wheelhouse forward: a towering boxy house with a row of dark raked windows, a low pilothouse, or an open helm with a spray screen */
   house(o,s,c){ const g=MT.geo(o), y=g.y-g.bw, a=g.h0, q=o.x;
-    if(s===0){ const ht=y-H*.14, b=a+W*.09; HK.block(o,a-W*.02,ht,b-a+W*.02,y-ht,c); HK.rect(o,a-W*.02,ht-H*.008,b-a+W*.03,H*.008,HK.dk(c,.3)); for(let k=0;k<4;k++){ HK.poly(o,[a-W*.014+k*W*.026,ht+H*.012,a+W*.006+k*W*.026,ht+H*.012,a+W*.008+k*W*.026,ht+H*.04,a-W*.012+k*W*.026,ht+H*.04],'#1a2028'); } HK.rect(o,a+W*.03,ht+H*.06,W*.016,y-ht-H*.06,HK.dk(c,.25)); HK.circ(o,a+W*.06,ht+H*.08,H*.008,'#1a2028'); o.top=Math.min(o.top==null?g.y-H*.23:o.top,ht-H*.02); }
+    if(s===0){ const ht=y-H*.14, b=a+W*.09; HK.block(o,a-W*.02,ht,b-a+W*.02,y-ht,c); HK.rect(o,a-W*.02,ht-H*.008,b-a+W*.03,H*.008,HK.dk(c,.3)); for(let k=0;k<4;k++){ HK.poly(o,[a-W*.014+k*W*.026,ht+H*.012,a+W*.006+k*W*.026,ht+H*.012,a+W*.008+k*W*.026,ht+H*.04,a-W*.012+k*W*.026,ht+H*.04],'#1a2028'); } HK.rect(o,a+W*.03,ht+H*.06,W*.016,y-ht-H*.06,HK.dk(c,.25)); HK.circ(o,a+W*.06,ht+H*.08,H*.008,'#1a2028');
+      /* a working wheelhouse, not a plain box (director, 2026-11-30): plating seams, rust under the windows, window frames, a roof handrail, a
+         radar scanner and a searchlight, a life ring on the wall */
+      for(const fy of [.052,.1]) HK.rect(o,a-W*.02,ht+H*fy,b-a+W*.02,1,HK.dk(c,.18));
+      for(let k=0;k<4;k++){ const wx=a-W*.012+k*W*.026; HK.line(o,[a-W*.014+k*W*.026,ht+H*.012,a+W*.006+k*W*.026,ht+H*.012],HK.lt(c,.3),1.2); o.x.fillStyle=v3rgba('#8a4a2a',.28); o.x.fillRect(wx+W*.004,ht+H*.041,W*.003,H*.022); }
+      HK.line(o,[a-W*.018,ht-H*.024,b+W*.008,ht-H*.024],'#3a424c',1.4); for(let px=a-W*.016;px<=b+W*.008;px+=W*.018) HK.line(o,[px,ht-H*.024,px,ht-H*.008],'#3a424c',1.2);
+      HK.rect(o,a+W*.036,ht-H*.05,W*.003,H*.042,'#3a424c'); HK.rect(o,a+W*.022,ht-H*.054,W*.032,H*.005,'#2a2e34'); HK.circ(o,a+W*.06,ht-H*.016,H*.006,'#e8e4c8');
+      { o.x.strokeStyle=HK.n(o,'#e85a2a'); o.x.lineWidth=Math.max(2,H*.004); o.x.beginPath(); o.x.arc(b-W*.012,ht+H*.075,H*.011,0,7); o.x.stroke(); }
+      o.top=Math.min(o.top==null?g.y-H*.23:o.top,ht-H*.06); }
     if(s===1){ const ht=y-H*.08, b=a+W*.1; HK.block(o,a-W*.02,ht,b-a+W*.02,y-ht,c); for(let k=0;k<3;k++) HK.rect(o,a-W*.01+k*W*.032,ht+H*.014,W*.02,H*.022,'#1a2028'); HK.rect(o,a-W*.02,ht-H*.006,b-a+W*.03,H*.006,HK.dk(c,.3)); }
     if(s===2){ HK.rect(o,a,y-H*.05,W*.05,H*.006,c); HK.poly(o,[a,y-H*.05,a+W*.012,y-H*.08,a+W*.05,y-H*.08,a+W*.05,y-H*.05],v3rgba('#9ab0c0',.5)); { q.strokeStyle=HK.n(o,'#2a2e34'); q.lineWidth=2; q.beginPath(); q.arc(a+W*.03,y-H*.03,H*.012,0,7); q.stroke(); } } },
   gear(o,s,c){ const g=MT.geo(o), y=g.y-g.bw*.3, x=g.h0+W*.095, q=o.x;
