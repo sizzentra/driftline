@@ -58,13 +58,13 @@ PRIZE_PV.clawplush=['hat','clawplush'];
 
 // ---------- feats ----------
 FEATS.push(
-  {id:'rods8', name:'Rod collector', d:'Own 8 rods', p:()=>[S.rods.owned.length,8], coins:200000, pt:2},
-  {id:'gold3', name:'Derby legend', d:'Win 3 derby gold medals', p:()=>[S.medals.gold,3], coins:80000, pt:2, rod:'champrod'},
-  {id:'sp250', name:'Fish scholar', d:'Find 250 species', p:()=>[Object.keys(S.journal).length,250], coins:2000000, pt:3},
-  {id:'claw10', name:'Claw master', d:'Win 10 claw machine prizes', p:()=>[S.gstats.claw||0,10], coins:20000, pt:1},
-  {id:'atts10', name:'Fully kitted', d:'Own 10 different attachments', p:()=>[Object.keys(S.atts).length,10], coins:150000, pt:2},
-  {id:'decor15', name:'Aquarium architect', d:'Own 15 aquarium decorations', p:()=>[S.aq.owned.filter(x=>DECORI[x]).length,15], coins:150000, pt:2},
-  {id:'paths5', name:'Every road taken', d:'Choose all five Paths', p:()=>[Object.keys(S.specs).length,5], coins:500000, pt:3});
+  {id:'rods8', name:'Rod collector', d:'Own 8 rods', p:()=>[S.rods.owned.length,8]},
+  {id:'gold3', name:'Derby legend', d:'Win 3 derby gold medals', p:()=>[S.medals.gold,3], rod:'champrod'},
+  {id:'sp250', name:'Fish scholar', d:'Earn every mastery star on 25 species', p:()=>[Object.keys(S.journal).filter(id=>mastery(id)>=masteryT().length).length,25]} /* was Find 250 species, now Marine biologist's step (director, 2026-11-30) */,
+  {id:'claw10', name:'Claw master', d:'Win 10 claw machine prizes', p:()=>[S.gstats.claw||0,10]},
+  {id:'atts10', name:'Fully kitted', d:'Own 10 different attachments', p:()=>[Object.keys(S.atts).length,10]},
+  {id:'decor15', name:'Aquarium architect', d:'Own 15 aquarium decorations', p:()=>[S.aq.owned.filter(x=>DECORI[x]).length,15]},
+  {id:'paths5', name:'Every road taken', d:'Choose all five Paths', p:()=>[Object.keys(S.specs).length,5]});
 
 // ---------- claw machine ----------
 let claw=null;

@@ -490,7 +490,7 @@ const TANK_RATE = .015;
 const OFFLINE_CAP_MIN = 8*60;
 // bonus keys shared by boosts, aquarium fish and pets
 const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'oddity chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
-const STAT_SHEET = ['bite','rare','shiny','trophy','reel','tension','calm','sell','xp','treasure','tank','hot']; /* the stats on Stats › Bonuses, in its order; every Feats group gives one of them (__qa) */
+const STAT_SHEET = ['bite','rare','shiny','trophy','reel','tension','calm','sell','xp','treasure','tank','hot']; /* the stats on Stats › Bonuses, in its order; a Feats group gives one of them (__qa) */
 const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance', mini:'minigame chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
 const fmtB = (k,v) => (k==='tension'||k==='calm'||k==='snag'||k==='grip'?'−':'+')+Math.round(v*100)+'% '+(BK[k]||BK2[k]||k);
 const AQ_KEYS = ['bite','rare','shiny','tension','reel','sell','xp','treasure','tank','calm','trophy','hot'];

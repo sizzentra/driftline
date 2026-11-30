@@ -22,7 +22,8 @@ function ftShow(P,cats){ const c=cats.find(x=>x.cat===FT_CAT)||cats[0], m=P.quer
   m.querySelector('h3').innerHTML=`${esc(c.cat)} <span class="ft-n">${c.nd} of ${c.tiles.length} done</span>`;
   const g=m.querySelector('.ft-goal'); g.hidden=!bt; g.classList.toggle('got',all); g.innerHTML=bt?(all?`Finished: <b>${esc(bt)}</b>`:`Finish every feat here for <b>${esc(bt)}</b>`):'';
   for(const x of cats) for(const t of x.tiles) t.style.display=x===c?'':'none';
-  P.querySelectorAll('.ft-cat').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ftcat===c.cat))); }
+  P.querySelectorAll('.ft-cat').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ftcat===c.cat)));
+  const rail=P.querySelector('.ft-rail'); if(rail){ rail.style.height=''; const room=window.innerHeight-rail.getBoundingClientRect().top-16; if(room>rail.offsetHeight) rail.style.height=room+'px'; } } /* the group column reaches the bottom of the screen (director, 2026-11-30: "fit the whole screen"); the groups share the height */
 document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closest('#panel .ft-cat'); if(!b) return; e.stopPropagation(); FT_CAT=b.dataset.ftcat;
   const P=$('panel'), grid=P.querySelector('.ft-main > .grid'); if(!grid) return; const cats=[...P.querySelectorAll('.ft-cat')].map(x=>{ const cat=x.dataset.ftcat, tiles=[...grid.querySelectorAll(':scope > .tile')].filter(t=>t.dataset.cat===cat); return {cat,tiles,nd:tiles.filter(t=>t.classList.contains('done')).length}; });
   ftShow(P,cats); },true);
@@ -47,5 +48,7 @@ body.pch-on #menuov #panel .ft-goal{margin:0 0 12px;padding:10px 14px;border-rad
 body.pch-on #menuov #panel .ft-goal b{color:#ffd36a}
 body.pch-on #menuov #panel .ft-goal.got{background:#7fe3c414;border-color:#7fe3c455;color:#bff3e2}
 body.pch-on #menuov #panel .ft-goal.got b{color:#7fe3c4}
-body.pch-on #menuov #panel .ft-main > .grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))!important;gap:14px!important}
+body.pch-on #menuov #panel .ft-main > .grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important}
+body.pch-on #menuov #panel .ft-main > .grid > .tile{padding:16px 18px} body.pch-on #menuov #panel .ft-main > .grid > .tile h4{font-size:20px} body.pch-on #menuov #panel .ft-main > .grid > .tile .meta{font-size:15px} body.pch-on #menuov #panel .ft-main > .grid > .tile .val{font-size:16px!important} body.pch-on #menuov #panel .ft-main > .grid > .tile .prog{margin:10px 0} /* bigger cards, three across at every PC size (director, 2026-11-30) */
+body.pch-on #menuov #panel .ft-cat{flex:1 1 auto} /* the groups share the column's height */
 </style>`);

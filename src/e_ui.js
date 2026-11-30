@@ -177,10 +177,10 @@ function bountyLayerFit(P){ const box=P.querySelector('.bq-layer'); if(!box) ret
 pageDone('bounties',bountyLayerFit);
 addEventListener('resize',()=>{ if(bPick&&MENU_OPEN&&S.tab==='bounties') renderPanel(); });
 function renderFeats(P){ const done=FEATS.filter(f=>S.feats[f.id]).length;
-  P.innerHTML=`<h2>Feats</h2><p class="sub">${done} of ${FEATS.length} done. Each feat pays coins and a crate; some add skill points, a pet or a rod.</p><div class="grid">`+
-  FEATS.map(f=>{ const [a,b]=f.p(), ok=!!S.feats[f.id]; return `<div class="tile ${ok?'done':''}"><div class="row spread"><h4>${f.name}</h4><span class="meta">${ok?'Done':fmt(Math.min(a,b))+' / '+fmt(b)}</span></div>
+  P.innerHTML=`<h2>Feats</h2><p class="sub">${done} of ${FEATS.length} done. Each feat gives 1 skill point; a few also bring a pet or a rod.</p><div class="grid">`+
+  FEATS.map(f=>{ const [a,b]=f.p(), ok=!!S.feats[f.id]; return `<div class="tile ${ok?'done':''}" data-fid="${f.id}"><div class="row spread"><h4>${f.name}</h4><span class="meta">${ok?'Done':fmt(Math.min(a,b))+' / '+fmt(b)}</span></div>
     <div class="meta">${f.d}</div><div class="prog"><i style="width:${Math.min(1,a/b)*100}%"></i></div>
-    <div class="val" style="font-size:14px"><span class="coin">${fmt(f.coins)}</span>${f.pt?` · +${f.pt} skill point${f.pt>1?'s':''}`:''}${f.pet?' · pet: '+PETI[f.pet].name:''}</div></div>`; }).join('')+'</div>';
+    <div class="val" style="font-size:14px">+1 skill point${f.pet?' · pet: '+PETI[f.pet].name:''}${f.rod?' · rod: '+ROD_I[f.rod].name:''}</div></div>`; }).join('')+'</div>';
 }
 function renderJournal(P){
   const total=Object.keys(S.journal).length; if(!encLoc||(encLoc!=='junk'&&!LOCS[locIdx(encLoc)])) encLoc=S.loc; // a water that doesn't exist falls back to the current one

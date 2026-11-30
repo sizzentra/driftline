@@ -49,7 +49,7 @@ const nibTierWord = (id,n) => n+' '+NIB_TIER[Math.min(5,(SPI[id]||{r:0}).r)]+' N
 const NIB_AMTS=[1,5,10,20,50,100];
 const nibAmt = () => NIB_AMTS.includes(S.nibAmt)?S.nibAmt:1;
 function nibFeed(i){ const f=S.tank[i]; if(!f||!SPI[f.id]) return 'skip'; const sp=SPI[f.id], k=Math.min(nibAmt(),nibOf(f.id)); if(k<1) return 'skip'; accrue();
-  nibAdd(sp.id,-k); const per=relic('feastbowl')?2:1; let step=false, nb=0, st=0, last=''; /* Feast Bowl relic counts a Nibble twice (Cam, round 5) */
+  nibAdd(sp.id,-k); S.gstats.nibFed=(S.gstats.nibFed||0)+k; /* Fed and happy (feat) */ const per=relic('feastbowl')?2:1; let step=false, nb=0, st=0, last=''; /* Feast Bowl relic counts a Nibble twice (Cam, round 5) */
   for(let j=0;j<k;j++){ const fed0=f.fed||0; f.fed=fed0+per; if(Math.floor(f.fed/NIB_STEP)<=Math.floor(fed0/NIB_STEP)) continue; step=true;
     const ch=Math.floor(f.fed/NIB_BIG)>Math.floor(fed0/NIB_BIG)?NIB_ADD_BIG:NIB_ADD;
     if(nibBuffCount(f)<NIB_MAX_BUFFS&&Math.random()<ch){ const b=rollAqBuff(sp,f.kg); f.abx=(f.abx||[]).concat([b]); nb++; last=BK[b.k]; } else { f.nbst=(f.nbst||0)+1; st++; } }

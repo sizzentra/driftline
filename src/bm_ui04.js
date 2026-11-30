@@ -1238,30 +1238,31 @@ document.head.insertAdjacentHTML('beforeend',`<style>#fpsbox{position:absolute;r
 // the browser's size watcher, which some browsers deliver late)
 { const _mm=menuMode; menuMode=function(){ const was=MENU_OPEN, r=_mm.apply(this,arguments); if(was!==MENU_OPEN) requestAnimationFrame(()=>{ try{ resize(); }catch(e){ oops('bm_ui04:resize#4',e); } }); return r; }; }
 // Feats, organized (director, 2026-11-17: hard to read, not organized): grouped under labelled headings with "x of y done",
-// closest to finishing first inside each group. PC shows every feat at once (no "Show all" button).
-/* The Feats batch (director, 2026-11-29): twelve groups, one for every stat on the stat sheet (FEAT_CAT_BONUS, bs_rules05.js), every
-   feat in exactly one group (checked by __qa); the three Paths feats that had no group ("More") are the Paths group. */
-{ const CATS=[['Catching',['c10','c100','c500','c2000','c5000','perfect25','streak10','streak30','snap10','snap50']],
-    ['Hotspots & surprises',['hot10','hot100','frenzy5','frenzy100','star1','storm']],
-    ['Collection',['sp10','sp20','sp50','sp100','sp160','sp250','spall','shiny','shiny10','shiny50','trophy','trophy50','junk20','junkall','loot5','loot25']],
-    ['Legends & myths',['leg','leg5','leg12','legall','myth1','myth3','mythall']],
-    ['Pets',['pet50','bond10','pets3','petsall']],
+// PC shows every feat at once (no "Show all" button). Inside a group the feats keep the order of CATS (ladder order, director 2026-11-30).
+/* The Feats batch (director, 2026-11-29 and 30): twelve groups, each giving its own reward (FEAT_CAT_BONUS, bs_rules05.js), every feat in
+   exactly one group (checked by __qa); each list is in ladder order and the page shows the feats in this order, so related feats sit
+   together (director, 2026-11-30: "catching fish 10 30 50 100 times ... should all be grouped together"). */
+{ const CATS=[['Catching',['c10','c100','c500','c1000','c2000','c3000','c5000','streak10','streak30','streak50','streak100','streak200','perfect25','night100','snap10']],
+    ['Hotspots & surprises',['hot10','hot100','hot250','hot1000','frenzy5','frenzy25','frenzy100p','frenzy100','frenzy500','star1','storm','storm10','stormleg','rainbowshiny','bloodepic']],
+    ['Collection',['sp10','sp20','sp50','sp160','sp100','spall','sp250','junk20','junkall','loot5','loot25','loot500','trophy','trophy50','trophy200']],
+    ['Legends & myths',['leg','leg5','leg12','leg25','leg50','legall','legtwice','legwaters','legevery','myth1','myth3','myth10','mythall','epic1','epic50']],
+    ['Pets',['pets3','pets10','pets25','pets45','petsall','pet50','pet500','pet2500','bond5','bond10','bond10x5','bond10x15','stray1','strayall','prizepet']],
     ['Waters',FEATS.filter(f=>f.id.startsWith('set_')).map(f=>f.id)], /* by id: "Master of tides" (Tide Pass 50) once landed here by its name */
-    ['Aquarium',['tank6','tank12','decor5','decor15']],
-    ['Style',['hats5','hats15','hatsall','style5']],
-    ['Gear',['rods4','rods8','rod10','atts10','buff4']],
-    ['Boardwalk & events',['derby1','derby10','gold3','claw10','crates10']],
-    ['Progress',['rich','rich1m','rich10m','rank5','rank20','rank50','demand10','tasks10','tasks100','pass25','pass50','trench','tide1','tide3']],
-    ['Paths',['paths5','paths10','paths15','pathrank']]];
+    ['Aquarium',['tank1','tank6','tank12','tankfull','slots5','slotsall','decor5','decor15','decor30','decorall','nibfed100','tankleg','tankmyth','tankrainbow','tankworld']],
+    ['Style',['shiny','shiny10','shiny50','style5','bought25','bought75','hats5','hats15','hats30','hats45','hatsall','fishhatsall','prizehats','outfitsall','matching']],
+    ['Gear',['rods4','rods8','rods12','rodsall','rod5','rod10','rods10x5','att1','att3','atts5','atts10','attsall','tacklemax1','tacklemax','buff4']],
+    ['Boardwalk & events',['medal1','derby1','gold3','derby10','gold25','silver5','crates10','crates50','crates250','claw10','claw50','plush','chests10','spins25','prizesall']],
+    ['Progress',['rich','rich1m','rich10m','rank5','rank20','rank50','tasks10','tasks100','demand10','pass25','pass50','trench','tide1','tide3','tide5']],
+    ['Paths',['path1','paths3','paths5','paths10','paths15','pathsfull','forksall','prank2','prank3','prank4','pathrank','prank5x2','prank5x5','prank5x10','prank5x15']]];
   FEAT_CATS_REF=CATS; /* shared with the group completion bonuses (bs_rules05.js) */
   const catOf=f=>{ const c=CATS.find(([,ids])=>ids.includes(f.id)); return c?c[0]:'More'; };
   const order=CATS.map(c=>c[0]).concat('More');
   const organize=P=>{ const grid=[...P.children].find(c=>c.classList.contains('grid')); if(!grid) return;
-    const byName={}; FEATS.forEach(f=>byName[f.name]=f);
-    const tiles=[...grid.children].filter(t=>t.classList.contains('tile')); const prog=t=>{ const i=t.querySelector('.prog i'); return i?parseFloat(i.style.width)||0:(t.classList.contains('done')?100:0); };
-    const info=tiles.map(t=>{ const nm=(t.querySelector('h4')||{}).textContent||'', f=byName[nm.trim()]; return {t,cat:f?catOf(f):'More',done:t.classList.contains('done'),p:prog(t)}; });
+    const byId={}; FEATS.forEach(f=>byId[f.id]=f);
+    const tiles=[...grid.children].filter(t=>t.classList.contains('tile'));
+    const info=tiles.map(t=>{ const f=byId[t.dataset.fid]; /* by id: a just-finished feat's name carries a "New" badge and fell into "More" (2026-11-30) */ return {t,cat:f?catOf(f):'More',done:t.classList.contains('done'),at:f?CATS.reduce((a,c)=>a<0?c[1].indexOf(f.id):a,-1):999}; }); /* at: its place in CATS (ladder order) */
     grid.querySelectorAll('.feat-cat').forEach(h=>h.remove());
-    for(const cat of order){ const list=info.filter(x=>x.cat===cat).sort((a,b)=>(a.done-b.done)||(b.p-a.p)); if(!list.length) continue;
+    for(const cat of order){ const list=info.filter(x=>x.cat===cat).sort((a,b)=>a.at-b.at); if(!list.length) continue;
       const h=document.createElement('div'); h.className='feat-cat'; h.dataset.cat=cat; const nd=list.filter(x=>x.done).length;
       h.innerHTML=`<span>${esc(cat)}</span><span class="meta">${nd} of ${list.length} done${featBonusText(cat)?` · finish all: ${esc(featBonusText(cat))}`:""}</span>`; /* the category bonus (it showed only in the old PC rail) */ grid.appendChild(h); list.forEach(x=>{ x.t.dataset.cat=cat; grid.appendChild(x.t); }); }
     const sync=()=>grid.querySelectorAll('.feat-cat').forEach(h=>{ const any=[...grid.querySelectorAll('.tile[data-cat="'+CSS.escape(h.dataset.cat)+'"]')].some(t=>t.style.display!=='none'); h.style.display=any?'':'none'; });

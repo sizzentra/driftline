@@ -2,8 +2,14 @@
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
   '## New in this build',
+  'Feats: 185 feats, every group has at least 15 (87 new); inside a group related feats sit together in ladder order (10, 25, 50 …). Feats you finished stay finished, also where the target changed.',
+  'Feats: every feat gives exactly 1 skill point, no coins and no crate (director); the few that bring a pet or a rod still do.',
+  'Feats: finishing a whole group gives +30%: Catching reel speed, Hotspots & surprises hotspots, Collection sale price, Legends & myths rare fish chance, Waters XP, Aquarium income, Style shiny chance, Gear trophy chance, Boardwalk & events oddity chance, Progress line tension, Paths bite speed; Pets doubles your pets’ bonuses.',
+  'Feats: new ladders: fish in a row 10, 25, 50, 100, 200; species 50, 100, 250, 500, 750, all; oddities 50, 100, 500 (repeats count) and 200, all (different). Tycoon is 1 billion coins, Fish scholar asks for every mastery star on 25 species, Tinkerer 5 attachments; the shiny feats moved to Style.',
+  'Feats: Line shop’s best customer, Quick draw, Wish list, Starry-eyed and Birds of a feather are gone; new: Seasoned angler, Night shift, Rainbow’s end, Blood moon rising, Trophy hall, Hoarder, Pet whisperer.',
+  'Line tension and fish temper never pass their 60% and 70% ceilings, also with a Feats bonus.',
+  'PC Feats: the group column fills the screen and the feat cards are bigger, three across.',
   'Feats: the two hotspot feats say “catches” again: oddities reeled in from a hotspot count too.',
-  'Feats: “Master of” the six voyage waters (Animal Farm to Mount Olympus) paid 0 coins; they now pay 4 to 9 million.',
   'Feats: finishing a whole group now gives twice as much (+5% became +10%, +10% became +20%), and every group gives a different stat (director).',
   'Feats: twelve groups, one for each stat in Stats, Bonuses: new Hotspots & surprises (hotspots) and Paths (fish temper; the three feats that sat under “More”); Progress gives line tension; “Aquarium & home” is now “Aquarium”.',
   'Feats: every description says exactly what to do (for example “Click a falling star in the night sky”); the bounty feats are “Bounty hunter” and “Most wanted”; “Find all oddities” counts all 300; “Master of tides” left the Waters group. Feats you finished stay finished.',

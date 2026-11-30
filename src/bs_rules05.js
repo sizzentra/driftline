@@ -8,12 +8,12 @@
 //  - finishing a water's Fish Log makes every fish from that water worth 10% more, forever
 // =====================================================================
 var FEAT_CATS_REF; // set by the Feats page code (bm_ui04.js)
-const FEAT_CAT_BONUS={'Catching':['bite',.1],'Hotspots & surprises':['hot',.1],'Collection':['sell',.1],'Legends & myths':['rare',.1],'Pets':['trophy',.1],'Waters':['xp',.1],'Aquarium':['tank',.2],'Style':['shiny',.1],'Gear':['reel',.1],'Boardwalk & events':['treasure',.2],'Progress':['tension',.1],'Paths':['calm',.1]}; /* the Feats batch (director, 2026-11-29: "double them", a group for every stat on the stat sheet): every amount doubled; Progress (was XP, like Waters) gives line tension, the new Hotspots & surprises and Paths groups hotspots and fish temper (Feel calls) */
+const FEAT_CAT_BONUS={'Catching':['reel',.3],'Hotspots & surprises':['hot',.3],'Collection':['sell',.3],'Legends & myths':['rare',.3],'Pets':['pets',1],'Waters':['xp',.3],'Aquarium':['tank',.3],'Style':['shiny',.3],'Gear':['trophy',.3],'Boardwalk & events':['treasure',.3],'Progress':['tension',.3],'Paths':['bite',.3]}; /* the director's amounts, 2026-11-30: +30% each; Pets doubles every pet bonus ('pets', 1 = +100%, a step below), Paths bite speed ("something that isnt fish temper") */
 let featBonusCache={n:-1,v:{}};
 function featCatDone(cat){ try{ if(!FEAT_CATS_REF||!S.feats) return false; const ids=((FEAT_CATS_REF.find(c=>c[0]===cat)||[])[1]||[]).filter(id=>FEATS.some(f=>f.id===id)); return ids.length>0&&ids.every(id=>S.feats[id]); }catch(e){ oops('bs_rules05:featCatDone',e); return false; } }
 function featCatBonus(k){ const n=S.feats?Object.keys(S.feats).length:0; if(featBonusCache.n!==n){ const v={}; for(const cat in FEAT_CAT_BONUS) if(featCatDone(cat)){ const [bk,x]=FEAT_CAT_BONUS[cat]; v[bk]=(v[bk]||0)+x; } featBonusCache={n,v}; } return featBonusCache.v[k]||0; }
-function featBonusText(cat){ const b=FEAT_CAT_BONUS[cat]; return b?fmtB(b[0],b[1])+' forever':''; } /* fmtB: line tension and fish temper read −10% */
-stepOn('bonus', function(v,k){ return v+featCatBonus(k); });
+function featBonusText(cat){ const b=FEAT_CAT_BONUS[cat]; return !b?'':b[0]==='pets'?'pet bonuses doubled forever':fmtB(b[0],b[1])+' forever'; } /* fmtB: line tension and fish temper read −10% */
+stepOn('bonus', function(v,k){ return v+featCatBonus(k)+(k==='pets'?0:petSum(k)*featCatBonus('pets')); }); /* every Feats group's stat; the Pets group adds your pets' bonus once more (doubled) */
 { const _v=specLocValue; specLocValue=function(loc){ return _v(loc)*(S.setDone&&S.setDone[loc]?1.1:1); }; }
 
 // ---------- bounty rewards (director, 2026-11-27: "Just scales and nibble crates"; no coins; daily tasks and weekly quests are gone) ----------

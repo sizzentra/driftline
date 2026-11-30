@@ -639,3 +639,23 @@ Director, 2026-11-29: "are all of them attaineable and good?", "double them", "a
 | Master of the voyage waters paid 0 coins: now 4M (Animal Farm) to 9M (Mount Olympus), a Feel call; under 10M keeps the pop-up within 80 letters | `c_logic.js` FEATS | qc 286 |
 | Hotspot feats: "Land 10 catches in hotspots (oddities count)": the counter takes every catch from a hotspot | `c_logic.js` | qc 287 |
 | `tools/measure.ps1 -Script reach`: proves every "all of them" feat can be finished (every fish catchable at its water at some hour, every oddity drawable, every hat, pet and rod with a way in, the caps high enough); 0 problems on 2026-11-30 | `tools/measure/reach.js` | |
+
+## The Feats batch, part 2 (2026-11-30, test builds)
+Director, 2026-11-30: "make sure all of the feats have 15 total if they dont already (leave all of them in the game that are in)", "can they all give 1", "build all 87 of them taking the best choices from our current new list but i want to approve and decide them".
+| Piece | Defined in | Note |
+|---|---|---|
+| 87 new feats (186 in all), every group at least 15 (Collection 16 and Waters 20 unchanged); each 1 skill point, coins in five sizes (2,000 to 25M, Feel calls), a big crate as every feat with a point | `c_logic.js` (block after FEATS, helper `F`), `bm_ui04.js` CATS | the list: `docs/reviews/feats_proposal.html`; built for the director to approve on the test builds |
+| Two new counters, kept by `migrate()`'s Object.assign of stats/gstats (no save rule needed): `stats.stormLeg` (Legendary or rarer in a storm), `gstats.nibFed` (Nibbles fed) | `c_logic.js` landFish, `ce_nibbles.js` nibFeed | start at 0 for everyone |
+| Feat texts that name a count read it when shown (`Object.defineProperty`, never `Object.assign`, which read the text at load before DECOR existed and stopped the game starting: caught by the start-up check) | `c_logic.js` | |
+
+## The Feats batch, part 3 (2026-11-30, test builds; the director's list of the night)
+| Piece | Defined in | Note |
+|---|---|---|
+| Every feat gives exactly 1 skill point, no coins, no crate; a feat's pet or rod stays (the only way to them); the `coins`/`pt` fields are gone from every feat | `c_logic.js` checkFeats and FEATS, `d8_v21.js`, `cg_paths.js`, `e_ui.js` (card: "+1 skill point"), `cw_pages08.js` (Learn) | director: "gold shoudlnt be a reward at all, i just want 1 skill point for all of them"; finished feats keep the points they paid |
+| Group rewards +30% each: Catching reel speed, Hotspots & surprises hotspots, Collection sale price, Legends & myths rare fish chance, Waters XP, Aquarium aquarium income, Style shiny chance, Gear trophy chance, Boardwalk & events oddity chance, Progress line tension, Paths bite speed; Pets doubles pet bonuses (`'pets'` in FEAT_CAT_BONUS, a bonus step adds `petSum` once more; Stats shows the doubled Pets column) | `bs_rules05.js`, `z_stats.js` | the director's numbers |
+| The ceilings (line tension 60%, fish temper 70%) hold after every bonus step | `c_logic.js` bonus() | qc 288 |
+| Feats by ladder: fish in a row 10/25/50/100/200 (Warming up, Hot hand, Can't miss, On a roll, Unbroken line), species 50/100/250/500/750/all, oddities 50/100/500 repeats and 200/all different, Tycoon 1B, Fish scholar = every mastery star on 25 species, Tinkerer 5 (Fully kitted is 10); removed: Line shop's best customer, Quick draw, Ten thousand casts, Wish list, Starry-eyed, Birds of a feather, New look, Fished-up fashion, Outfit change; new: Seasoned angler (3,000), Night shift, Rainbow's end, Blood moon rising, Trophy hall, Hoarder, Pet whisperer; shiny feats moved to Style. 185 feats | `c_logic.js`, `d8_v21.js`, `bm_ui04.js` CATS | new counters `stats.night`, `stats.rainbowShiny`, `stats.bloodEpic` (landFish) |
+| Inside a group the feats keep CATS order (ladder order), no longer "closest to finishing first" | `bm_ui04.js` organize | director: "catching fish 10 30 50 100 times ... should all be grouped together" |
+| Feat cards found by `data-fid`, not their name: a just-finished feat's "New" badge put it in a group "More" | `e_ui.js`, `bm_ui04.js` | qc 289 |
+| PC Feats: the group column reaches the bottom of the screen (groups share the height), cards three across and larger (title 20 px, the PC type scale) | `pc/ui_feats.js` | director: "fit the whole screen", "cards to be bigger" |
+| The list page is made from the game (`tools/measure.ps1 -Script feats`), every feat in page order with its status | `docs/reviews/feats_proposal.html`, `tools/measure/feats.js` | |

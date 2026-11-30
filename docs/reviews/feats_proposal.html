@@ -22,7 +22,7 @@ h1 b{color:var(--gold)}
 .fact span{color:var(--muted);font-size:14px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 4px;color:var(--muted);font-size:13.5px}
 .pill{display:inline-block;padding:1px 8px;border-radius:999px;font:800 12px var(--body);white-space:nowrap}
-.p-yes{background:#7fe3c41f;color:var(--mint)} .p-new{background:#ff9a7a1f;color:var(--coral)} .p-chk{background:#7fb8ff1f;color:var(--sky)}
+.p-in{background:#ffffff14;color:var(--fg)} .p-nw{background:#ffd36a24;color:var(--gold)} tr.nw td{background:#ffd36a08} .p-yes{background:#7fe3c41f;color:var(--mint)} .p-new{background:#ff9a7a1f;color:var(--coral)} .p-chk{background:#7fb8ff1f;color:var(--sky)}
 nav.chips{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;margin:14px 0 6px;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 nav.chips a{flex:none;text-decoration:none;color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font:700 13px var(--body)}
@@ -47,311 +47,34 @@ td.rw small{color:var(--sky);font-weight:800}
   table,thead,tbody,tr,td{display:block} thead{display:none}
   tr{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
   td{border:0;padding:0} td.id{grid-row:span 2;align-self:start;padding-top:2px}
-  td.nm{white-space:normal} td.ct,td.tg,td.rw,td.tr{grid-column:2}
-  td.tg::before{content:"Target: ";color:var(--muted)} td.rw::before{content:"Reward: ";color:var(--muted)}
+  td.nm{white-space:normal} td.tg,td.rw,td.tr{grid-column:2}
+  td.tg::before{content:"Target: ";color:var(--muted)}
   tr:hover td{background:none}
 }
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 <div class="wrap">
-  <h1>New feats for <b>Driftline</b></h1>
-  <p class="lede">87 proposed feats, so that <strong>every one of the 12 Feats groups has at least 15</strong> (every feat in the game today stays; Collection with 16 and Waters with 20 get none; 99 + 87 = 186), for you to mark. <strong>Nothing here is built.</strong> Reply with the numbers to keep, change or cut (for example “cut C11, change H7 to 30 stars”), or say “all of a group”. These are my ideas, so treat every one as a suggestion: your and Cam’s own ideas go in first.</p>
+  <h1>Every feat in <b>Driftline</b></h1>
+  <p class="lede">All <strong>185 feats</strong> on the test builds, group by group, in the order the Feats page shows them (related feats together, in ladder order). Mark any of them by number: keep, change or cut.</p>
   <div class="facts">
-    <div class="fact"><b>Rewards</b><span>Coins in five sizes, all Feel calls: 2,000 · 25,000 · 250,000 · 2.5M · 25M. Every new feat gives 1 skill point. Every feat also gives a crate, as today.</span></div>
-    <div class="fact"><b>Text</b><span>Each line is what the feat will say in the game, 45 letters at most. “Tap” reads “Click” on PC.</span></div>
-    <div class="fact"><b>Building it</b><span>Green ones count something the game already keeps. Coral ones need a new counter (they start at 0 for everyone). Blue ones need a check that the goal can be reached.</span></div>
+    <div class="fact"><b>Reward</b><span>Every feat gives <strong>1 skill point</strong>, nothing else; the few that bring a pet or a rod still do (it is the only way to get them). Finishing a whole group gives the lasting bonus shown beside its name.</span></div>
+    <div class="fact"><b>Skill points</b><span>Feats 185 + Fish Log 81 + Almanac 5 = 271 without levels; maxing every skill takes 239.</span></div>
+    <div class="fact"><b>Text</b><span>Each line is exactly what the game says, as PC shows it; phones say “Tap” where PC says “Click”.</span></div>
   </div>
-  <div class="legend"><span><i class="pill p-yes">Tracked</i> the game counts this today</span><span><i class="pill p-new">New counter</i> starts counting once built</span><span><i class="pill p-chk">Check</i> confirm the target can be reached first</span></div>
+  <div class="legend"><span><i class="pill p-in">In the game</i> unchanged</span><span><i class="pill p-chk">Changed</i> changed tonight (target, text or group)</span><span><i class="pill p-nw">New</i> new on the test builds</span></div>
   <nav class="chips" id="chips" aria-label="Groups"></nav>
   <div id="groups"></div>
-  <p class="foot">Five stats only rods and attachments give (snag strain, favourite food pull, hybrid chance, Nibble chance, rare fish hold-back) have no group. They are not on the Stats sheet and the game reads them from the rod alone. Giving them groups is possible (five more groups, 100 more feats) and is your call.</p>
+  <p class="foot">Five stats only rods and attachments give (snag strain, favourite food pull, hybrid chance, Nibble chance, rare fish hold-back) have no group: they are not on the Stats sheet and the game reads them from the rod alone. Fish temper no longer has a group either (Paths gives bite speed).</p>
 </div>
 <script>
-/* tier: 1 = 2,000 · 2 = 25,000 +1 pt · 3 = 250,000 +2 · 4 = 2,500,000 +3 · 5 = 25,000,000 +5 ; k: y tracked, n new counter, c check */
-const R={1:['2,000','+1 pt'],2:['25,000','+1 pt'],3:['250,000','+1 pt'],4:['2,500,000','+1 pt'],5:['25,000,000','+1 pt']}; /* director, 2026-11-30: "can they all give 1" */
-const G=[
-['Catching','C','+10% bite speed','10 feats today',[
-[1,'First bite','Land your very first fish','fish landed','1','y'],
-[1,'Fifty and counting','Land 50 fish','fish landed','50','y'],
-[2,'Quarter thousand','Land 250 fish','fish landed','250','y'],
-[2,'Four figures','Land 1,000 fish','fish landed','1,000','y'],
-[4,'Ten thousand casts','Land 10,000 fish','fish landed','10,000','y'],
-[5,'Lifelong angler','Land 25,000 fish','fish landed','25,000','y'],
-[2,'Quick draw','Hook 100 fish right as the big splash hits','perfect hooks','100','y'],
-[3,'Reflex master','Hook 500 fish right as the big splash hits','perfect hooks','500','y'],
-[3,'Hot hand','Land 50 fish in a row, none getting away','best streak','50','y'],
-[4,'Can’t miss','Land 100 fish in a row, none getting away','best streak','100','y'],
-[1,'Snap happy','Snap 100 lines','lines snapped','100','y'],
-[2,'Night shift','Land 100 fish at night','fish landed at night','100','n'],
-[2,'Early bird','Land 50 fish at dawn','fish landed at dawn','50','n'],
-[3,'Rain or shine','Land a fish in every kind of weather','weathers fished in','all','n'],
-[2,'Heavyweight','Land a fish heavier than 100 kg','heaviest fish (Fish Log)','100 kg','c'],
-[3,'The big one','Land a fish heavier than 500 kg','heaviest fish (Fish Log)','500 kg','c'],
-[2,'Steady nerves','Land 25 fish while the line is in the red','fish landed at high tension','25','n'],
-[2,'One-cast wonder','Land a fish 5 seconds after it bites','fastest landing','5 s','n'],
-[2,'Marathon fight','Land a fish after fighting it for a minute','longest fight landed','60 s','n'],
-[3,'Regular at the water','Fish on 30 different days','days played','30','n']]],
-['Hotspots & surprises','H','+10% hotspots','6 feats today',[
-[1,'Ripple rookie','Land 25 fish from rippling hotspots','hotspot fish','25','y'],
-[3,'Hotspot hunter','Land 250 fish from rippling hotspots','hotspot fish','250','y'],
-[4,'Hotspot whisperer','Land 1,000 fish from rippling hotspots','hotspot fish','1,000','y'],
-[2,'Frenzy regular','Play 25 Fish Frenzy mini-games','frenzies played','25','y'],
-[3,'Frenzy veteran','Play 100 Fish Frenzy mini-games','frenzies played','100','y'],
-[3,'Butter-free fingers','Tap 500 leaping fish in Fish Frenzies','frenzy fish','500','y'],
-[2,'Frenzy feast','Tap 20 leaping fish in one Fish Frenzy','best frenzy','20','n'],
-[2,'Glitter frenzy','Tap a shiny leaping fish in a Fish Frenzy','shiny frenzy fish','1','n'],
-[2,'Wish list','Tap 10 falling stars in the night sky','falling stars','10','y'],
-[3,'Starry-eyed','Tap 50 falling stars in the night sky','falling stars','50','y'],
-[2,'Storm regular','Land 10 Epic or rarer fish in storms','Epic+ in storms','10','y'],
-[3,'Eye of the storm','Land a Legendary or rarer fish in a storm','Legendary+ in storms','1','n'],
-[2,'Rainbow’s end','Land a shiny fish under a rainbow','shiny under a rainbow','1','n'],
-[2,'Aurora angler','Land 25 fish under the aurora','fish under the aurora','25','n'],
-[2,'Blood moon rising','Land an Epic or rarer fish in a Blood Moon','Epic+ in a Blood Moon','1','n'],
-[2,'Golden hour','Land 25 fish in Gilded light','fish in Gilded light','25','n'],
-[2,'Lost in the fog','Land 10 night fish by day in the fog','night fish in fog','10','n'],
-[2,'Spawning season','Land 50 fish during the spawning run','fish in the spawning run','50','n'],
-[3,'Boost stacker','Have 6 boosts running at once','most boosts at once','6','c'],
-[2,'Lucky streak','Land 3 hotspot fish in a row','hotspot fish in a row','3','n']]],
-['Collection','L','+10% sale price','16 feats today',[
-[1,'Spotter','Find 5 species','species found','5','y'],
-[2,'Field notes','Find 75 species','species found','75','y'],
-[3,'Fish nerd','Find 400 species','species found','400','y'],
-[4,'Half the book','Find 520 species','species found','520','y'],
-[4,'Three-quarters there','Find 780 species','species found','780','y'],
-[3,'So shiny','Land 100 shiny fish','shiny fish','100','y'],
-[4,'Shine on','Land 250 shiny fish','shiny fish','250','y'],
-[3,'Glittering prize','Land a shiny Epic or rarer fish','shiny Epic+','1','n'],
-[3,'Trophy hall','Land 200 trophy-size fish','trophy fish','200','y'],
-[4,'Trophy palace','Land 500 trophy-size fish','trophy fish','500','y'],
-[2,'Odd one out','Find 50 different oddities','oddity kinds','50','y'],
-[3,'Curator','Find 150 different oddities','oddity kinds','150','y'],
-[2,'Pocket lint','Fish up 100 oddities (repeats count)','oddities fished up','100','y'],
-[3,'Hoarder','Fish up 500 oddities (repeats count)','oddities fished up','500','y'],
-[2,'Star student','Earn 3 mastery stars on 25 species','species at 3 stars','25','y'],
-[2,'Fully mastered','Earn every mastery star on one species','species at 4 stars','1','y'],
-[4,'Mastery collector','Earn every mastery star on 50 species','species at 4 stars','50','y'],
-[2,'Hybrid vigour','Land 5 different hybrid fish','hybrid kinds','5','n'],
-[2,'Fish market','Sell 1,000 fish','fish sold','1,000','n'],
-[1,'Packed to the lid','Fill your cooler to the top','cooler full','1','y']]],
-['Legends & myths','M','+10% rare fish chance','7 feats today',[
-[2,'Pond legend','Land a Legendary fish in Willow Pond','Legendaries at Willow Pond','1','y'],
-[3,'Legend seeker','Land 25 different Legendaries','Legendary kinds','25','y'],
-[4,'Legend keeper','Land 50 different Legendaries','Legendary kinds','50','y'],
-[4,'Myth chaser','Land 10 different Mythic fish','Mythic kinds','10','y'],
-[2,'Seeing double','Land the same Legendary twice','one Legendary twice','2','y'],
-[3,'Old friends','Land one Legendary 10 times','one Legendary, catches','10','y'],
-[3,'Shiny legend','Land a shiny Legendary','shiny Legendary','1','n'],
-[4,'Shiny myth','Land a shiny Mythic fish','shiny Mythic','1','n'],
-[3,'Legend on the wall','Land a trophy-size Legendary','trophy Legendary','1','n'],
-[3,'Legends abroad','Land a Legendary in 10 different waters','waters with a Legendary','10','y'],
-[4,'Every water’s legend','Land a Legendary in every water','waters with a Legendary','20','y'],
-[4,'Myths abroad','Land a Mythic fish in 5 different waters','waters with a Mythic','5','y'],
-[1,'Epic start','Land your first Epic fish','Epic kinds','1','y'],
-[3,'Epic hunter','Land 50 different Epic fish','Epic kinds','50','y'],
-[4,'Epic encyclopedia','Land every Epic fish','Epic kinds','123','y'],
-[2,'Rare hundred','Land 100 different Rare fish','Rare kinds','100','y'],
-[2,'Night legend','Land a Legendary at night','Legendary at night','1','n'],
-[3,'Lucky day','Land 2 Legendaries within 10 minutes','Legendaries in 10 min','2','n'],
-[3,'Humble beginnings','Land a Legendary on plain worms','Legendary on worms','1','n'],
-[4,'Back to back','Land Legendaries on two casts in a row','Legendaries in a row','2','n']]],
-['Pets','P','+10% trophy chance','4 feats today',[
-[1,'First friend','Own 2 pets','pets owned','2','y'],
-[2,'Pet parade','Own 10 pets','pets owned','10','y'],
-[3,'Full house','Own 25 pets','pets owned','25','y'],
-[4,'Zookeeper','Own 45 pets','pets owned','45','y'],
-[2,'Belly rubs','Tap your pets to pet them 500 times','pets petted','500','y'],
-[3,'Pet whisperer','Tap your pets to pet them 2,500 times','pets petted','2,500','y'],
-[1,'Good friends','Reach bond level 5 with a pet','best bond level','5','y'],
-[4,'Inseparable','Reach bond level 10 with 15 pets','pets at bond 10','15','y'],
-[3,'Best friends club','Reach bond level 10 with 5 pets','pets at bond 10','5','y'],
-[2,'Crate surprise','Get a pet from a Mystery Crate','pets from crates','1','n'],
-[1,'Stray magnet','Find a pet among the oddities','junk pets owned','1','y'],
-[3,'All the strays','Own every pet found among oddities','junk pets owned','5','y'],
-[2,'Prize pet','Win a pet at the Prize Counter','prize pets owned','1','y'],
-[4,'Rare companions','Own 5 top-tier crate pets','top crate pets','5','y'],
-[1,'Dress-up','Put an accessory on a pet','pet accessories worn','1','c'],
-[1,'Changing favourites','Pick a new favourite pet 10 times','favourite changes','10','n'],
-[3,'Dynamic duo','Favourite and companion both at bond 10','pair at bond 10','1','y'],
-[2,'Dog days','Own every dog (dog, corgi, puppy, shiba)','dogs owned','4','y'],
-[3,'Birds of a feather','Own every bird pet','bird pets owned','9','y'],
-[2,'Night watch','Own the bat, the owl and the firefly jar','night pets owned','3','y']]],
-['Waters','W','+10% XP','20 feats today (one per water)',[
-[1,'Explorer','Open 5 waters','waters open','5','y'],
-[2,'Wanderer','Open 10 waters','waters open','10','y'],
-[4,'Every shore','Open all 20 waters','waters open','20','y'],
-[2,'First master','Finish the Fish Log of one water','Fish Logs finished','1','y'],
-[3,'Five-water master','Finish the Fish Log of 5 waters','Fish Logs finished','5','y'],
-[4,'Ten-water master','Finish the Fish Log of 10 waters','Fish Logs finished','10','y'],
-[2,'Home waters','Land 500 fish in Willow Pond','fish landed here (Fish Log)','500','y'],
-[2,'Salt in the veins','Land 500 fish in Saltmarsh Coast','fish landed here','500','y'],
-[2,'Cold feet','Land 500 fish in Frostbite Lake','fish landed here','500','y'],
-[2,'Mountain air','Land 500 fish in Canadian Rockies','fish landed here','500','y'],
-[2,'Reef regular','Land 500 fish in Coral Shallows','fish landed here','500','y'],
-[3,'Into the deep','Land 500 fish in Midnight Deep','fish landed here','500','y'],
-[3,'Hot springs','Land 500 fish in Ember Springs','fish landed here','500','y'],
-[3,'Wish upon a lake','Land 500 fish in Starfall Lake','fish landed here','500','y'],
-[3,'Barnyard angler','Land 500 fish in Animal Farm','fish landed here','500','y'],
-[3,'All you can eat','Land 500 fish in The Buffet','fish landed here','500','y'],
-[3,'Middle management','Land 500 fish in Corporate Pond','fish landed here','500','y'],
-[3,'Pharaoh’s catch','Land 500 fish in The Nile','fish landed here','500','y'],
-[3,'Plugged in','Land 500 fish in Circuit Lake','fish landed here','500','y'],
-[4,'Fit for the gods','Land 500 fish in Mount Olympus','fish landed here','500','y']]],
-['Aquarium','A','+20% aquarium income','4 feats today',[
-[1,'First guest','Put a fish in your aquarium','fish in the aquarium','1','y'],
-[3,'Packed tank','Fill every spot in your aquarium','aquarium full','1','y'],
-[2,'Room to grow','Buy 5 aquarium slots','slots bought','5','y'],
-[4,'Biggest tank','Buy every aquarium slot','slots bought','15','y'],
-[3,'Decorator','Own 30 decorations','decorations owned','30','y'],
-[4,'Every ornament','Own all 45 decorations','decorations owned','45','y'],
-[2,'Cozy corner','Place 10 decorations at once','decorations placed','10','c'],
-[2,'Fed and happy','Feed your aquarium fish 100 Nibbles','Nibbles fed','100','y'],
-[2,'Spoiled rotten','Feed one fish 25 Nibbles','most Nibbles one fish','25','y'],
-[2,'Nibble jar','Hold 100 Nibbles at once','Nibbles held','100','y'],
-[2,'Shiny showcase','Keep a shiny fish in your aquarium','shiny in the tank','1','c'],
-[3,'Legendary exhibit','Keep a Legendary in your aquarium','Legendary in the tank','1','y'],
-[4,'Mythic exhibit','Keep a Mythic fish in your aquarium','Mythic in the tank','1','y'],
-[3,'Rainbow tank','Keep one fish of every rarity in the tank','rarities in the tank','6','y'],
-[3,'Tank income','Collect 1,000,000 coins from your aquarium','aquarium coins','1M','n'],
-[5,'Tank tycoon','Collect 50M coins from your aquarium','aquarium coins','50M','n'],
-[2,'Big fish, small tank','Keep a trophy-size fish in your aquarium','trophy in the tank','1','c'],
-[3,'World tour tank','Keep fish from 10 waters in your aquarium','waters in the tank','10','y'],
-[2,'Stronger together','Make aquarium fish stronger 10 times','times made stronger','10','y'],
-[3,'Collector’s tank','Keep 15 different species at once','species in the tank','15','y']]],
-['Style','S','+10% shiny chance','4 feats today',[
-[1,'New look','Buy your first clothing item','items bought','1','y'],
-[2,'Shopaholic','Buy 25 clothing items','items bought','25','y'],
-[3,'Closet full','Buy 75 clothing items','items bought','75','y'],
-[3,'Hat rack','Own 30 hats','hats owned','30','y'],
-[4,'Hat mountain','Own 45 hats','hats owned','45','y'],
-[2,'Fished-up fashion','Own 10 hats found while fishing','fished hats owned','10','y'],
-[4,'Every fished hat','Own every hat found while fishing','fished hats owned','24','y'],
-[3,'Prize fashion','Own every prize hat (counter and claw)','prize hats owned','4','y'],
-[2,'Outfit change','Own 10 outfits','outfits owned','10','y'],
-[2,'Shoe collector','Own 10 pairs of shoes','shoes owned','10','y'],
-[2,'Accessorised','Own 10 neck items','neck items owned','10','y'],
-[2,'Caped angler','Own 5 back items','back items owned','5','y'],
-[1,'Glasses on','Own 5 pairs of glasses','glasses owned','5','y'],
-[2,'Paint the town','Own 15 colors','colors owned','15','y'],
-[2,'Pattern play','Own 10 fabrics','fabrics owned','10','y'],
-[4,'Full wardrobe','Own every outfit in the shop','shop outfits owned','all','y'],
-[1,'Quick change','Change your outfit 25 times','outfit changes','25','n'],
-[2,'Matching set','Wear a hat, outfit, shoes, neck and back','slots worn at once','5','y'],
-[3,'Dressed for success','Land a Legendary wearing the Top Hat','Legendary in a Top Hat','1','n'],
-[4,'Head to toe','Own 150 things to wear','wearables owned','150','c']]],
-['Gear','G','+10% reel speed','5 feats today',[
-[1,'Spare rod','Own 2 rods','rods owned','2','y'],
-[3,'Rod wall','Own 12 rods','rods owned','12','y'],
-[4,'Every rod','Own all 18 rods','rods owned','18','y'],
-[1,'Tuned up','Upgrade a rod to level 5','best rod level','5','y'],
-[3,'Fully tuned','Upgrade 5 rods to level 10','rods at level 10','5','y'],
-[5,'Workshop master','Upgrade every rod you own to level 10','rods at level 10','all owned','y'],
-[1,'Attached','Put an attachment on a rod','attachments fitted','1','y'],
-[2,'Full slots','Fill all 3 slots on a rod','slots filled on one rod','3','y'],
-[3,'Tinkerer','Own 15 different attachments','attachments owned','15','y'],
-[4,'Every gadget','Own all 19 attachments','attachments owned','19','y'],
-[2,'Top tackle','Raise one tackle upgrade to its top level','tackle at top level','1','y'],
-[4,'Tackle box','Raise every tackle upgrade to its top level','tackle at top level','6','y'],
-[3,'Two hundred pound test','Raise the Line to 200 lb','Line level','top','y'],
-[1,'Saved setup','Save a rod preset','presets saved','1','y'],
-[2,'Three presets','Fill all three presets','presets saved','3','y'],
-[2,'Bait shop regular','Use 500 bait','bait used','500','n'],
-[2,'Picky eater','Use every kind of bait','bait kinds used','all','n'],
-[3,'Boost addict','Use 100 boosts','boosts used','100','n'],
-[4,'Champion’s rack','Own the Champion Rod and Leviathan Spine','both rods owned','2','y'],
-[2,'Lucky find','Get the Golden Rod from a crate','Golden Rod owned','1','y']]],
-['Boardwalk & events','B','+20% oddity chance','5 feats today',[
-[1,'Derby debut','Finish a fishing derby with a medal','medals won','1','y'],
-[2,'Silver lining','Win 5 derby silver medals','silver medals','5','y'],
-[2,'Bronze age','Win 10 derby bronze medals','bronze medals','10','y'],
-[4,'Gold rush','Win 25 derby gold medals','gold medals','25','y'],
-[2,'Crate fan','Open 50 Mystery Crates','crates opened','50','y'],
-[3,'Crate hoarder','Open 250 Mystery Crates','crates opened','250','y'],
-[3,'Claw expert','Win 50 claw machine prizes','claw prizes','50','y'],
-[2,'Plush life','Win the Plush Crab Hat from the claw','Plush Crab Hat owned','1','y'],
-[1,'Coin flipper','Play 25 coin flips','coin flips','25','y'],
-[2,'Heads I win','Win 10 coin flips','coin flips won','10','y'],
-[1,'Scratch that','Play 25 scratch cards','scratch cards','25','y'],
-[2,'Scratch winner','Win 10 scratch cards','scratch cards won','10','y'],
-[2,'Treasure hunter','Open 10 treasure chests','chests opened','10','y'],
-[2,'Wheel of fortune','Spin the prize wheel 25 times','wheel spins','25','y'],
-[2,'Ticket stub','Earn 10,000 tickets in total','tickets earned','10,000','n'],
-[2,'Counter regular','Buy 10 prizes at the Prize Counter','prizes bought','10','n'],
-[4,'Everything on the counter','Own every Prize Counter prize','prizes owned','all','y'],
-[1,'Join the fun','Take part in a live event','events joined','1','n'],
-[3,'Event regular','Take part in 5 live events','events joined','5','n'],
-[3,'Jackpot','Win a coin jackpot','jackpots won','1','n']]],
-['Progress','R','−10% line tension','14 feats today',[
-[1,'Level 10','Reach level 10','level','10','y'],
-[2,'Level 25','Reach level 25','level','25','y'],
-[3,'Level 50','Reach level 50','level','50','y'],
-[4,'Level 75','Reach level 75','level','75','y'],
-[5,'Level 100','Reach level 100','level','100','c'],
-[4,'Star angler','Reach angler rank 100 in the Fish Log','angler rank','100','y'],
-[4,'Big money','Earn 100,000,000 coins in total','coins earned','100M','y'],
-[5,'Billionaire','Earn 1,000,000,000 coins in total','coins earned','1B','y'],
-[3,'Big spender','Spend 10,000,000 coins','coins spent','10M','n'],
-[2,'Scale saver','Hold 500 Scales at once','Scales held','500','y'],
-[3,'Scale hoard','Earn 2,500 Scales in total','Scales earned','2,500','n'],
-[3,'Bounty regular','Claim 250 bounties','bounties claimed','250','y'],
-[4,'Bounty legend','Claim 1,000 bounties','bounties claimed','1,000','y'],
-[3,'Variety hunter','Finish 25 variety hunt bounties','variety hunts','25','n'],
-[3,'Riding high','Reach Tide Pass level 75','Tide Pass level','75','y'],
-[4,'Full pass','Reach Tide Pass level 100','Tide Pass level','100','y'],
-[2,'Market darling','Land 100 fish the fishmonger asks for','fishmonger fish','100','y'],
-[3,'Five voyages','Set sail again 5 times','voyages','5','y'],
-[4,'Ten voyages','Set sail again 10 times','voyages','10','y'],
-[3,'Pearl diver','Hold 25 Wisdom Pearls','pearls held','25','y']]],
-['Paths','T','−10% fish temper','4 feats today',[
-[1,'First road','Choose your first Path','Paths chosen','1','y'],
-[2,'Three roads','Have three Paths chosen at once','Paths chosen','3','y'],
-[1,'Rank II','Raise a Path to rank II','best Path rank','2','y'],
-[2,'Rank III','Raise a Path to rank III','best Path rank','3','y'],
-[2,'Rank IV','Raise a Path to rank IV','best Path rank','4','y'],
-[3,'Two at the top','Raise 2 Paths to rank V','Paths at rank V','2','y'],
-[4,'Five at the top','Raise 5 Paths to rank V','Paths at rank V','5','y'],
-[4,'Ten at the top','Raise 10 Paths to rank V','Paths at rank V','10','y'],
-[5,'Peak of every road','Raise all fifteen Paths to rank V','Paths at rank V','15','y'],
-[1,'Change of heart','Switch a Path for another one','Paths switched','1','n'],
-[2,'Try them all','Try every option of one fork','options tried in a fork','all','y'],
-[3,'Explorer of roads','Rank up 30 different Path options','options with rank','30','y'],
-[3,'Well rounded','Have a Path chosen in every open fork','open forks filled','all','y'],
-[3,'All forks open','Open all fifteen forks (level 75)','forks open','15','y'],
-[2,'Seasoned traveller','Fish 10 hours with three Paths chosen','hours on Paths','10','n'],
-[3,'Path XP','Earn 100,000 Path XP in total','Path XP','100,000','c'],
-[3,'Fast learner','Raise a Path to rank V in one voyage','rank V in one voyage','1','n'],
-[4,'Steady at the top','Have 3 rank V Paths chosen at once','rank V Paths chosen','3','y'],
-[2,'Fresh start','Rank up a Path again after a new voyage','rank-ups after a voyage','1','n'],
-[3,'Road scholar','Read every Path’s description in Learn','Path lessons read','all','c']]]
-];
-const K={y:['p-yes','Tracked'],n:['p-new','New counter'],c:['p-chk','Check']};
-/* 20 in total per group (director, 2026-11-30: "20 total"): these were cut from the first list of 240 */
-const CUT=new Set(['First bite','Lifelong angler','Snap happy','Early bird','Rain or shine','The big one','Steady nerves','One-cast wonder','Marathon fight','Regular at the water',
- 'Ripple rookie','Golden hour','Lost in the fog','Spawning season','Boost stacker','Lucky streak',
- 'Spotter','Field notes','So shiny','Shine on','Glittering prize','Trophy hall','Trophy palace','Odd one out','Pocket lint','Hoarder','Star student','Fully mastered','Mastery collector','Hybrid vigour','Fish market','Packed to the lid',
- 'Pond legend','Myths abroad','Rare hundred','Night legend','Lucky day','Humble beginnings','Back to back',
- 'First friend','Dress-up','Changing favourites','Night watch',
- 'Explorer','Wanderer','Every shore','First master','Five-water master','Ten-water master','Home waters','Salt in the veins','Cold feet','Mountain air','Reef regular','Into the deep','Hot springs','Wish upon a lake','Barnyard angler','All you can eat','Middle management','Pharaoh’s catch','Plugged in','Fit for the gods',
- 'Cozy corner','Shiny showcase','Big fish, small tank','Collector’s tank',
- 'Glasses on','Quick change','Dressed for success','Head to toe',
- 'Spare rod','Saved setup','Bait shop regular','Picky eater','Lucky find',
- 'Coin flipper','Bronze age','Ticket stub','Counter regular','Join the fun',
- 'Level 10','Level 75','Level 100','Star angler','Billionaire','Big spender','Scale saver','Scale hoard','Bounty legend','Variety hunter','Full pass','Market darling','Ten voyages','Pearl diver',
- 'Seasoned traveller','Path XP','Road scholar','Fresh start',
- /* 15 a group (director, 2026-11-30: "make sure all of the feats have 15 total") */
- 'Fifty and counting','Quarter thousand','Reflex master','Night shift','Heavyweight',
- 'Frenzy feast','Glitter frenzy','Rainbow’s end','Aurora angler','Blood moon rising',
- 'Fish nerd','Half the book','Three-quarters there','Curator',
- 'Old friends','Shiny legend','Shiny myth','Legend on the wall','Epic encyclopedia',
- 'Pet whisperer','Crate surprise','Rare companions','Dynamic duo','Dog days',
- 'Spoiled rotten','Nibble jar','Tank income','Tank tycoon','Stronger together',
- 'Shoe collector','Accessorised','Caped angler','Paint the town','Pattern play',
- 'Workshop master','Two hundred pound test','Three presets','Boost addict','Champion’s rack',
- 'Heads I win','Scratch that','Scratch winner','Event regular','Jackpot',
- 'Level 25','Level 50','Big money','Bounty regular','Riding high',
- 'Change of heart','Try them all','Explorer of roads','Fast learner','Steady at the top']);
-G.forEach(g=>{ g[4]=g[4].filter(r=>!CUT.has(r[1])); });
+const ROWS=[["Catching","Getting the hang of it","Land 10 fish","10","","","g"],["Catching","Regular at the dock","Land 100 fish","100","","","g"],["Catching","Old salt","Land 500 fish","500","","","g"],["Catching","Four figures","Land 1,000 fish","1,000","","","n"],["Catching","Living legend","Land 2,000 fish","2,000","","","g"],["Catching","Seasoned angler","Land 3,000 fish","3,000","","","n"],["Catching","Fish whisperer","Land 5,000 fish","5,000","","","g"],["Catching","Warming up","Land 10 fish in a row, none getting away","10","","","c"],["Catching","Hot hand","Land 25 fish in a row, none getting away","25","","","c"],["Catching","Can’t miss","Land 50 fish in a row, none getting away","50","","","n"],["Catching","On a roll","Land 100 fish in a row, none getting away","100","","","n"],["Catching","Unbroken line","Land 200 fish in a row, none getting away","200","","","n"],["Catching","Sharp eye","Hook 25 fish right as the big splash hits","25","","","g"],["Catching","Night shift","Land 100 fish at night","100","","","n"],["Catching","Butterfingers","Snap 10 lines","10","","","g"],["Hotspots \u0026 surprises","Water reader","Land 10 catches in hotspots (oddities count)","10","","","g"],["Hotspots \u0026 surprises","Ripple sense","Land 100 catches in hotspots (oddities count)","100","","","g"],["Hotspots \u0026 surprises","Hotspot hunter","Land 250 catches in hotspots (oddities count)","250","","","n"],["Hotspots \u0026 surprises","Hotspot whisperer","Land 1,000 catches in hotspots","1,000","","","n"],["Hotspots \u0026 surprises","Frenzy fan","Play 5 Fish Frenzy mini-games","5","","","g"],["Hotspots \u0026 surprises","Frenzy regular","Play 25 Fish Frenzy mini-games","25","","","n"],["Hotspots \u0026 surprises","Frenzy veteran","Play 100 Fish Frenzy mini-games","100","","","n"],["Hotspots \u0026 surprises","Fast fingers","Click 100 leaping fish in Fish Frenzies","100","","","g"],["Hotspots \u0026 surprises","Butter-free fingers","Click 500 leaping fish in Fish Frenzies","500","","","n"],["Hotspots \u0026 surprises","Make a wish","Click a falling star in the night sky","1","","","g"],["Hotspots \u0026 surprises","Storm chaser","Land an Epic or rarer fish in a storm","1","","","g"],["Hotspots \u0026 surprises","Storm regular","Land 10 Epic or rarer fish in storms","10","","","n"],["Hotspots \u0026 surprises","Eye of the storm","Land a Legendary or rarer fish in a storm","1","","","n"],["Hotspots \u0026 surprises","Rainbow’s end","Land a shiny fish under a rainbow","1","","","n"],["Hotspots \u0026 surprises","Blood moon rising","Land an Epic or rarer fish in a Blood Moon","1","","","n"],["Collection","Naturalist","Find 50 species","50","","","c"],["Collection","Field guide","Find 100 species","100","","","c"],["Collection","Marine biologist","Find 250 species","250","","","c"],["Collection","Professor of fish","Find 500 species","500","","","c"],["Collection","Walking encyclopedia","Find 750 species","750","","","c"],["Collection","Complete encyclopedia","Find all 1040 species","1,040","","","g"],["Collection","Fish scholar","Earn every mastery star on 25 species","25","","","c"],["Collection","Cabinet of curiosities","Find 200 different oddities","200","","","c"],["Collection","Museum of the absurd","Find all 300 oddities","300","","","g"],["Collection","Finders keepers","Fish up 50 oddities (repeats count)","50","","","c"],["Collection","Beachcomber","Fish up 100 oddities (repeats count)","100","Crab","","c"],["Collection","Hoarder","Fish up 500 oddities (repeats count)","500","","","n"],["Collection","Wall mount","Land 5 trophy-size fish","5","","","g"],["Collection","Trophy room","Land 50 trophy-size fish","50","","","g"],["Collection","Trophy hall","Land 200 trophy-size fish","200","","","n"],["Legends \u0026 myths","Myth made real","Land a Legendary fish","1","","","g"],["Legends \u0026 myths","Legend hunter","Land 5 different Legendaries","5","","","g"],["Legends \u0026 myths","Mythologist","Land 12 different Legendaries","12","","","g"],["Legends \u0026 myths","Legend seeker","Land 25 different Legendaries","25","","","n"],["Legends \u0026 myths","Legend keeper","Land 50 different Legendaries","50","","","n"],["Legends \u0026 myths","Keeper of legends","Land every Legendary","80","","","g"],["Legends \u0026 myths","Seeing double","Land the same Legendary twice","2","","","n"],["Legends \u0026 myths","Legends abroad","Land a Legendary in 10 different waters","10","","","n"],["Legends \u0026 myths","Every water’s legend","Land a Legendary in every water","20","","","n"],["Legends \u0026 myths","Beyond legend","Land a Mythic fish, rarer than Legendary","1","Narwhal","","g"],["Legends \u0026 myths","Myth hunter","Land 3 different Mythic fish","3","","Leviathan Spine","g"],["Legends \u0026 myths","Myth chaser","Land 10 different Mythic fish","10","","","n"],["Legends \u0026 myths","Keeper of myths","Land every Mythic fish","20","","","g"],["Legends \u0026 myths","Epic start","Land your first Epic fish","1","","","n"],["Legends \u0026 myths","Epic hunter","Land 50 different Epic fish","50","","","n"],["Pets","Menagerie","Own 3 pets","3","","","g"],["Pets","Pet parade","Own 10 pets","10","","","n"],["Pets","Full house","Own 25 pets","25","","","n"],["Pets","Zookeeper","Own 45 pets","45","","","n"],["Pets","Noah’s dock","Own all 63 pets","63","","","g"],["Pets","Good boy, good girl","Click your pets to pet them 50 times","50","","","g"],["Pets","Belly rubs","Click your pets to pet them 500 times","500","","","n"],["Pets","Pet whisperer","Click your pets to pet them 2,500 times","2,500","","","n"],["Pets","Good friends","Reach bond level 5 with a pet","5","","","n"],["Pets","Best friends","Reach bond level 10 with a pet","10","","","g"],["Pets","Best friends club","Reach bond level 10 with 5 pets","5","","","n"],["Pets","Inseparable","Reach bond level 10 with 15 pets","15","","","n"],["Pets","Stray magnet","Find a pet among the oddities","1","","","n"],["Pets","All the strays","Own all 5 pets found among oddities","5","","","n"],["Pets","Prize pet","Win a pet at the Prize Counter","1","","","n"],["Waters","Master of Willow Pond","Find every fish in Willow Pond","52","","","g"],["Waters","Master of Stonebrook River","Find every fish in Stonebrook River","52","","","g"],["Waters","Master of Maplewood Hollow","Find every fish in Maplewood Hollow","52","","","g"],["Waters","Master of Saltmarsh Coast","Find every fish in Saltmarsh Coast","52","","","g"],["Waters","Master of Frostbite Lake","Find every fish in Frostbite Lake","52","Penguin","","g"],["Waters","Master of Canadian Rockies","Find every fish in Canadian Rockies","52","","","g"],["Waters","Master of Coral Shallows","Find every fish in Coral Shallows","52","","","g"],["Waters","Master of Florida Keys","Find every fish in Florida Keys","52","","","g"],["Waters","Master of Brine Shelf","Find every fish in Brine Shelf","52","","","g"],["Waters","Master of Amazon Rainforest","Find every fish in Amazon Rainforest","52","","","g"],["Waters","Master of Midnight Deep","Find every fish in Midnight Deep","52","","","g"],["Waters","Master of Hollow Trench","Find every fish in Hollow Trench","52","","","g"],["Waters","Master of Ember Springs","Find every fish in Ember Springs","52","","","g"],["Waters","Master of Starfall Lake","Find every fish in Starfall Lake","52","","","g"],["Waters","Master of Uncharted Waters","Find every fish in Uncharted Waters","52","","","g"],["Waters","Master of Uncharted Waters","Find every fish in Uncharted Waters","52","","","g"],["Waters","Master of Uncharted Waters","Find every fish in Uncharted Waters","52","","","g"],["Waters","Master of Uncharted Waters","Find every fish in Uncharted Waters","52","","","g"],["Waters","Master of Uncharted Waters","Find every fish in Uncharted Waters","52","","","g"],["Waters","Master of Uncharted Waters","Find every fish in Uncharted Waters","52","","","g"],["Aquarium","First guest","Put a fish in your aquarium","1","","","n"],["Aquarium","Show tank","Have 6 fish in your aquarium","6","","","g"],["Aquarium","Public aquarium","Have 12 fish in your aquarium","12","","","g"],["Aquarium","Packed tank","Fill every spot in your aquarium","5","","","n"],["Aquarium","Room to grow","Buy 5 aquarium slots","5","","","n"],["Aquarium","Biggest tank","Buy every aquarium slot","13","","","n"],["Aquarium","Interior designer","Place 5 decorations in your aquarium","5","","","g"],["Aquarium","Aquarium architect","Own 15 aquarium decorations","15","","","g"],["Aquarium","Decorator","Own 30 aquarium decorations","30","","","n"],["Aquarium","Every ornament","Own all 45 aquarium decorations","45","","","n"],["Aquarium","Fed and happy","Feed your aquarium fish 100 Nibbles","100","","","n"],["Aquarium","Legendary exhibit","Keep a Legendary in your aquarium","1","","","n"],["Aquarium","Mythic exhibit","Keep a Mythic fish in your aquarium","1","","","n"],["Aquarium","Rainbow tank","Keep one fish of every rarity in the tank","6","","","n"],["Aquarium","World tour tank","Keep fish from 10 waters in your aquarium","10","","","n"],["Style","Something glittered","Land a shiny fish","1","","","c"],["Style","Shine collector","Land 10 shiny fish","10","","","c"],["Style","Dragon’s hoard","Land 50 shiny fish","50","","","c"],["Style","Fashion statement","Buy 5 clothing items","5","","","g"],["Style","Shopaholic","Buy 25 clothing items","25","","","n"],["Style","Closet full","Buy 75 clothing items","75","","","n"],["Style","Hat trick","Own 5 hats","5","","","g"],["Style","Milliner","Own 15 hats","15","","","g"],["Style","Hat rack","Own 30 hats","30","","","n"],["Style","Hat mountain","Own 45 hats","45","","","n"],["Style","Head of the class","Own all 57 hats","57","","","g"],["Style","Every fished hat","Own all 24 hats found while fishing","24","","","n"],["Style","Prize fashion","Own every prize hat (counter and claw)","4","","","n"],["Style","Full wardrobe","Own every outfit in the shop","19","","","n"],["Style","Matching set","Wear a hat, outfit, shoes, neck and back","5","","","n"],["Gear","Rod rack","Own 4 rods","4","","","g"],["Gear","Rod collector","Own 8 rods","8","","","g"],["Gear","Rod wall","Own 12 rods","12","","","n"],["Gear","Every rod","Own all 18 rods","18","","","n"],["Gear","Tuned up","Upgrade a rod to level 5","5","","","n"],["Gear","Fine-tuned","Upgrade a rod to level 10","10","","","g"],["Gear","Fully tuned","Upgrade 5 rods to level 10","5","","","n"],["Gear","Attached","Put an attachment on a rod","1","","","n"],["Gear","Full slots","Fill all 3 slots on a rod","3","","","n"],["Gear","Tinkerer","Own 5 different attachments","5","","","n"],["Gear","Fully kitted","Own 10 different attachments","10","","","g"],["Gear","Every gadget","Own all 19 attachments","19","","","n"],["Gear","Top tackle","Raise one tackle upgrade to its top level","1","","","n"],["Gear","Tackle box","Raise every tackle upgrade to its top level","6","","","n"],["Gear","Fully boosted","Have 4 boosts running at once","4","","","g"],["Boardwalk \u0026 events","Derby debut","Finish a fishing derby with a medal","1","","","n"],["Boardwalk \u0026 events","Derby day","Win a gold medal in a fishing derby","1","","","g"],["Boardwalk \u0026 events","Derby legend","Win 3 derby gold medals","3","","Champion’s Rod","g"],["Boardwalk \u0026 events","Derby champion","Win 10 derby gold medals","10","","","g"],["Boardwalk \u0026 events","Gold rush","Win 25 derby gold medals","25","","","n"],["Boardwalk \u0026 events","Silver lining","Win 5 derby silver medals","5","","","n"],["Boardwalk \u0026 events","Crate expectations","Open 10 Mystery Crates","10","","","g"],["Boardwalk \u0026 events","Crate fan","Open 50 Mystery Crates","50","","","n"],["Boardwalk \u0026 events","Crate hoarder","Open 250 Mystery Crates","250","","","n"],["Boardwalk \u0026 events","Claw master","Win 10 claw machine prizes","10","","","g"],["Boardwalk \u0026 events","Claw expert","Win 50 claw machine prizes","50","","","n"],["Boardwalk \u0026 events","Plush life","Win the Plush Crab Hat from the claw","1","","","n"],["Boardwalk \u0026 events","Treasure hunter","Open 10 treasure chests","10","","","n"],["Boardwalk \u0026 events","Wheel of fortune","Spin the prize wheel 25 times","25","","","n"],["Boardwalk \u0026 events","Everything on the counter","Own every Prize Counter prize","13","","","n"],["Progress","Deep pockets","Earn 100,000 coins in total","100,000","","","g"],["Progress","Millionaire","Earn 1,000,000 coins in total","1,000,000","","","g"],["Progress","Tycoon","Earn 1,000,000,000 coins in total","1,000,000,000","","","c"],["Progress","Rising angler","Reach angler rank 5 in the Fish Log","5","","","g"],["Progress","Master angler","Reach angler rank 20 in the Fish Log","20","","","g"],["Progress","Grand master","Reach angler rank 50 in the Fish Log","50","","","g"],["Progress","Bounty hunter","Claim 10 bounties","10","","","g"],["Progress","Most wanted","Claim 100 bounties","100","","","g"],["Progress","Market regular","Land 10 fish the fishmonger is asking for","10","","","g"],["Progress","Riding the tide","Reach Tide Pass level 25","25","","","g"],["Progress","Master of tides","Reach Tide Pass level 50","50","","","g"],["Progress","Into the dark","Unlock Hollow Trench","1","","","g"],["Progress","Second voyage","Set sail again once","1","","","g"],["Progress","Old sea dog","Set sail again 3 times","3","","","g"],["Progress","Five voyages","Set sail again 5 times","5","","","n"],["Paths","First road","Choose your first Path","1","","","n"],["Paths","Three roads","Have three Paths chosen at once","3","","","n"],["Paths","Five roads","Have five Paths chosen at once","5","","","g"],["Paths","Ten roads","Have ten Paths chosen at once","10","","","g"],["Paths","Every road taken","Have all fifteen Paths chosen at once","15","","","g"],["Paths","Well rounded","Have a Path chosen in every open fork","1","","","n"],["Paths","All forks open","Open all 15 Path forks","15","","","n"],["Paths","Rank II","Raise a Path to rank II","2","","","n"],["Paths","Rank III","Raise a Path to rank III","3","","","n"],["Paths","Rank IV","Raise a Path to rank IV","4","","","n"],["Paths","Well travelled","Raise a path to rank V","5","","","g"],["Paths","Two at the top","Raise 2 Paths to rank V","2","","","n"],["Paths","Five at the top","Raise 5 Paths to rank V","5","","","n"],["Paths","Ten at the top","Raise 10 Paths to rank V","10","","","n"],["Paths","Peak of every road","Raise 15 Paths to rank V","15","","","n"]];
+const GROUPS=[["Catching","+30% reel speed forever"],["Hotspots \u0026 surprises","+30% hotspots forever"],["Collection","+30% sale price forever"],["Legends \u0026 myths","+30% rare fish chance forever"],["Pets","pet bonuses doubled forever"],["Waters","+30% XP forever"],["Aquarium","+30% aquarium income forever"],["Style","+30% shiny chance forever"],["Gear","+30% trophy chance forever"],["Boardwalk \u0026 events","+30% oddity chance forever"],["Progress","−30% line tension forever"],["Paths","+30% bite speed forever"]];
+const L={'Catching':'C','Hotspots & surprises':'H','Collection':'L','Legends & myths':'M','Pets':'P','Waters':'W','Aquarium':'A','Style':'S','Gear':'G','Boardwalk & events':'B','Progress':'R','Paths':'T'};
+const ST={g:['p-in','In the game'],c:['p-chk','Changed'],n:['p-nw','New']};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-document.getElementById('chips').innerHTML=G.map(g=>`<a href="#g-${g[1]}">${esc(g[0])}</a>`).join('');
-document.getElementById('groups').innerHTML=G.map(([name,L,rw,now,rows])=>`<section id="g-${L}"><div class="ghead"><h2>${esc(name)}</h2><span class="rw">Finish all: ${esc(rw)} forever</span><span class="now">${esc(now)} · ${rows.length?`${rows.length} proposed (${L}1 to ${L}${rows.length})`:'already 15 or more: nothing to add'}</span></div>
-<div class="tblwrap"${rows.length?'':' hidden'}><table><thead><tr><th>#</th><th>Name</th><th>What it says in the game</th><th>Counts</th><th>Target</th><th>Reward</th><th>Building it</th></tr></thead><tbody>${rows.map((r,i)=>{ const [t,nm,d,ct,tg,k]=r, rr=R[t]; return `<tr><td class="id">${L}${i+1}</td><td class="nm">${esc(nm)}</td><td>${esc(d)}</td><td class="ct">${esc(ct)}</td><td class="tg">${esc(tg)}</td><td class="rw">${rr[0]}${rr[1]?` <small>${rr[1]}</small>`:''}</td><td class="tr"><i class="pill ${K[k][0]}">${K[k][1]}</i></td></tr>`; }).join('')}</tbody></table></div></section>`).join('');
+document.getElementById('chips').innerHTML=GROUPS.map(([g])=>`<a href="#g-${L[g]}">${esc(g)}</a>`).join('');
+document.getElementById('groups').innerHTML=GROUPS.map(([g,rw])=>{ const rows=ROWS.filter(r=>r[0]===g), k=L[g];
+  const nNew=rows.filter(r=>r[6]==='n').length, nCh=rows.filter(r=>r[6]==='c').length;
+  return `<section id="g-${k}"><div class="ghead"><h2>${esc(g)}</h2><span class="rw">Finish all: ${esc(rw)}</span><span class="now">${rows.length} feats (${k}1 to ${k}${rows.length}) · ${nNew} new · ${nCh} changed</span></div>
+<div class="tblwrap"><table><thead><tr><th>#</th><th>Name</th><th>What it says in the game</th><th>Target</th><th>Reward</th><th>Status</th></tr></thead><tbody>${rows.map(([,nm,d,tg,pet,rod,s],i)=>`<tr class="${s==='n'?'nw':''}"><td class="id">${k}${i+1}</td><td class="nm">${esc(nm)}</td><td>${esc(d)}</td><td class="tg">${esc(tg)}</td><td class="rw">+1 skill point${pet?` <small>+ ${esc(pet)}</small>`:''}${rod?` <small>+ ${esc(rod)}</small>`:''}</td><td class="tr"><i class="pill ${ST[s][0]}">${ST[s][1]}</i></td></tr>`).join('')}</tbody></table></div></section>`; }).join('');
 </script>
