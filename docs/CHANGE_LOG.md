@@ -638,3 +638,4 @@ Director, 2026-11-29: "are all of them attaineable and good?", "double them", "a
 | The sweep's PC-versus-phones check knows PC Feats has its own layout (no To do / Done tabs, as on live) | `tools/sweep.html` PC_EXCEPT | |
 | Master of the voyage waters paid 0 coins: now 4M (Animal Farm) to 9M (Mount Olympus), a Feel call; under 10M keeps the pop-up within 80 letters | `c_logic.js` FEATS | qc 286 |
 | Hotspot feats: "Land 10 catches in hotspots (oddities count)": the counter takes every catch from a hotspot | `c_logic.js` | qc 287 |
+| `tools/measure.ps1 -Script reach`: proves every "all of them" feat can be finished (every fish catchable at its water at some hour, every oddity drawable, every hat, pet and rod with a way in, the caps high enough); 0 problems on 2026-11-30 | `tools/measure/reach.js` | |
