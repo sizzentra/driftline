@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-1330';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-1434';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -599,15 +599,15 @@ const SP = [
  ['cutthroat','river','Cutthroat Trout',1,.5,3,46,4,'any',.5,'#8a8a4a','#ff6a5a',.32,'run',.5,'f',2,'A red slash under its jaw. Sounds scarier than it is.'],
  ['zander','river','Zander',1,1,6,52,4.6,'night',.4,'#8a9a7a','#e8e8d0',.28,'thrash',.6,'f',1,'Glass-eyed hunter of the dusk.'],
  ['barbel','river','Barbel',1,1,5,44,4.4,'any',.35,'#a08a5a','#f0dcb0',.3,'sulk',.4,'f',0,'Four whiskers and a stubborn streak.'],
- ['pike','river','Silver Pike',2,2,10,140,6,'any',.5,'#6f8a4e','#e8edc8',.24,'thrash',.7,'e',2,'A long ambusher with a mouth full of teeth.'],
+ ['pike','river','Silver Pike',2,2,10,140,6,'any',.5,'#9aa6a8','#eef0ee',.24,'thrash',.7,'e',2,'A long ambusher with a mouth full of teeth.'],
  ['muskie','river','Muskellunge',2,4,18,180,7,'any',.6,'#7b8f5a','#e1e6b8',.24,'thrash',.8,'e',1,'The fish of ten thousand casts.'],
  ['salmon','river','King Salmon',2,5,22,200,7.5,'day',.6,'#b77a7a','#f1d8d0',.34,'jump',.6,'f',2,'Fights the current, then fights you.'],
  ['alligatorgar','river','Alligator Gar',2,10,40,220,8,'any',.5,'#6a7a4a','#d8d0a0',.2,'thrash',.9,'e',2,'A mouth like a crocodile, and the manners of one.'],
  ['tigertrout','river','Tiger Trout',2,1,5,190,6.5,'day',.6,'#a08a3a','#f0e0a0',.32,'run',.6,'f',1,'Wavy tiger stripes. A very rare cross.'],
  ['steelhead','river','Rainbow Steelhead',3,3,11,520,7.5,'day',.6,'#7da0b8','#ff9ab0',.3,'jump',.6,'f',0,'Runs hard upstream. Daylight only.'],
  ['paddlefish','river','Paddlefish',3,15,60,700,8.5,'night',.4,'#6a7c88','#d5dde2',.26,'sulk',.4,'s',0,'A snout like a canoe paddle.'],
- ['golddorado','river','Golden Dorado',3,5,18,650,8.2,'day',.7,'#ffb020','#fff0a0',.34,'jump',.8,'f',0,'The river tiger. Gold all over.'],
- ['arapaima','river','Arapaima',3,30,100,750,9,'any',.4,'#4a5a4a','#d8503a',.3,'sulk',.7,'e',0,'Gulps air at the surface like a sigh.'],
+ ['golddorado','river','Palomino Trout',3,5,18,650,8.2,'day',.7,'#f0b030','#fff0a0',.34,'jump',.8,'f',0,'A golden rainbow trout. Glows like a sunset in the shallows.'], /* was Golden Dorado, a South American fish; id kept */
+ ['arapaima','river','Flathead Catfish',3,30,100,750,9,'any',.4,'#6a5a3a','#d8c8a0',.3,'sulk',.7,'f',0,'Hides under sunken logs and eats whatever wanders past.'], /* was Arapaima, an Amazon fish (2026-11-30 fish check); id kept */
  ['sturgeon','river','Sturgeon Elder',4,30,90,2800,10,'night',.4,'#5b6066','#c9cbc6',.24,'sulk',.6,'s',0,'Armoured, ancient, and enormous.'],
  ['goldfin','river','Goldfin Ghost',4,20,50,3400,10,'day',.6,'#ffd55a','#fff3c4',.3,'jump',.8,'f',2,'A golden trout that only shows itself in the rapids.'],
  ['riverspirit','river','The River Spirit',4,10,30,3800,10.5,'night',.6,'#aaf0ff','#ffffff',.3,'dart',.9,'f',0,'Made of moonlight and current. Is it even real?'],
@@ -630,13 +630,13 @@ const SP = [
  ['conger','coast','Conger Eel',1,3,20,130,7.5,'night',.4,'#3a3a3a','#a0a0a0',.14,'dive',.6,'e',0,'Lives in shipwrecks. Holds grudges.'],
  ['halibut','coast','Ghost Halibut',2,5,30,420,9.5,'night',.35,'#cfd6d6','#f8fbfb',.48,'dive',.4,'f',0,'Pale as moonlight. Rises only at night.'],
  ['stingray','coast','Stingray',2,5,25,450,9,'any',.4,'#6b6a5a','#d6d4c4',.6,'dive',.5,'r',2,'Glides off the sand like a kite.'],
- ['barracuda','coast','Barracuda',2,3,15,480,9.5,'day',.65,'#7c8c98','#e1e9ee',.2,'run',.8,'e',1,'All speed and teeth.'],
+ ['barracuda','coast','Sea Trout',2,3,15,480,9.5,'day',.65,'#9aa8b0','#e1e9ee',.28,'run',.8,'f',1,'A trout that went to sea and came back silver.'], /* was Barracuda, a warm-water fish on a cold coast; id kept */
  ['skate','coast','Thornback Skate',2,3,12,400,8.6,'any',.3,'#8a7a5a','#f0e8d8',.6,'dive',.4,'r',2,'A ray with thorns along its back.'],
  ['johndory','coast','John Dory',2,1,4,440,8,'any',.4,'#a8a080','#e8e0c0',.6,'calm',.4,'f',2,'Has a thumbprint on its side. Whose?'],
  ['tuna','coast','Bluefin Tuna',3,40,200,1500,13,'day',.55,'#1f3e66','#c9d6e0',.4,'run',.7,'f',0,'Pure muscle. Will strip line off any reel.'],
  ['moonfish','coast','Moonfish',3,20,80,1800,12,'night',.4,'#c9ccd6','#ffefc4',.6,'calm',.4,'f',0,'Round as a full moon and nearly as bright.'],
- ['goliath','coast','Goliath Grouper',3,80,300,2000,13.5,'any',.3,'#6a5a3a','#d8c8a0',.45,'sulk',.7,'f',2,'The size of a small car, and as polite.'],
- ['hammerhead','coast','Hammerhead',3,50,200,2100,14,'day',.6,'#7a8a9a','#e8eef4',.28,'run',.8,'s',0,'Sees in stereo. Very wide stereo.'],
+ ['goliath','coast','Atlantic Halibut',3,80,300,2000,13.5,'any',.3,'#6a5a3a','#e8e0d0',.2,'sulk',.7,'f',2,'A flatfish the size of a door. Both eyes on one side, attitude on both.'], /* was Goliath Grouper, a tropical fish; id kept */
+ ['hammerhead','coast','Porbeagle Shark',3,50,200,2100,14,'day',.6,'#5a6a7a','#e8eef4',.28,'run',.8,'s',0,'A cold-water shark that keeps its own body warm. Smug about it.'], /* was Hammerhead, a tropical shark; id kept */
  ['sailfin','coast','Sailfin Sovereign',4,30,90,6200,16,'any',.75,'#2b5fa3','#e2ecf7',.32,'jump',.9,'f',1,'Raises its sail like a flag before it runs.'],
  ['krakenling','coast','Krakenling',4,40,120,7000,15,'night',.6,'#7a3a8a','#ff9ad8',.4,'dive',.8,'q',0,'A young kraken. Its mother may be watching.'],
  ['tidecaller','coast','The Tidecaller',4,50,150,7600,16.5,'day',.7,'#20a0c0','#c0fff0',.34,'run',1,'f',1,'When it runs, the tide goes out with it.'],
@@ -1572,13 +1572,13 @@ const WATER_EG = WATERS_NEW.filter(w=>w.eg);
       const j=hs(id), j2=hs(id+'x'), j3=hs(id+'y'), m=R(r);
       const shape=/eel\b|serpent|snake|lamprey|cable|stream|jormun|anaconda|python|spaghetti|ribbon|boitata|hydra/.test(nm)?'e':/\bray\b|stingray|flounder|halibut|plaice|sole\b|aegis|pancake/.test(nm)?'r':/shark|hammerhead|sawfish|dogfish/.test(nm)?'s':/puffer|porcupine|popcorn|donut|meatball|dumpling|balloon/.test(nm)?'p':/lobster|crab|shrimp/.test(nm)?'c':'f';
       const beh=BEH[r][Math.floor(j*BEH[r].length)], time=i%5===0?'night':i%5===1?'day':'any';
-      const kw=[[/gold|golden|ogon|sun\b|ra,|amaterasu|yellow/,'#e8b830'],[/pink|sakura|cherry|flamingo|petal|rosy/,'#f08ab8'],[/neon|cyber|laser|plasma|synth|hologram/,'#3af0ff'],[/red|ruby|fire|ember|crimson|kohaku/,'#d8402a'],[/black|shadow|ghost|phantom|night/,'#2a2a34'],[/silver|chrome|moon|white|snow|glacier/,'#c8d0dc'],[/blue|sky|ice\b|poseidon/,'#3a7ad8'],[/green|olive|leaf|moss|jade/,'#4a9a4a']];
+      const kw=[[/gold|golden|ogon|sun\b|ra,|amaterasu|yellow|lemon/,'#e8b830'],[/pink|sakura|cherry|flamingo|petal|rosy/,'#f08ab8'],[/neon|cyber|laser|plasma|synth|hologram/,'#3af0ff'],[/red|ruby|fire|ember|crimson|kohaku/,'#d8402a'],[/black|shadow|night/,'#2a2a34'],[/silver|chrome|moon|white|snow|glacier|ghost|phantom/,'#c8d0dc'],[/blue|sky|\bice\b|poseidon/,'#3a7ad8'] /* \bice\b: Pancake Plaice, Fried Rice Rudd and Out of Office Oarfish drew blue (2026-11-30) */,[/green|olive|leaf|moss|jade/,'#4a9a4a']];
       let col=Wd.cols[Math.floor(j2*Wd.cols.length)]; for(const [rx,c] of kw) if(rx.test(nm)){ col=c; break; }
       const belly=mixc(col,'#ffffff',.55+.25*j3), h=shape==='p'?.6:shape==='r'||shape==='e'?.2:shape==='s'?.28:+(.3+.15*j).toFixed(2);
       const size=(r>=5?1.3:.75+.5*j)*(meme?1:1), vk=(meme?1.05:1)*(.82+.4*j);
       const base=Math.max(1,Math.round(m.base*vk)), min=nice(m.min*size*(.85+.3*j2)), max=nice(Math.max(min*1.6,m.max*size*(.85+.3*j)));
       const s={id,loc:Wd.id,name,r,min,max,base,str:+(m.str*(.9+.2*j2)).toFixed(1),time,th:+(TH[beh]+(j-.5)*.08).toFixed(2),col,belly,h,beh,aggr:+(AG[beh]+(j2-.5)*.1).toFixed(2),shape,pat:Math.floor(j3*3),note};
-      if(meme) s.meme=1; if(Wd.eg) s.eg=1; SP.push(s); SPI[id]=s; });
+      if(meme) s.meme=1; if(Wd.eg) s.eg=1; if(keep) s.rn=1; /* renamed: its body follows the new name (i_fish.js) */ SP.push(s); SPI[id]=s; });
     // its own bait, best at its own water
     const [bk,bn,sp,rare,price,bnote]=Wd.bait; if(!BAIT[bk]) BAIT[bk]={name:bn, speed:sp, rare, pack:10, price, loc:Wd.id, locMul:Wd.mul, note:bnote};
   }
@@ -9079,9 +9079,10 @@ const FISH3_OVR = {
 
 function fish3Hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
 const FISH3_CACHE={};
+const FISH_RENAMED=new Set(['arapaima','golddorado','barracuda','goliath','hammerhead']); /* the base fish renamed in the 2026-11-30 fish check (b_data.js) */
 function fishDesign(sp){
   if(FISH3_CACHE[sp.id]) return FISH3_CACHE[sp.id];
-  const n=(sp.id+' '+sp.name).toLowerCase(), has=(...w)=>w.some(k=>n.includes(k)), r=v3rng(fish3Hash(sp.id)), pick=a=>a[Math.floor(r()*a.length)];
+  const n=((sp.rn||FISH_RENAMED.has(sp.id)?'':sp.id+' ')+sp.name).toLowerCase(), /* a renamed fish keeps its old id for saves, but its body follows its new name (2026-11-30: the Porbeagle had a hammerhead's head) */ has=(...w)=>w.some(k=>n.includes(k)), r=v3rng(fish3Hash(sp.id)), pick=a=>a[Math.floor(r()*a.length)];
   const d={plan:'fusi', tail:'fork', dorsal:'round', pat:'none', h:sp.h||.38};
   // body plan from the old shape letter, then from the name
   if(sp.shape==='e') d.plan='eel'; else if(sp.shape==='s') d.plan='shark'; else if(sp.shape==='r') d.plan='ray'; else if(sp.shape==='p') d.plan='ball';
@@ -9143,7 +9144,7 @@ function fishDesign(sp){
     d.iris = {red:'#c8322a', gold:'#d8a830', amber:'#c87a30', silver:'#c4ccd6', blue:'#4f86c4', slit:'#c8b050', small:mix(sp.col||'#888','#2a2018',.35), big:'#9ab0c0', round:mix(sp.col||'#888','#f4f2ea',.45)}[d.eyeS]||'#c8c0a0';
     d.sock = mix(sp.col||'#6a7a80','#000000',.38); }
   if(r()<.25&&d.tail==='fork') d.tail='lunate';
-  Object.assign(d,FISH3_OVR[sp.id]||{});
+  if(!(sp.rn||FISH_RENAMED.has(sp.id))) Object.assign(d,FISH3_OVR[sp.id]||{}); /* a renamed fish skips its old id's special body */
   if(sp.r>=4&&!d.crown&&!d.plan.match(/jelly|squid|octopus|crab|lobster|isopod|krill|shrimp/)) d.legend=1;
   return FISH3_CACHE[sp.id]=d;
 }
@@ -18871,7 +18872,7 @@ HOMEF.blossom={ name:'Treehouse', hname:'treehouse', fixed:true /* it draws itse
 // more body variety in the new waters: a fish that would get the plain default body gets a plan, tail and fin of its own (from its id)
 { const NEWW=new Set(WATERS_NEW.map(w=>w.id)), EGP=['fusi','deep','long','disc','grouper','tuna','mahi','ball','box','koi','goldfish','sculpin','mola','hatchet','tadpole','bill','carp','guppy'],
     NP=['fusi','deep','long','disc','grouper','tuna','koi','carp','sculpin','blenny','guppy','bill'], TAILS=['fork','round','lunate','fan','fork'], DORS=['round','long','sail','spiny','trail','trigger','round'];
-  for(const sp of SP){ if(!NEWW.has(sp.loc)||sp.shape!=='f') continue; const d=fishDesign(sp); if(d.plan!=='fusi'||d.fam) continue; /* real fish keep their own body */ let h=0; for(let i=0;i<sp.id.length;i++) h=(h*33+sp.id.charCodeAt(i))>>>0;
+  for(const sp of SP){ if(!NEWW.has(sp.loc)||sp.shape!=='f'||sp.rn) continue; /* a renamed fish (2026-11-30) keeps a plain body: a random one gave the Pumpkin Latte Fish a bill */ const d=fishDesign(sp); if(d.plan!=='fusi'||d.fam) continue; /* real fish keep their own body */ let h=0; for(let i=0;i<sp.id.length;i++) h=(h*33+sp.id.charCodeAt(i))>>>0;
     const L2=sp.eg?EGP:NP; d.plan=L2[h%L2.length]; d.tail=TAILS[(h>>>4)%TAILS.length]; d.dorsal=DORS[(h>>>8)%DORS.length]; if(d.plan==='mola'||d.plan==='ball'||d.plan==='box') d.h=Math.max(d.h,.5); } }
 // =====================================================================
 // 0.4.9 [2] Oddities to 300 (director, 2026-11-19: "Increase the amount of oddities to 300. Go hard. Do memes ... household objects,
@@ -22629,6 +22630,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Buildings fixed: Willow Pond’s cupola sits properly on the roof, the Maplewoods stovepipe comes up through the roof, the Nile boat’s mast shows, the Circuit Lake sign stands on its posts, and The Buffet’s broccoli no longer grows on the gingerbread roof.',
   'Around the buildings: the Maplewoods tree trunk, the Frostbite ice shelf, the Keys pole, the Buffet fork and the Amazon stilts now carry on under the water instead of stopping at the surface.',
   'Buildings touched up: a real outboard motor on the Keys skiff, a proper hammock and taller walls on the Amazon hut, leaves on the Maplewoods branch, a burlap sack on the mill’s hoist, the worn ATLANTIS name on the Trench lifeboat, a striped awning on the Nile boat and a detailed wheelhouse on the trawler.',
+  'Fish that didn’t belong were swapped: Stonebrook River now has a Flathead Catfish and a Palomino Trout instead of two Amazon fish, and Saltmarsh Coast a Sea Trout, an Atlantic Halibut and a Porbeagle Shark instead of three tropical ones. Fish you caught stay in your Fish Log under the new names. A few fish drew in the wrong color and now match their names (the Silver Pike, the Lemon Shark, the ghost fish, the Pancake Plaice).',
   '## New in this build · Feats',
   'Feats looks like the PC version now: tap a group on the left to see its feats.',
   'There are 185 feats in 12 groups. Related feats sit together, smallest goal first (10 fish, 100 fish, 500 fish …).',

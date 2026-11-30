@@ -10,3 +10,6 @@ Looked at in daylight, zoomed: nothing physically wrong (roof parts rest on the 
 
 ## Surroundings check, 2026-11-30
 Water, ground and supports zoomed in daylight: nothing unrealistic (supports meet the water and sink into it, banks and stairs reach the water, boats float with their hulls under the surface).
+
+## Fish check, 2026-11-30
+Out-of-theme fish swapped with their ids kept (CHANGE_LOG, fish check).

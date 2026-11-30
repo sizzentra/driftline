@@ -94,15 +94,15 @@ const SP = [
  ['cutthroat','river','Cutthroat Trout',1,.5,3,46,4,'any',.5,'#8a8a4a','#ff6a5a',.32,'run',.5,'f',2,'A red slash under its jaw. Sounds scarier than it is.'],
  ['zander','river','Zander',1,1,6,52,4.6,'night',.4,'#8a9a7a','#e8e8d0',.28,'thrash',.6,'f',1,'Glass-eyed hunter of the dusk.'],
  ['barbel','river','Barbel',1,1,5,44,4.4,'any',.35,'#a08a5a','#f0dcb0',.3,'sulk',.4,'f',0,'Four whiskers and a stubborn streak.'],
- ['pike','river','Silver Pike',2,2,10,140,6,'any',.5,'#6f8a4e','#e8edc8',.24,'thrash',.7,'e',2,'A long ambusher with a mouth full of teeth.'],
+ ['pike','river','Silver Pike',2,2,10,140,6,'any',.5,'#9aa6a8','#eef0ee',.24,'thrash',.7,'e',2,'A long ambusher with a mouth full of teeth.'],
  ['muskie','river','Muskellunge',2,4,18,180,7,'any',.6,'#7b8f5a','#e1e6b8',.24,'thrash',.8,'e',1,'The fish of ten thousand casts.'],
  ['salmon','river','King Salmon',2,5,22,200,7.5,'day',.6,'#b77a7a','#f1d8d0',.34,'jump',.6,'f',2,'Fights the current, then fights you.'],
  ['alligatorgar','river','Alligator Gar',2,10,40,220,8,'any',.5,'#6a7a4a','#d8d0a0',.2,'thrash',.9,'e',2,'A mouth like a crocodile, and the manners of one.'],
  ['tigertrout','river','Tiger Trout',2,1,5,190,6.5,'day',.6,'#a08a3a','#f0e0a0',.32,'run',.6,'f',1,'Wavy tiger stripes. A very rare cross.'],
  ['steelhead','river','Rainbow Steelhead',3,3,11,520,7.5,'day',.6,'#7da0b8','#ff9ab0',.3,'jump',.6,'f',0,'Runs hard upstream. Daylight only.'],
  ['paddlefish','river','Paddlefish',3,15,60,700,8.5,'night',.4,'#6a7c88','#d5dde2',.26,'sulk',.4,'s',0,'A snout like a canoe paddle.'],
- ['golddorado','river','Golden Dorado',3,5,18,650,8.2,'day',.7,'#ffb020','#fff0a0',.34,'jump',.8,'f',0,'The river tiger. Gold all over.'],
- ['arapaima','river','Arapaima',3,30,100,750,9,'any',.4,'#4a5a4a','#d8503a',.3,'sulk',.7,'e',0,'Gulps air at the surface like a sigh.'],
+ ['golddorado','river','Palomino Trout',3,5,18,650,8.2,'day',.7,'#f0b030','#fff0a0',.34,'jump',.8,'f',0,'A golden rainbow trout. Glows like a sunset in the shallows.'], /* was Golden Dorado, a South American fish; id kept */
+ ['arapaima','river','Flathead Catfish',3,30,100,750,9,'any',.4,'#6a5a3a','#d8c8a0',.3,'sulk',.7,'f',0,'Hides under sunken logs and eats whatever wanders past.'], /* was Arapaima, an Amazon fish (2026-11-30 fish check); id kept */
  ['sturgeon','river','Sturgeon Elder',4,30,90,2800,10,'night',.4,'#5b6066','#c9cbc6',.24,'sulk',.6,'s',0,'Armoured, ancient, and enormous.'],
  ['goldfin','river','Goldfin Ghost',4,20,50,3400,10,'day',.6,'#ffd55a','#fff3c4',.3,'jump',.8,'f',2,'A golden trout that only shows itself in the rapids.'],
  ['riverspirit','river','The River Spirit',4,10,30,3800,10.5,'night',.6,'#aaf0ff','#ffffff',.3,'dart',.9,'f',0,'Made of moonlight and current. Is it even real?'],
@@ -125,13 +125,13 @@ const SP = [
  ['conger','coast','Conger Eel',1,3,20,130,7.5,'night',.4,'#3a3a3a','#a0a0a0',.14,'dive',.6,'e',0,'Lives in shipwrecks. Holds grudges.'],
  ['halibut','coast','Ghost Halibut',2,5,30,420,9.5,'night',.35,'#cfd6d6','#f8fbfb',.48,'dive',.4,'f',0,'Pale as moonlight. Rises only at night.'],
  ['stingray','coast','Stingray',2,5,25,450,9,'any',.4,'#6b6a5a','#d6d4c4',.6,'dive',.5,'r',2,'Glides off the sand like a kite.'],
- ['barracuda','coast','Barracuda',2,3,15,480,9.5,'day',.65,'#7c8c98','#e1e9ee',.2,'run',.8,'e',1,'All speed and teeth.'],
+ ['barracuda','coast','Sea Trout',2,3,15,480,9.5,'day',.65,'#9aa8b0','#e1e9ee',.28,'run',.8,'f',1,'A trout that went to sea and came back silver.'], /* was Barracuda, a warm-water fish on a cold coast; id kept */
  ['skate','coast','Thornback Skate',2,3,12,400,8.6,'any',.3,'#8a7a5a','#f0e8d8',.6,'dive',.4,'r',2,'A ray with thorns along its back.'],
  ['johndory','coast','John Dory',2,1,4,440,8,'any',.4,'#a8a080','#e8e0c0',.6,'calm',.4,'f',2,'Has a thumbprint on its side. Whose?'],
  ['tuna','coast','Bluefin Tuna',3,40,200,1500,13,'day',.55,'#1f3e66','#c9d6e0',.4,'run',.7,'f',0,'Pure muscle. Will strip line off any reel.'],
  ['moonfish','coast','Moonfish',3,20,80,1800,12,'night',.4,'#c9ccd6','#ffefc4',.6,'calm',.4,'f',0,'Round as a full moon and nearly as bright.'],
- ['goliath','coast','Goliath Grouper',3,80,300,2000,13.5,'any',.3,'#6a5a3a','#d8c8a0',.45,'sulk',.7,'f',2,'The size of a small car, and as polite.'],
- ['hammerhead','coast','Hammerhead',3,50,200,2100,14,'day',.6,'#7a8a9a','#e8eef4',.28,'run',.8,'s',0,'Sees in stereo. Very wide stereo.'],
+ ['goliath','coast','Atlantic Halibut',3,80,300,2000,13.5,'any',.3,'#6a5a3a','#e8e0d0',.2,'sulk',.7,'f',2,'A flatfish the size of a door. Both eyes on one side, attitude on both.'], /* was Goliath Grouper, a tropical fish; id kept */
+ ['hammerhead','coast','Porbeagle Shark',3,50,200,2100,14,'day',.6,'#5a6a7a','#e8eef4',.28,'run',.8,'s',0,'A cold-water shark that keeps its own body warm. Smug about it.'], /* was Hammerhead, a tropical shark; id kept */
  ['sailfin','coast','Sailfin Sovereign',4,30,90,6200,16,'any',.75,'#2b5fa3','#e2ecf7',.32,'jump',.9,'f',1,'Raises its sail like a flag before it runs.'],
  ['krakenling','coast','Krakenling',4,40,120,7000,15,'night',.6,'#7a3a8a','#ff9ad8',.4,'dive',.8,'q',0,'A young kraken. Its mother may be watching.'],
  ['tidecaller','coast','The Tidecaller',4,50,150,7600,16.5,'day',.7,'#20a0c0','#c0fff0',.34,'run',1,'f',1,'When it runs, the tide goes out with it.'],

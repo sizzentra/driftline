@@ -187,13 +187,13 @@ const WATER_EG = WATERS_NEW.filter(w=>w.eg);
       const j=hs(id), j2=hs(id+'x'), j3=hs(id+'y'), m=R(r);
       const shape=/eel\b|serpent|snake|lamprey|cable|stream|jormun|anaconda|python|spaghetti|ribbon|boitata|hydra/.test(nm)?'e':/\bray\b|stingray|flounder|halibut|plaice|sole\b|aegis|pancake/.test(nm)?'r':/shark|hammerhead|sawfish|dogfish/.test(nm)?'s':/puffer|porcupine|popcorn|donut|meatball|dumpling|balloon/.test(nm)?'p':/lobster|crab|shrimp/.test(nm)?'c':'f';
       const beh=BEH[r][Math.floor(j*BEH[r].length)], time=i%5===0?'night':i%5===1?'day':'any';
-      const kw=[[/gold|golden|ogon|sun\b|ra,|amaterasu|yellow/,'#e8b830'],[/pink|sakura|cherry|flamingo|petal|rosy/,'#f08ab8'],[/neon|cyber|laser|plasma|synth|hologram/,'#3af0ff'],[/red|ruby|fire|ember|crimson|kohaku/,'#d8402a'],[/black|shadow|ghost|phantom|night/,'#2a2a34'],[/silver|chrome|moon|white|snow|glacier/,'#c8d0dc'],[/blue|sky|ice\b|poseidon/,'#3a7ad8'],[/green|olive|leaf|moss|jade/,'#4a9a4a']];
+      const kw=[[/gold|golden|ogon|sun\b|ra,|amaterasu|yellow|lemon/,'#e8b830'],[/pink|sakura|cherry|flamingo|petal|rosy/,'#f08ab8'],[/neon|cyber|laser|plasma|synth|hologram/,'#3af0ff'],[/red|ruby|fire|ember|crimson|kohaku/,'#d8402a'],[/black|shadow|night/,'#2a2a34'],[/silver|chrome|moon|white|snow|glacier|ghost|phantom/,'#c8d0dc'],[/blue|sky|\bice\b|poseidon/,'#3a7ad8'] /* \bice\b: Pancake Plaice, Fried Rice Rudd and Out of Office Oarfish drew blue (2026-11-30) */,[/green|olive|leaf|moss|jade/,'#4a9a4a']];
       let col=Wd.cols[Math.floor(j2*Wd.cols.length)]; for(const [rx,c] of kw) if(rx.test(nm)){ col=c; break; }
       const belly=mixc(col,'#ffffff',.55+.25*j3), h=shape==='p'?.6:shape==='r'||shape==='e'?.2:shape==='s'?.28:+(.3+.15*j).toFixed(2);
       const size=(r>=5?1.3:.75+.5*j)*(meme?1:1), vk=(meme?1.05:1)*(.82+.4*j);
       const base=Math.max(1,Math.round(m.base*vk)), min=nice(m.min*size*(.85+.3*j2)), max=nice(Math.max(min*1.6,m.max*size*(.85+.3*j)));
       const s={id,loc:Wd.id,name,r,min,max,base,str:+(m.str*(.9+.2*j2)).toFixed(1),time,th:+(TH[beh]+(j-.5)*.08).toFixed(2),col,belly,h,beh,aggr:+(AG[beh]+(j2-.5)*.1).toFixed(2),shape,pat:Math.floor(j3*3),note};
-      if(meme) s.meme=1; if(Wd.eg) s.eg=1; SP.push(s); SPI[id]=s; });
+      if(meme) s.meme=1; if(Wd.eg) s.eg=1; if(keep) s.rn=1; /* renamed: its body follows the new name (i_fish.js) */ SP.push(s); SPI[id]=s; });
     // its own bait, best at its own water
     const [bk,bn,sp,rare,price,bnote]=Wd.bait; if(!BAIT[bk]) BAIT[bk]={name:bn, speed:sp, rare, pack:10, price, loc:Wd.id, locMul:Wd.mul, note:bnote};
   }

@@ -48,9 +48,10 @@ const FISH3_OVR = {
 
 function fish3Hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
 const FISH3_CACHE={};
+const FISH_RENAMED=new Set(['arapaima','golddorado','barracuda','goliath','hammerhead']); /* the base fish renamed in the 2026-11-30 fish check (b_data.js) */
 function fishDesign(sp){
   if(FISH3_CACHE[sp.id]) return FISH3_CACHE[sp.id];
-  const n=(sp.id+' '+sp.name).toLowerCase(), has=(...w)=>w.some(k=>n.includes(k)), r=v3rng(fish3Hash(sp.id)), pick=a=>a[Math.floor(r()*a.length)];
+  const n=((sp.rn||FISH_RENAMED.has(sp.id)?'':sp.id+' ')+sp.name).toLowerCase(), /* a renamed fish keeps its old id for saves, but its body follows its new name (2026-11-30: the Porbeagle had a hammerhead's head) */ has=(...w)=>w.some(k=>n.includes(k)), r=v3rng(fish3Hash(sp.id)), pick=a=>a[Math.floor(r()*a.length)];
   const d={plan:'fusi', tail:'fork', dorsal:'round', pat:'none', h:sp.h||.38};
   // body plan from the old shape letter, then from the name
   if(sp.shape==='e') d.plan='eel'; else if(sp.shape==='s') d.plan='shark'; else if(sp.shape==='r') d.plan='ray'; else if(sp.shape==='p') d.plan='ball';
@@ -112,7 +113,7 @@ function fishDesign(sp){
     d.iris = {red:'#c8322a', gold:'#d8a830', amber:'#c87a30', silver:'#c4ccd6', blue:'#4f86c4', slit:'#c8b050', small:mix(sp.col||'#888','#2a2018',.35), big:'#9ab0c0', round:mix(sp.col||'#888','#f4f2ea',.45)}[d.eyeS]||'#c8c0a0';
     d.sock = mix(sp.col||'#6a7a80','#000000',.38); }
   if(r()<.25&&d.tail==='fork') d.tail='lunate';
-  Object.assign(d,FISH3_OVR[sp.id]||{});
+  if(!(sp.rn||FISH_RENAMED.has(sp.id))) Object.assign(d,FISH3_OVR[sp.id]||{}); /* a renamed fish skips its old id's special body */
   if(sp.r>=4&&!d.crown&&!d.plan.match(/jelly|squid|octopus|crab|lobster|isopod|krill|shrimp/)) d.legend=1;
   return FISH3_CACHE[sp.id]=d;
 }
