@@ -5,3 +5,6 @@ Home in its own design, `src/cw_observatory.js` (SO), from MAP_THEMES › Starfa
 - It floats on a rock island tapering to a point, crystals hanging, glowing roots trailing below.
 - The old platform / underglow / arch choices became this one building (new ids walls, dome, door); telescope and star lantern kept.
 Checked: day, every pair (__hfAll).
+
+## Buildings check, 2026-11-30
+Looked at in daylight, zoomed: nothing physically wrong (roof parts rest on the roof, posts and stilts carry the deck, ladders and lines reach what they hang from).

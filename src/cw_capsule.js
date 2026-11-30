@@ -17,6 +17,9 @@ const CP = {
     const vx=g.x1+W*.008; HK.rect(o,vx,y-H*.07,W*.022,H*.07,'#c8ccd8'); HK.rect(o,vx+W*.002,y-H*.066,W*.018,H*.04,v3rgba('#3ae8ff',.7)); for(let k=0;k<6;k++) HK.rect(o,vx+W*.004+(k%3)*W*.005,y-H*.062+Math.floor(k/3)*H*.018,W*.003,H*.01,['#ff4ab8','#7aff4a','#f0c84a'][k%3]); HK.rect(o,vx+W*.004,y-H*.02,W*.014,H*.008,'#1a1c22'); o.lights.push({x:vx+W*.011,y:y-H*.046,r:.08,a:.45,small:1}); /* a glowing vending machine */
     o.top=Math.min(o.top==null?y-H*.23:o.top,g.top-H*.08); },
   /* the neon sign on the roof */
-  sign(o,s,c){ const q=o.x, g=CP.geo(o), sy=g.top-H*.035, txt=['NOODLES','OPEN 24/7','RAMEN ♥'][s]; HK.rect(o,g.x0+g.w*.1,sy-H*.004,g.w*.55,H*.03,'#1a1c22'); HK.line(o,[g.x0+g.w*.2,sy+H*.026,g.x0+g.w*.2,g.top],'#3a3e4a',1.5); HK.line(o,[g.x0+g.w*.55,sy+H*.026,g.x0+g.w*.55,g.top],'#3a3e4a',1.5);
+  sign(o,s,c){ const q=o.x, g=CP.geo(o), sy=g.top-H*.035, txt=['NOODLES','OPEN 24/7','RAMEN ♥'][s]; HK.rect(o,g.x0+g.w*.1,sy-H*.004,g.w*.55,H*.03,'#1a1c22'); { /* two posts down to the shell (director, 2026-11-30: buildings that make no sense physically): the shell's ends are round, so a post
+     reaches the curve, not the flat top line; thicker and lighter, so they show against the night towers */
+    const r=(o.dockY-g.top)*.48, roofAt=X=>{ const d=X<g.x0+r?g.x0+r-X:X>g.x1-r?X-(g.x1-r):0; return g.top+r-Math.sqrt(Math.max(0,r*r-d*d)); };
+    for(const fx of [.2,.55]){ const X=g.x0+g.w*fx, yb=roofAt(X); HK.line(o,[X,sy+H*.026,X,yb+1],'#6a6e7a',2.5); HK.rect(o,X-3,yb-1,6,2,'#6a6e7a'); } }
     q.fillStyle=HK.n(o,c); q.font='bold '+Math.round(H*.018)+'px sans-serif'; q.fillText(txt,g.x0+g.w*.13,sy+H*.02); o.lights.push({x:g.x0+g.w*.37,y:sy+H*.012,r:.12,a:.5,small:1}); }
 };

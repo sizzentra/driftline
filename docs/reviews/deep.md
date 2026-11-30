@@ -5,3 +5,6 @@ Home in its own design, `src/cw_trawler.js` (MT), from MAP_THEMES › Midnight D
 - Gear: a net drum wound with green net and orange floats, a stern gantry in safety orange with a trawl door hanging, or stacked steel crab pots.
 - Same ids as before (hull, house, gear, mast, light).
 Checked: day in rain, every pair (__hfAll).
+
+## Buildings check, 2026-11-30
+Looked at in daylight, zoomed: nothing physically wrong (roof parts rest on the roof, posts and stilts carry the deck, ladders and lines reach what they hang from).

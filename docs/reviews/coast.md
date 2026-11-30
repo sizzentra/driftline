@@ -5,3 +5,6 @@ The director: homes copied the Rockies box (the box bait shack was held back, 04
 - Its own surroundings: the pier on tall tarred pilings with cross bracing, barnacles and weed at the tide line, a ladder to a dory tied at the end, a gull on the mooring post.
 - Map: a bell buoy rocks offshore (MAP_THEMES ambience), its light blinks at night.
 Checked: day and night crops, every pair of parts at rest and fishing (__hfAll), the full scene.
+
+## Buildings check, 2026-11-30
+Looked at in daylight, zoomed: nothing physically wrong (roof parts rest on the roof, posts and stilts carry the deck, ladders and lines reach what they hang from).

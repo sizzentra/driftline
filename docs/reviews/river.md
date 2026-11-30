@@ -4,3 +4,6 @@
 **Its own ground:** a dressed-stone retaining wall with steps down to the water, moss in the joints, ferns and foxgloves along the top, a low grassy bank with shrubs, a mossy boulder.
 **Stonebrook's own scenery addition:** a fly fisher wading mid-river in chest waders, false-casting in loops and laying the line on the water (gone home at night).
 **Checked:** __hfAll (walls x dormer, roof x chimney), __hfOne day and night, __timeSheet of the fly fisher.
+
+## Buildings check, 2026-11-30
+Looked at in daylight, zoomed: nothing physically wrong (roof parts rest on the roof, posts and stilts carry the deck, ladders and lines reach what they hang from).

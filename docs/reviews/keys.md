@@ -6,3 +6,6 @@ Home in its own design, `src/cw_skiff.js` (FK), from MAP_THEMES › Keys (flats 
 - Its own surroundings: staked out with a push pole planted in the sand off the stern.
 - Map: a green channel marker with a pelican resting on top (it preens), its light blinking green at night; drawn whether or not effects are on.
 Checked: day, night, every pair (__hfAll), the full scene.
+
+## Buildings check, 2026-11-30
+Looked at in daylight, zoomed: nothing physically wrong (roof parts rest on the roof, posts and stilts carry the deck, ladders and lines reach what they hang from).

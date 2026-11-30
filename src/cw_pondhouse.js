@@ -37,7 +37,13 @@ const PH = {
     q.strokeStyle=HK.n(o,HK.dk(rc,.35)); q.lineWidth=1; q.beginPath(); q.moveTo(g.xa-ov+W*.003,g.eave+H*.006+rt*.7); q.lineTo(mid,g.ridge); q.lineTo(g.xb+ov-W*.003,g.eave+H*.006+rt*.7); q.stroke(); HK.line(o,[g.xa-ov,g.eave+H*.006,mid,g.ridge-rt,g.xb+ov,g.eave+H*.006],v3rgba(o.P.rim||'#fff0d0',.4*lit),1); /* bargeboards */
     o.top=Math.min(o.top==null?y-H*.23:o.top,g.ridge-H*.06); },
   /* on the ridge: a cupola with a fish weathervane, a rooster weathervane on a post, or a little bell under a hood */
-  cupola(o,g,s,c){ const mid=(g.xa+g.xb)/2, y0=g.ridge-H*.004, q=o.x;
+  cupola(o,g,s,c){ const mid=(g.xa+g.xb)/2, q=o.x;
+    /* sits ON the roof (director, 2026-11-30: "Willow pond has a random thing on its roof that makes no sense physically"): the roof's top
+       surface runs from the eave overhang up to the ridge cap (the same numbers as the roof drawing above), and a cupola stands on a base cut
+       to both slopes; the post and the bell start on the roof surface. Before, the cupola's flat bottom hung just above the ridge. */
+    const ov=W*.008, rt=Math.max(4,H*.012), top=g.ridge-rt, k=((g.eave+H*.006)-top)/(mid-(g.xa-ov));
+    let y0=top;
+    if(s===0){ const w=g.gw*.24, bh=H*.008; HK.poly(o,[mid-w/2,top+k*w/2,mid-w/2,top-bh,mid+w/2,top-bh,mid+w/2,top+k*w/2,mid,top],HK.dk(c,.18)); HK.line(o,[mid-w/2,top-bh,mid+w/2,top-bh],HK.dk(c,.4),1); y0=top-bh; }
     if(s===0){ const w=g.gw*.24, h=H*.03; HK.rect(o,mid-w/2,y0-h,w,h,c); HK.rect(o,mid-w*.32,y0-h*.85,w*.64,h*.5,'#2a3440'); for(let i=1;i<3;i++) HK.line(o,[mid-w*.32+w*.64*i/3,y0-h*.85,mid-w*.32+w*.64*i/3,y0-h*.35],HK.lt(c,.2),1); HK.poly(o,[mid-w*.65,y0-h,mid+w*.65,y0-h,mid,y0-h-w*.55],HK.dk(c,.35)); HK.line(o,[mid,y0-h-w*.55,mid,y0-h-w*.55-H*.022],'#2a2a2e',1.2); const vy=y0-h-w*.55-H*.018; q.fillStyle=HK.n(o,'#c8a050'); q.beginPath(); q.ellipse(mid,vy,W*.006,H*.0035,0,0,7); q.fill(); HK.poly(o,[mid+W*.006,vy,mid+W*.009,vy-H*.004,mid+W*.009,vy+H*.004],'#c8a050'); }
     if(s===1){ HK.line(o,[mid,y0,mid,y0-H*.04],'#2a2a2e',1.4); for(const [dx,lab] of [[-1,'W'],[1,'E']]) HK.line(o,[mid,y0-H*.028,mid+dx*W*.006,y0-H*.028],'#2a2a2e',1); const vy=y0-H*.04; HK.poly(o,[mid-W*.007,vy,mid+W*.004,vy,mid+W*.006,vy-H*.008,mid+W*.002,vy-H*.012,mid-W*.002,vy-H*.006],c); HK.poly(o,[mid-W*.007,vy,mid-W*.011,vy-H*.008,mid-W*.004,vy-H*.004],c); }
     if(s===2){ const w=g.gw*.2; HK.rect(o,mid-w/2,y0-H*.026,2,H*.026,c); HK.rect(o,mid+w/2-2,y0-H*.026,2,H*.026,c); HK.poly(o,[mid-w*.75,y0-H*.026,mid+w*.75,y0-H*.026,mid,y0-H*.042],HK.dk(c,.3)); q.fillStyle=HK.n(o,'#c8a050'); q.beginPath(); q.moveTo(mid-w*.25,y0-H*.006); q.quadraticCurveTo(mid,y0-H*.03,mid+w*.25,y0-H*.006); q.closePath(); q.fill(); } }

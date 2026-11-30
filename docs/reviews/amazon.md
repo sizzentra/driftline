@@ -5,3 +5,6 @@ Home in its own design, `src/cw_palafito.js` (AP), from MAP_THEMES › Amazon (r
 - Its own surroundings: tall stilts with vine-lashed cross braces and a green tide mark, a notched log ladder, giant Victoria lily pads with red rims, buttress roots of a giant tree on the left.
 Checked: day and night crops.
 **Still below the Rockies standard (map):** the jungle wall behind the river is drawn in flat horizontal bands of the same green (reads as stripes); it needs layered, varied canopy. Next pass.
+
+## Buildings check, 2026-11-30
+Looked at in daylight, zoomed: nothing physically wrong (roof parts rest on the roof, posts and stilts carry the deck, ladders and lines reach what they hang from).

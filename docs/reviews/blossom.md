@@ -111,3 +111,6 @@ docs/reference/blossom_director_ref.png is now the corrected picture (the earlie
 ## Build 2143: lanterns and rain rings (2026-11-23 night)
 - Every lantern now flies in front of the mountains (behind the big tree), entering from the left edge; dimmer glow (sprite glow halved, alpha 0.8, reflections 0.4); size 22 px at full size (36 was "way too big", 16 read as specks).
 - Rain rings: a light ring on a darker edge plus a smaller inner ring; they showed only near the far shore because each ring's height used the first random number of its seed (always small): skipped.
+
+## Buildings check, 2026-11-30
+Renamed Maplewoods; 52 autumn fish replace Cherry Blossom's koi, every id kept. The treehouse stovepipe stopped short of the roof and ran into the leaves: now through the roof, its cap clear of the canopy, night smoke from the cap (qc 294).

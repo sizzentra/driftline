@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-1033';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-1238';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -1395,22 +1395,22 @@ for(const loc in MEME) MEME[loc].forEach(e=>add(loc,e,true));
 // Entries: 'Name|note'. Order = rarity: 15 common, 13 uncommon, 11 rare, 6 epic, 4 legendary, 1 mythic; then 2 meme fish (uncommon, rare).
 // =====================================================================
 const WATERS_NEW=[
- {id:'blossom', name:'Maplewood Hollow', after:'river', cost:1400, bonus:9000, loot:230, plat:'dock', depth:'1–4 m', pre:'cb', mul:3, bait:['petalbait','Maple Leaves',1.45,.55,900,'Crunchy red maple leaves: odds ×3 at Maplewood Hollow.'],
-  blurb:'A sleepy hollow in full autumn color. Leaves drift onto the water, koi glide under them, and the squirrels are definitely up to something.', sky:['#7fa6b0','#f3dcae'], water:['#8aa098','#3e5a5e'], hill:'#8a7a3e', amp:.06, freq:2.1,
-  cols:['#e86a8a','#f4a0b8','#e8e0d0','#d84a3a','#3a3a44','#c8a050','#6a8aa0','#8aa070'], fish:[
-  'Ayu Sweetfish|Smells faintly of watermelon. Really.','Medaka Ricefish|Lives in rice paddies. Dreams of the ocean.','Oikawa Chub|Wears its breeding colors like a festival kimono.','Ugui Dace|Turns red in spring, like everyone else here.','Moroko Gudgeon|Small, round and very polite about it.',
-  'Tanago Bitterling|Lays its eggs inside a mussel. Rent-free.','Kawamutsu Minnow|A dark-cheeked minnow with a stern face.','Dojo Loach|Wriggles to the surface when rain is coming.','Yoshinobori Goby|Climbs little waterfalls with its sucker fins.','Wakasagi Smelt|Fished through the ice in winter, fried in spring.',
-  'Higai Gudgeon|Spotted, speedy, and gone before you blink.','Kajika Sculpin|Sits under stones and sings at night. Allegedly.','Hasu Chub|A chub with a smile that goes back to its ears.','Nigoi Barbel|Long whiskers, longer patience.','Petal Minnow|Covered in tiny pink spots, like fallen blossoms.',
-  'Ginbuna Carp|Silver, sturdy and older than the shrine.','Nishiki Goldfish|Won at a summer festival. Escaped. Thriving.','Ryukin Goldfish|A fancy tail and a fancier attitude.','Unagi Eel|Slippery, smoky and the reason the lake smells of grills in July.','Yamame Trout|Parr marks like thumbprints down its side.',
-  'Iwana Char|Lives where the water is coldest and clearest.','Amago Trout|Red dots, mountain streams, no small talk.','Namazu Catfish|Legend says it causes earthquakes when it sulks.','Raigyo Snakehead|Breathes air and judges you for it.','Biwa Catfish|A big, lazy catfish from the great lake.',
-  'Lantern Festival Fish|Glows softly on summer evenings.','Bonsai Bass|Kept small on purpose. Very proud.','Ninja Loach|You never see it bite. You just feel it.',
-  'Kohaku Koi|White as rice, red as a sunrise.','Showa Koi|Black, red and white, painted by a calm hand.','Sanke Koi|A three-colored classic. Judges love it.','Ogon Koi|Solid gold and knows it.','Tancho Koi|A single red spot on its head, like a flag.',
-  'Sakuramasu Salmon|The cherry salmon. Runs up the river when the trees bloom.','Moon-Viewing Carp|Surfaces only to look at the full moon.','Taiyaki Fish|A fish-shaped cake that learned to swim. Still warm.','Power Level Carp|Its power level is over nine thousand grams.',
-  'Butterfly Koi|Long flowing fins that move like silk.','Tea Ceremony Carp|Moves slowly and with great respect.',
-  'Fuji Snow Trout|Born in the snowmelt from the mountain.','Kitsune Koi|Has nine tails. Shows you one at a time.','Kappa Catfish|Bows when it sees you. Bow back.','Ronin Eel|A wanderer with no master and a scar on its fin.','Shogun Carp|Commands the whole pond from the deepest pool.','Torii Gate Goby|Only swims under the red gate.',
-  'Koi Dragon|Climbed the waterfall and almost became a dragon.','Hanzaki Salamander|A giant salamander older than the town. Not a fish. Does not care.','Golden Shrine Koi|Fed by monks for three hundred years.','Tsukimi Moon Eel|Shines silver on autumn nights.',
-  'Ryujin, the Dragon King|The dragon of the lake, wearing a koi’s body as a disguise.',
-  'Notice Me Senpai Koi|It finally noticed you.','Isekai Goby|Got hit by a boat and woke up as a fish. Classic.']},
+ {id:'blossom', name:'Maplewoods', after:'river', cost:1400, bonus:9000, loot:230, plat:'dock', depth:'1–4 m', pre:'cb', mul:3, bait:['petalbait','Maple Leaves',1.45,.55,900,'Crunchy red maple leaves: odds ×3 at Maplewoods.'],
+  blurb:'A sleepy hollow in full autumn color. Leaves drift onto the water, bass and trout glide under them, and the squirrels are definitely up to something.', sky:['#7fa6b0','#f3dcae'], water:['#8aa098','#3e5a5e'], hill:'#8a7a3e', amp:.06, freq:2.1,
+  cols:['#c8642a','#a8361e','#7e2a3a','#d9a23a','#b8762a','#e08a2a','#6a7a3a','#8a6a4a'], fish:[ /* autumn hollow fish (director, 2026-11-30: "make sure fish match the new maple woods map"); the third part is the fish's old id, so every player keeps its Fish Log entry, its aquarium fish and its size and value (Cherry Blossom Lake's names until 2026-11-30) */
+  'Golden Leaf Shiner|Shines like a new penny in the autumn light.|ayusweetfish','Hollow Chub|Small, bold and first to every crumb.|medakaricefish','Puddle Minnow|Big head, small worries.|oikawachub','Blacknose Dace|Darts between the stones like a blown leaf.|uguidace','Bluntnose Minnow|Pushes leaves around the lake floor all day.|morokogudgeon',
+  'Spottail Shiner|One dark spot on its tail, like a tiny full stop.|tanagobitterling','Pumpkinseed Sunfish|Orange-speckled, round and very seasonal.|kawamutsuminnow','Hollow Bluegill|The pond’s welcoming committee.|dojoloach','Yellow Perch|Striped like a flannel shirt.|yoshinoborigoby','Leaf-Litter Minnow|Hides under fallen leaves. Very cozy.|wakasagismelt',
+  'Mottled Sculpin|Looks exactly like the rock you were about to step on.|higaigudgeon','Maple Minnow|Turns red every October, right on time.|kajikasculpin','Common Shiner|Silver, common and fine with it.|hasuchub','Pebble Bass|Red-eyed from staring at the jack-o’-lanterns all night.|nigoibarbel','Acorn Minnow|Hides acorns under stones. The squirrel suspects it.|petalminnow',
+  'Bronze Bass|Fights like it’s defending its leaf pile.|ginbunacarp','Largemouth Bass|Could fit a whole pumpkin in there. Has tried.|nishikigoldfish','October Crappie|Speckled like a starry October night.|ryukingoldfish','American Eel|Wanders in from the sea every autumn. Never says why.|unagieel','Russet Trout|Spots the color of fallen leaves.|yamametrout',
+  'Creekside Trout|Red fins, cold creeks, very photogenic.|iwanachar','Channel Catfish|Whiskers longer than the scarecrow’s.|amagotrout','Hollow Gar|An ancient fish with a modern attitude.|namazucatfish','Fence Pickerel|Patterned like a chain-link fence. Just as friendly.|raigyosnakehead','Mud Sucker|Vacuums the lake floor. Very thorough.|biwacatfish',
+  'Cider Carp|Smells faintly of apples. Nobody asks.|lanternfestivalfish','Hayride Bullhead|Rides along on floating straw, waving.|bonsaibass','Flannel Perch|Checkered red and black. Warm on cold mornings.|ninjaloach',
+  'Misty Walleye|Glassy eyes made for misty mornings.|kohakukoi','Maple Pike|All teeth, no small talk.|showakoi','Hollow Muskie|The fish of ten thousand casts. You’re on cast nine thousand.|sankekoi','Autumn Rainbow Trout|Every autumn color on one fish.|ogonkoi','Bridge Sturgeon|Older than the covered bridge. Acts like it.|tanchokoi',
+  'Harvest Moon Carp|Rises only under the big orange moon.|sakuramasusalmon','Pumpkin Sunfish|Round, orange and slightly carved.|moonviewingcarp','Maple Syrup Catfish|Sticky whiskers. Sweet personality.|taiyakifish','Acorn Bass|Stores acorns in its cheeks. Learned it from the squirrel.|powerlevelcarp',
+  'Covered Bridge Trout|Only lives under the red bridge.|butterflykoi','Leaf-Pile Pike|Bursts out of the leaves when you least expect it.|teaceremonycarp',
+  'Scarecrow Catfish|Wears a tiny straw hat. Scares nothing.|fujisnowtrout','Jack-o’-Lantern Bass|Glows from the inside on cold nights.|kitsunekoi','Crow-Black Eel|Black as a crow and twice as nosy.|kappacatfish','Flannel King Carp|Rules the pond in a cozy checkered shirt.|ronineel','Bonfire Trout|Warm to the touch. Do not put it in your pocket.|shoguncarp','Misty Hollow Pike|Seen only in the morning mist. Possibly a log.|toriigategoby',
+  'Great Harvest Sturgeon|As old as the first harvest in the hollow.|koidragon','Golden Maple Carp|Scales like a maple tree at peak color.|hanzakisalamander','Headless Horseman Catfish|Lost its head. Still finds the bait.|goldenshrinekoi','Old Man Walleye|Has watched a hundred autumns from the same log.|tsukimimooneel',
+  'Oakheart, the Hollow Sturgeon|A giant sturgeon with bark for scales. The whole hollow goes quiet when it rises.|ryujinthedragonking',
+  'Pumpkin Latte Fish|Only available in autumn. Every autumn. Forever.|noticemesenpaikoi','Main Character Trout|Swims in slow motion through the falling leaves.|isekaigoby']},
  {id:'rockies', name:'Canadian Rockies', after:'frost', cost:10000, bonus:55000, loot:1150, plat:'dock', depth:'2–40 m', pre:'rk', mul:3, bait:['maplelure','Maple Lures',1.45,.7,2400,'Sticky and sweet, eh: odds ×3 in the Canadian Rockies.'],
   blurb:'A glacier lake of crystal-clear water under jagged peaks. Trout, char and river monsters, and a faint smell of maple syrup.', sky:['#7ab0e0','#e4f0f8'], water:['#3ab0b8','#0e4a5a'], hill:'#3a5a48', amp:.07, freq:2.2,
   cols:['#6a8a6a','#c8a070','#e8d8c0','#c84a3a','#5a6a78','#e8c040','#8a6a4a','#4a8ab0'], fish:[
@@ -1568,7 +1568,7 @@ const WATER_EG = WATERS_NEW.filter(w=>w.eg);
     if(Wd.eg){ const o=LOCS[idx]; Object.defineProperty(o,'name',{get(){ return egCharted(this)?Wd.name:'Uncharted Waters'; },configurable:true,enumerable:true}); Object.defineProperty(o,'blurb',{get(){ return egCharted(this)?Wd.blurb:'Complete voyage '+egVoy(this)+' to chart these waters.'; },configurable:true,enumerable:true}); } /* Cam's list #12 */
     const lpA=LOCS[fidx(prev)], lpB=LOCS[fidx(next)], w=Wd.eg?0:cl(Math.log(Wd.loot/lpA.loot)/Math.log(lpB.loot/lpA.loot),0,1);
     const R=r=>{ const a=ref(prev,r), b=ref(next,r), g=(x,y)=>x>0&&y>0?Math.exp(Math.log(x)*(1-w)+Math.log(y)*w):(x||y); return {base:g(a.base,b.base),min:g(a.min,b.min),max:g(a.max,b.max),str:a.str*(1-w)+b.str*w}; };
-    Wd.fish.forEach((e,i)=>{ const [name,note]=e.split('|'); const id=Wd.pre+'_'+slug(name), r=RAR_OF[i], meme=i>=50, nm=name.toLowerCase(); if(SPI[id]) return;
+    Wd.fish.forEach((e,i)=>{ const [name,note,keep]=e.split('|'); const id=Wd.pre+'_'+(keep||slug(name)), /* keep: a renamed fish keeps its old id (saves) */ r=RAR_OF[i], meme=i>=50, nm=name.toLowerCase(); if(SPI[id]) return;
       const j=hs(id), j2=hs(id+'x'), j3=hs(id+'y'), m=R(r);
       const shape=/eel\b|serpent|snake|lamprey|cable|stream|jormun|anaconda|python|spaghetti|ribbon|boitata|hydra/.test(nm)?'e':/\bray\b|stingray|flounder|halibut|plaice|sole\b|aegis|pancake/.test(nm)?'r':/shark|hammerhead|sawfish|dogfish/.test(nm)?'s':/puffer|porcupine|popcorn|donut|meatball|dumpling|balloon/.test(nm)?'p':/lobster|crab|shrimp/.test(nm)?'c':'f';
       const beh=BEH[r][Math.floor(j*BEH[r].length)], time=i%5===0?'night':i%5===1?'day':'any';
@@ -16155,7 +16155,7 @@ function facesClean(m,saved){ const raw=saved&&isObj(saved.look)?saved.look:null
 // =====================================================================
 // 0.4.9 [3]-[7] [69] scenes for the ten new waters (data in cm_waters.js). Each water: a palette for day, dusk and night, still land
 // (cached like every other water), a live layer (kept light: a few dozen shapes a frame) and a foreground corner.
-//  Maplewood Hollow (was Cherry Blossom Lake until 2026-11-25): its own file, src/w_maple.js.
+//  Maplewoods (was Cherry Blossom Lake until 2026-11-25): its own file, src/w_maple.js.
 //  Canadian Rockies: peaks and Shield granite, pines and birches, a waterfall, beaver dam and lodge, cabin and flag; beavers, moose, geese, a canoe, starry nights (C34).
 //  Florida Keys: low islands with palms and a long arched bridge over turquoise flats; pelicans diving, gulls.
 //  Amazon Rainforest: a waterfall pouring off a jungle cliff; mist, parrots, fireflies at night, hanging vines.
@@ -16168,7 +16168,7 @@ function facesClean(m,saved){ const raw=saved&&isObj(saved.look)?saved.look:null
 // =====================================================================
 const WA_BASE={blossom:'pond', rockies:'pond', keys:'coast', amazon:'river', farm:'pond', buffet:'coast', corporate:'coast', nile:'reef', circuit:'starfall', olympus:'pond'};
 const WA_PAL={
- blossom:{day:{top:'#7fa6b0',mid:'#cfd3b0',bot:'#f3dcae',far:'#9a8a78',farHaze:'#e6d2b4',snow:'#ffffff',hill:'#8a7a3e',back:'#7a4a2e',front:'#4a3424',bank:'#7a7a3a',wTop:'#8aa098',wMid:'#3e5a5e',wBot:'#18282c',leaf:'#c8642a',leafHi:'#f0a040'}, /* Maplewood Hollow (2026-11-25): dusty teal sky to apricot cream, olive and rust, a sage-teal lake */
+ blossom:{day:{top:'#7fa6b0',mid:'#cfd3b0',bot:'#f3dcae',far:'#9a8a78',farHaze:'#e6d2b4',snow:'#ffffff',hill:'#8a7a3e',back:'#7a4a2e',front:'#4a3424',bank:'#7a7a3a',wTop:'#8aa098',wMid:'#3e5a5e',wBot:'#18282c',leaf:'#c8642a',leafHi:'#f0a040'}, /* Maplewoods (2026-11-25): dusty teal sky to apricot cream, olive and rust, a sage-teal lake */
    dusk:{top:'#2e1e3a',mid:'#a04a3e',bot:'#f0a058',far:'#6a4048',farHaze:'#e08a5a',snow:'#f0c8a8',hill:'#5a3a2e',back:'#5a2a22',front:'#33221c',bank:'#5a4a2a',wTop:'#c8785a',wMid:'#4a3440',wBot:'#1a1420',leaf:'#a84a2a',leafHi:'#f08a40'},
    night:{top:'#0a0810',mid:'#1a1424',bot:'#2e2230',far:'#241c26',farHaze:'#3a2c36',snow:'#3a3440',hill:'#1c1618',back:'#181014',front:'#100a0c',bank:'#1e1a16',wTop:'#2a2a36',wMid:'#141420',wBot:'#06060c',leaf:'#3a2420',leafHi:'#6a4430'}},
  rockies:{day:{top:'#3a86d8',mid:'#8cc4ec',bot:'#e8f4fa',far:'#7a8ca8',farHaze:'#c8dcec',snow:'#ffffff',hill:'#3e6450',back:'#2e5040',front:'#1e3a2e',bank:'#4a6a48',wTop:'#7ad8d8',wMid:'#2a9aa8',wBot:'#0a4858'},
@@ -16318,7 +16318,7 @@ function keysFastBoat(x,y,s,dir,kind,P,t){ const N=c0=>mix(c0,P.wMid,P.night*.55
 function waRing(x,y,s,k,a){ g.strokeStyle='rgba(255,255,255,'+(a*(1-k))+')'; g.lineWidth=1.2; g.beginPath(); g.ellipse(x,y,s*(1+k*4),s*(.3+k*1.2),0,0,7); g.stroke(); }
 const WA_MORE={}; /* each newer water's extra life and its moment: src/w_<id>.js (Clean Scenes 5, 2026-11-22) */
 // music, depth motes and search words for the new waters
-try{ Object.assign(MUS_AREA,{blossom:null /* Maplewood Hollow plays the cozy home tune for now; its own fall music is a later job */, rockies:'glacier', keys:'flats', amazon:'canopy', farm:'fair', buffet:'dinner', corporate:'lounge', nile:'nile', circuit:'neon', olympus:'thunder'}); }catch(e){ oops('cn_waterart:Object.assign',e); } /* batch 5: every water its own theme (j_music.js) */
+try{ Object.assign(MUS_AREA,{blossom:null /* Maplewoods plays the cozy home tune for now; its own fall music is a later job */, rockies:'glacier', keys:'flats', amazon:'canopy', farm:'fair', buffet:'dinner', corporate:'lounge', nile:'nile', circuit:'neon', olympus:'thunder'}); }catch(e){ oops('cn_waterart:Object.assign',e); } /* batch 5: every water its own theme (j_music.js) */
 try{ Object.assign(DEPTH_MOTE,{blossom:'255,220,170', rockies:'255,255,255', keys:'255,255,240', amazon:'220,240,200', farm:'255,250,230', buffet:'255,240,200', corporate:'220,230,255', nile:'255,240,210', circuit:'120,240,255', olympus:'255,240,200'}); }catch(e){ oops('cn_waterart:Object.assign#2',e); }
 try{ const s=SEARCH_IDX.find(e=>e[0]==='Waters'); if(s) s[3]+=' maplewood hollow autumn fall leaves rockies canada keys florida amazon farm buffet corporate nile egypt circuit cyber olympus'; }catch(e){ oops('cn_waterart:SEARCH_IDX.find',e); }
 // end-game waters: open them for anyone with enough voyages (start-up, any load, and after setting sail)
@@ -16763,7 +16763,7 @@ V3SCENES.buffet={
       x.save(); x.beginPath(); x.moveTo(W*(cx-w),hz+1); x.quadraticCurveTo(W*(cx-w*.4),hz-H*h*1.3,W*cx,hz-H*h); x.quadraticCurveTo(W*(cx+w*.4),hz-H*h*1.3,W*(cx+w),hz+1); x.closePath(); x.clip(); const gv=mix('#9a5a24',P.farHaze,P.night*.5); x.fillStyle=gv; x.beginPath(); x.moveTo(W*(cx-w*.5),hz-H*h*.6); for(let k=0;k<=8;k++){ const u=k/8; x.lineTo(W*(cx-w*.5+u*w),hz-H*h*(.62+.06*Math.sin(u*9))+(k%2?H*h*.12:0)); } x.lineTo(W*(cx+w*.5),hz-H*h*1.4); x.lineTo(W*(cx-w*.5),hz-H*h*1.4); x.closePath(); x.fill(); x.fillStyle=v3rgba('#ffffff',.25*(1-P.night)); x.beginPath(); x.ellipse(W*(cx-w*.08),hz-H*h*.9,W*w*.08,H*h*.05,-.2,0,7); x.fill(); x.restore(); }
 /* the potato mountains were flat cut-outs (Claude's review): each is lit from the left and shaded on the right, with a pat of butter melting on the tallest */    for(const [cx,w,h] of [[.2,.2,.16],[.52,.24,.2],[.85,.18,.13]]){ x.save(); x.beginPath(); x.moveTo(W*(cx-w),hz+1); x.quadraticCurveTo(W*(cx-w*.4),hz-H*h*1.3,W*cx,hz-H*h); x.quadraticCurveTo(W*(cx+w*.4),hz-H*h*1.3,W*(cx+w),hz+1); x.closePath(); x.clip(); const sg=x.createLinearGradient(W*(cx-w),0,W*(cx+w),0); sg.addColorStop(0,'rgba(255,255,255,.18)'); sg.addColorStop(.45,'rgba(255,255,255,0)'); sg.addColorStop(1,'rgba(90,50,20,'+(.22+P.night*.1)+')'); x.fillStyle=sg; x.fillRect(W*(cx-w),hz-H*h*1.4,W*w*2,H*h*1.4+2); x.restore(); }    { const bx=W*.52, by=hz-H*.2*1.02; x.fillStyle=mix('#f8e070',P.farHaze,P.night*.5); x.beginPath(); x.moveTo(bx-H*.014,by); x.lineTo(bx+H*.012,by-H*.004); x.lineTo(bx+H*.016,by+H*.008); x.lineTo(bx-H*.01,by+H*.012); x.closePath(); x.fill(); x.fillStyle=v3rgba(mix('#f8e070',P.farHaze,P.night*.5),.7); x.beginPath(); x.ellipse(bx+H*.004,by+H*.016,H*.012,H*.006,0,0,7); x.fill(); }
     // broccoli forest
-    for(let i=0;i<10;i++){ const bx=W*(.05+i*.1), by=hz-H*.01, s=H*(.025+((i*7)%3)*.006); x.fillStyle=mix('#9ac868',P.front,P.night*.5); x.fillRect(bx-s*.15,by-s,s*.3,s); x.fillStyle=mix('#3a8a3a',P.front,P.night*.5); for(const [dx,dy] of [[-.5,-1],[.5,-1],[0,-1.4],[-.3,-1.6],[.3,-1.6]]){ x.beginPath(); x.arc(bx+dx*s,by+dy*s,s*.5,0,7); x.fill(); } }
+    for(let i=1;i<10;i++){ /* from the second: the first stood right behind the gingerbread house, and its top looked planted on the roof (2026-11-30) */ const bx=W*(.05+i*.1), by=hz-H*.01, s=H*(.025+((i*7)%3)*.006); x.fillStyle=mix('#9ac868',P.front,P.night*.5); x.fillRect(bx-s*.15,by-s,s*.3,s); x.fillStyle=mix('#3a8a3a',P.front,P.night*.5); for(const [dx,dy] of [[-.5,-1],[.5,-1],[0,-1.4],[-.3,-1.6],[.3,-1.6]]){ x.beginPath(); x.arc(bx+dx*s,by+dy*s,s*.5,0,7); x.fill(); } }
     // a giant layer cake on the right shore
     { const cx=W*.72, cb=hz-H*.01, cw=H*.1; for(let k=0;k<3;k++){ x.fillStyle=k%2?mix('#f8e0e8',P.farHaze,P.night*.5):mix('#8a4a2a',P.farHaze,P.night*.5); x.fillRect(cx-cw*(1-k*.25)/2,cb-H*.02*(k+1),cw*(1-k*.25),H*.02); } x.fillStyle='#d8302a'; x.beginPath(); x.arc(cx,cb-H*.065,H*.008,0,7); x.fill(); }
     waMore('buffet','shore',x,P,hz); v3water(x,P,hz,cnv,.3); },
@@ -16927,7 +16927,7 @@ WA_MORE.olympus={
 // Homes: every water has ONE fixed building, the platform the angler stands on and one seat (homes are fixed since 2026-11-24; the
 // customisation options were removed on 2026-11-25). Every home shares the same footprint, standing line, light spot, seat spot and pet
 // spots (HF below). A home is either built from the kit with a fixed look (cw_homes.js, hfMake) or draws itself (HOMEF.<id>.fixed with
-// draw, like Maplewood Hollow's treehouse in w_maple.js).
+// draw, like Maplewoods's treehouse in w_maple.js).
 // Performance: the still home is painted once into a stored picture and pasted every frame; it is repainted only when the screen size
 // or the light of the day (in small steps) changes. Drawn live each frame: the light's glow, its pool and its reflection, the ripples at
 // the supports, and the bob of floating homes.
@@ -17548,7 +17548,13 @@ const PH = {
     q.strokeStyle=HK.n(o,HK.dk(rc,.35)); q.lineWidth=1; q.beginPath(); q.moveTo(g.xa-ov+W*.003,g.eave+H*.006+rt*.7); q.lineTo(mid,g.ridge); q.lineTo(g.xb+ov-W*.003,g.eave+H*.006+rt*.7); q.stroke(); HK.line(o,[g.xa-ov,g.eave+H*.006,mid,g.ridge-rt,g.xb+ov,g.eave+H*.006],v3rgba(o.P.rim||'#fff0d0',.4*lit),1); /* bargeboards */
     o.top=Math.min(o.top==null?y-H*.23:o.top,g.ridge-H*.06); },
   /* on the ridge: a cupola with a fish weathervane, a rooster weathervane on a post, or a little bell under a hood */
-  cupola(o,g,s,c){ const mid=(g.xa+g.xb)/2, y0=g.ridge-H*.004, q=o.x;
+  cupola(o,g,s,c){ const mid=(g.xa+g.xb)/2, q=o.x;
+    /* sits ON the roof (director, 2026-11-30: "Willow pond has a random thing on its roof that makes no sense physically"): the roof's top
+       surface runs from the eave overhang up to the ridge cap (the same numbers as the roof drawing above), and a cupola stands on a base cut
+       to both slopes; the post and the bell start on the roof surface. Before, the cupola's flat bottom hung just above the ridge. */
+    const ov=W*.008, rt=Math.max(4,H*.012), top=g.ridge-rt, k=((g.eave+H*.006)-top)/(mid-(g.xa-ov));
+    let y0=top;
+    if(s===0){ const w=g.gw*.24, bh=H*.008; HK.poly(o,[mid-w/2,top+k*w/2,mid-w/2,top-bh,mid+w/2,top-bh,mid+w/2,top+k*w/2,mid,top],HK.dk(c,.18)); HK.line(o,[mid-w/2,top-bh,mid+w/2,top-bh],HK.dk(c,.4),1); y0=top-bh; }
     if(s===0){ const w=g.gw*.24, h=H*.03; HK.rect(o,mid-w/2,y0-h,w,h,c); HK.rect(o,mid-w*.32,y0-h*.85,w*.64,h*.5,'#2a3440'); for(let i=1;i<3;i++) HK.line(o,[mid-w*.32+w*.64*i/3,y0-h*.85,mid-w*.32+w*.64*i/3,y0-h*.35],HK.lt(c,.2),1); HK.poly(o,[mid-w*.65,y0-h,mid+w*.65,y0-h,mid,y0-h-w*.55],HK.dk(c,.35)); HK.line(o,[mid,y0-h-w*.55,mid,y0-h-w*.55-H*.022],'#2a2a2e',1.2); const vy=y0-h-w*.55-H*.018; q.fillStyle=HK.n(o,'#c8a050'); q.beginPath(); q.ellipse(mid,vy,W*.006,H*.0035,0,0,7); q.fill(); HK.poly(o,[mid+W*.006,vy,mid+W*.009,vy-H*.004,mid+W*.009,vy+H*.004],'#c8a050'); }
     if(s===1){ HK.line(o,[mid,y0,mid,y0-H*.04],'#2a2a2e',1.4); for(const [dx,lab] of [[-1,'W'],[1,'E']]) HK.line(o,[mid,y0-H*.028,mid+dx*W*.006,y0-H*.028],'#2a2a2e',1); const vy=y0-H*.04; HK.poly(o,[mid-W*.007,vy,mid+W*.004,vy,mid+W*.006,vy-H*.008,mid+W*.002,vy-H*.012,mid-W*.002,vy-H*.006],c); HK.poly(o,[mid-W*.007,vy,mid-W*.011,vy-H*.008,mid-W*.004,vy-H*.004],c); }
     if(s===2){ const w=g.gw*.2; HK.rect(o,mid-w/2,y0-H*.026,2,H*.026,c); HK.rect(o,mid+w/2-2,y0-H*.026,2,H*.026,c); HK.poly(o,[mid-w*.75,y0-H*.026,mid+w*.75,y0-H*.026,mid,y0-H*.042],HK.dk(c,.3)); q.fillStyle=HK.n(o,'#c8a050'); q.beginPath(); q.moveTo(mid-w*.25,y0-H*.006); q.quadraticCurveTo(mid,y0-H*.03,mid+w*.25,y0-H*.006); q.closePath(); q.fill(); } }
@@ -18091,7 +18097,10 @@ const CP = {
     const vx=g.x1+W*.008; HK.rect(o,vx,y-H*.07,W*.022,H*.07,'#c8ccd8'); HK.rect(o,vx+W*.002,y-H*.066,W*.018,H*.04,v3rgba('#3ae8ff',.7)); for(let k=0;k<6;k++) HK.rect(o,vx+W*.004+(k%3)*W*.005,y-H*.062+Math.floor(k/3)*H*.018,W*.003,H*.01,['#ff4ab8','#7aff4a','#f0c84a'][k%3]); HK.rect(o,vx+W*.004,y-H*.02,W*.014,H*.008,'#1a1c22'); o.lights.push({x:vx+W*.011,y:y-H*.046,r:.08,a:.45,small:1}); /* a glowing vending machine */
     o.top=Math.min(o.top==null?y-H*.23:o.top,g.top-H*.08); },
   /* the neon sign on the roof */
-  sign(o,s,c){ const q=o.x, g=CP.geo(o), sy=g.top-H*.035, txt=['NOODLES','OPEN 24/7','RAMEN ♥'][s]; HK.rect(o,g.x0+g.w*.1,sy-H*.004,g.w*.55,H*.03,'#1a1c22'); HK.line(o,[g.x0+g.w*.2,sy+H*.026,g.x0+g.w*.2,g.top],'#3a3e4a',1.5); HK.line(o,[g.x0+g.w*.55,sy+H*.026,g.x0+g.w*.55,g.top],'#3a3e4a',1.5);
+  sign(o,s,c){ const q=o.x, g=CP.geo(o), sy=g.top-H*.035, txt=['NOODLES','OPEN 24/7','RAMEN ♥'][s]; HK.rect(o,g.x0+g.w*.1,sy-H*.004,g.w*.55,H*.03,'#1a1c22'); { /* two posts down to the shell (director, 2026-11-30: buildings that make no sense physically): the shell's ends are round, so a post
+     reaches the curve, not the flat top line; thicker and lighter, so they show against the night towers */
+    const r=(o.dockY-g.top)*.48, roofAt=X=>{ const d=X<g.x0+r?g.x0+r-X:X>g.x1-r?X-(g.x1-r):0; return g.top+r-Math.sqrt(Math.max(0,r*r-d*d)); };
+    for(const fx of [.2,.55]){ const X=g.x0+g.w*fx, yb=roofAt(X); HK.line(o,[X,sy+H*.026,X,yb+1],'#6a6e7a',2.5); HK.rect(o,X-3,yb-1,6,2,'#6a6e7a'); } }
     q.fillStyle=HK.n(o,c); q.font='bold '+Math.round(H*.018)+'px sans-serif'; q.fillText(txt,g.x0+g.w*.13,sy+H*.02); o.lights.push({x:g.x0+g.w*.37,y:sy+H*.012,r:.12,a:.5,small:1}); }
 };
 // =====================================================================
@@ -18168,7 +18177,7 @@ function hfMake(id,d){ d.seatH=HK.seatH(d.seat);
       ['roof',(o,s,c)=>MH.roof(o,MH.geo(o),['tiles','shakes','thatch'][s],c)],
       ['dormer',(o,s,c)=>{ const g=MH.geo(o), ws=hfStyle('river','walls'); MH.dormer(o,g,s,c,['stone','stone','plaster'][ws],ws===1?mix('#f6f2ea',hfColor('river','walls'),.1):hfColor('river','walls'),null,hfColor('river','roof')); HK.deck(o,'#7a5a3e','boards'); }],
       ['seat']] }); }
-/* 3. Maplewood Hollow (was Cherry Blossom Lake until 2026-11-25): the treehouse draws itself, src/w_maple.js (its tea house, cw_teahouse.js, is gone) */
+/* 3. Maplewoods (was Cherry Blossom Lake until 2026-11-25): the treehouse draws itself, src/w_maple.js (its tea house, cw_teahouse.js, is gone) */
 /* 4. Saltmarsh Coast: the lobster shack (overnight, 2026-11-23; its own design, src/cw_saltshack.js): a tall saltbox shack at the end of a long
    weathered pier, seen from its gable end, with a stovepipe; buoys on its wall, lobster pots or a drying net; the pier's tarred pilings with
    bracing, barnacles and weed, a ladder with a dory tied to it and a gull on the mooring piling */
@@ -18543,7 +18552,7 @@ hfMake('nile',{ name:'Reed boat', hname:'reed boat', floats:true, seatX:()=>HF.p
   seat:'lionstool',
   order:[
     ['hull',(o,s,c)=>NB.hull(o,s,c)], /* its own drawing (overnight 2026-11-23, src/cw_reedboat.js) */
-    ['sail',(o,s,c)=>{ const x=HK.at(o,.6), y=o.dockY, top=y-H*.24; HK.rect(o,x,top,2.4,H*.24,'#7a5a3a'); if(s===0){ HK.line(o,[x-W*.04,y-H*.04,x+W*.02,top-H*.02],'#7a5a3a',1.6); HK.poly(o,[x-W*.036,y-H*.05,x+W*.018,top-H*.012,x+W*.03,y-H*.05],c); } else { HK.rect(o,x-W*.03,top+H*.02,W*.06,2,'#7a5a3a'); HK.poly(o,[x-W*.03,top+H*.022,x+W*.03,top+H*.022,x+W*.026,y-H*.06,x-W*.026,y-H*.06],c); if(s===2){ HK.ell(o,x,top+H*.09,W*.01,H*.008,'#f4f0e6'); HK.circ(o,x,top+H*.09,H*.006,'#2a4a9a'); HK.line(o,[x-W*.012,top+H*.09,x-W*.016,top+H*.1],'#2a2428',1.4); } } }],
+    ['sail',(o,s,c)=>{ const x=HK.at(o,.6), y=o.dockY, top=y-H*.24; HK.rect(o,x,top,2.4,H*.24,'#7a5a3a'); if(s===0){ HK.line(o,[x-W*.04,y-H*.04,x+W*.02,top-H*.02],'#7a5a3a',1.6); HK.poly(o,[x-W*.036,y-H*.05,x+W*.018,top-H*.012,x+W*.03,y-H*.05],c); HK.rect(o,x-.5,top,3.4,H*.24,'#7a5a3a'); /* the mast in front of the sail: hidden behind it, the sail seemed to hang in the air (director, 2026-11-30) */ } else { HK.rect(o,x-W*.03,top+H*.02,W*.06,2,'#7a5a3a'); HK.poly(o,[x-W*.03,top+H*.022,x+W*.03,top+H*.022,x+W*.026,y-H*.06,x-W*.026,y-H*.06],c); if(s===2){ HK.ell(o,x,top+H*.09,W*.01,H*.008,'#f4f0e6'); HK.circ(o,x,top+H*.09,H*.006,'#2a4a9a'); HK.line(o,[x-W*.012,top+H*.09,x-W*.016,top+H*.1],'#2a2428',1.4); } } }],
     ['cabin',(o,s,c)=>NB.cabin(o,s,c)],
     ['cargo',(o,s,c)=>{ if(!s) return; const x=HK.at(o,.78), y=o.dockY; if(s===1) for(let i=0;i<2;i++){ HK.ell(o,x+i*W*.012,y-H*.016,W*.005,H*.016,c); HK.rect(o,x+i*W*.012-W*.002,y-H*.036,W*.004,H*.006,c); } if(s===2) for(let i=0;i<2;i++){ HK.poly(o,[x+i*W*.014,y,x+i*W*.014+W*.012,y,x+i*W*.014+W*.014,y-H*.018,x+i*W*.014-W*.002,y-H*.018],c); HK.ell(o,x+i*W*.014+W*.006,y-H*.02,W*.006,H*.004,'#c0c8cc'); } if(s===3){ HK.block(o,x,y-H*.022,W*.024,H*.022,'#7a5a3a'); HK.rect(o,x+W*.004,y-H*.03,W*.016,H*.008,c); } }],
     ['seat'],
@@ -18582,7 +18591,7 @@ hfMake('olympus',{ name:'Marble temple', hname:'temple', glow:'255,220,140', sea
 // MAPLEWOOD HOLLOW (director, 2026-11-25: "we're missing a fall themed map... go with that concept"; it replaces Cherry Blossom Lake and
 // keeps its id 'blossom', its fish, prices and place on the journey, so saves carry on untouched). Drawn in the game's own style, not painted.
 // Its personality: a sleepy autumn hollow where the squirrels are up to something. Colours no other water leans on: burnt orange, burgundy,
-// mustard, olive and a dusty teal lake under a cream-apricot sky (docs/MAP_THEMES.md, "3. Maplewood Hollow").
+// mustard, olive and a dusty teal lake under a cream-apricot sky (docs/MAP_THEMES.md, "3. Maplewoods").
 // Its pieces, back to front: hazy ridges dotted with autumn trees; olive hills; a red covered bridge over the creek that feeds the lake; a
 // pumpkin patch with hay bales and a scarecrow holding a fishing rod (a crow keeps landing on it); big maples along the shore; a raked leaf
 // pile by the right-hand maple with a rake leaning on it. Moving life: falling leaves that land and float, geese heading south, the
@@ -18751,10 +18760,12 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   /* the cabin: board walls in faded barn red, a steep shingle roof in burgundy, a round window and a square one, a little door */
   const wy=py-ch, red=N('#9a4a32'); x.fillStyle=red; x.fillRect(c0,wy,cw,ch); x.fillStyle=N('#7a3624'); for(let k=1;k<10;k++) x.fillRect(c0+cw*k/10,wy,1,ch);
   x.fillStyle=v3rgba('#000000',.2); x.fillRect(c0+cw*.62,wy,cw*.38,ch);
+  /* the stovepipe, drawn before the roof so it comes up through it (director, 2026-11-30: buildings that make no sense physically; it
+     used to stop just above the roof and run up into the leaves); its cap sits clear of the canopy */
+  { const px0=c0+cw*.72, pw=W*.006, ax=c0+cw*.5, roofY=wy-H*.07+(px0-ax)/((c1+W*.012)-ax)*H*.073, pTop=roofY-H*.02; x.fillStyle=N('#4a3a30'); x.fillRect(px0,pTop,pw,H*.035); x.fillStyle=N('#2a2420'); x.fillRect(px0-1,pTop-H*.004,pw+2,H*.006); }
   x.fillStyle=N('#5a2030'); x.beginPath(); x.moveTo(c0-W*.012,wy+H*.003); x.lineTo(c0+cw*.5,wy-H*.07); x.lineTo(c1+W*.012,wy+H*.003); x.closePath(); x.fill();
   x.fillStyle=N('#4a1826'); for(let k=1;k<5;k++){ const yy=wy-H*.07+k*H*.0146, half=(cw*.5+W*.012)*k/5; x.fillRect(c0+cw*.5-half,yy,half*2,1); }
   x.strokeStyle=v3rgba(P.rim,.35+P.d*.4); x.lineWidth=1; x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.07); x.lineTo(c1+W*.012,wy+H*.003); x.stroke();
-  x.fillStyle=N('#4a3a30'); x.fillRect(c0+cw*.72,wy-H*.085,W*.006,H*.04); x.fillStyle=N('#2a2420'); x.fillRect(c0+cw*.72-1,wy-H*.088,W*.006+2,H*.006); /* the stovepipe */
   x.fillStyle=woodD; x.fillRect(c1-cw*.3,py-ch*.62,cw*.2,ch*.62); x.fillStyle=N('#e8b04a'); x.fillRect(c1-cw*.14,py-ch*.32,2,2); /* the door and its knob */
   x.strokeStyle=N('#8a6a42'); x.lineWidth=Math.max(1,H*.0025); x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.07); x.lineTo(c0+cw*.5,wy-H*.11); x.stroke(); x.fillStyle=N('#d9a23a'); x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.11); x.lineTo(c0+cw*.5+W*.016,wy-H*.1); x.lineTo(c0+cw*.5,wy-H*.09); x.closePath(); x.fill(); /* a pennant */
   /* the rope ladder from the platform down to the deck, beside the trunk */
@@ -18790,7 +18801,7 @@ function mlHomeDraw(t,night,dockY,P){ if(!P) return false; const DL=Math.min(DPR
   if(lit>.05){ const X=W*.075, Y=dockY-H*.009, fl=.85+.15*Math.sin(t*6.1)*Math.sin(t*2.3); v3glow(g,X,Y,H*.05,'rgba(255,150,60,.9)',lit*.6*fl); g.fillStyle=v3rgba('#ffc050',lit*fl);
     g.beginPath(); g.moveTo(X-H*.008,Y-H*.004); g.lineTo(X-H*.004,Y-H*.008); g.lineTo(X-H*.002,Y-H*.004); g.moveTo(X+H*.008,Y-H*.004); g.lineTo(X+H*.004,Y-H*.008); g.lineTo(X+H*.002,Y-H*.004); g.fill(); g.fillRect(X-H*.007,Y,H*.014,H*.003);
     v3lightPool(X,dockY-1,W*.06,'255,160,70',.25*lit); v3lanternReflect(X,HF.wl(dockY),lit,t,'255,170,80'); }
-  if(S.settings.effects){ const sx=c0+cw*.72+W*.003, sy=wy-H*.088, sc=mix(P.farHaze,'#ffffff',.4); for(let i=0;i<5;i++){ const k=((t*.12+i/5)%1); v3glow(g,sx+Math.sin(k*4+i)*H*.006+k*H*.03,sy-k*H*.09,H*(.007+k*.025),v3rgba(sc,.9),.4*(1-k)*(k<.08?k/.08:1)); } }
+  if(S.settings.effects){ const sx=c0+cw*.72+W*.003, sy=wy-H*.07+(c0+cw*.72-(c0+cw*.5))/((c1+W*.012)-(c0+cw*.5))*H*.073-H*.024 /* the stovepipe's cap (drawing above) */, sc=mix(P.farHaze,'#ffffff',.4); for(let i=0;i<5;i++){ const k=((t*.12+i/5)%1); v3glow(g,sx+Math.sin(k*4+i)*H*.006+k*H*.03,sy-k*H*.09,H*(.007+k*.025),v3rgba(sc,.9),.4*(1-k)*(k<.08?k/.08:1)); } }
   return true; }
 HOMEF.blossom={ name:'Treehouse', hname:'treehouse', fixed:true /* it draws itself */, seatH:MLH_SEAT, seatX:()=>HF.pw()-W*.03, draw:mlHomeDraw, front:null, smoke:null };
 // =====================================================================
@@ -22554,6 +22565,10 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
+  '## New in this build · Waters',
+  'Maplewood Hollow is now called Maplewoods.',
+  'Maplewoods has its own fish: 52 autumn pond and creek fish, from the Golden Leaf Shiner and Yellow Perch up to the Scarecrow Catfish and a mythic sturgeon. Fish you already caught stay in your Fish Log under their new names.',
+  'Buildings fixed: Willow Pond’s cupola sits properly on the roof, the Maplewoods stovepipe comes up through the roof, the Nile boat’s mast shows, the Circuit Lake sign stands on its posts, and The Buffet’s broccoli no longer grows on the gingerbread roof.',
   '## New in this build · Feats',
   'Feats looks like the PC version now: tap a group on the left to see its feats.',
   'There are 185 feats in 12 groups. Related feats sit together, smallest goal first (10 fish, 100 fish, 500 fish …).',

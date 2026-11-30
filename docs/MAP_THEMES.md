@@ -58,9 +58,9 @@ Written 2026-11-22 at the director's request ("more details, so you have better 
 - **Music and ambience:** folk fiddle and acoustic guitar with a light, walking rhythm (Celtic and Appalachian folk feel). Ambience: rushing water over stones, the creak and splash of the waterwheel, birds, rustling leaves.
 - **Home today:** a wooden dock. **Direction:** a stone-footed fishing platform by the mill: fieldstone piers, timber deck, a little mill-shed roof in side view; the seat a stump stool or a slatted bench.
 
-## 3. Maplewood Hollow (replaced Cherry Blossom Lake on 2026-11-25; id stays `blossom`, fish unchanged)
-- **On the card:** "A sleepy hollow in full autumn colour. Leaves drift onto the water, koi glide under them, and the squirrels are definitely up to something." Depth 1–4 m.
-- **Why it exists:** the director, 2026-11-25: "we're missing a fall themed map". Cherry Blossom's painted scene was scrapped with the painted maps; its fish (koi and friends) stay and fit an autumn koi pond.
+## 3. Maplewoods (replaced Cherry Blossom Lake on 2026-11-25 as Maplewood Hollow, renamed 2026-11-30; id stays `blossom`; its own autumn fish since 2026-11-30)
+- **On the card:** "A sleepy hollow in full autumn colour. Leaves drift onto the water, bass and trout glide under them, and the squirrels are definitely up to something." Depth 1–4 m.
+- **Why it exists:** the director, 2026-11-25: "we're missing a fall themed map". Cherry Blossom's painted scene was scrapped with the painted maps; its fish were Cherry Blossom's koi until 2026-11-30 (director: "make sure fish match the new maple woods map"): now autumn-hollow takes on pond and creek fish (shiners, perch, bass, trout, pike, catfish, sturgeon; every name unique in the game) rising to autumn ones (Pumpkin Sunfish, Scarecrow Catfish, Harvest Moon Carp, Headless Horseman Catfish, Oakheart the mythic sturgeon); every fish kept its old id, size, value and rarity (`cm_waters.js`, third part of each entry).
 - **Personality and purpose:** a cozy, slightly silly autumn hollow, not a real place: a treehouse to fish from, a scarecrow that fishes too (badly), a crow that keeps landing on it, a squirrel with an acorn plan. Drawn in the game's own style (Starfall and the Rockies are the style references), never painted.
 - **Palette:** colours no other water leans on. Burnt orange, rust, burgundy, mustard and olive under a dusty-teal-to-apricot sky, over a sage-teal lake. Dusk goes rust and plum with an amber horizon; night is wine-black with warm pumpkin and window light.
   - Day: sky `#7fa6b0` → `#cfd3b0` → `#f3dcae`; water `#8aa098` → `#3e5a5e` → `#18282c`; hills `#8a7a3e`; far `#9a8a78`.
@@ -72,7 +72,7 @@ Written 2026-11-22 at the director's request ("more details, so you have better 
 - **The moment (every 45 s, 7 s):** a little leaf whirlwind spins across the water (ML_GUST).
 - **Home:** a treehouse in a giant maple standing in the water behind the deck: a faded barn-red cabin on the branches with a burgundy shingle roof, a round window and a square one, a pennant and a stovepipe; a rope ladder down to the plank deck; pumpkins (one carved) and a mustard Adirondack chair on the deck. Fixed, no options (homes are fixed since 2026-11-24).
 - **Belongs:** pumpkins, hay, scarecrows, cider, flannel, squirrels, geese, crows, covered bridges, falling leaves, cozy windows.
-- **Doesn't belong:** realism for its own sake, snow, palms, neon, anything Japanese-specific beyond the fish.
+- **Doesn't belong:** realism for its own sake, snow, palms, neon, anything Japanese-specific (the koi left with the 2026-11-30 fish list).
 - **Music:** for now the cozy home tune (Willow Pond's); its own fall music (acoustic guitar, fiddle, a slow harvest waltz) is a later job, on the director's word.
 ## 4. Saltmarsh Coast
 - **On the card:** "Grey dunes and a long pier. Strong saltwater fish and the first tuna." Depth 4–20 m.

@@ -5,3 +5,6 @@ Home in its own design, `src/cw_bathhouse.js` (EB), from MAP_THEMES › Ember Sp
 - The old base / floor / roof choices became this one building (new ids walls, vault, door); pool and lantern kept.
 Checked: day, night, every pair (__hfAll).
 **Still below the Rockies standard (map):** the far islands are zig-zag teeth and the volcano is faceted; both need natural landforms.
+
+## Buildings check, 2026-11-30
+Looked at in daylight, zoomed: nothing physically wrong (roof parts rest on the roof, posts and stilts carry the deck, ladders and lines reach what they hang from).

@@ -171,10 +171,12 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   /* the cabin: board walls in faded barn red, a steep shingle roof in burgundy, a round window and a square one, a little door */
   const wy=py-ch, red=N('#9a4a32'); x.fillStyle=red; x.fillRect(c0,wy,cw,ch); x.fillStyle=N('#7a3624'); for(let k=1;k<10;k++) x.fillRect(c0+cw*k/10,wy,1,ch);
   x.fillStyle=v3rgba('#000000',.2); x.fillRect(c0+cw*.62,wy,cw*.38,ch);
+  /* the stovepipe, drawn before the roof so it comes up through it (director, 2026-11-30: buildings that make no sense physically; it
+     used to stop just above the roof and run up into the leaves); its cap sits clear of the canopy */
+  { const px0=c0+cw*.72, pw=W*.006, ax=c0+cw*.5, roofY=wy-H*.07+(px0-ax)/((c1+W*.012)-ax)*H*.073, pTop=roofY-H*.02; x.fillStyle=N('#4a3a30'); x.fillRect(px0,pTop,pw,H*.035); x.fillStyle=N('#2a2420'); x.fillRect(px0-1,pTop-H*.004,pw+2,H*.006); }
   x.fillStyle=N('#5a2030'); x.beginPath(); x.moveTo(c0-W*.012,wy+H*.003); x.lineTo(c0+cw*.5,wy-H*.07); x.lineTo(c1+W*.012,wy+H*.003); x.closePath(); x.fill();
   x.fillStyle=N('#4a1826'); for(let k=1;k<5;k++){ const yy=wy-H*.07+k*H*.0146, half=(cw*.5+W*.012)*k/5; x.fillRect(c0+cw*.5-half,yy,half*2,1); }
   x.strokeStyle=v3rgba(P.rim,.35+P.d*.4); x.lineWidth=1; x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.07); x.lineTo(c1+W*.012,wy+H*.003); x.stroke();
-  x.fillStyle=N('#4a3a30'); x.fillRect(c0+cw*.72,wy-H*.085,W*.006,H*.04); x.fillStyle=N('#2a2420'); x.fillRect(c0+cw*.72-1,wy-H*.088,W*.006+2,H*.006); /* the stovepipe */
   x.fillStyle=woodD; x.fillRect(c1-cw*.3,py-ch*.62,cw*.2,ch*.62); x.fillStyle=N('#e8b04a'); x.fillRect(c1-cw*.14,py-ch*.32,2,2); /* the door and its knob */
   x.strokeStyle=N('#8a6a42'); x.lineWidth=Math.max(1,H*.0025); x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.07); x.lineTo(c0+cw*.5,wy-H*.11); x.stroke(); x.fillStyle=N('#d9a23a'); x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.11); x.lineTo(c0+cw*.5+W*.016,wy-H*.1); x.lineTo(c0+cw*.5,wy-H*.09); x.closePath(); x.fill(); /* a pennant */
   /* the rope ladder from the platform down to the deck, beside the trunk */
@@ -210,6 +212,6 @@ function mlHomeDraw(t,night,dockY,P){ if(!P) return false; const DL=Math.min(DPR
   if(lit>.05){ const X=W*.075, Y=dockY-H*.009, fl=.85+.15*Math.sin(t*6.1)*Math.sin(t*2.3); v3glow(g,X,Y,H*.05,'rgba(255,150,60,.9)',lit*.6*fl); g.fillStyle=v3rgba('#ffc050',lit*fl);
     g.beginPath(); g.moveTo(X-H*.008,Y-H*.004); g.lineTo(X-H*.004,Y-H*.008); g.lineTo(X-H*.002,Y-H*.004); g.moveTo(X+H*.008,Y-H*.004); g.lineTo(X+H*.004,Y-H*.008); g.lineTo(X+H*.002,Y-H*.004); g.fill(); g.fillRect(X-H*.007,Y,H*.014,H*.003);
     v3lightPool(X,dockY-1,W*.06,'255,160,70',.25*lit); v3lanternReflect(X,HF.wl(dockY),lit,t,'255,170,80'); }
-  if(S.settings.effects){ const sx=c0+cw*.72+W*.003, sy=wy-H*.088, sc=mix(P.farHaze,'#ffffff',.4); for(let i=0;i<5;i++){ const k=((t*.12+i/5)%1); v3glow(g,sx+Math.sin(k*4+i)*H*.006+k*H*.03,sy-k*H*.09,H*(.007+k*.025),v3rgba(sc,.9),.4*(1-k)*(k<.08?k/.08:1)); } }
+  if(S.settings.effects){ const sx=c0+cw*.72+W*.003, sy=wy-H*.07+(c0+cw*.72-(c0+cw*.5))/((c1+W*.012)-(c0+cw*.5))*H*.073-H*.024 /* the stovepipe's cap (drawing above) */, sc=mix(P.farHaze,'#ffffff',.4); for(let i=0;i<5;i++){ const k=((t*.12+i/5)%1); v3glow(g,sx+Math.sin(k*4+i)*H*.006+k*H*.03,sy-k*H*.09,H*(.007+k*.025),v3rgba(sc,.9),.4*(1-k)*(k<.08?k/.08:1)); } }
   return true; }
 HOMEF.blossom={ name:'Treehouse', hname:'treehouse', fixed:true /* it draws itself */, seatH:MLH_SEAT, seatX:()=>HF.pw()-W*.03, draw:mlHomeDraw, front:null, smoke:null };
