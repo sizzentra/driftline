@@ -462,6 +462,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   #menuov #panel .stylewrap.wd{grid-template-columns:auto minmax(0,1fr)!important;gap:14px;align-items:start}
   #menuov #panel .wd-prev{position:sticky!important;top:0;height:calc(calc(100*var(--uvh,1dvh)) - 104px - env(safe-area-inset-top));max-height:420px;min-height:170px;margin:0!important;max-width:none!important;aspect-ratio:298/321;width:auto!important}
   #menuov #panel .wd-prev canvas{width:100%!important;height:100%!important;display:block}
+  body.phone-land #menuov #panel .wd-prev canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block} /* the canvas fills the preview but no longer sizes it: Safari sized the "auto" column from the canvas's 520px and left a wide gap beside the angler (director's iPhone, 2026-11-30) */
 }
 </style>`);
 // pages that redraw themselves (not through renderPanel) get the same tidy-up: watch the page for new content
