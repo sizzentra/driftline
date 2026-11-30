@@ -441,7 +441,7 @@ const FEATS = [
   {id:'bond10',name:'Best friends',           d:'Reach bond level 10 with a pet', p:()=>[Math.max(0,...PETS.map(p=>bondLevel(p.id))),10], coins:50000, pt:2},
   {id:'tasks10',name:'Bounty hunter',         d:'Claim 10 bounties',     p:()=>[S.gstats.tasks,10], coins:20000, pt:1}, /* named after the daily tasks it once counted (director, 2026-11-29) */
   {id:'tasks100',name:'Most wanted',          d:'Claim 100 bounties',    p:()=>[S.gstats.tasks,100], coins:500000, pt:3},
-  ...LOCS.map(L=>({id:'set_'+L.id, name:'Master of '+L.name, d:'Find every fish in '+L.name, p:()=>[caughtAt(L.id),spAt(L.id).length], coins:Math.round(L.bonus*.5), pt:1, pet:L.id==='frost'?'penguin':null})),
+  ...LOCS.map(L=>({id:'set_'+L.id, name:'Master of '+L.name, d:'Find every fish in '+L.name, p:()=>[caughtAt(L.id),spAt(L.id).length], coins:L.bonus?Math.round(L.bonus*.5):1000000*((L.eg||1)+2), pt:1, pet:L.id==='frost'?'penguin':null})), /* the voyage waters have no bonus: their Masters paid 0 coins (2026-11-29); 4M to 9M, a Feel call; under 10M keeps the pop-up within 80 letters */
   {id:'shiny', name:'Something glittered',    d:'Land a shiny fish',         p:()=>[S.stats.shiny,1],     coins:1000, pt:1},
   {id:'shiny10',name:'Shine collector',       d:'Land 10 shiny fish',        p:()=>[S.stats.shiny,10],    coins:25000, pt:1},
   {id:'shiny50',name:'Dragon’s hoard',        d:'Land 50 shiny fish',        p:()=>[S.stats.shiny,50],    coins:250000, pt:2},
