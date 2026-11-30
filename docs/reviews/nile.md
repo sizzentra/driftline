@@ -4,3 +4,6 @@ Checked: day, every pair (__hfAll).
 
 ## Buildings check, 2026-11-30
 The reed boat's mast was drawn behind the sail and a lotus column, so the sail seemed to hang in the air: the mast is drawn in front of the sail (qc 295).
+
+## Surroundings check, 2026-11-30
+Water, ground and supports zoomed in daylight: nothing unrealistic (supports meet the water and sink into it, banks and stairs reach the water, boats float with their hulls under the surface).

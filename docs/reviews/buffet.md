@@ -4,3 +4,6 @@ Checked: day crop and the sweep.
 
 ## Buildings check, 2026-11-30
 The first background broccoli stood behind the gingerbread house and looked planted on its roof: the row starts one tree later (qc 297).
+
+## Surroundings check, 2026-11-30
+Water, ground and supports zoomed in daylight; fixed (qc 298 to 302, CHANGE_LOG).

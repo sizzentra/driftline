@@ -114,3 +114,6 @@ docs/reference/blossom_director_ref.png is now the corrected picture (the earlie
 
 ## Buildings check, 2026-11-30
 Renamed Maplewoods; 52 autumn fish replace Cherry Blossom's koi, every id kept. The treehouse stovepipe stopped short of the roof and ran into the leaves: now through the roof, its cap clear of the canopy, night smoke from the cap (qc 294).
+
+## Surroundings check, 2026-11-30
+Water, ground and supports zoomed in daylight; fixed (qc 298 to 302, CHANGE_LOG).

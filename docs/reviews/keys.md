@@ -9,3 +9,6 @@ Checked: day, night, every pair (__hfAll), the full scene.
 
 ## Buildings check, 2026-11-30
 Looked at in daylight, zoomed: nothing physically wrong (roof parts rest on the roof, posts and stilts carry the deck, ladders and lines reach what they hang from).
+
+## Surroundings check, 2026-11-30
+Water, ground and supports zoomed in daylight; fixed (qc 298 to 302, CHANGE_LOG).

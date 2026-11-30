@@ -160,6 +160,9 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   /* the trunk, from the water up into the crown, flaring at its foot, with bark lines and a rim of light */
   const tw=H*.05; x.fillStyle=bark; x.beginPath(); x.moveTo(tx-tw*.75,wl+H*.01); x.quadraticCurveTo(tx-tw*.45,dockY-H*.05,tx-tw*.4,py-H*.08); x.lineTo(tx-tw*.3,0); x.lineTo(tx+tw*.35,0); x.lineTo(tx+tw*.45,py-H*.08); x.quadraticCurveTo(tx+tw*.5,dockY-H*.05,tx+tw*.8,wl+H*.01); x.closePath(); x.fill();
   x.strokeStyle=barkD; x.lineWidth=1; for(let k=0;k<6;k++){ const X=tx-tw*.3+k*tw*.12; x.beginPath(); x.moveTo(X,wl); x.bezierCurveTo(X+2,dockY-H*.1,X-2,py,X+1,0); x.stroke(); }
+  /* under the surface the trunk goes on down, flaring into roots, and sinks into the murk (it stopped flat at the waterline; 2026-11-30) */
+  { const d=H*.24; x.fillStyle=bark; x.beginPath(); x.moveTo(tx-tw*.75,wl); x.quadraticCurveTo(tx-tw*.85,wl+d*.6,tx-tw*1.15,wl+d); x.lineTo(tx+tw*1.2,wl+d); x.quadraticCurveTo(tx+tw*.9,wl+d*.6,tx+tw*.8,wl); x.closePath(); x.fill();
+    const wc=P.wMid||P.wTop||'#3e5a5e', gr=x.createLinearGradient(0,wl,0,wl+d); gr.addColorStop(0,v3rgba(wc,.4)); gr.addColorStop(1,v3rgba(wc,.95)); x.fillStyle=gr; x.fillRect(tx-tw*1.3,wl,tw*2.6,d+1); }
   x.fillStyle=v3rgba(P.rim,.15+P.d*.3); x.fillRect(tx+tw*.25,0,1.5,wl-H*.01);
   /* two big limbs holding the platform, and branches up into the crown */
   x.strokeStyle=bark; x.lineCap='round'; x.lineWidth=H*.016; x.beginPath(); x.moveTo(tx,py+H*.01); x.quadraticCurveTo(tx+W*.04,py+H*.02,c1+W*.012,py-H*.002); x.stroke();

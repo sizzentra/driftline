@@ -7,3 +7,6 @@ Ground (redone again, 2026-11-23 night, director: "you're recycling the same gro
 
 ## Buildings check, 2026-11-30
 The cupola with the fish weathervane balanced on the roof's tip with a flat bottom just above it (director: "a random thing on its roof that makes no sense physically"). Fixed: it stands on a base cut to both roof slopes; the post and bell styles start on the roof surface. Looked at in daylight, zoomed (qc 293).
+
+## Surroundings check, 2026-11-30
+Water, ground and supports zoomed in daylight: nothing unrealistic (supports meet the water and sink into it, banks and stairs reach the water, boats float with their hulls under the surface).

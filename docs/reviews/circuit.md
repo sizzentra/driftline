@@ -4,3 +4,6 @@ Checked: day, every pair (__hfAll).
 
 ## Buildings check, 2026-11-30
 The NOODLES sign's posts were thin, dark and stopped above the pod's round end, so the sign floated: lighter, thicker posts down to the curve (qc 296).
+
+## Surroundings check, 2026-11-30
+Water, ground and supports zoomed in daylight: nothing unrealistic (supports meet the water and sink into it, banks and stairs reach the water, boats float with their hulls under the surface).
