@@ -55,7 +55,7 @@ td.rw small{color:var(--sky);font-weight:800}
 </style>
 <div class="wrap">
   <h1>New feats for <b>Driftline</b></h1>
-  <p class="lede">240 proposed feats, <strong>20 for each of the 12 Feats groups</strong>, for you to mark. <strong>Nothing here is built.</strong> Reply with the numbers to keep, change or cut (for example “cut C11, change H7 to 30 stars”), or say “all of a group”. These are my ideas, so treat every one as a suggestion: your and Cam’s own ideas go in first.</p>
+  <p class="lede">141 proposed feats, so that <strong>every one of the 12 Feats groups ends at 20</strong> (99 today + 141 = 240), for you to mark. <strong>Nothing here is built.</strong> Reply with the numbers to keep, change or cut (for example “cut C11, change H7 to 30 stars”), or say “all of a group”. These are my ideas, so treat every one as a suggestion: your and Cam’s own ideas go in first.</p>
   <div class="facts">
     <div class="fact"><b>Rewards</b><span>Five sizes, all Feel calls: 2,000 coins · 25,000 + 1 skill point · 250,000 + 2 · 2.5M + 3 · 25M + 5. Every feat also gives a crate, as today.</span></div>
     <div class="fact"><b>Text</b><span>Each line is what the feat will say in the game, 45 letters at most. “Tap” reads “Click” on PC.</span></div>
@@ -324,8 +324,22 @@ const G=[
 [3,'Road scholar','Read every Path’s description in Learn','Path lessons read','all','c']]]
 ];
 const K={y:['p-yes','Tracked'],n:['p-new','New counter'],c:['p-chk','Check']};
+/* 20 in total per group (director, 2026-11-30: "20 total"): these were cut from the first list of 240 */
+const CUT=new Set(['First bite','Lifelong angler','Snap happy','Early bird','Rain or shine','The big one','Steady nerves','One-cast wonder','Marathon fight','Regular at the water',
+ 'Ripple rookie','Golden hour','Lost in the fog','Spawning season','Boost stacker','Lucky streak',
+ 'Spotter','Field notes','So shiny','Shine on','Glittering prize','Trophy hall','Trophy palace','Odd one out','Pocket lint','Hoarder','Star student','Fully mastered','Mastery collector','Hybrid vigour','Fish market','Packed to the lid',
+ 'Pond legend','Myths abroad','Rare hundred','Night legend','Lucky day','Humble beginnings','Back to back',
+ 'First friend','Dress-up','Changing favourites','Night watch',
+ 'Explorer','Wanderer','Every shore','First master','Five-water master','Ten-water master','Home waters','Salt in the veins','Cold feet','Mountain air','Reef regular','Into the deep','Hot springs','Wish upon a lake','Barnyard angler','All you can eat','Middle management','Pharaoh’s catch','Plugged in','Fit for the gods',
+ 'Cozy corner','Shiny showcase','Big fish, small tank','Collector’s tank',
+ 'Glasses on','Quick change','Dressed for success','Head to toe',
+ 'Spare rod','Saved setup','Bait shop regular','Picky eater','Lucky find',
+ 'Coin flipper','Bronze age','Ticket stub','Counter regular','Join the fun',
+ 'Level 10','Level 75','Level 100','Star angler','Billionaire','Big spender','Scale saver','Scale hoard','Bounty legend','Variety hunter','Full pass','Market darling','Ten voyages','Pearl diver',
+ 'Seasoned traveller','Path XP','Road scholar','Fresh start']);
+G.forEach(g=>{ g[4]=g[4].filter(r=>!CUT.has(r[1])); });
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 document.getElementById('chips').innerHTML=G.map(g=>`<a href="#g-${g[1]}">${esc(g[0])}</a>`).join('');
-document.getElementById('groups').innerHTML=G.map(([name,L,rw,now,rows])=>`<section id="g-${L}"><div class="ghead"><h2>${esc(name)}</h2><span class="rw">Finish all: ${esc(rw)} forever</span><span class="now">${esc(now)} · 20 proposed (${L}1 to ${L}20)</span></div>
-<div class="tblwrap"><table><thead><tr><th>#</th><th>Name</th><th>What it says in the game</th><th>Counts</th><th>Target</th><th>Reward</th><th>Building it</th></tr></thead><tbody>${rows.map((r,i)=>{ const [t,nm,d,ct,tg,k]=r, rr=R[t]; return `<tr><td class="id">${L}${i+1}</td><td class="nm">${esc(nm)}</td><td>${esc(d)}</td><td class="ct">${esc(ct)}</td><td class="tg">${esc(tg)}</td><td class="rw">${rr[0]}${rr[1]?` <small>${rr[1]}</small>`:''}</td><td class="tr"><i class="pill ${K[k][0]}">${K[k][1]}</i></td></tr>`; }).join('')}</tbody></table></div></section>`).join('');
+document.getElementById('groups').innerHTML=G.map(([name,L,rw,now,rows])=>`<section id="g-${L}"><div class="ghead"><h2>${esc(name)}</h2><span class="rw">Finish all: ${esc(rw)} forever</span><span class="now">${esc(now)} · ${rows.length?`${rows.length} proposed (${L}1 to ${L}${rows.length})`:'already 20: nothing to add'}</span></div>
+<div class="tblwrap"${rows.length?'':' hidden'}><table><thead><tr><th>#</th><th>Name</th><th>What it says in the game</th><th>Counts</th><th>Target</th><th>Reward</th><th>Building it</th></tr></thead><tbody>${rows.map((r,i)=>{ const [t,nm,d,ct,tg,k]=r, rr=R[t]; return `<tr><td class="id">${L}${i+1}</td><td class="nm">${esc(nm)}</td><td>${esc(d)}</td><td class="ct">${esc(ct)}</td><td class="tg">${esc(tg)}</td><td class="rw">${rr[0]}${rr[1]?` <small>${rr[1]}</small>`:''}</td><td class="tr"><i class="pill ${K[k][0]}">${K[k][1]}</i></td></tr>`; }).join('')}</tbody></table></div></section>`).join('');
 </script>
