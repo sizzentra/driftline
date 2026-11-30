@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-1003';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-1033';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -11041,8 +11041,6 @@ function applySections(){ const P=$('panel'); if(!P) return; const tab=S.tab, K=
     grid.classList.add('sect-one'); }
   else if(tab==='pets'){ const grid=K.find(c=>c.classList.contains('grid')), cust=K.filter(c=>c.classList.contains('tile')&&c!==grid); if(!grid) return; const T=[...grid.children], mine=T.filter(t=>t.querySelector('canvas[data-own="1"]')), more=T.filter(t=>!mine.includes(t));
     sectionize(P,tab,[{name:'Your pets · '+mine.length,nodes:mine},{name:'Find more · '+more.length,nodes:more},{name:'Customize',nodes:cust}],cust[0]||grid); }
-  else if(tab==='feats'){ const grid=K.find(c=>c.classList.contains('grid')); if(!grid) return; const T=[...grid.children], todo=T.filter(t=>!t.classList.contains('done')), done=T.filter(t=>t.classList.contains('done'));
-    sectionize(P,tab,[{name:'To do · '+todo.length,nodes:todo},{name:'Done · '+done.length,nodes:done}],grid); }
   else if(tab==='aquarium'){ const dec=K.find(c=>c.classList.contains('jsec')), view=K.filter(c=>c.classList.contains('tank')||(c.tagName==='P'&&/Drag a decoration/.test(c.textContent))), head=K.slice(0,2).concat(view), tank=K.filter(c=>!head.includes(c)&&c!==dec); sectionize(P,tab,[{name:'Your tank',nodes:tank},{name:'Decorate',nodes:dec?[dec]:[]}]); }
   else if(tab==='rods'){ const i1=K.findIndex(c=>c.tagName==='H2'&&/Rod rack/.test(c.textContent)), i2=K.findIndex(c=>c.tagName==='H2'&&/Attachments/.test(c.textContent)); if(i1<0||i2<0) return;
     sectionize(P,tab,[{name:'Your rods',nodes:K.slice(1,i1)},{name:'Rod rack',nodes:K.slice(i1,i2)},{name:'Attachments',nodes:K.slice(i2)}]); }
@@ -14772,8 +14770,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>#fpsbox{position:absolute;r
     for(const cat of order){ const list=info.filter(x=>x.cat===cat).sort((a,b)=>a.at-b.at); if(!list.length) continue;
       const h=document.createElement('div'); h.className='feat-cat'; h.dataset.cat=cat; const nd=list.filter(x=>x.done).length;
       h.innerHTML=`<span>${esc(cat)}</span><span class="meta">${nd} of ${list.length} done${featBonusText(cat)?` · finish all: ${esc(featBonusText(cat))}`:""}</span>`; /* the category bonus (it showed only in the old PC rail) */ grid.appendChild(h); list.forEach(x=>{ x.t.dataset.cat=cat; grid.appendChild(x.t); }); }
-    const sync=()=>grid.querySelectorAll('.feat-cat').forEach(h=>{ const any=[...grid.querySelectorAll('.tile[data-cat="'+CSS.escape(h.dataset.cat)+'"]')].some(t=>t.style.display!=='none'); h.style.display=any?'':'none'; });
-    sync(); const nav=P.querySelector('.sect-nav'); if(nav) nav.addEventListener('click',()=>setTimeout(sync,0)); const more=grid.nextElementSibling; if(more&&more.tagName==='BUTTON') more.addEventListener('click',()=>setTimeout(sync,0)); };
+  }; /* the group headings are hidden by the Feats layout (cw_feats_view.js); no To do / Done tabs since 2026-11-30 */
   panelStep({ before(){ if(S.tab==='feats') featsAll=true; }, after(){ try{ if(S.tab==='feats') organize($('panel')); }catch(e){ oops('bm_ui04:organize',e); } } }); }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #panel .grid > .feat-cat{grid-column:1 / -1;display:flex;align-items:baseline;gap:10px;margin:10px 2px 0;padding-bottom:4px;border-bottom:1px solid #ffffff14;font:800 13px var(--display,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#cfe0f2}
@@ -14966,7 +14963,7 @@ const FEAT_CAT_BONUS={'Catching':['reel',.3],'Hotspots & surprises':['hot',.3],'
 let featBonusCache={n:-1,v:{}};
 function featCatDone(cat){ try{ if(!FEAT_CATS_REF||!S.feats) return false; const ids=((FEAT_CATS_REF.find(c=>c[0]===cat)||[])[1]||[]).filter(id=>FEATS.some(f=>f.id===id)); return ids.length>0&&ids.every(id=>S.feats[id]); }catch(e){ oops('bs_rules05:featCatDone',e); return false; } }
 function featCatBonus(k){ const n=S.feats?Object.keys(S.feats).length:0; if(featBonusCache.n!==n){ const v={}; for(const cat in FEAT_CAT_BONUS) if(featCatDone(cat)){ const [bk,x]=FEAT_CAT_BONUS[cat]; v[bk]=(v[bk]||0)+x; } featBonusCache={n,v}; } return featBonusCache.v[k]||0; }
-function featBonusText(cat){ const b=FEAT_CAT_BONUS[cat]; return !b?'':b[0]==='pets'?'pet bonuses doubled forever':fmtB(b[0],b[1])+' forever'; } /* fmtB: line tension and fish temper read −10% */
+function featBonusText(cat){ const b=FEAT_CAT_BONUS[cat]; if(!b) return ''; if(b[0]==='pets') return 'pet bonuses doubled forever'; const k=b[0], down=k==='tension'||k==='calm'||k==='snag'||k==='grip'; return Math.round(b[1]*100)+'% '+(down?'reduced ':'increased ')+(BK[k]||BK2[k]||k)+' forever'; } /* "30% increased reel speed": it adds to your other bonuses, it does not multiply your base (director, 2026-11-30: "labeled as increased stats not base") */
 stepOn('bonus', function(v,k){ return v+featCatBonus(k)+(k==='pets'?0:petSum(k)*featCatBonus('pets')); }); /* every Feats group's stat; the Pets group adds your pets' bonus once more (doubled) */
 { const _v=specLocValue; specLocValue=function(loc){ return _v(loc)*(S.setDone&&S.setDone[loc]?1.1:1); }; }
 
@@ -19837,10 +19834,10 @@ panelStep({ after(){ try{ if(S.tab!=='feats') return; const P=$('panel'), h0=P.q
   if(!FT_CAT||!cats.some(c=>c.cat===FT_CAT)) FT_CAT=(cats.find(c=>c.nd<c.tiles.length)||cats[0]).cat;
   const rd=document.createElement('div'); rd.className='ft-rd';
   rd.innerHTML=`<nav class="ft-rail" aria-label="Feat groups"><div class="ft-total"><b>${done}</b><span>of ${total} done</span>${ftBar(done/total)}</div>${cats.map(c=>{ const all=c.nd===c.tiles.length, bt=featBonusText(c.cat);
-      return `<button type="button" class="ft-cat${all?' got':''}" data-ftcat="${esc(c.cat)}" aria-pressed="${c.cat===FT_CAT}"><span>${esc(c.cat)}</span><span class="ft-n">${c.nd} / ${c.tiles.length}</span>${ftBar(c.nd/c.tiles.length)}${bt?`<small>${all?'✓ ':'Finish all: '}${esc(bt)}</small>`:''}</button>`; }).join('')}</nav><section class="ft-main"><h3></h3><div class="ft-goal"></div></section>`;
+      return `<button type="button" class="ft-cat${all?' got':''}" data-ftcat="${esc(c.cat)}" aria-pressed="${c.cat===FT_CAT}"><span>${esc(c.cat)}</span><span class="ft-n">${c.nd} / ${c.tiles.length}</span>${ftBar(c.nd/c.tiles.length)}${bt?`<small>${all?'✓ ':'Finish all: '}${esc(bt.replace(/ forever$/,''))}</small>`:''}</button>`; }).join('')}</nav><section class="ft-main"><h3></h3><div class="ft-goal"></div></section>`;
   grid.parentNode.insertBefore(rd,grid); rd.querySelector('.ft-main').appendChild(grid); heads.forEach(h=>{ h.style.display='none'; });
-  /* as on live: no To do / Done tabs (the groups choose what shows), no count strip (the column holds it), no intro line */
-  const nav=P.querySelector('.pg08-sheet > .bwx-nav'); if(nav) nav.remove(); const strip=P.querySelector(':scope > .pg08-bar'); if(strip) strip.remove(); P.classList.add('pg08-nobar');
+  /* as on live: no count strip (the column holds it), no intro line; no To do / Done tabs either (x_sections.js no longer splits Feats) */
+  const strip=P.querySelector(':scope > .pg08-bar'); if(strip) strip.remove(); P.classList.add('pg08-nobar');
   const body=P.querySelector('.pg08-body')||P; body.querySelectorAll(':scope > .pg08-note, :scope > p.sub').forEach(x=>x.remove());
   ftShow(P,cats); }catch(e){ oops('cw_feats_view:reader',e); } } });
 function ftShow(P,cats){ const c=cats.find(x=>x.cat===FT_CAT)||cats[0], m=P.querySelector('.ft-main'); if(!c||!m) return; const all=c.nd===c.tiles.length, bt=featBonusText(c.cat);
@@ -21442,6 +21439,19 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 }
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>@media (orientation:landscape) and (max-height:560px){ html body.phone-land #menuov #panel.pg08 .pg08-bar > .pg08-sidev{display:none!important} }</style>`);
+/* Tackle on phones held sideways fits one screen (director, 2026-11-30, his iPhone: "tackle shop doesn't fit on one screen and requires
+   scrolling"): the five cards keep every word, with tighter padding, a slimmer button and slightly smaller text, so both rows fit. */
+document.head.insertAdjacentHTML('beforeend',`<style>
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid{row-gap:6px!important;column-gap:8px!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile{padding:6px 11px 7px!important;gap:2px!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile h4{font-size:14px!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile .pips{margin:2px 0!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile > .meta{font-size:11px!important;line-height:1.2!important;margin:0!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile > .val{font-size:13.5px!important;line-height:1.15!important;margin:1px 0 0!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile > .val .meta{font-size:11px!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile > .btn{min-height:28px!important;height:28px!important;padding:0 10px!important;margin-top:3px!important;font-size:13px!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .pg08-note{margin-bottom:5px!important}
+</style>`);
 // =====================================================================
 // Phones and tablets, round 8: the top bar's goal (director, 2026-11-18: "The 'next goal' function on mobile upper header is too big
 // and doesn't even work right now with proper goals and quick opens associating with the correct next goal. After it's condensed
@@ -22548,19 +22558,21 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Feats looks like the PC version now: tap a group on the left to see its feats.',
   'There are 185 feats in 12 groups. Related feats sit together, smallest goal first (10 fish, 100 fish, 500 fish …).',
   'Every feat gives exactly 1 skill point. Feats no longer give coins or crates. The few feats that give a pet or a rod still do.',
-  'Finish every feat in a group for a bonus that lasts forever. Most groups give +30% of one stat (Catching: reel speed, Collection: sale price …), and Pets doubles your pets’ bonuses. Each group shows its bonus at the top.',
+  'Finish every feat in a group for a bonus that lasts forever, for example 30% increased reel speed for Catching. Pets doubles your pets’ bonuses. Each group shows its bonus at the top.',
   'Every feat says exactly what to do, for example “Tap a falling star in the night sky”.',
   'New targets: fish in a row 10, 25, 50, 100, 200 · species 50, 100, 250, 500, 750, all · oddities 50, 100, 500 · Tycoon 1 billion coins.',
   'Gone: Line shop’s best customer, Quick draw, Wish list, Starry-eyed, Birds of a feather. New ones include Seasoned angler, Night shift, Rainbow’s end, Blood moon rising, Trophy hall, Hoarder and Pet whisperer.',
   'Feats you already finished stay finished, and you keep their skill points.',
-  '## New in this build · Top bar and Rods',
+  '## New in this build · Top bar, Rods and Tackle',
   'Scales sit in the top bar next to your coins. Your level shows how close the next one is, as a percentage.',
   'Rods: Scales moved into the rod card. Presets show the rod level (“Lv 10”) in the corner, and a preset with three attachments now fits.',
   'The Rods page fits one screen. The top bar always keeps Bounties; the water’s name gets shorter instead.',
+  'Tackle fits on one screen: all five upgrades show without scrolling.',
   '## New in this build · Fixes',
   'Line tension and fish temper never go past their limits (60% and 70%), also with a Feats bonus.',
   'Market Rush really adds 30% to sale prices now.',
   'The notes no longer open twice when you start the game.',
+  'Feats: finished feats always show a full bar, and the To do and Done tabs that mixed up the groups are gone.',
   ...(window.DL_BUILD==='ios'?['iPhone app: going full screen should no longer leave the game sitting too low with squeezed menus. Tell us if it still happens.']:[]),
   '## Test build 2026.11.29-1642',
   'The Rods page fits one screen: on PC the rod, its slots, the presets and all 19 attachments without scrolling; on phones the rod and all three slots, and the attachments show exactly three full rows (director).',
@@ -24344,7 +24356,7 @@ addEventListener('resize',()=>{ if(bPick&&MENU_OPEN&&S.tab==='bounties') renderP
 function renderFeats(P){ const done=FEATS.filter(f=>S.feats[f.id]).length;
   P.innerHTML=`<h2>Feats</h2><p class="sub">${done} of ${FEATS.length} done. Each feat gives 1 skill point; a few also bring a pet or a rod.</p><div class="grid">`+
   FEATS.map(f=>{ const [a,b]=f.p(), ok=!!S.feats[f.id]; return `<div class="tile ${ok?'done':''}" data-fid="${f.id}"><div class="row spread"><h4>${f.name}</h4><span class="meta">${ok?'Done':fmt(Math.min(a,b))+' / '+fmt(b)}</span></div>
-    <div class="meta">${f.d}</div><div class="prog"><i style="width:${Math.min(1,a/b)*100}%"></i></div>
+    <div class="meta">${f.d}</div><div class="prog"><i style="width:${ok?100:Math.min(1,a/b)*100}%"></i></div>
     <div class="val" style="font-size:14px">+1 skill point${f.pet?' · pet: '+PETI[f.pet].name:''}${f.rod?' · rod: '+ROD_I[f.rod].name:''}</div></div>`; }).join('')+'</div>';
 }
 function renderJournal(P){

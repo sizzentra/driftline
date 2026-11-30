@@ -12,7 +12,7 @@ const FEAT_CAT_BONUS={'Catching':['reel',.3],'Hotspots & surprises':['hot',.3],'
 let featBonusCache={n:-1,v:{}};
 function featCatDone(cat){ try{ if(!FEAT_CATS_REF||!S.feats) return false; const ids=((FEAT_CATS_REF.find(c=>c[0]===cat)||[])[1]||[]).filter(id=>FEATS.some(f=>f.id===id)); return ids.length>0&&ids.every(id=>S.feats[id]); }catch(e){ oops('bs_rules05:featCatDone',e); return false; } }
 function featCatBonus(k){ const n=S.feats?Object.keys(S.feats).length:0; if(featBonusCache.n!==n){ const v={}; for(const cat in FEAT_CAT_BONUS) if(featCatDone(cat)){ const [bk,x]=FEAT_CAT_BONUS[cat]; v[bk]=(v[bk]||0)+x; } featBonusCache={n,v}; } return featBonusCache.v[k]||0; }
-function featBonusText(cat){ const b=FEAT_CAT_BONUS[cat]; return !b?'':b[0]==='pets'?'pet bonuses doubled forever':fmtB(b[0],b[1])+' forever'; } /* fmtB: line tension and fish temper read −10% */
+function featBonusText(cat){ const b=FEAT_CAT_BONUS[cat]; if(!b) return ''; if(b[0]==='pets') return 'pet bonuses doubled forever'; const k=b[0], down=k==='tension'||k==='calm'||k==='snag'||k==='grip'; return Math.round(b[1]*100)+'% '+(down?'reduced ':'increased ')+(BK[k]||BK2[k]||k)+' forever'; } /* "30% increased reel speed": it adds to your other bonuses, it does not multiply your base (director, 2026-11-30: "labeled as increased stats not base") */
 stepOn('bonus', function(v,k){ return v+featCatBonus(k)+(k==='pets'?0:petSum(k)*featCatBonus('pets')); }); /* every Feats group's stat; the Pets group adds your pets' bonus once more (doubled) */
 { const _v=specLocValue; specLocValue=function(loc){ return _v(loc)*(S.setDone&&S.setDone[loc]?1.1:1); }; }
 

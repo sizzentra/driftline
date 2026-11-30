@@ -176,3 +176,16 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 }
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>@media (orientation:landscape) and (max-height:560px){ html body.phone-land #menuov #panel.pg08 .pg08-bar > .pg08-sidev{display:none!important} }</style>`);
+/* Tackle on phones held sideways fits one screen (director, 2026-11-30, his iPhone: "tackle shop doesn't fit on one screen and requires
+   scrolling"): the five cards keep every word, with tighter padding, a slimmer button and slightly smaller text, so both rows fit. */
+document.head.insertAdjacentHTML('beforeend',`<style>
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid{row-gap:6px!important;column-gap:8px!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile{padding:6px 11px 7px!important;gap:2px!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile h4{font-size:14px!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile .pips{margin:2px 0!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile > .meta{font-size:11px!important;line-height:1.2!important;margin:0!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile > .val{font-size:13.5px!important;line-height:1.15!important;margin:1px 0 0!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile > .val .meta{font-size:11px!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .grid > .tile > .btn{min-height:28px!important;height:28px!important;padding:0 10px!important;margin-top:3px!important;font-size:13px!important}
+html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .pg08-note{margin-bottom:5px!important}
+</style>`);

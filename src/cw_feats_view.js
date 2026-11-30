@@ -13,10 +13,10 @@ panelStep({ after(){ try{ if(S.tab!=='feats') return; const P=$('panel'), h0=P.q
   if(!FT_CAT||!cats.some(c=>c.cat===FT_CAT)) FT_CAT=(cats.find(c=>c.nd<c.tiles.length)||cats[0]).cat;
   const rd=document.createElement('div'); rd.className='ft-rd';
   rd.innerHTML=`<nav class="ft-rail" aria-label="Feat groups"><div class="ft-total"><b>${done}</b><span>of ${total} done</span>${ftBar(done/total)}</div>${cats.map(c=>{ const all=c.nd===c.tiles.length, bt=featBonusText(c.cat);
-      return `<button type="button" class="ft-cat${all?' got':''}" data-ftcat="${esc(c.cat)}" aria-pressed="${c.cat===FT_CAT}"><span>${esc(c.cat)}</span><span class="ft-n">${c.nd} / ${c.tiles.length}</span>${ftBar(c.nd/c.tiles.length)}${bt?`<small>${all?'✓ ':'Finish all: '}${esc(bt)}</small>`:''}</button>`; }).join('')}</nav><section class="ft-main"><h3></h3><div class="ft-goal"></div></section>`;
+      return `<button type="button" class="ft-cat${all?' got':''}" data-ftcat="${esc(c.cat)}" aria-pressed="${c.cat===FT_CAT}"><span>${esc(c.cat)}</span><span class="ft-n">${c.nd} / ${c.tiles.length}</span>${ftBar(c.nd/c.tiles.length)}${bt?`<small>${all?'✓ ':'Finish all: '}${esc(bt.replace(/ forever$/,''))}</small>`:''}</button>`; }).join('')}</nav><section class="ft-main"><h3></h3><div class="ft-goal"></div></section>`;
   grid.parentNode.insertBefore(rd,grid); rd.querySelector('.ft-main').appendChild(grid); heads.forEach(h=>{ h.style.display='none'; });
-  /* as on live: no To do / Done tabs (the groups choose what shows), no count strip (the column holds it), no intro line */
-  const nav=P.querySelector('.pg08-sheet > .bwx-nav'); if(nav) nav.remove(); const strip=P.querySelector(':scope > .pg08-bar'); if(strip) strip.remove(); P.classList.add('pg08-nobar');
+  /* as on live: no count strip (the column holds it), no intro line; no To do / Done tabs either (x_sections.js no longer splits Feats) */
+  const strip=P.querySelector(':scope > .pg08-bar'); if(strip) strip.remove(); P.classList.add('pg08-nobar');
   const body=P.querySelector('.pg08-body')||P; body.querySelectorAll(':scope > .pg08-note, :scope > p.sub').forEach(x=>x.remove());
   ftShow(P,cats); }catch(e){ oops('cw_feats_view:reader',e); } } });
 function ftShow(P,cats){ const c=cats.find(x=>x.cat===FT_CAT)||cats[0], m=P.querySelector('.ft-main'); if(!c||!m) return; const all=c.nd===c.tiles.length, bt=featBonusText(c.cat);
