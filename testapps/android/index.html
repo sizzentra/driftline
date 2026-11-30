@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-1434';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-1456';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -523,7 +523,7 @@ const LOCS = [
    sky:['#86bcd9','#f2dcb6'], water:['#3f827b','#173e42'], hill:'#2d5a3e', amp:.07, freq:2.3, depth:'1–3 m', loot:40},
   {id:'river', name:'Stonebrook River', cost:600,    bonus:4000,   plat:'dock',  blurb:'Fast cold water over stones. Trout and pike that fight back.',
    sky:['#8cc2e0','#e9e2c4'], water:['#3a7690','#143547'], hill:'#3b5a4a', amp:.12, freq:3.4, depth:'2–6 m', loot:120},
-  {id:'coast', name:'Saltmarsh Coast',  cost:2500,   bonus:15000,  plat:'pier',  blurb:'Grey dunes and a long pier. Strong saltwater fish and the first tuna.',
+  {id:'coast', name:'Saltmarsh Coast',  cost:2500,   bonus:15000,  plat:'pier',  blurb:'Gray dunes and a long pier. Strong saltwater fish and the first tuna.',
    sky:['#9ec9df','#f4e2c0'], water:['#2f6f93','#0f2e48'], hill:'#8a8263', amp:.035, freq:5.5, depth:'4–20 m', loot:400},
   {id:'frost', name:'Frostbite Lake',   cost:6000,   bonus:35000,  plat:'ice',   blurb:'A frozen lake far north. Open leads in the ice, snow on the pines, and fish that like the cold.',
    sky:['#a9c6dc','#eef2f5'], water:['#2a6a86','#07202e'], hill:'#e3ebf0', amp:.09, freq:2.8, depth:'5–40 m', loot:800},
@@ -597,7 +597,7 @@ const SP = [
  ['walleye','river','Walleye',1,1,5,50,4.5,'night',.4,'#a59a4a','#efe6b0',.3,'calm',.3,'f',1,'Glassy eyes made for the dark.'],
  ['browntrout','river','Brown Trout',1,.8,4,48,4,'any',.45,'#8a6a3a','#f0d3a0',.32,'run',.4,'f',2,'Wary and clever. Spots like rust.'],
  ['cutthroat','river','Cutthroat Trout',1,.5,3,46,4,'any',.5,'#8a8a4a','#ff6a5a',.32,'run',.5,'f',2,'A red slash under its jaw. Sounds scarier than it is.'],
- ['zander','river','Zander',1,1,6,52,4.6,'night',.4,'#8a9a7a','#e8e8d0',.28,'thrash',.6,'f',1,'Glass-eyed hunter of the dusk.'],
+ ['zander','river','Zander',1,1,6,52,4.6,'night',.4,'#8a9a7a','#e8e8d0',.28,'thrash',.6,'f',1,'Glass-eyed hunter of the night.'],
  ['barbel','river','Barbel',1,1,5,44,4.4,'any',.35,'#a08a5a','#f0dcb0',.3,'sulk',.4,'f',0,'Four whiskers and a stubborn streak.'],
  ['pike','river','Silver Pike',2,2,10,140,6,'any',.5,'#9aa6a8','#eef0ee',.24,'thrash',.7,'e',2,'A long ambusher with a mouth full of teeth.'],
  ['muskie','river','Muskellunge',2,4,18,180,7,'any',.6,'#7b8f5a','#e1e6b8',.24,'thrash',.8,'e',1,'The fish of ten thousand casts.'],
@@ -608,7 +608,7 @@ const SP = [
  ['paddlefish','river','Paddlefish',3,15,60,700,8.5,'night',.4,'#6a7c88','#d5dde2',.26,'sulk',.4,'s',0,'A snout like a canoe paddle.'],
  ['golddorado','river','Palomino Trout',3,5,18,650,8.2,'day',.7,'#f0b030','#fff0a0',.34,'jump',.8,'f',0,'A golden rainbow trout. Glows like a sunset in the shallows.'], /* was Golden Dorado, a South American fish; id kept */
  ['arapaima','river','Flathead Catfish',3,30,100,750,9,'any',.4,'#6a5a3a','#d8c8a0',.3,'sulk',.7,'f',0,'Hides under sunken logs and eats whatever wanders past.'], /* was Arapaima, an Amazon fish (2026-11-30 fish check); id kept */
- ['sturgeon','river','Sturgeon Elder',4,30,90,2800,10,'night',.4,'#5b6066','#c9cbc6',.24,'sulk',.6,'s',0,'Armoured, ancient, and enormous.'],
+ ['sturgeon','river','Sturgeon Elder',4,30,90,2800,10,'night',.4,'#5b6066','#c9cbc6',.24,'sulk',.6,'s',0,'Armored, ancient, and enormous.'],
  ['goldfin','river','Goldfin Ghost',4,20,50,3400,10,'day',.6,'#ffd55a','#fff3c4',.3,'jump',.8,'f',2,'A golden trout that only shows itself in the rapids.'],
  ['riverspirit','river','The River Spirit',4,10,30,3800,10.5,'night',.6,'#aaf0ff','#ffffff',.3,'dart',.9,'f',0,'Made of moonlight and current. Is it even real?'],
  // Saltmarsh Coast
@@ -624,9 +624,9 @@ const SP = [
  ['seabass','coast','Sea Bass',1,1,5,120,7,'any',.45,'#536d7a','#e3e8ea',.38,'run',.4,'f',0,'Silver and steady. A coastal staple.'],
  ['snapper','coast','Red Snapper',1,1,7,140,7,'day',.4,'#d9473a','#ffc7b8',.4,'thrash',.5,'f',0,'Bright red, found near rocks by day.'],
  ['bluefish','coast','Bluefish',1,1,6,110,7.5,'any',.6,'#3a6f9a','#dbe9f2',.32,'thrash',.9,'f',0,'Teeth like a sewing machine.'],
- ['cod','coast','Harbour Cod',1,2,9,115,6.5,'any',.3,'#7d7a5a','#ece8d5',.36,'sulk',.3,'f',2,'Whiskered, solid, dependable.'],
+ ['cod','coast','Harbor Cod',1,2,9,115,6.5,'any',.3,'#7d7a5a','#ece8d5',.36,'sulk',.3,'f',2,'Whiskered, solid, dependable.'],
  ['bream','coast','Black Bream',1,.5,3,100,6.5,'any',.4,'#4a4a50','#c0c0c8',.45,'thrash',.6,'f',0,'Shimmers like oil on a puddle.'],
- ['mullet','coast','Grey Mullet',1,1,5,105,6.8,'day',.5,'#8a9aa0','#e8eef0',.3,'jump',.5,'f',1,'Business at the front, party at the back.'],
+ ['mullet','coast','Gray Mullet',1,1,5,105,6.8,'day',.5,'#8a9aa0','#e8eef0',.3,'jump',.5,'f',1,'Business at the front, party at the back.'],
  ['conger','coast','Conger Eel',1,3,20,130,7.5,'night',.4,'#3a3a3a','#a0a0a0',.14,'dive',.6,'e',0,'Lives in shipwrecks. Holds grudges.'],
  ['halibut','coast','Ghost Halibut',2,5,30,420,9.5,'night',.35,'#cfd6d6','#f8fbfb',.48,'dive',.4,'f',0,'Pale as moonlight. Rises only at night.'],
  ['stingray','coast','Stingray',2,5,25,450,9,'any',.4,'#6b6a5a','#d6d4c4',.6,'dive',.5,'r',2,'Glides off the sand like a kite.'],
@@ -654,7 +654,7 @@ const SP = [
  ['char','frost','Arctic Char',1,1,6,200,10,'day',.5,'#5a6a8a','#ff8a6a',.32,'jump',.5,'f',2,'Its belly glows sunset red.'],
  ['whitefish','frost','Lake Whitefish',1,1,5,170,9,'any',.3,'#c0c8cc','#f6f8fa',.32,'calm',.2,'f',0,'A gentle silver forager.'],
  ['icepike','frost','Glacier Pike',1,3,14,220,11,'any',.55,'#5a7a8a','#d8e8ee',.24,'thrash',.8,'e',1,'Pale as old ice, mean as winter.'],
- ['muksun','frost','Muksun',1,1,5,175,9.5,'any',.4,'#8a9aa8','#f0f4f8',.32,'run',.4,'f',0,'A whitefish that travels a thousand kilometres.'],
+ ['muksun','frost','Muksun',1,1,5,175,9.5,'any',.4,'#8a9aa8','#f0f4f8',.32,'run',.4,'f',0,'A whitefish that travels a thousand kilometers.'],
  ['nelma','frost','Nelma',1,3,15,210,10.5,'day',.5,'#a0b0b8','#f0f4f8',.3,'run',.5,'f',0,'A predatory whitefish. Unusually bossy.'],
  ['polarcod','frost','Polar Cod',1,.2,1,190,9.8,'any',.4,'#7a8a9a','#e0e8f0',.3,'calm',.3,'f',2,'Antifreeze in its blood. Literally.'],
  ['taimen','frost','Taimen',2,10,40,600,13,'any',.6,'#8a4a3a','#f0c0a0',.28,'run',.7,'f',2,'The river wolf of Siberia. Eats ducks.'],
@@ -702,7 +702,7 @@ const SP = [
  ['yellowtail','shelf','Yellowtail',0,3,12,130,10,'any',.5,'#5d7f9e','#f2d24b',.32,'run',.5,'f',0,'A hard-pulling everyday catch out here.'],
  ['bonito','shelf','Atlantic Bonito',0,2,7,120,10,'any',.6,'#3a5a7a','#e0e8f0',.32,'run',.5,'f',1,'A small tuna with big ambition.'],
  ['amberjack','shelf','Amberjack',0,5,20,140,11,'any',.5,'#8a7a4a','#f0e0a0',.32,'dive',.5,'f',0,'Bulldogs straight for the bottom.'],
- ['flyingfish','shelf','Flying Fish',0,.2,.8,110,9,'day',.8,'#4a7ab8','#dceaf8',.28,'jump',.5,'f',0,'Glides out of the water for 50 metres at a time.'],
+ ['flyingfish','shelf','Flying Fish',0,.2,.8,110,9,'day',.8,'#4a7ab8','#dceaf8',.28,'jump',.5,'f',0,'Glides out of the water for 50 meters at a time.'],
  ['sardine','shelf','Sardine',0,.05,.2,100,9,'any',.6,'#5a8aaa','#f0f4f8',.28,'dart',.5,'f',2,'One of a million. You got the bold one.'],
  ['scad','shelf','Mackerel Scad',0,.3,1,115,9.5,'any',.6,'#6a8aa0','#e8f0f4',.3,'dart',.4,'f',0,'Always in a hurry.'],
  ['oceantrigger','shelf','Ocean Triggerfish',0,1,4,125,10,'day',.5,'#5a6a7a','#d0d8e0',.5,'thrash',.6,'f',0,'Clicks its fin like a seatbelt.'],
@@ -719,7 +719,7 @@ const SP = [
  ['mako','shelf','Mako Shark',2,60,300,1500,19,'any',.7,'#3a4a6a','#e8eef4',.3,'jump',.9,'s',0,'Leaps out of the water when hooked.'],
  ['molamola','shelf','Ocean Sunfish',2,200,900,1400,15,'day',.2,'#9aa8b0','#e8eef0',.75,'sulk',.2,'p',0,'A giant swimming head. Sunbathes at the surface.'],
  ['bigeye','shelf','Bigeye Tuna',2,40,200,1350,17,'any',.6,'#1a3060','#d0e0f0',.4,'run',.7,'f',0,'Huge eyes, huge appetite, huge fight.'],
- ['tigershark','shelf','Tiger Shark',2,150,600,1500,19.5,'night',.5,'#7a7a5a','#e8e8d8',.3,'thrash',.9,'s',1,'Eats anything. Number plates. Boots. Your bait.'],
+ ['tigershark','shelf','Tiger Shark',2,150,600,1500,19.5,'night',.5,'#7a7a5a','#e8e8d8',.3,'thrash',.9,'s',1,'Eats anything. License plates. Boots. Your bait.'],
  ['oarfish','shelf','Ribbon Oarfish',3,20,80,4200,17,'night',.45,'#c8d3df','#ff5b6e',.13,'calm',.4,'e',0,'A silver ribbon from the deep. Night only.'],
  ['marlin','shelf','Blue Marlin',3,100,450,5200,20,'day',.7,'#203f73','#e8eef6',.3,'jump',.8,'f',0,'The fight of a lifetime, under the sun.'],
  ['whaleshark','shelf','Whale Shark',3,800,3000,5000,21,'day',.2,'#3a4a6a','#e8eef4',.32,'sulk',.4,'s',2,'The biggest fish in the sea. Gentle. Very heavy.'],
@@ -750,8 +750,8 @@ const SP = [
  ['broadbill','deep','Broadbill Swordfish',2,150,500,2500,23.5,'night',.6,'#3a4050','#c8d0d8',.28,'thrash',.9,'f',0,'Feeds at night and fights all of it.'],
  ['humboldt','deep','Humboldt Squid',2,20,50,2300,22,'night',.6,'#d84040','#ffb0a0',.32,'dive',.9,'q',0,'The red devil. Hunts in packs.'],
  ['goblinshark','deep','Goblin Shark',3,100,400,8000,25,'night',.5,'#d8a8a8','#f8e0e0',.28,'thrash',.9,'s',0,'Its jaw shoots out like a slingshot.'],
- ['colossal','deep','Colossal Squid',3,200,500,8500,26,'any',.5,'#8a2a4a','#ffd0e0',.32,'dive',.9,'q',0,'Its suckers have swivelling hooks. Delightful.'],
- ['kingoar','deep','King of Herrings',3,100,300,8200,25.5,'night',.4,'#e0e8f0','#ff4a5a',.12,'calm',.6,'e',0,'Ten metres of silver ribbon and a red crest.'],
+ ['colossal','deep','Colossal Squid',3,200,500,8500,26,'any',.5,'#8a2a4a','#ffd0e0',.32,'dive',.9,'q',0,'Its suckers have swiveling hooks. Delightful.'],
+ ['kingoar','deep','King of Herrings',3,100,300,8200,25.5,'night',.4,'#e0e8f0','#ff4a5a',.12,'calm',.6,'e',0,'Ten meters of silver ribbon and a red crest.'],
  ['greatwhite','deep','Great White',3,600,1800,9000,27,'any',.6,'#6a7888','#f4f6f8',.32,'run',1,'s',0,'You are going to need a bigger boat.'],
  ['megamouth','deep','Megamouth',4,500,1200,30000,28,'night',.4,'#3a3a48','#e8e0d0',.34,'sulk',.9,'s',0,'A shark with a glowing mouth the size of a garage door.'],
  ['sovereign','deep','Midnight Sovereign',4,300,900,35000,29,'day',.7,'#0a1a3a','#6ab0ff',.3,'jump',1,'f',2,'A marlin with stars along its back.'],
@@ -759,7 +759,7 @@ const SP = [
  // Hollow Trench
  ['lantern','trench','Lanternfish',0,.1,.4,420,14,'any',.7,'#20303f','#7ff5ff',.34,'dart',.5,'f',2,'Tiny lights in the dark. Surprisingly strong.'],
  ['bristlemouth','trench','Bristlemouth',0,.02,.1,380,14,'any',.6,'#3a3a4a','#9ab0ff',.28,'dart',.5,'f',0,'The most common vertebrate on Earth. Nobody has heard of it.'],
- ['snailfish','trench','Ghost Snailfish',0,.2,1,400,15,'any',.3,'#e8d8e0','#fff0f8',.4,'calm',.3,'f',0,'Pink, jelly-soft, and fine at 8,000 metres.'],
+ ['snailfish','trench','Ghost Snailfish',0,.2,1,400,15,'any',.3,'#e8d8e0','#fff0f8',.4,'calm',.3,'f',0,'Pink, jelly-soft, and fine at 8,000 meters.'],
  ['dragonfish','trench','Black Dragonfish',0,.1,.5,450,16,'night',.6,'#141018','#ff4a6a',.16,'thrash',.7,'e',0,'Sees in red light nobody else can.'],
  ['hagfish','trench','Hagfish',0,.1,.6,390,14.5,'any',.3,'#c8a0a0','#e8d0d0',.12,'sulk',.4,'e',0,'Made of slime. So much slime.'],
  ['cookiecutter','trench','Cookiecutter Shark',0,.2,.6,430,15.5,'night',.6,'#5a5a60','#a0e0c0',.2,'thrash',.7,'s',0,'Takes round bites out of submarines.'],
@@ -777,7 +777,7 @@ const SP = [
  ['barreleye','trench','Barreleye',2,.5,2,2800,25,'night',.5,'#20304a','#7affb0',.36,'dart',.6,'f',0,'A see-through head with green eyes inside.'],
  ['isopod','trench','Giant Isopod',2,1,3,2500,23,'any',.3,'#c8b8a8','#e8d8c8',.5,'sulk',.5,'c',0,'A pill bug the size of a cat.'],
  ['dumbo','trench','Dumbo Octopus',2,1,5,2700,23.5,'any',.4,'#ff8a5a','#ffd0b0',.5,'calm',.5,'q',0,'Flaps its ear-fins like a tiny elephant.'],
- ['phantomjelly','trench','Giant Phantom Jelly',2,50,200,2900,25.5,'night',.4,'#a01030','#ff4060',.5,'sulk',.6,'j',0,'Ten-metre ribbon arms. Seen fewer than 120 times.'],
+ ['phantomjelly','trench','Giant Phantom Jelly',2,50,200,2900,25.5,'night',.4,'#a01030','#ff4060',.5,'sulk',.6,'j',0,'Ten-meter ribbon arms. Seen fewer than 120 times.'],
  ['coelacanth','trench','Coelacanth',3,30,90,9000,27,'any',.4,'#334a6b','#a9c7e8',.36,'sulk',.5,'f',2,'Thought extinct for 66 million years.'],
  ['crownjelly','trench','Abyss Crown Jelly',3,5,20,9500,28,'night',.4,'#ff3a6a','#ffd0e0',.5,'calm',.6,'j',0,'Rings of light pulse through its bell.'],
  ['chimera','trench','Ghost Chimera',3,10,40,9200,27.5,'any',.5,'#c8c0d8','#f0e8ff',.24,'dart',.7,'e',0,'Part shark, part ghost, all strange.'],
@@ -795,7 +795,7 @@ const SP = [
  ['shovelnose','river','Shovelnose Sturgeon',2,3,12,210,7,'night',.4,'#8a7a6a','#e8e0d0',.22,'sulk',.5,'s',0,'A small sturgeon with a snout like a spade.'],
  ['rapidsking','river','King of the Rapids',5,60,140,14000,12,'day',.7,'#4ad0ff','#ffffff',.3,'jump',1,'f',1,'Leaps waterfalls for fun. Never been caught. Until now?'],
  ['garfish','coast','Garfish',0,.3,1.2,45,5,'any',.6,'#4a8a7a','#e0f0e8',.12,'dart',.5,'e',0,'Green bones and a needle beak.'],
- ['wreckfish','coast','Wreckfish',1,5,30,140,8,'night',.3,'#5a4a3a','#c8b8a0',.42,'dive',.5,'f',0,'Lives in shipwrecks. Smells like old rope.'],
+ ['wreckfish','coast','Wreckfish',1,5,30,140,8,'night',.3,'#5a4a3a','#c8b8a0',.42,'dive',.5,'f',0,'Named after the wrecks it haunts. Smells like old rope.'],
  ['bluelobster','coast','Blue Lobster',2,.5,3,520,9,'night',.4,'#2a5aaa','#8ac0ff',.5,'thrash',.8,'c',0,'One lobster in two million is blue. Lucky you.'],
  ['seaserpent','coast','The Sea Serpent',5,200,500,30000,19,'night',.6,'#1a6a5a','#a0ffd0',.12,'dive',1,'e',1,'Sailors drew it on every old map. They weren’t lying.'],
  ['snowtrout','frost','Snowflake Trout',0,.3,1.5,72,8.5,'any',.4,'#d0e0f0','#ffffff',.32,'calm',.3,'f',2,'Its spots look exactly like snowflakes.'],
@@ -821,7 +821,7 @@ const SP = [
  // the internet got into the water
  ['sixseven','pond','The 6-7 Fish',2,6.7,6.71,67,3,'any',.5,'#8a6aff','#ffd0ff',.38,'dart',.67,'f',0,'Six. Seven. Six. Seven. It will not stop doing the hand thing.'],
  ['touchgrass','pond','Touch Grass Goby',1,.1,.5,25,2,'day',.4,'#4ac04a','#c0ffa0',.36,'calm',.3,'f',2,'Has been outside once. Won’t stop telling you about it.'],
- ['npcfish','river','NPC Fish',0,.3,1,13,2.2,'any',.2,'#a0a8b0','#d8dce0',.34,'calm',.1,'f',0,'“Hello, traveller. Nice weather we’re having.” “Hello, traveller.”'],
+ ['npcfish','river','NPC Fish',0,.3,1,13,2.2,'any',.2,'#a0a8b0','#d8dce0',.34,'calm',.1,'f',0,'“Hello, traveler. Nice weather we’re having.” “Hello, traveler.”'],
  ['goofyahh','river','Goofy Ahh Goby',1,.1,.4,40,3.5,'any',.6,'#ffb04a','#fff0c0',.5,'dart',.8,'p',2,'Makes a cartoon boing sound every time it swims.'],
  ['ohiocarp','river','Only in Ohio Carp',2,5,20,200,7,'night',.5,'#4a7a3a','#ffd0a0',.42,'thrash',.7,'f',2,'Nobody can explain it. It just happened in Ohio.'],
  ['rizzray','coast','Rizz Ray',1,2,8,118,7,'night',.4,'#ff6ab0','#ffd0e8',.6,'calm',.4,'r',2,'Unspoken rizz. You didn’t catch it. It let you.'],
@@ -837,11 +837,11 @@ const SP = [
  ['thisisfine','trench','This Is Fine Fish',1,.5,2,920,19.5,'any',.3,'#ff8a3a','#ffd060',.4,'calm',.2,'f',0,'Its whole vent is on fire. It’s fine. Everything is fine.'],
  // 2.0: Ember Springs
  ['magmaminnow','ember','Magma Minnow',0,.05,.3,560,28,'any',.6,'#ff5a1a','#ffd04a',.32,'dart',.5,'f',0,'Glows like a coal. Don’t hold it too long.'],
- ['ashperch','ember','Ash Perch',0,.3,1.5,600,29,'any',.4,'#5a5050','#c8b8b0',.38,'thrash',.5,'f',1,'Grey as ash, grumpy as a volcano.'],
+ ['ashperch','ember','Ash Perch',0,.3,1.5,600,29,'any',.4,'#5a5050','#c8b8b0',.38,'thrash',.5,'f',1,'Gray as ash, grumpy as a volcano.'],
  ['cinderdace','ember','Cinder Dace',0,.1,.6,580,28,'day',.6,'#e08a4a','#fff0d0',.3,'dart',.4,'f',2,'Leaves tiny sparks when it turns.'],
  ['steamcrab','ember','Steam Crab',0,.3,1.5,620,30,'any',.3,'#d84a2a','#ffb090',.6,'thrash',.7,'c',0,'Already cooked. Very offended about it.'],
  ['pumicepuffer','ember','Pumice Puffer',0,.2,1,610,29,'any',.3,'#a89a8a','#e8e0d8',.7,'sulk',.4,'p',2,'So full of holes it floats.'],
- ['sulfurgoby','ember','Sulphur Goby',0,.05,.3,590,28,'night',.5,'#d8d040','#fff8b0',.36,'calm',.3,'f',0,'Smells like eggs. Looks like sunshine.'],
+ ['sulfurgoby','ember','Sulfur Goby',0,.05,.3,590,28,'night',.5,'#d8d040','#fff8b0',.36,'calm',.3,'f',0,'Smells like eggs. Looks like sunshine.'],
  ['lavaeel','ember','Lava Eel',1,2,8,1500,34,'night',.5,'#ff4a1a','#ffcc4a',.13,'dive',.7,'e',1,'Flows like it’s melting. It isn’t. Probably.'],
  ['obsidiancarp','ember','Obsidian Carp',1,3,12,1550,35,'any',.3,'#1a1a22','#6a5a8a',.42,'sulk',.5,'f',0,'Black glass scales. You can see your face in it.'],
  ['emberfin','ember','Emberfin Trout',1,1,5,1450,33,'day',.6,'#e86a3a','#ffd8a0',.32,'jump',.6,'f',2,'Its fins flicker like little flames.'],
@@ -894,7 +894,7 @@ const SP = [
  ['gloweyegrouper','deep','Glow-eye Grouper',1,20,80,700,18,'night',.4,'#3a3a4a','#7affd0',.42,'sulk',.5,'f',0,'Eyes like two little headlights.'],
  ['absoluteunit','deep','Absolute Unit Grouper',3,400,1200,8800,27,'any',.3,'#6a5a4a','#d8c8a8',.6,'sulk',.9,'f',2,'In awe at the size of this lad. Absolute unit.'],
  ['glasssquid','trench','Glass Squid',1,.2,1,950,20,'night',.5,'#e0f0ff','#ffffff',.3,'dive',.5,'q',0,'Completely see-through, except for its eyes.'],
- ['bobbitworm','trench','Bobbit Worm',2,1,5,2700,24,'night',.6,'#8a4a6a','#ffb0d0',.08,'thrash',.9,'e',1,'Ambush predator. Several metres long. Absolutely not.'],
+ ['bobbitworm','trench','Bobbit Worm',2,1,5,2700,24,'night',.6,'#8a4a6a','#ffb0d0',.08,'thrash',.9,'e',1,'Ambush predator. Several meters long. Absolutely not.'],
  ['marshmallowfish','ember','Toasted Marshmallow Fish',1,.5,2,1550,33,'any',.4,'#f0dcc0','#c8843a',.5,'calm',.3,'p',0,'Perfectly golden on one side. A camping snack, sort of.'],
  ['cinderskate','ember','Cinder Skate',2,5,25,4700,40,'night',.5,'#3a2a2a','#ff7a3a',.6,'dive',.7,'r',2,'Glides along the hot bottom leaving glowing trails.'],
  ['moonjelly','starfall','Moon Jelly',1,1,4,2600,37,'night',.4,'#e8e8ff','#c8d0ff',.5,'calm',.3,'j',0,'Glows softly like a nightlight.'],
@@ -936,7 +936,7 @@ const BAIT = {
   stinky: {name:'Stinky Cheese', speed:2.6, rare:.1,  junk:true, note:'Found as junk. Bites come very fast.'},
   disco:  {name:'Disco Lures',   speed:1.4, rare:.5,  junk:true, shiny:3, note:'Found as junk. Shiny fish ×3.'},
   magnet: {name:'Magnet Lures',  speed:1.2, rare:0,   junk:true, treasure:4, note:'Found as junk. Junk and treasure ×4.'},
-  /* 0.4.9 [12] favourite foods (prices, fans and favourites are worked out in cf_foods.js) */
+  /* 0.4.9 [12] favorite foods (prices, fans and favorites are worked out in cf_foods.js) */
   mayfly:  {name:'Mayflies',       speed:1.25, rare:.1,  pack:10, price:100, food:true, meat:false, note:'Light and lively: bites come a little faster.'},
   leech:   {name:'Leeches',        speed:1.1,  rare:.15, pack:10, price:100, food:true, meat:true, calm:.15, note:'They hold on: tempers rise 15% slower.'},
   krill:   {name:'Krill',          speed:1.2,  rare:.1,  pack:10, price:100, food:true, meat:null, note:'Everyone eats krill: liked by fish of every kind.'},
@@ -974,7 +974,7 @@ const PERKS = {
   /* 0.4.9 [15] (director: "More skills. More ways to get skill points") */
   grappler: {name:'Grappler',       max:5,  per:'Rare fish hold back 4% less while you reel', d:'Strong hands for the big ones.'},
   snagwise: {name:'Snag Sense',     max:5,  per:'Oddities strain the line 8% less', d:'Better at avoiding snags.'},
-  gourmet:  {name:'Gourmet',        max:5,  per:'Favourite foods pull 6% harder; fish caught on them sell for 6% more', d:'You know exactly what every fish likes.'},
+  gourmet:  {name:'Gourmet',        max:5,  per:'Favorite foods pull 6% harder; fish caught on them sell for 6% more', d:'You know exactly what every fish likes.'},
   nibbler:  {name:'Candy Maker',    max:10, per:'+4% chance that scrapping gives Nibbles; +1% chance they are a rarity higher', d:'Nothing goes to waste.'},
   prismkeeper:{name:'Prism Keeper', max:5,  per:'Titled shinies lift your other fish 2% more', d:'Your titled shinies shine for everyone.'},
 };
@@ -996,7 +996,7 @@ const OFFLINE_CAP_MIN = 8*60;
 // bonus keys shared by boosts, aquarium fish and pets
 const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'oddity chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
 const STAT_SHEET = ['bite','rare','shiny','trophy','reel','tension','calm','sell','xp','treasure','tank','hot']; /* the stats on Stats › Bonuses, in its order; a Feats group gives one of them (__qa) */
-const BK2 = {snag:'snag strain', fav:'favourite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance', mini:'minigame chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
+const BK2 = {snag:'snag strain', fav:'favorite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance', mini:'minigame chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
 const fmtB = (k,v) => (k==='tension'||k==='calm'||k==='snag'||k==='grip'?'−':'+')+Math.round(v*100)+'% '+(BK[k]||BK2[k]||k);
 const AQ_KEYS = ['bite','rare','shiny','tension','reel','sell','xp','treasure','tank','calm','trophy','hot'];
 const AQ_MAG = [0,.02,.04,.06,.1,.18];
@@ -1204,7 +1204,7 @@ const NEW={
   ['goby','Rock Goby',0,.8,'any','dart','f',2,'#7a6a5a','#d8c8a8',.3,'Sits on rocks. Judges you.'],
   ['sandsmelt','Sand Smelt',0,1,'day','dart','f',0,'#c0c8c0','#f4f6f0',.26,'A silver stripe that flashes in the surf.'],
   ['shorecrab','Shore Crab',0,1,'any','thrash','c',0,'#4a6a3a','#d8c890',.4,'Pinches first, asks never.'],
-  ['garfishcoast','Coastal Garfish',1,1,'day','jump','e',0,'#4a8a8a','#e8f4f0',.18,'Green bones and a beak like a heron.'],
+  ['garfishcoast','Coastal Garfish',1,1,'day','jump','e',0,'#4a8a8a','#e8f4f0',.18,'Leaps clear of the surf, then sulks in the shallows.'],
   ['pipefish','Pipefish',1,.6,'day','calm','e',1,'#7a8a5a','#e8e0b0',.16,'A seahorse that forgot to curl up.'],
   ['tubgurnard','Tub Gurnard',1,1,'any','sulk','f',0,'#c86a4a','#f8d0b0',.4,'Walks on its fins and grunts when caught.'],
   ['ballanwrasse','Ballan Wrasse',2,1,'day','thrash','f',2,'#5a8a5a','#f0c890',.42,'Changes from female to male as it grows.'],
@@ -1252,7 +1252,7 @@ const NEW={
   ['anchovy','Anchovy',0,.6,'day','dart','f',0,'#8aa0b0','#f4f8fa',.26,'Travels in balls of a million friends.'],
   ['pilchard','Pilchard',0,.8,'any','dart','f',0,'#6a8aa8','#f0f4f8',.3,'Shimmers like a scattered handful of coins.'],
   ['butterfish','Butterfish',0,1,'any','calm','f',0,'#c0c8b8','#f4f4ea',.5,'Smooth, round and suspiciously buttery.'],
-  ['saury','Pacific Saury',0,1,'night','jump','e',0,'#4a6a9a','#e0ecf4',.18,'Skips over the waves at dusk.'],
+  ['saury','Pacific Saury',0,1,'night','jump','e',0,'#4a6a9a','#e0ecf4',.18,'Skips over the waves after dark.'],
   ['bluerunner','Blue Runner',1,1,'day','run','f',0,'#4a7ab8','#e8f0f8',.34,'Never stops. Never tires. Never rests.'],
   ['rainbowrunner','Rainbow Runner',1,1,'day','run','f',1,'#2a8ad8','#f8e870',.3,'Blue and yellow stripes at full speed.'],
   ['dorado','Gold Dorado',1,1.1,'day','jump','f',0,'#e8c03a','#7ad870',.4,'Flashes gold, green and blue when hooked.'],
@@ -1269,7 +1269,7 @@ const NEW={
   ['glasshead','Glasshead',0,.8,'night','calm','f',0,'#a8c8d8','#e8f8ff',.36,'You can see its brain. It is thinking about you.'],
   ['deeplantern','Deep Lanternfish',0,1,'night','dart','f',2,'#2a3a5a','#8ad8f8',.32,'Covered in tiny lights like a city at night.'],
   ['ribbonfish','Ribbonfish',0,1.1,'night','calm','e',0,'#c8d0e0','#f4f6fa',.14,'A silver ribbon that floats head-up.'],
-  ['blackdragon','Black Dragonfish',1,1,'night','thrash','e',2,'#1a1a24','#3a6aa8',.18,'Sees in red light nobody else can.'],
+  ['blackdragon','Black Dragonfish',1,1,'night','thrash','e',2,'#1a1a24','#3a6aa8',.18,'No scales, a glowing chin whisker and fangs to spare.'],
   ['stoplight','Stoplight Loosejaw',1,1,'night','dart','e',2,'#2a2a34','#e8483a',.2,'A red light under each eye. Stop.'],
   ['snipe','Abyssal Snipe Eel',1,1,'night','calm','e',0,'#5a4a3a','#a8987a',.12,'A beak that never quite closes.'],
   ['ghostshark','Ghost Shark',2,1,'night','sulk','s',0,'#a8b0c0','#e8eef4',.26,'A pale wanderer from the edge of the dark.'],
@@ -1298,13 +1298,13 @@ const NEW={
  ],
  ember:[
   ['cindertetra','Cinder Tetra',0,.8,'any','dart','f',0,'#e86a3a','#ffd8a0',.32,'Swims in sparks.'],
-  ['ashminnow','Ash Minnow',0,.8,'day','dart','f',0,'#8a8078','#d8d0c8',.3,'Grey as the ash it hides in.'],
+  ['ashminnow','Ash Minnow',0,.8,'day','dart','f',0,'#8a8078','#d8d0c8',.3,'Gray as the ash it hides in.'],
   ['magmaloach','Magma Loach',0,1,'night','sulk','e',2,'#c84a2a','#f8a060',.2,'Burrows into warm mud and naps.'],
   ['sparkguppy','Spark Guppy',0,.8,'day','dart','f',1,'#f8a03a','#fff0a0',.32,'Its tail fizzles like a sparkler.'],
   ['pumicefish','Pumice Fish',0,1,'any','calm','p',2,'#c8b8a8','#f0e8e0',.6,'Floats because it is full of holes.'],
   ['ventshrimp','Vent Shrimp',0,.8,'any','dart','c',0,'#f86a4a','#ffd0b8',.3,'Grills itself on the vents. Smells great.'],
   ['sootgoby','Soot Goby',0,.9,'night','dart','f',2,'#3a3030','#8a7a70',.3,'Leaves little black smudges everywhere.'],
-  ['brimstonedace','Brimstone Dace',0,1,'any','run','f',0,'#e8c03a','#fff4b0',.32,'Yellow as sulphur. Smells like it too.'],
+  ['brimstonedace','Brimstone Dace',0,1,'any','run','f',0,'#e8c03a','#fff4b0',.32,'Yellow as sulfur. Smells like it too.'],
   ['geyserguppy','Geyser Guppy',0,.8,'day','jump','f',0,'#7ad8e8','#f0fcff',.32,'Rides the geysers just for fun.'],
   ['lavaperch','Lava Perch',1,1,'any','thrash','f',1,'#d8483a','#ffc070',.44,'Glowing stripes that cool to black.'],
   ['obsidianeel','Obsidian Eel',1,1,'night','run','e',0,'#1a1a20','#5a4a6a',.18,'Sharp as volcanic glass. Handle carefully.'],
@@ -1352,7 +1352,7 @@ const NEW={
   ['supernova','Supernova Snapper',3,1,'night','thrash','f',1,'#f86a3a','#fff0a0',.44,'Burns brightest just before you land it.'],
   ['blackholebass','Black Hole Bass',3,1,'night','sulk','f',0,'#0a0a14','#4a3a6a',.42,'Swallows the light around your bobber.'],
   ['zodiacgar','Zodiac Gar',3,1,'any','run','e',2,'#3a4a8a','#f8e0a0',.2,'Twelve marks along its side.'],
-  ['cosmicwhale','Starwhale Calf',3,1.2,'night','calm','s',2,'#2a3a7a','#c8e0ff',.32,'A baby made of stardust. Mum is up there somewhere.'],
+  ['cosmicwhale','Starwhale Calf',3,1.2,'night','calm','s',2,'#2a3a7a','#c8e0ff',.32,'A baby made of stardust. Mom is up there somewhere.'],
   ['celestialdragon','Celestial Dragon',4,1,'night','run','e',1,'#3a2a8a','#f8d870',.26,'Coils across the lake like a constellation come alive.'],
   ['dawnbringer','Dawnbringer',4,1,'day','jump','s',0,'#f8b06a','#fff4d0',.3,'Rises with the sun, every single morning.'],
  ],
@@ -1399,13 +1399,13 @@ const WATERS_NEW=[
   blurb:'A sleepy hollow in full autumn color. Leaves drift onto the water, bass and trout glide under them, and the squirrels are definitely up to something.', sky:['#7fa6b0','#f3dcae'], water:['#8aa098','#3e5a5e'], hill:'#8a7a3e', amp:.06, freq:2.1,
   cols:['#c8642a','#a8361e','#7e2a3a','#d9a23a','#b8762a','#e08a2a','#6a7a3a','#8a6a4a'], fish:[ /* autumn hollow fish (director, 2026-11-30: "make sure fish match the new maple woods map"); the third part is the fish's old id, so every player keeps its Fish Log entry, its aquarium fish and its size and value (Cherry Blossom Lake's names until 2026-11-30) */
   'Golden Leaf Shiner|Shines like a new penny in the autumn light.|ayusweetfish','Hollow Chub|Small, bold and first to every crumb.|medakaricefish','Puddle Minnow|Big head, small worries.|oikawachub','Blacknose Dace|Darts between the stones like a blown leaf.|uguidace','Bluntnose Minnow|Pushes leaves around the lake floor all day.|morokogudgeon',
-  'Spottail Shiner|One dark spot on its tail, like a tiny full stop.|tanagobitterling','Pumpkinseed Sunfish|Orange-speckled, round and very seasonal.|kawamutsuminnow','Hollow Bluegill|The pond’s welcoming committee.|dojoloach','Yellow Perch|Striped like a flannel shirt.|yoshinoborigoby','Leaf-Litter Minnow|Hides under fallen leaves. Very cozy.|wakasagismelt',
+  'Spottail Shiner|One dark spot on its tail, like a tiny period.|tanagobitterling','Pumpkinseed Sunfish|Orange-speckled, round and very seasonal.|kawamutsuminnow','Hollow Bluegill|The pond’s welcoming committee.|dojoloach','Yellow Perch|Striped like a flannel shirt.|yoshinoborigoby','Leaf-Litter Minnow|Hides under fallen leaves. Very cozy.|wakasagismelt',
   'Mottled Sculpin|Looks exactly like the rock you were about to step on.|higaigudgeon','Maple Minnow|Turns red every October, right on time.|kajikasculpin','Common Shiner|Silver, common and fine with it.|hasuchub','Pebble Bass|Red-eyed from staring at the jack-o’-lanterns all night.|nigoibarbel','Acorn Minnow|Hides acorns under stones. The squirrel suspects it.|petalminnow',
   'Bronze Bass|Fights like it’s defending its leaf pile.|ginbunacarp','Largemouth Bass|Could fit a whole pumpkin in there. Has tried.|nishikigoldfish','October Crappie|Speckled like a starry October night.|ryukingoldfish','American Eel|Wanders in from the sea every autumn. Never says why.|unagieel','Russet Trout|Spots the color of fallen leaves.|yamametrout',
   'Creekside Trout|Red fins, cold creeks, very photogenic.|iwanachar','Channel Catfish|Whiskers longer than the scarecrow’s.|amagotrout','Hollow Gar|An ancient fish with a modern attitude.|namazucatfish','Fence Pickerel|Patterned like a chain-link fence. Just as friendly.|raigyosnakehead','Mud Sucker|Vacuums the lake floor. Very thorough.|biwacatfish',
   'Cider Carp|Smells faintly of apples. Nobody asks.|lanternfestivalfish','Hayride Bullhead|Rides along on floating straw, waving.|bonsaibass','Flannel Perch|Checkered red and black. Warm on cold mornings.|ninjaloach',
   'Misty Walleye|Glassy eyes made for misty mornings.|kohakukoi','Maple Pike|All teeth, no small talk.|showakoi','Hollow Muskie|The fish of ten thousand casts. You’re on cast nine thousand.|sankekoi','Autumn Rainbow Trout|Every autumn color on one fish.|ogonkoi','Bridge Sturgeon|Older than the covered bridge. Acts like it.|tanchokoi',
-  'Harvest Moon Carp|Rises only under the big orange moon.|sakuramasusalmon','Pumpkin Sunfish|Round, orange and slightly carved.|moonviewingcarp','Maple Syrup Catfish|Sticky whiskers. Sweet personality.|taiyakifish','Acorn Bass|Stores acorns in its cheeks. Learned it from the squirrel.|powerlevelcarp',
+  'Harvest Moon Carp|Swims in slow circles under the big orange moon.|sakuramasusalmon','Pumpkin Sunfish|Round, orange and slightly carved.|moonviewingcarp','Maple Syrup Catfish|Sticky whiskers. Sweet personality.|taiyakifish','Acorn Bass|Stores acorns in its cheeks. Learned it from the squirrel.|powerlevelcarp',
   'Covered Bridge Trout|Only lives under the red bridge.|butterflykoi','Leaf-Pile Pike|Bursts out of the leaves when you least expect it.|teaceremonycarp',
   'Scarecrow Catfish|Wears a tiny straw hat. Scares nothing.|fujisnowtrout','Jack-o’-Lantern Bass|Glows from the inside on cold nights.|kitsunekoi','Crow-Black Eel|Black as a crow and twice as nosy.|kappacatfish','Flannel King Carp|Rules the pond in a cozy checkered shirt.|ronineel','Bonfire Trout|Warm to the touch. Do not put it in your pocket.|shoguncarp','Misty Hollow Pike|Seen only in the morning mist. Possibly a log.|toriigategoby',
   'Great Harvest Sturgeon|As old as the first harvest in the hollow.|koidragon','Golden Maple Carp|Scales like a maple tree at peak color.|hanzakisalamander','Headless Horseman Catfish|Lost its head. Still finds the bait.|goldenshrinekoi','Old Man Walleye|Has watched a hundred autumns from the same log.|tsukimimooneel',
@@ -1414,18 +1414,18 @@ const WATERS_NEW=[
  {id:'rockies', name:'Canadian Rockies', after:'frost', cost:10000, bonus:55000, loot:1150, plat:'dock', depth:'2–40 m', pre:'rk', mul:3, bait:['maplelure','Maple Lures',1.45,.7,2400,'Sticky and sweet, eh: odds ×3 in the Canadian Rockies.'],
   blurb:'A glacier lake of crystal-clear water under jagged peaks. Trout, char and river monsters, and a faint smell of maple syrup.', sky:['#7ab0e0','#e4f0f8'], water:['#3ab0b8','#0e4a5a'], hill:'#3a5a48', amp:.07, freq:2.2,
   cols:['#6a8a6a','#c8a070','#e8d8c0','#c84a3a','#5a6a78','#e8c040','#8a6a4a','#4a8ab0'], fish:[
-  'Mountain Whitefish|Lives in rivers so clear you can count its scales.','Longnose Dace|Hangs out in the fast water. Loves a challenge.','Lake Chub|Unremarkable. Proudly Canadian.','Slimy Sculpin|Slimy is its actual name. It has made peace with that.','Brook Stickleback|Five spines and a short temper.',
+  'Mountain Whitefish|Lives in rivers so clear you can count its scales.','Longnose Dace|Hangs out in the fast water. Loves a challenge.','Lake Chub|Unremarkable. Proudly Canadian.','Slimy Sculpin|Slimy is its actual name. It has made peace with that.','Brook Stickleback|Nine spines and a short temper.',
   'Redside Shiner|Flashes red along its side in spring.','Pearl Dace|Tiny, silver and very polite.','Spoonhead Sculpin|Has a head shaped like a spoon. Uses it.','Finescale Dace|Swims in beaver ponds and minds its own business.','Trout-perch|Half trout, half perch, fully confused.',
   'Northern Pikeminnow|Big minnow energy.','Cisco|A silver lake fish that travels in huge schools.','Kokanee|A landlocked salmon that turns red in the fall.','Moose Minnow|Has tiny antlers. Nobody can explain it.','Maple Leaf Darter|A red leaf on each side. Very patriotic.',
   'Brook Trout|Spotted like a starry night. Loves cold creeks.','Westslope Cutthroat|A red slash under the jaw. Looks tougher than it is.','Rainbow Trout|Jumps like it is trying to touch the sky.','Bull Trout|The bully of the mountain streams.','Arctic Grayling|Sails a huge, sparkling dorsal fin.',
   'Lake Whitefish|Smoked, it is famous. Alive, it is offended.','Burbot|A freshwater cod that spawns under the ice in January.','Northern Pike|All teeth, no manners.','Walleye|Glassy eyes that see in the dark.','Sauger|Walleye’s quieter cousin.',
   'Syrup Sucker|Sweetest thing in the river, eh.','Mountie Minnow|Always gets its fish.','Canoe Carp|Paddles around with great dignity.',
   'Lake Trout|Lives deep and lives long. Some are older than you.','Golden Trout|Only found in the highest lakes. Glows like a sunset.','Dolly Varden|Named after a character in a book. Has never read it.','Splake|A trout and a char walked into a hatchery.','Tiger Trout|Wavy stripes and a very bad mood.',
-  'Chinook Salmon|The king of salmon. Swims a thousand kilometres to get here.','Sockeye Salmon|Turns bright red with a green head when it spawns.','Coho Salmon|Leaps falls taller than you.','Glacier Char|Silver-blue like the ice it lives under.','Maple Glazed Salmon|Already glazed. Somehow still swimming.','Bear-Scarred Chinook|Got away from a grizzly. Thinks it can get away from you too.',
-  'Lake Sturgeon|An armoured giant that has not changed in 100 million years.','Muskellunge|The fish of ten thousand casts.','Glacier Ghost Trout|Clear as meltwater. You only see its shadow.','Moose-Antler Pike|Its fins branch like antlers.','Syrup King Salmon|Sticky, sweet and very large.','Hockey Puck Sculpin|Flat, black and slides across the bottom at speed.',
+  'Chinook Salmon|The king of salmon. Swims a thousand kilometers to get here.','Sockeye Salmon|Turns bright red with a green head when it spawns.','Coho Salmon|Leaps falls taller than you.','Glacier Char|Silver-blue like the ice it lives under.','Maple Glazed Salmon|Already glazed. Somehow still swimming.','Bear-Scarred Chinook|Got away from a grizzly. Thinks it can get away from you too.',
+  'Lake Sturgeon|An armored giant that has not changed in 100 million years.','Muskellunge|A muskie in tiger stripes. Even less patience.','Glacier Ghost Trout|Clear as meltwater. You only see its shadow.','Moose-Antler Pike|Its fins branch like antlers.','Syrup King Salmon|Sticky, sweet and very large.','Hockey Puck Sculpin|Flat, black and slides across the bottom at speed.',
   'Old Barnacle Sturgeon|A white sturgeon longer than your canoe.','Sasquatch Catfish|Blurry in every photo.','Aurora Char|Its sides shimmer green and purple like the northern lights.','Thunderbird Trout|Leaps with a sound like thunder.',
   'Ogopogo|The lake monster everyone talks about. Turns out it is real, and annoyed.',
-  'Sorry Fish|Apologises every time it bumps your hook.','Hoser Bass|Take off, eh.']},
+  'Sorry Fish|Apologizes every time it bumps your hook.','Hoser Bass|Take off, eh.']},
  {id:'keys', name:'Florida Keys', after:'reef', cost:24000, bonus:120000, loot:1900, plat:'pier', depth:'1–5 m', pre:'fk', mul:3, bait:['pinfishbait','Live Pinfish',1.5,.75,3800,'Every predator on the flats wants one: odds ×3 in the Florida Keys.'],
   blurb:'Shallow, warm flats off a long old bridge: sport fishing heaven. Tarpon roll, sharks patrol, and something weird washes up every day.', sky:['#3aa8e8','#e0f6ff'], water:['#6ae0d0','#1a8aa0'], hill:'#4a9a6a', amp:.05, freq:2.6,
   cols:['#e8c050','#5ab0c8','#f0f0f0','#e86a4a','#8a8a9a','#3a5a8a','#c8a070','#f08ab8'], fish:[
@@ -1433,11 +1433,11 @@ const WATERS_NEW=[
   'Pilchard|Bait for everything. Knows it. Anxious.','Ballyhoo|Has an underbite and a dream.','Sergeant Major|Striped like a uniform. Bosses the small fish around.','Bluehead Wrasse|Changes color as it grows up. Relatable.','Lane Snapper|Pink, yellow and very snappy.',
   'Mangrove Snapper|Lives under the roots. Too smart for most anglers.','Sheepshead|Has human-looking teeth. Smiles at you. Please stop.','Grass Porgy|Grazes the seagrass like a little cow.','Oyster Toadfish|Hums under the docks at night to find a date.','Flamingo Fish|Pink, stands on one fin. Very Florida.',
   'Spotted Seatrout|Not a trout. Has spots. Half right.','Ladyfish|Jumps more than fish twice its size.','Jack Crevalle|Pulls like a truck and refuses to quit.','Snook|Lurks by the bridge pilings, waiting.','Redfish|A black spot on its tail fools predators.',
-  'Mutton Snapper|Grumpy, red and delicious-looking.','Yellowtail Snapper|A yellow stripe from nose to tail.','Hogfish|Snout like a pig, colors like a sunset.','Bonefish|The grey ghost of the flats.','Great Barracuda|Stares at you. Never blinks.',
+  'Mutton Snapper|Grumpy, red and delicious-looking.','Yellowtail Snapper|A yellow stripe from nose to tail.','Hogfish|Snout like a pig, colors like a sunset.','Bonefish|The gray ghost of the flats.','Great Barracuda|Stares at you. Never blinks.',
   'Spanish Mackerel|Fast, shiny and gone.','Lemon Shark|Yellowish, small and surprisingly sweet.','Gulf Flounder|Lies flat in the sand, both eyes on you.',
   'Permit|The hardest fish on the flats to fool.','Tarpon|The silver king. Jumps higher than you.','Cubera Snapper|A huge snapper with huge teeth.','Black Grouper|Lives in a reef hole and never leaves.','Bull Shark|Swims into rivers like it owns them.',
   'Spotted Eagle Ray|Flies through the water like a bird.','Peacock Bass|Got loose from a canal. Now it runs the place.','Lionfish|Pretty, venomous and not supposed to be here.','Python Eel|An escaped python pretending to be an eel. Badly.','Spiny Lobster|All antennae and attitude.','Gator Snook|Has seen an alligator. Picked up some habits.',
-  'Silver King Tarpon|A tarpon as long as the skiff.','Smalltooth Sawfish|A nose like a chainsaw.','Great Hammerhead|Scans the flats with a head like a T.','Goliath Grouper|Eats lobsters whole. Eats sharks sometimes.','Sailfish|The fastest fish in the sea. Sails up when it is angry.','Everglades Gar|Armour plates and a crocodile grin.',
+  'Silver King Tarpon|A tarpon as long as the skiff.','Smalltooth Sawfish|A nose like a chainsaw.','Great Hammerhead|Scans the flats with a head like a T.','Goliath Grouper|Eats lobsters whole. Eats sharks sometimes.','Sailfish|The fastest fish in the sea. Sails up when it is angry.','Everglades Gar|Armor plates and a crocodile grin.',
   'Grand Slam Bonefish|Landing it counts for three.','Hurricane Tarpon|Rides in on the storm.','Mile Marker Zero Marlin|Found at the very end of the road.','Skunk Ape Snook|Smells awful. Fights harder.',
   'Florida Man Fish|Arrested twice, bit a tourist, also saved a kitten. All before lunch.',
   'Spring Break Sardine|Partied too hard. Swam into your net.','Gas Station Sushi Fish|Bought at 3 a.m. Regretted at 3:05.']},
@@ -1447,12 +1447,12 @@ const WATERS_NEW=[
   'Neon Tetra|Glows blue and red, like a tiny traffic light.','Cardinal Tetra|The neon’s fancier cousin.','Glowlight Tetra|A single orange line that shines.','Hatchetfish|Shaped like an axe. Can glide over the water.','Pencilfish|Thin as a pencil. Writes nothing.',
   'Corydoras Catfish|Winks at you. Catfish can do that, apparently.','Otocinclus|Cleans the leaves all day. Never complains.','Dwarf Cichlid|Small, bright and extremely protective.','Rummynose Tetra|A red nose, like it has been out all night.','Silver Dollar|Round, shiny and worth exactly one coin.',
   'Leaf Fish|Pretends to be a dead leaf. Very convincing.','Banded Leporinus|Stripes and a nervous twitch.','Headstander|Swims head-down. Always.','Black Phantom Tetra|A ghost with one dark spot.','Pacu Fry|A baby pacu with surprisingly human teeth.',
-  'Red-bellied Piranha|Comes in a group. Leaves with your bait.','Black Piranha|The biggest piranha. Ruby eyes.','Wimple Piranha|Eats scales off other fish. Rude.','Oscar|Has a personality. Recognises its owner.','Angelfish|Elegant, tall and secretly bossy.',
+  'Red-bellied Piranha|Comes in a group. Leaves with your bait.','Black Piranha|The biggest piranha. Ruby eyes.','Wimple Piranha|Eats scales off other fish. Rude.','Oscar|Has a personality. Recognizes its owner.','Angelfish|Elegant, tall and secretly bossy.',
   'Discus|Round as a plate, painted like a sunset.','Severum|A chunky cichlid that eats fruit.','Pleco|Sucks onto rocks and stares.','Pacu|Has teeth like a person. Do not look at them.','Freshwater Stingray|Spotted, flat and best not stepped on.',
   'Black Ghost Knifefish|Swims backwards using electricity.','Tiger Shovelnose|A long whiskered catfish with tiger stripes.','Payara|The vampire fish: two fangs through its own head.',
-  'Silver Arowana|Leaps two metres to snatch a beetle off a branch.','Black Arowana|A rare dark arowana from the flooded forest.','Peacock Bass|An eye on its tail and a temper to match.','Redtail Catfish|Huge, whiskered, red-tailed.','Electric Eel|Packs 800 volts. Your rod tingles.',
+  'Silver Arowana|Leaps two meters to snatch a beetle off a branch.','Black Arowana|A rare dark arowana from the flooded forest.','Peacock Bass|An eye on its tail and a temper to match.','Redtail Catfish|Huge, whiskered, red-tailed.','Electric Eel|Packs 800 volts. Your rod tingles.',
   'Golden Dorado|The river tiger. Bright gold, all muscle.','Tambaqui|Cracks nuts with its teeth.','Jungle Candiru|Tiny. Notorious. Let’s not talk about it.','Royal Pleco|Wears stripes like a king.','Rain Dancer Cichlid|Spawns only when the rains come.','Vine Boom Piranha|Every bite comes with a loud BOOM.',
-  'Pirarucu|One of the biggest freshwater fish on Earth. Breathes air.','Piraiba Catfish|Big enough to swallow a monkey. Probably has.','Jaguar Cichlid|Spotted like a jungle cat.','Waterfall Leaper Dorado|Climbs the falls in great golden leaps.','Thunder Pleco|Rattles its armour like thunder.','Anaconda Eel|Thicker than your arm.',
+  'Pirarucu|One of the biggest freshwater fish on Earth. Breathes air.','Piraiba Catfish|Big enough to swallow a monkey. Probably has.','Jaguar Cichlid|Spotted like a jungle cat.','Waterfall Leaper Dorado|Climbs the falls in great golden leaps.','Thunder Pleco|Rattles its armor like thunder.','Anaconda Eel|Thicker than your arm.',
   'Golden Arowana|A living dragon of gold.','El Dorado Dorado|The legendary golden fish of the lost city.','Mapinguari Catfish|A forest legend with one huge eye.','Iara’s Fish|Belongs to the river spirit. She wants it back.',
   'Boitata, the Fire Serpent|A snake of fire that guards the forest from those who burn it.',
   'Rainforest Cafe Fish|Lives in a theme restaurant. Has never seen a real tree.','Tarzan Tetra|Swings from vine to vine. Yells.']},
@@ -1460,11 +1460,11 @@ const WATERS_NEW=[
  {id:'farm', name:'Animal Farm', eg:2, cost:0, bonus:0, loot:40000, plat:'dock', depth:'1–3 m', pre:'af', mul:3, bait:['farmfeed','Farm Feed',1.6,.9,30000,'A scoop of everything: odds ×3 at Animal Farm.'],
   blurb:'A muddy farm pond where every fish is part animal. Moo. Baa. Blub.', sky:['#8ac8f0','#f8f0d8'], water:['#6a8a5a','#2a3a22'], hill:'#5a8a3a', amp:.06, freq:2.3,
   cols:['#c8a070','#f0e8d8','#3a3a3a','#e8b080','#8a6a4a','#e8e0c0','#c86a4a','#a0a0a8'], fish:[
-  'Dogfish|Good boy. Fetches your lure back.','Catfish|Ignores you completely, then bites.','Cowfish|Moos underwater. Makes milk bubbles.','Horsefish|Gallops along the bottom.','Sheepfish|Woolly. Very warm. Smells like a wet jumper.',
+  'Dogfish|Good boy. Fetches your lure back.','Catfish|Ignores you completely, then bites.','Cowfish|Moos underwater. Makes milk bubbles.','Horsefish|Gallops along the bottom.','Sheepfish|Woolly. Very warm. Smells like a wet sweater.',
   'Goatfish|Eats your line, your lure and your sandwich.','Pigfish|Rolls in the mud at the bottom. Happy.','Chickenfish|Lays eggs. Crosses the pond. Nobody knows why.','Duckfish|Quacks. Floats. Confused about which one it is.','Bunnyfish|Hops out of the water. Ears first.',
   'Hamsterfish|Stores food in its cheeks. Runs on a little wheel.','Mousefish|Squeaks. Afraid of the catfish.','Frogfish|Ribbit.','Snailfish|Takes forever to bite. Worth the wait.','Turkeyfish|Gobbles. Especially in November.',
   'Llamafish|Spits at you. Fluffy though.','Donkeyfish|Stubborn. Will not be reeled. Then suddenly will.','Goosefish|Honks and chases you off the dock.','Squirrelfish|Hides acorns under rocks.','Raccoonfish|Wears a mask. Steals your bait.',
-  'Hedgehogfish|Prickly. Rolls into a ball.','Beaverfish|Building a dam out of your bobbers.','Owlfish|Only bites at night. Who? You.','Batfish|Hangs upside down from the dock.','Foxfish|Clever, quick and sly with a lure.',
+  'Hedgehogfish|Prickly. Rolls into a ball.','Beaverfish|Building a dam out of your bobbers.','Owlfish|Up all night. Bites all day anyway. Who? You.','Batfish|Hangs upside down from the dock.','Foxfish|Clever, quick and sly with a lure.',
   'Badgerfish|Digs. Does not care.','Porcupinefish|Hug at your own risk.','Ferretfish|Steals shiny things and dances.',
   'Zebrafish|Black and white and caught all over.','Kangaroofish|Carries a baby fish in its pouch.','Buffalofish|A big, shaggy bottom-feeder.','Snakefish|Hisses. Bites. Very long.','Monkeyfish|Swings from the reeds. Throws mud.',
   'Koalafish|Sleeps twenty hours a day. Smells of eucalyptus.','Pandafish|Eats only bamboo. Lots of it.','Penguinfish|Waddles on the ice. Dives like a rocket.','Flamingofish|Pink because of its diet.','Camelfish|Stores water in its hump. In a pond.','Slothfish|Bites in slow motion.',
@@ -1490,7 +1490,7 @@ const WATERS_NEW=[
  {id:'corporate', name:'Corporate Pond', eg:4, cost:0, bonus:0, loot:80000, plat:'pier', depth:'2 m (to the elevator)', pre:'cp', mul:3, bait:['coffeebean','Espresso Beans',1.65,.95,60000,'Fuel for the grind: odds ×3 at Corporate Pond.'],
   blurb:'A reflecting pool in a glass business park, ringed by towers and a stock ticker. The fish wear ties and talk about synergy.', sky:['#9ab8d8','#e8eef4'], water:['#4a6a8a','#1a2a3a'], hill:'#5a6a78', amp:.04, freq:1.8,
   cols:['#3a4a6a','#c8ccd4','#e8e8ec','#2a2a30','#4a8a5a','#d8b040','#c83a3a','#6a7a8a'], fish:[
-  'Intern Minnow|Unpaid. Fetches the coffee.','Spreadsheet Shiner|Has a cell for everything.','Memo Mullet|Business in front, party in the back.','Cubicle Carp|Lives in a tiny grey box. Happy enough.','Coffee Run Chub|Always on the way back from the café.',
+  'Intern Minnow|Unpaid. Fetches the coffee.','Spreadsheet Shiner|Has a cell for everything.','Memo Mullet|Business in front, party in the back.','Cubicle Carp|Lives in a tiny gray box. Happy enough.','Coffee Run Chub|Always on the way back from the café.',
   'Stapler Stickleback|Do not touch its stapler.','Lanyard Loach|Badge on a string. Beeps at doors.','Sticky Note Sunfish|Covered in reminders it never reads.','Synergy Smelt|Leverages core competencies. Unclear how.','Inbox Dace|4,812 unread.',
   'Commuter Catfish|Spends two hours a day on the train.','Badge Bass|Swipes in at 8:59.','Slide Deck Perch|Has 64 slides. Wants to go through all of them.','Water Cooler Goby|Knows all the gossip.','Timesheet Tetra|Logs every minute. Even this one.',
   'Middle Manager Mackerel|Manages the managers who manage.','Quarterly Report Rockfish|Numbers are up. Morale is down.','Stock Ticker Trout|Its scales scroll green and red.','Bull Market Bass|Charges at everything. Up only.','Bear Market Burbot|Hibernates until things get better.',
@@ -1510,9 +1510,9 @@ const WATERS_NEW=[
   'Scarab Shiner|Rolls little balls of mud.','Lotus Loach|Sleeps under the lotus leaves.','Reed Darter|Darts between the reeds of the delta.','Desert Barb|Has never seen rain.','Sandal Sole|Flat as a sandal. Smells like one.',
   'Nile Perch|A giant river hunter.','African Lungfish|Sleeps in the mud through the dry season.','Electric Catfish|Zaps anything that touches it.','Mummy Minnow|Wrapped in bandages. Still wriggling.','Papyrus Pike|Writes its name in the water.',
   'Sphinx Sunfish|Asks you a riddle before it bites.','Hieroglyph Herring|Its scales are written in an ancient script.','Oasis Oscar|Lives in the only water for a hundred miles.','Felucca Fish|Sails along with a tiny white fin.','Dune Dace|Swims through sand like water.',
-  'Sand Scarab Sculpin|Armoured like a beetle.','Ibis Bream|Has a long curved nose.','Crocodile Goby|Hangs out with the crocodiles. They tolerate it.',
+  'Sand Scarab Sculpin|Armored like a beetle.','Ibis Bream|Has a long curved nose.','Crocodile Goby|Hangs out with the crocodiles. They tolerate it.',
   'Pharaoh Perch|Wears a tiny striped headdress.','Anubis Eel|Jackal-headed guardian of the riverbed.','Cleopatra Koi|Beautiful, clever and very hard to catch.','Horus Hawkfish|One eye sees the sun, the other the moon.','Sobek Croc-Gar|Half crocodile. Fully grumpy.',
-  'Scarab Beetle Bass|Shines like blue-green jewellery.','Canopic Carp|Keeps something in a jar. Don’t ask.','Obelisk Oarfish|Tall, straight and covered in writing.','Sandstorm Snakehead|Arrives in a cloud of dust.','Golden Ankh Angelfish|Shaped like the symbol of life.','Book of the Dead Bream|Knows the spells.',
+  'Scarab Beetle Bass|Shines like blue-green jewelry.','Canopic Carp|Keeps something in a jar. Don’t ask.','Obelisk Oarfish|Tall, straight and covered in writing.','Sandstorm Snakehead|Arrives in a cloud of dust.','Golden Ankh Angelfish|Shaped like the symbol of life.','Book of the Dead Bream|Knows the spells.',
   'Tutankhamun Tilapia|Gold mask. Very young. Very famous.','Ramses Nile Perch|Built monuments to itself.','Great Pyramid Puffer|Puffs up into a perfect pyramid.','Sphinx Grouper|Lost its nose a long time ago.','Mummified Sturgeon|Three thousand years old. Still bites.','Eye of Ra Ray|A burning eye on its back.',
   'Osiris Lungfish|Comes back to life every flood season.','Isis Moonfish|Silver wings, guardian of the river.','Set, the Storm Catfish|Brings the desert storms.','Thoth Ibisfish|Wrote the first fish book.',
   'Ra, the Sun Barque|Sails the river by day and the sky by night.',
@@ -1522,13 +1522,13 @@ const WATERS_NEW=[
   cols:['#3af0ff','#ff3ab8','#b8ff3a','#2a2a40','#c8c8e0','#ffd03a','#8a3aff','#3a8aff'], fish:[
   'Byte Minnow|Eight bits of pure fish.','Bit Shiner|Either on or off.','Pixel Perch|Looks blocky up close.','Circuit Chub|Its stripes are copper traces.','Solder Smelt|Smells faintly of hot metal.',
   'Diode Dace|Only swims in one direction.','LED Tetra|Blinks when it is happy.','USB Eel|Takes three tries to plug in.','Battery Goby|Low on charge. Moves slowly.','Capacitor Carp|Stores energy for one big jump.',
-  'Cable Catfish|Tangles itself instantly.','Glitch Guppy|Teleports a few centimetres sometimes.','Static Stickleback|Crackles when you touch it.','Router Rudd|Blinking lights. Nobody knows what they mean.','Ping Pike|64 ms. Good enough.',
+  'Cable Catfish|Tangles itself instantly.','Glitch Guppy|Teleports a few centimeters sometimes.','Static Stickleback|Crackles when you touch it.','Router Rudd|Blinking lights. Nobody knows what they mean.','Ping Pike|64 ms. Good enough.',
   'Servo Salmon|Swims with a soft whirr.','Neon Barracuda|Glows hot pink in the dark water.','Drone Dory|Hovers just above the surface.','Hologram Halibut|You can see right through it.','Firewall Flounder|Blocks everything. Including your lure.',
   'Modem Mullet|Screeches when it connects.','Laser Lionfish|Its spines are lasers. Careful.','Overclock Oscar|Runs too fast. Gets hot.','Synthwave Sunfish|Purple, pink and very 1986.','Cyber Koi|Chrome scales, glowing eyes.',
   'Chrome Carp|Reflects the whole city.','Mainframe Mackerel|Takes up an entire room.','Pixel Puffer|Inflates into a perfect square.',
   'Android Angelfish|Dreams of electric sheep.','Quantum Koi|Is both caught and not caught until you look.','Mecha Shark|A giant robot shark. Obviously.','Nanobot Swarmfish|Made of a million tiny robots.','Plasma Pike|Leaves a glowing trail.',
   'Neural Net Snapper|Learned how to avoid your lure. Mostly.','VR Viperfish|Lives in a game inside a game.','Turbo Tuna|Has a little exhaust pipe.','Bootloader Bream|Starts everything up.','Cybernetic Sturgeon|Half fossil, half machine.','Data Stream Eel|A long ribbon of glowing numbers.',
-  'Megabyte Marlin|A thousand times bigger than the Byte Minnow.','AI Overlord Grouper|Plans to take over the pond. Very polite about it.','Supercomputer Swordfish|Calculates the perfect escape.','Cyber Samurai Salmon|Neon katana. Honour mode on.','Teraflop Tuna|Trillions of thoughts a second, all about food.','Hacker Hammerhead|Got into your tackle box remotely.',
+  'Megabyte Marlin|A thousand times bigger than the Byte Minnow.','AI Overlord Grouper|Plans to take over the pond. Very polite about it.','Supercomputer Swordfish|Calculates the perfect escape.','Cyber Samurai Salmon|Neon katana. Honor mode on.','Teraflop Tuna|Trillions of thoughts a second, all about food.','Hacker Hammerhead|Got into your tackle box remotely.',
   'Singularity Eel|Smarter than everything. Still fell for a worm.','Gigachip Koi|Made of one single golden chip.','Root Access Shark|Can do anything. Chooses chaos.','Neon Leviathan|The whole skyline in fish form.',
   'Ghost in the Mainframe|Lives in every machine at once. Today, on your line.',
   'Blue Screen Fish|A fatal error has occurred. Please restart your fish.','Turn It Off And On Fish|Works now. Nobody knows why.']},
@@ -1538,7 +1538,7 @@ const WATERS_NEW=[
   'Nymph Minnow|Lives in a spring and giggles.','Satyr Shiner|Half goat. Plays a tiny flute.','Ambrosia Dace|Tastes like honey and lightning.','Laurel Loach|Wears a tiny crown of leaves.','Lyre Perch|Hums a little tune.',
   'Olive Goby|Small, green and sacred to Athena.','Amphora Carp|Shaped like an old vase. Very old.','Toga Tetra|Draped in white fins.','Rune Smelt|Carved with Norse runes.','Mead Mullet|Smells like a feast hall.',
   'Muse Molly|Inspires poets. Mostly bad ones.','Oracle Darter|Knows when you will cast.','Labyrinth Loach|Gets lost on purpose.','Siren Sardine|Sings sailors onto rocks.','Golden Fleece Fry|A tiny wool-covered fish. Heroes want it.',
-  'Hermes Swiftfish|Wings on its fins. Delivers messages.','Athena Owlfish|Wise, grey and watching.','Apollo Sunfish|Glows like the sun at noon.','Artemis Moonfish|Silver, wild and hunts at night.','Ares Barracuda|Wants to fight everything.',
+  'Hermes Swiftfish|Wings on its fins. Delivers messages.','Athena Owlfish|Wise, gray and watching.','Apollo Sunfish|Glows like the sun at noon.','Artemis Moonfish|Silver, wild and hunts at night.','Ares Barracuda|Wants to fight everything.',
   'Aphrodite Angelfish|So beautiful other fish forget to swim.','Hephaestus Forge Carp|Hot scales. Hammer-shaped head.','Dionysus Wine Wrasse|Deep purple. Always at a party.','Freya Falcon Fish|Wears a cloak of feathers.','Loki Trickster Eel|Pretends to be a stick. Then a snake. Then a fish.',
   'Anansi Spider Fish|Weaves stories in the water.','Quetzal Feather Fish|Covered in green feathers.','Heimdall Watchfish|Sees everything from the rainbow bridge.',
   'Poseidon Trident Fish|Three spikes on its nose. Commands the waves.','Thor Thunderbass|Strikes with a sound like thunder.','Medusa Snakehead|Do not look it in the eye.','Hydra Eel|Cut off a head, two grow back.','Odin One-eye Pike|Gave an eye for wisdom. Worth it.',
@@ -1546,7 +1546,7 @@ const WATERS_NEW=[
   'Zeus Lightning Marlin|Throws lightning when it jumps.','Hades Underworld Eel|Drags your line down to the dark.','Jormungandr Junior|Will one day circle the world. For now, the lake.','Valhalla Warrior Salmon|Fights all day, feasts all night.','Quetzalcoatl Serpent Fish|A feathered serpent with a rainbow tail.','Athena’s Aegis Ray|Its back is a golden shield.',
   'The Kraken|Release it? You caught it.','Yggdrasil Root Sturgeon|Lives at the roots of the world tree.','Charybdis Whirlpool Grouper|Swallows the sea three times a day.','Phoenix Firefish|Burns up and is born again.',
   'Chronos, the Fish of Time|Older than the gods. You caught it before you cast.',
-  'Hercules Gym Bro Fish|Twelve labours. Never skips leg day.','Achilles Heelfish|Unbeatable. Except for one small spot.']},
+  'Hercules Gym Bro Fish|Twelve labors. Never skips leg day.','Achilles Heelfish|Unbeatable. Except for one small spot.']},
 ];
 // ---------- building it ----------
 const WATER_EG = WATERS_NEW.filter(w=>w.eg);
@@ -1631,7 +1631,7 @@ const NOSES = [['button','Button'],['small','Small'],['straight','Straight'],['p
 const BROWS = [['soft','Soft'],['bold','Bold'],['arched','Arched'],['straight','Straight'],['thin','Thin']];
 const MOUTHS = [['smile','Smile'],['calm','Calm'],['smirk','Smirk'],['grin','Grin']];
 const BLUSHES = [['on','Rosy'],['soft','A little'],['off','None']];
-const EYES = [['#3a2416','Brown'],['#6b4a22','Hazel'],['#2f6fb0','Blue'],['#3f8f5c','Green'],['#7f8f9c','Grey'],['#c8962a','Amber'],['#8a5ad0','Violet'],['#c83a4a','Ruby'],['#30b8c8','Sea glass']];
+const EYES = [['#3a2416','Brown'],['#6b4a22','Hazel'],['#2f6fb0','Blue'],['#3f8f5c','Green'],['#7f8f9c','Gray'],['#c8962a','Amber'],['#8a5ad0','Violet'],['#c83a4a','Ruby'],['#30b8c8','Sea glass']];
 const SHOES = [['boots','Work boots',0,'start'],['sneakers','Sneakers',0,'start'],['sandals','Sandals',400,'shop'],['flipflops','Flip-flops',300,'shop'],['wellies','Rain wellies',900,'shop'],
   ['hiking','Hiking boots',1200,'shop'],['cowboyb','Cowboy boots',2200,'shop'],['loafers','Loafers',1400,'shop'],['hightops','High-tops',1600,'shop'],['clogs','Garden clogs',700,'shop'],
   ['slippers','Bunny slippers',1100,'shop'],['flippers','Swim flippers',1800,'shop'],['moonboots','Moon boots',2600,'shop'],['snowboots','Snow boots',1500,'shop'],['combat','Combat boots',2000,'shop'],
@@ -2456,7 +2456,7 @@ function rollFishCore(sp,ctx){ const b=BAIT[S.baitSel], wx=weather(), dm=ctx.dis
      fish its size, in coins and in aquarium income */
   const hx = hy && kg>=sp.min && kg<=sp.max ? HYBRID_IN_RANGE[sp.r]*pathMul('hx') : 0;
   let value = Math.max(1,Math.round(sp.base*(hy&&!hx?clamp(hyWeightK(R)*(1+.6*Math.abs(Math.log(R))),.3,25):Math.pow(R,.85)*(hx||1))*(hy?HY_TOP_K[sp.r]||1:1)*waterCatchUp(sp.loc))); /* Cam, round 6: earlier waters pay more once later ones are open (waterCatchUp) */ /* Cam, round 4: legendary and mythic hybrids are worth more (sale and aquarium both follow the value) */
-  value=Math.round(value*RAR[sp.r].val*(1+masteryK()*mastery(sp.id))*specLocValue(sp.loc)); { const bb=BAIT[S.baitSel]; if(pr('gourmet')&&bb&&bb.food&&typeof FISH_FAV!=='undefined'&&FISH_FAV[sp.id]===bb.id) value=Math.round(value*(1+.06*pr('gourmet'))); } /* Gourmet: caught on its favourite food, it sells for 6% more a rank (director, 2026-11-23) */ if(trophy) value=Math.round(value*(spec('trophyking')?2:1.5));
+  value=Math.round(value*RAR[sp.r].val*(1+masteryK()*mastery(sp.id))*specLocValue(sp.loc)); { const bb=BAIT[S.baitSel]; if(pr('gourmet')&&bb&&bb.food&&typeof FISH_FAV!=='undefined'&&FISH_FAV[sp.id]===bb.id) value=Math.round(value*(1+.06*pr('gourmet'))); } /* Gourmet: caught on its favorite food, it sells for 6% more a rank (director, 2026-11-23) */ if(trophy) value=Math.round(value*(spec('trophyking')?2:1.5));
   if(shiny===1) value*=4; else if(shiny===2) value*=PRISM_VALUE;
   const ab=rollAqBuff(sp,kg), ab2=hy?rollAqBuff(SPI[hy],kg,true):null;
   const f={kind:'fish', sp, kg, rel:clamp(rel,0,1), str, th:sp.th, beh:sp.beh, aggr:sp.aggr, value, shiny, pv, hy, hx, ab, ab2, trophy, storm: wx.k==='Storm', hot:G.inHot, prey:null};
@@ -3467,7 +3467,7 @@ function spinWheel(paid){ if(WH.spinning) return; const tot=WHEEL.reduce((a,s)=>
 // ---------- settings ----------
 function renderSettings(P){ const s=S.settings; const sl=(k,label)=>`<div class="setrow"><label for="set_${k}">${label}</label><input id="set_${k}" type="range" min="0" max="100" value="${Math.round(s[k]*100)}" data-set="${k}"><span class="meta" id="setv_${k}">${Math.round(s[k]*100)}%</span></div>`;
   const tg=(k,label,desc)=>`<div class="toggle"><div><b>${label}</b><div class="meta">${desc}</div></div><button class="btn ${s[k]?'':'alt'} sm" data-act="tog" data-k="${k}" aria-pressed="${!!s[k]}">${s[k]?'On':'Off'}</button></div>`;
-  const styles=V3ON?MUS_NAMES:[['auto','Follow the time of day'],['lofi','Cozy lo-fi'],['acoustic','Harbour acoustic'],['night','Dreamy night']];
+  const styles=V3ON?MUS_NAMES:[['auto','Follow the time of day'],['lofi','Cozy lo-fi'],['acoustic','Harbor acoustic'],['night','Dreamy night']];
   P.innerHTML=`<h2>Settings</h2><p class="sub">Everything here is saved on this device.</p>
   <div class="tile" style="margin-top:10px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>📲 Move progress</b><div class="meta">Send your progress between phone and PC with a 6-digit code, or use save codes.</div></div><button class="btn sm" data-tabgo="save">Open</button></div>
   ${(window.DL_PLAT&&DL_PLAT.app)||window.DL_DESKTOP?'':'<div class="tile" style="margin-top:10px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><b>📱 Install Driftline</b><div class="meta">Its own icon, full screen and offline fishing. It updates itself.</div></div><button class="btn sm" data-act="installhelp">Show me how</button></div>'}
@@ -3477,7 +3477,7 @@ function renderSettings(P){ const s=S.settings; const sl=(k,label)=>`<div class=
      ${tg('musicOn','Music','Calm music that plays while you fish.')}${tg('ambient','Nature sounds','Waves, birds, crickets and wind for each water.')}
      <h5>Music style</h5><div class="chips">${styles.map(([k,n])=>`<button class="chipb" data-act="mstyle" data-k="${k}" aria-pressed="${s.style===k}">${n}</button>`).join('')}</div></div>
    ${V3ON?`<div class="tile"><h4>Controls</h4><h5>Casting</h5><div class="chips"><button class="chipb" data-act="castmode" data-k="meter" aria-pressed="${s.castMode!=='aim'}">Power meter</button><button class="chipb" data-act="castmode" data-k="aim" aria-pressed="${s.castMode==='aim'}">${PLAT.touch()?"Tap":"Click"} to aim</button></div><div class="meta" style="margin-top:6px">${s.castMode==='aim'?'Tap the spot on the water you want. The line lands close to it, never quite perfect.':'Hold to fill the meter, let go at the right moment.'}</div>${tg('vibrate','Vibration','Phones buzz on a bite, when the line is close to snapping, and on a catch.')}<div class="meta" style="margin-top:6px">Reel by <b>holding</b>, by <b>drawing circles</b> on the water like a crank, or with the <b>mouse wheel</b>. Controllers work too: <b>A</b> casts and reels, the <b>right trigger</b> reels with pressure.</div></div>`:''}
-   <div class="tile"><h4>Display</h4><h5>Fight display</h5><div class="chips">${[['old','Classic'],['new','Around the fish'],['mid','Dial under the dock']].map(([k,n])=>`<button class="chipb" data-act="fightui" data-k="${k}" aria-pressed="${fightUi()===k}">${n}</button>`).join('')}</div><div class="meta" style="margin:6px 0 10px">${fightUi()==='old'?'The tension ring, words and card at the fish, without the extra rings around the lure.':fightUi()==='mid'?'One dial in the water under your dock, so nothing covers the fish. Tips stay above the fish.':'Every sign around the lure and the fish: tension, warnings, perfect pulls and your groove.'}</div>${tg('effects','Weather effects','Rain, snow, lightning flashes and sparkles.')}${tg('boostsOnScreen','Boost timers on screen','Show active boosts in the corner of the water.')}${tg('hints','Hints','The help line under the water.')}<h5>Weights</h5><div class="chips"><button class="chipb" data-act="units" data-k="kg" aria-pressed="${s.units!=='lb'}">Kilograms (kg)</button><button class="chipb" data-act="units" data-k="lb" aria-pressed="${s.units==='lb'}">Pounds (lb)</button></div><h5>Distances and depths</h5><div class="chips"><button class="chipb" data-act="dist" data-k="m" aria-pressed="${s.dist!=='ft'}">Metres (m)</button><button class="chipb" data-act="dist" data-k="ft" aria-pressed="${s.dist==='ft'}">Feet (ft)</button></div><h5>Rod hand</h5><div class="chips"><button class="chipb" data-act="hand" data-k="r" aria-pressed="${s.hand!=='l'}">Right-handed</button><button class="chipb" data-act="hand" data-k="l" aria-pressed="${s.hand==='l'}">Left-handed</button></div>${tg('showFps','Frame rate','Shows how many frames per second the game draws, in the corner of the water.')}
+   <div class="tile"><h4>Display</h4><h5>Fight display</h5><div class="chips">${[['old','Classic'],['new','Around the fish'],['mid','Dial under the dock']].map(([k,n])=>`<button class="chipb" data-act="fightui" data-k="${k}" aria-pressed="${fightUi()===k}">${n}</button>`).join('')}</div><div class="meta" style="margin:6px 0 10px">${fightUi()==='old'?'The tension ring, words and card at the fish, without the extra rings around the lure.':fightUi()==='mid'?'One dial in the water under your dock, so nothing covers the fish. Tips stay above the fish.':'Every sign around the lure and the fish: tension, warnings, perfect pulls and your groove.'}</div>${tg('effects','Weather effects','Rain, snow, lightning flashes and sparkles.')}${tg('boostsOnScreen','Boost timers on screen','Show active boosts in the corner of the water.')}${tg('hints','Hints','The help line under the water.')}<h5>Weights</h5><div class="chips"><button class="chipb" data-act="units" data-k="kg" aria-pressed="${s.units!=='lb'}">Kilograms (kg)</button><button class="chipb" data-act="units" data-k="lb" aria-pressed="${s.units==='lb'}">Pounds (lb)</button></div><h5>Distances and depths</h5><div class="chips"><button class="chipb" data-act="dist" data-k="m" aria-pressed="${s.dist!=='ft'}">Meters (m)</button><button class="chipb" data-act="dist" data-k="ft" aria-pressed="${s.dist==='ft'}">Feet (ft)</button></div><h5>Rod hand</h5><div class="chips"><button class="chipb" data-act="hand" data-k="r" aria-pressed="${s.hand!=='l'}">Right-handed</button><button class="chipb" data-act="hand" data-k="l" aria-pressed="${s.hand==='l'}">Left-handed</button></div>${tg('showFps','Frame rate','Shows how many frames per second the game draws, in the corner of the water.')}
      <div class="toggle"><div><b>Full screen</b><div class="meta">Fill the whole screen with the game.</div></div><button class="btn alt sm" data-act="fullscreen">Toggle</button></div></div>
    <div class="tile"><h4>Gameplay</h4>${tg('protectRare','Protect rare fish','“Sell all” keeps Epic, Legendary and shiny fish, unless you choose otherwise in the cooler’s Sell choices.')}${tg('minigames','Mini-games','Now and then a mini-game pops up between catches. Turn this off and they never will.')}
      </div>
@@ -3969,7 +3969,7 @@ const PATCHES = [
  {v:'0.2.1', name:'More of Everything', items:[
   '21 new fish across every water. A few of them are very chill. One is an absolute unit.',
   '10 new pets: some in the pet shop, some in crates, one at the Prize Counter.',
-  'Two pets at once: pick a ★ favourite that is always with you and bonds faster, plus a companion that tags along. Pet either one on the dock.',
+  'Two pets at once: pick a ★ favorite that is always with you and bonds faster, plus a companion that tags along. Pet either one on the dock.',
   'Petting in the Pets tab now has a little animation, and the bond hearts update right away.',
   '6 new rods. Not all of them can be bought.',
   '4 new attachments.',
@@ -4082,7 +4082,7 @@ const ATTS = [
  ['whistle','Calm Whistle','calm',[.08,.15,.25,.35,.45],'A soothing little tune. Tempers cool.'],
  /* 0.4.9 [14] (director: "a few more rod attachments that represent some of the newer fishing systems") */
  ['snagguard','Snag Guard','snag',[.15,.3,.5,.65,.8],'Oddities snag and strain the line less.'],
- ['scentbead','Scent Bead','fav',[.1,.2,.35,.5,.65],'A fish’s favourite food pulls even harder.'],
+ ['scentbead','Scent Bead','fav',[.1,.2,.35,.5,.65],'A fish’s favorite food pulls even harder.'],
  ['twinhook','Twin Hook','hybrid',[.15,.3,.5,.7,.9],'More hybrids bite.'],
  ['nibpouch','Nibble Pouch','nib',[.05,.1,.15,.2,.25],'Scrapping a fish gives Nibbles more often.'],
  ['grip','Fighter’s Grip','grip',[.08,.15,.25,.35,.45],'Rare fish hold back less while you reel.'],
@@ -4185,7 +4185,7 @@ function petHit(e){ if(!e||!PET_BOX) return false; const m=canvasXY(e); const hi
   const now=performance.now(); if(now-lastPetAt<300) return true; lastPetAt=now; const bx=hit===S.pet?PET_BOX:PET_BOX2; if(hit===S.pet) petT=now; else petT2=now;
   for(let i=0;i<3;i++) hearts.push({x:(bx.x0+bx.x1)/2+rnd(-8,8), y:bx.y0+rnd(0,8), t:-i*.12, s:rnd(4,7)});
   tone(880,.08,'sine',.05); tone(1320,.12,'sine',.04,0,.08); petTap(hit); return true; }
-// one pet (on the dock or in the Pets tab). The favourite bonds twice as fast.
+// one pet (on the dock or in the Pets tab). The favorite bonds twice as fast.
 function petTap(id){ const today=dayKey(); const b=S.bond[id]||(S.bond[id]={xp:0,day:today,today:0}); if(b.day!==today){ b.day=today; b.today=0; }
   const before=bondLevel(id); if(b.today<25){ b.today++; b.xp+=id===S.pet?2:1; } S.gstats.pets++;
   if(maxed('petpal') && Date.now()-(S.petGiftT||0)>3600000 && Math.random()<.35){ S.petGiftT=Date.now(); const r=Math.random(); let gift;
@@ -4194,7 +4194,7 @@ function petTap(id){ const today=dayKey(); const b=S.bond[id]||(S.bond[id]={xp:0
   refreshPetInfo(); const after=bondLevel(id); if(after>before){ toast(petName(id)+' feels closer to you. Bond level '+after+'! (+'+after*5+'% pet bonus)'); sfx.shiny(); } else if(Math.random()<.25) toast(petName(id)+' '+pick(QUIPS.pet.filter(q=>q!=='purrs'||/cat|kitten|tiger|lynx/.test(id)))+'.'); /* C10: only cats purr (Lily is a dog) */
   checkFeats(); save(); }
 function petBondText(id){ const bl=bondLevel(id), b=S.bond[id], p=PETI[id], fav=id===S.pet; const val=fav?petVal(id):petVal(id)*compShare();
-  return `Bonus: <span class="aq">${fmtB(p.k,val)}</span>${bl?' (bond +'+bl*5+'%)':''}${fav?'':' ('+Math.round(compShare()*100)+'% as your companion, rising with bond)'}. ${bl<10?`Pet them to grow closer: ${b?b.xp:0} / ${Math.pow(bl+1,2)*4}. Up to 25 pets a day count${b&&b.today>=25?' (that’s today’s 25!)':''}${fav?', and favourites bond twice as fast':''}.`:'You’re best friends.'}`; }
+  return `Bonus: <span class="aq">${fmtB(p.k,val)}</span>${bl?' (bond +'+bl*5+'%)':''}${fav?'':' ('+Math.round(compShare()*100)+'% as your companion, rising with bond)'}. ${bl<10?`Pet them to grow closer: ${b?b.xp:0} / ${Math.pow(bl+1,2)*4}. Up to 25 pets a day count${b&&b.today>=25?' (that’s today’s 25!)':''}${fav?', and favorites bond twice as fast':''}.`:'You’re best friends.'}`; }
 function petCustomHTML(){ const id=editPet(), lk=petLook(id), p=PETI[id], bl=bondLevel(id);
   const pvOn=(kind,id)=>PET_PV&&PET_PV.kind===kind&&PET_PV.id===id;
   const tints=PET_TINTS.filter(x=>x[2]||S.petTints.includes(x[0])||!(x[0] in PRIZE_TINT)).map(x=>{ const own=S.petTints.includes(x[0]); return `<button class="chipb" data-act="${own?'pettint':'petpv'}" data-k="${own?x[0]:'tint:'+x[0]}" aria-pressed="${lk.tint===x[0]||pvOn('tint',x[0])}"><span class="tint-dot" style="${x[3]==='rainbow'?'background:linear-gradient(90deg,#ff6a6a,#ffd84a,#6aff8a,#5ab8ff,#b88aff)':'background:#c8945a;'+(x[3]?'filter:'+x[3]:'')}"></span>${x[1]}${own?'':' · '+fmt(x[2])}</button>`; }).join('');
@@ -4203,7 +4203,7 @@ function petCustomHTML(){ const id=editPet(), lk=petLook(id), p=PETI[id], bl=bon
   const cols=[...FREE_COLS,...S.owned.cols]; const sw=(k,off)=>`<div class="chips"${off?' style="opacity:.35"':''}>${cols.map(cl=>`<button class="sw" data-act="petcol" data-k="${k}" data-v="${cl}" aria-pressed="${!off&&lk[k]===cl}" ${off?'disabled ':''}style="background:${cl};--swc:${cl}" title="${cl}"></button>`).join('')}</div>`; /* the color rows stay in place (greyed out) when the pick has its own colors, so the page never changes height under the pointer (PC 1024×640: the page jumped back to its top) */
   const pick2 = S.pet2 ? `<div class="chips" style="margin-bottom:8px"><span class="meta" style="align-self:center">Dressing up:</span><button class="chipb" data-act="petedit" data-k="${S.pet}" aria-pressed="${id===S.pet}">★ ${esc(petName(S.pet))}</button><button class="chipb" data-act="petedit" data-k="${S.pet2}" aria-pressed="${id===S.pet2}">${esc(petName(S.pet2))}</button></div>` : '';
   return `<div class="tile" style="margin-top:10px">${petPvBarHTML()}${pick2}<div class="stylewrap petwrap" style="margin-top:0"><div class="preview"><canvas id="petcv" width="400" height="300" style="cursor:pointer" title="Pet me!"></canvas></div><div>
-    <div class="row spread"><h4>${id===S.pet?'<span title="Favourite" style="color:#ffc94d">★</span> ':''}${esc(petName(id))} <span class="meta">the ${(id==="lily"||id==="daxniko")?p.name:p.name.toLowerCase()}${S.pet2?(id===S.pet?' · favourite':' · companion'):''}</span></h4><span id="petbond"><span class="meta">Bond ${'♥'.repeat(bl)}${'♡'.repeat(10-bl)}</span></span></div>
+    <div class="row spread"><h4>${id===S.pet?'<span title="Favorite" style="color:#ffc94d">★</span> ':''}${esc(petName(id))} <span class="meta">the ${(id==="lily"||id==="daxniko")?p.name:p.name.toLowerCase()}${S.pet2?(id===S.pet?' · favorite':' · companion'):''}</span></h4><span id="petbond"><span class="meta">Bond ${'♥'.repeat(bl)}${'♡'.repeat(10-bl)}</span></span></div>
     <div class="meta" id="petbondinfo">${petBondText(id)}</div>
     <div class="meta" style="color:#ff9ac0">${PLAT.touch()?"Tap":"Click"} ${esc(petName(id))} in the picture to pet them.</div>
     <h5>Name</h5><input id="petname" maxlength="16" value="${esc(lk.name)}" placeholder="${esc(p.name)}" style="width:100%;background:#0a161d;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px">
@@ -4527,7 +4527,7 @@ const MASTERY_FX = {
   nightowl:'Night fish also bite at dawn.',
   grappler:'Legendary and mythic surges are 30% shorter.',
   snagwise:'Snags last half as long.',
-  gourmet:'Every Fish Log favourite food is shown.',
+  gourmet:'Every Fish Log favorite food is shown.',
   nibbler:'+1 Nibble from every successful scrap.',
   prismkeeper:'The titled lift can reach +40% instead of +30%.',
 };
@@ -5006,9 +5006,9 @@ actOn('xfsend redeem xfget xfgo xfcancel sharelink copylink maillink linkload li
     case 'petedit': { const k=b.dataset.k; if(k!==S.pet&&k!==S.pet2) return 'skip'; PET_EDIT=k; PET_PV=null; return 'render'; }
   } return undefined; });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target&&e.target.id==='xfin'){ e.preventDefault(); xfGet(e.target.value); } });
-// a new favourite: the old one becomes the companion if that spot is free (or if they simply swap places)
+// a new favorite: the old one becomes the companion if that spot is free (or if they simply swap places)
 function setFav(k){ if(!PETI[k]||k===S.pet) return; const old=S.pet; if(S.pet2===k||!S.pet2) S.pet2=old; S.pet=k; if(S.pet2===S.pet) S.pet2=null; PET_EDIT=null;
-  toast(petName(k)+' is your favourite now'+(S.pet2===old?', and '+petName(old)+' tags along.':'.')); }
+  toast(petName(k)+' is your favorite now'+(S.pet2===old?', and '+petName(old)+' tags along.':'.')); }
 // show a "load this progress?" prompt for a code that arrived (link, device code)
 let pendingLink=null;
 async function offerCode(code,title='From your other device'){
@@ -5185,7 +5185,7 @@ function drawLily(c,t,h){ const {el,ci,rc,ln,blink}=h; const L=LC;
 const LILY_PATCH = {v:'Lily', label:'A gift for Cam 🐾', name:'Lily has joined you!', items:[
   'Lily is here, drawn from a photo of the real Lily: her warm black coat, white blaze, rusty tan eyebrows and cheeks, big brown eyes, floppy ears and that huge fluffy white chest. One of a kind and only for you: nobody else can get her.',
   'She sits facing you on the dock, just like in her photo.',
-  'She’s now your ★ favourite and gives +12% XP, a little more than any shop pup.',
+  'She’s now your ★ favorite and gives +12% XP, a little more than any shop pup.',
   'Watch for her famous head tilt when she’s curious, and her sniffing around the dock.',
   'Pet her and her ears go back, her eyes go happy and her tongue comes out. Every third pet, she rolls over for belly rubs (with sparkles).',
   'She gives you her paw, and every now and then she gets the zoomies (watch for the little paw prints).',
@@ -5408,7 +5408,7 @@ function drawPairGear(c,lk,t){ if(!lk||lk===S.petLook.daxniko_niko) lk=_petLook_
 const PAIR_PATCH = {v:'DaxNiko', label:'A gift for Zac 🐾', name:'Dax & Niko have joined you!', items:[
   'Dax and Niko are here, drawn from a photo of the real pair: Dax with his black scruffy coat, folded ear tips, greying muzzle and little white chest blaze, and Niko with his cream coat, big pink-lined ears, white blaze and white paws.',
   'They are the first double pet in Driftline: one of a kind and only for you. Nobody else can get them.',
-  'They sit side by side on the dock facing you, just like in their photo, and count as one pet: they are your ★ favourite and give +12% XP together.',
+  'They sit side by side on the dock facing you, just like in their photo, and count as one pet: they are your ★ favorite and give +12% XP together.',
   'Watch Niko’s ear twitch, Dax’s head tilt, and the moment they boop noses (look for the little heart).',
   'Pet them and their ears go back and their tongues come out. Every third pet, they do a play bow together.',
   'Dax gives you his paw now and then. When you land a fish, Niko yips and Dax hops.',
@@ -9722,7 +9722,7 @@ Object.assign(STYLES, {
   celestial:{bpm:60,  swing:0,   key:69, progs:[[[45,[0,4,7,11,14]],[41,[0,4,7,11]],[43,[0,4,7,14]],[48,[0,4,7,11]]],[[38,[0,3,7,10]],[41,[0,4,7,11]],[40,[0,3,7,10]],[43,[0,4,7,14]]]], mel:.0}
 });
 const MUS_AREA = {pond:null, river:null, coast:'shanty', frost:'musicbox', reef:'island', shelf:'strings', deep:'cello', trench:'abyss', ember:'taiko', starfall:'celestial'};
-const MUS_NAMES = [['auto','Follow the water'],['shanty','Sea shanty'],['musicbox','Music box'],['island','Island breeze'],['strings','Harbour strings'],['cello','Storm cello'],['abyss','Deep dreams'],['taiko','Hot spring drums'],['celestial','Starlight'],['lofi','Cozy lo-fi'],['acoustic','Harbour acoustic'],['night','Dreamy night']];
+const MUS_NAMES = [['auto','Follow the water'],['shanty','Sea shanty'],['musicbox','Music box'],['island','Island breeze'],['strings','Harbor strings'],['cello','Storm cello'],['abyss','Deep dreams'],['taiko','Hot spring drums'],['celestial','Starlight'],['lofi','Cozy lo-fi'],['acoustic','Harbor acoustic'],['night','Dreamy night']];
 function curStyle3(){ const s=S.settings.style; if(s!=='auto') return STYLES[s]?s:'lofi'; const L=curLoc(), a=MUS_AREA[L.id]; if(a) return a; const t=tod(); if(L.id==='river') return t==='Night'?'night':'acoustic'; return t==='Day'?'lofi':t==='Dawn'?'acoustic':'night'; }
 
 // ---- small instruments built from oscillators and noise ----
@@ -9917,7 +9917,7 @@ actOn('bwbuy', function(b){ const [kind,id]=b.dataset.k.split(':'), o=bwOffers()
 // =====================================================================
 GLASSES.push(['aviator','Aviators',1800],['cateye','Cat-eye frames',2200],['starshades','Star shades',2600],['visor','Sport visor',1400],['reading','Half-moon readers',900],['wrap','Wraparound shades',2000],['tinted','Rose-tinted rounds',1600],['shutter','Shutter shades',3100]);
 OUTFITS.push(['tracksuit','Tracksuit',2600,'shop'],['kimono','Kimono',5200,'shop'],['denim','Denim jacket',3400,'shop'],['sailor','Sailor suit',3800,'shop'],['aloha','Open aloha shirt',2200,'shop'],['suit','Sharp suit',8500,'shop']);
-SHOP_COLS.push(['#ff6a4a','Coral',600],['#ffd0e0','Blush Pink',700],['#c8e86a','Lime',600],['#5a7a3a','Olive',500],['#3a4a8a','Navy',600],['#a8d8ff','Ice Blue',700],['#e8c8a0','Sand',500],['#6a3a2a','Chocolate',600],['#b8a0e8','Lavender',800],['#2ad8c8','Turquoise',900],['#f2a03a','Amber',700],['#e8e8f0','Silver Grey',800]);
+SHOP_COLS.push(['#ff6a4a','Coral',600],['#ffd0e0','Blush Pink',700],['#c8e86a','Lime',600],['#5a7a3a','Olive',500],['#3a4a8a','Navy',600],['#a8d8ff','Ice Blue',700],['#e8c8a0','Sand',500],['#6a3a2a','Chocolate',600],['#b8a0e8','Lavender',800],['#2ad8c8','Turquoise',900],['#f2a03a','Amber',700],['#e8e8f0','Silver Gray',800]);
 const _drawFace_0 = drawFace;
 drawFace = function(c,lk,D,hair){ const gl=lk.glasses||'none', ex=4.4, ey=-57, arm=(col)=>{ c.strokeStyle=col; c.lineWidth=.6; c.beginPath(); c.moveTo(ex-2.1,ey-.2); c.lineTo(-1,ey-.6); c.stroke(); };
   const NEW=['aviator','cateye','starshades','visor','reading','wrap','tinted','shutter']; if(!NEW.includes(gl)) return _drawFace_0(c,lk,D,hair);
@@ -10710,7 +10710,7 @@ let bwView='games';
 function prizeInfo(p){ const id=p[0], nm=p[1].replace(/\s*\(.*\)\s*$/,''), tag=((p[1].match(/\(([^)]*)\)/)||[])[1]||'').toLowerCase();
   const pet=tag==='pet'?PETI[id]:null, rod=tag==='rod'?ROD_I[id]:null, hat=tag==='hat'?HATI[id]:null, dec=tag.includes('decor')&&DECORI?DECORI[id]:null;
   if(id==='golden'||id==='rainbow') return {cat:'Pet color', d:'Recolors any of your pets in '+nm.toLowerCase().replace(' pet color','')+'.'};
-  if(pet) return {cat:'Pet', d:'A new pet to take fishing: '+fmtB(pet.k,pet.v)+' while it is your favourite.'};
+  if(pet) return {cat:'Pet', d:'A new pet to take fishing: '+fmtB(pet.k,pet.v)+' while it is your favorite.'};
   if(rod) return {cat:'Rod', d:(Object.keys(rod.st||{}).map(k=>statTxt(k,rod.st[k])).join(' · ')||'A new rod')+' · '+rod.slots+' attachment slot'+(rod.slots>1?'s':'')+'.'};
   if(hat) return {cat:'Hat', d:'A hat for your angler, only from the Boardwalk.'};
   if(id==='spacesuit') return {cat:'Outfit', d:'A full space suit for your angler.'};
@@ -10846,9 +10846,9 @@ function baitRow([k,b]){ const using=S.baitSel===k;
   return `<div class="tk-row ${using?'on':''}"><div class="tk-main"><div class="row" style="gap:8px;align-items:baseline"><b>${b.name}</b><span class="meta">You have ${S.bait[k]||0}</span>${using?'<span class="badge g">In use</span>':''}</div>
     <div class="meta">${esc(b.note)}</div><div class="badges" style="justify-content:flex-start;margin-top:4px">${baitChips(b)}</div></div>
     <div class="tk-acts">${buy}<button class="btn alt sm" data-act="usebait" data-k="${k}" ${S.bait[k]>0&&!using?'':'disabled'}>${using?'In use':'Use'}</button></div></div>`; }
-/* C16 (director + Cam, 2026-11-20): bait in three groups (Everyday bait, Water baits, Favourite foods), each sorted by purchase price
+/* C16 (director + Cam, 2026-11-20): bait in three groups (Everyday bait, Water baits, Favorite foods), each sorted by purchase price
    (coins first, then Scales), each group folds, and the page opens folded. One place for phones, PC windows and full-screen PC. */
-const BAIT_GROUPS=[['Everyday bait','Works at every water'],['Water baits','Each one is best at its own water'],['Favourite foods','Every fish loves one food and dislikes one: the Fish Log shows which']];
+const BAIT_GROUPS=[['Everyday bait','Works at every water'],['Water baits','Each one is best at its own water'],['Favorite foods','Every fish loves one food and dislikes one: the Fish Log shows which']];
 const baitGrp=b=>b.junk?3:b.food?2:b.loc?1:0, baitCost=b=>b.scales?1e15+b.scales:(b.price||0);
 const baitSorted=list=>list.slice().sort((x,y)=>baitGrp(x[1])-baitGrp(y[1])||baitCost(x[1])-baitCost(y[1]));
 let baitFold=[true,true,true];
@@ -11015,7 +11015,7 @@ if(/[?&]test\b/.test(location.search)) window.__fightSim=(opts)=>{ const B=__bal
  }catch(e){ oops('r_rest:feelSim',e); out.push(String(e.stack).slice(0,300)); } finally { window.save=os; const o=JSON.parse(snap); for(const k of Object.keys(S)) delete S[k]; Object.assign(S,o); for(const k in gsnap) G[k]=gsnap[k]; G.st='idle'; G.fish=null; }
  return out; };
 /* Pet Nap (Rest path, batch 5, replaces Homebody with the decorations): while you rest, each pet with you gains a bond point every
-   minute (the favourite two), up to 20 a day from napping. First version; the amount is tuned in the balance batch. */
+   minute (the favorite two), up to 20 a day from napping. First version; the amount is tuned in the balance batch. */
 function petNap(dt){ if(!pathChosen().includes('petnap')) return; RST.nap=(RST.nap||0)+dt; if(RST.nap<60) return; RST.nap=0; const today=dayKey();
   for(const id of [S.pet,S.pet2]){ if(!id||!PETI[id]) continue; const b=S.bond[id]||(S.bond[id]={xp:0,day:today,today:0}); if(b.napDay!==today){ b.napDay=today; b.nap=0; } if(b.nap>=20) continue; b.nap++; b.xp+=id===S.pet?2:1; } }
 
@@ -11446,7 +11446,7 @@ function statsHTML(){ const wx=weather(), b=BAIT[S.baitSel]||BAIT.worm, dm={rare
   if(statSec==='bonuses'){ const rows=keys.map(k=>{ const parts=[buffSum(k),aqSum(k),petSum(k)*(1+featCatBonus('pets')),rodBonus(k)] /* the Pets Feats group doubles it */, raw=parts.reduce((a,c)=>a+c,0), tot=bonus(k), cap=BONUS_CAP[k];
       const cell=v=>v?`<td>${(k==='tension'||k==='calm'?'−':'+')+Math.round(v*1000)/10}%</td>`:'<td class="z">·</td>';
       return `<tr><th>${BK[k][0].toUpperCase()+BK[k].slice(1)}</th>${parts.map(cell).join('')}<td class="t">${tot?(k==='tension'||k==='calm'?'−':'+')+Math.round(tot*1000)/10+'%':'·'}${cap&&raw>cap?' <small>(max)</small>':''}</td></tr>`; }).join('');
-    return `<p class="sub">Every bonus and where it comes from. Boosts are timed buffs from junk; Aquarium is your displayed fish; Pets are your favourite and companion; Rod includes its level and attachments.</p>
+    return `<p class="sub">Every bonus and where it comes from. Boosts are timed buffs from junk; Aquarium is your displayed fish; Pets are your favorite and companion; Rod includes its level and attachments.</p>
       <div class="st-table-wrap"><table class="st-table"><thead><tr><th></th><th>Boosts</th><th>Aquarium</th><th>Pets</th><th>Rod</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div>`; }
   if(statSec==='gear'){ const g=k=>GEAR[k].fmt(gv(k));
     return `<div class="st-grid"><div class="tile"><h4>Tackle</h4>${statRow('Rod length',g('rod'),'Level '+S.gear.rod+' of '+(GEAR.rod.lv.length-1))}${statRow('Reel',g('reel'),'Level '+S.gear.reel+' of '+(GEAR.reel.lv.length-1))}${statRow('Line',g('line'),'Level '+S.gear.line+' of '+(GEAR.line.lv.length-1))}${statRow('Angler strength',strTxt(anglerStr()),'Line plus skills that lower tension')}
@@ -12716,7 +12716,7 @@ const SEARCH_IDX=[
  ['Trophy Room','trophy',null,'trophy room keep mount museum forever collection storage'],
  ['Fish Log','journal',null,'fish log encyclopedia species oddities junk collection missing'],
  ['Feats','feats',null,'feats achievements goals'],
- ['Pets: your pets','pets','Your pets','pets companion favourite'],
+ ['Pets: your pets','pets','Your pets','pets companion favorite'],
  ['Pets: find more','pets','Find more','pets adopt buy new pets'],
  ['Pets: customize','pets','Customize','pet name color hat customize'],
  ['Wardrobe: body','style',['wsec','body'],'wardrobe body skin hair build face beard'],
@@ -12740,7 +12740,7 @@ const SEARCH_IDX=[
  ['Settings: save & codes','settings','Save & codes','save code backup restore erase'],
  ['Stats','stats',null,'stats numbers odds income'],
  ['Angler strength (strong fish)','stats',null,'angler strength heavy strong fish line weak pull fight'],
- ['Fish Nibbles (scrap and feed)','cooler',null,'nibbles nibble scrap candy feed level up upgrade favourite fish aquarium'],
+ ['Fish Nibbles (scrap and feed)','cooler',null,'nibbles nibble scrap candy feed level up upgrade favorite fish aquarium'],
  ['Save: move to another device','save','Move to another device','transfer phone pc move progress code'],
 ];
 function searchGo(e){ const [,tab,sect]=e; if(S.tab!==tab){ setTab(tab); save(); } const P=$('panel');
@@ -13105,7 +13105,7 @@ const CATCHES_PER_MIN = 3.6; // a steady pace (about one landed fish every 16 se
 const SCHED=[
   {id:'shoal', name:'Shoal Run',   icon:'🐟', every:90,  len:8, off:0,  col:'#7fe3c4', fx:{bite:.6, rare:.15}, what:'Bites +60% and more rare fish', d:'A great shoal passes through every water: bites come 60% faster and rare fish are more common.'},
   {id:'gold',  name:'Golden Hour', icon:'✨', every:120, len:6, off:50, col:'#ffd36a', fx:{shiny:1},          what:'Shiny fish twice as common',  d:'The light turns gold over every water and shiny fish come out twice as often.'},
-  {id:'market',name:'Market Rush', icon:'💰', every:75,  len:6, off:25, col:'#ffb36a', fx:{sell:()=>.3*(sellBase()+_bonus_036('sell')+featCatBonus('sell'))}, /* a true +30% of your sale price, whatever your level */          what:'Fish sell for 30% more',      d:'Buyers crowd the harbour: the fishmonger pays 30% more for everything you sell.'},
+  {id:'market',name:'Market Rush', icon:'💰', every:75,  len:6, off:25, col:'#ffb36a', fx:{sell:()=>.3*(sellBase()+_bonus_036('sell')+featCatBonus('sell'))}, /* a true +30% of your sale price, whatever your level */          what:'Fish sell for 30% more',      d:'Buyers crowd the harbor: the fishmonger pays 30% more for everything you sell.'},
 ];
 const schedLeft = e => { const p=e.every*MIN, t=(Date.now()-e.off*MIN)%p, tt=t<0?t+p:t; return tt<e.len*MIN ? e.len*MIN-tt : 0; };
 const schedNext = e => { const p=e.every*MIN, t=(Date.now()-e.off*MIN)%p, tt=t<0?t+p:t; return p-tt; };
@@ -14886,7 +14886,7 @@ function bwDrawWear(x,w,h,it){ if(!it) return; const lk=Object.assign({},S.look,
   if(it.kind==='col'){ x.fillStyle=it.id; x.beginPath(); x.arc(w/2,h/2,Math.min(w,h)*.28,0,7); x.fill(); return; }
   if(it.kind==='glasses'){ lk.glasses=it.id; const s=h/32; return drawAngler(x,w*.46,h*.52+50*s,s,lk,{}); }
   if(it.kind==='petacc'||it.kind==='pettint'){
-    // shown on your favourite pet, awake; a new color on a pet whose coat it barely changes (Dax is black) is shown on another of your pets
+    // shown on your favorite pet, awake; a new color on a pet whose coat it barely changes (Dax is black) is shown on another of your pets
     let id=S.pet; if(it.kind==='pettint'&&id==='daxniko') id=['lily','dog','cat','puppy','kitten'].find(p=>S.owned.pets.includes(p))||id;
     const L=Object.assign({},_petLook_pair?_petLook_pair(id):petLook(id),it.kind==='petacc'?{acc:it.id}:{tint:it.id});
     drawPetStyled(x,id,w/2,h*.83,petFitScale(id)*h/300,0,0,L); return; }
@@ -15492,7 +15492,7 @@ function riverWheel(P,t,hz,mx,mb,mw,mh,FX){ const R=mh*.62, xL=mx-mw/2, cx=xL-R*
 { const _hd=hud; let at=0, st=''; hud=function(){ const now=performance.now(); if(lastHud!==''&&G.st===st&&now-at<100) return; at=now; st=G.st; return _hd.apply(this,arguments); }; }
 // =====================================================================
 // 0.4.9 [19] Fish Nibbles (director, 2026-11-19: "make even fish from earlier zones reasonable to keep longer term ... Scrapping gives
-// Fish Nibbles - a type of candy that can be used to level up your favourite fish"). Shared by every platform.
+// Fish Nibbles - a type of candy that can be used to level up your favorite fish"). Shared by every platform.
 //  - Scrap a fish in the Cooler: Nibbles of its RARITY (since C27; they were per species). Common/uncommon always, rare 50%, epic 1 in 3, legendary/mythic 25%.
 //    1 Nibble, +2 shiny, +2 hybrid, +2 titled (prismatic): at most 7.
 //  - Feed them in the Aquarium only, to any fish of that rarity: a Nibble in the fish's colors drops into the tank and the fish
@@ -15620,18 +15620,18 @@ function inspectOpen(where,i){ const L=where==='tank'?S.tank:S.cooler, f=L[i], s
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('inspcard')){ inspectClose(); e.preventDefault(); e.stopPropagation(); } },true);
 document.head.insertAdjacentHTML('beforeend','<style>#inspcard{position:fixed;z-index:70;padding:12px calc(12px + env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}#inspcard canvas{width:220px;height:110px;max-width:100%;display:block;margin:0 auto}#inspcard .badges{justify-content:center;flex-wrap:wrap;gap:4px;margin:6px 0}#inspcard .in{max-height:calc(100% - 8px)}#inspcard .insp-bs{margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#0a1424;text-align:left}#inspcard .insp-bh{font:800 10.5px var(--display,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#97abc2;margin:0 0 6px}#inspcard .insp-bl{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}#inspcard .insp-bl i{font-style:normal;font-size:13px;line-height:1.25;padding:3px 10px;border-radius:999px;border:1px solid var(--rc,#7fe3c4);color:#e6efe8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#inspcard .insp-bl i.none{border-color:var(--line);color:#97abc2}@media (max-height:500px){#inspcard canvas{width:160px;height:80px}}</style>');
 // =====================================================================
-// 0.4.9 [12] Favourite foods (director, 2026-11-19: "make a whole new section of baits. Fish have a favourite and least favourite bait,
+// 0.4.9 [12] Favorite foods (director, 2026-11-19: "make a whole new section of baits. Fish have a favorite and least favorite bait,
 // these do have minor fishing buffs as a whole. Bait types that are good for attracting rarer fish ... slightly more expensive depending
-// on the overall average rarity of the fish that like it the most. Epic fish and above do not have their favourite baits listed in the
+// on the overall average rarity of the fish that like it the most. Epic fish and above do not have their favorite baits listed in the
 // fish log until you catch them with it."). Shared by every platform.
-//  - 8 foods, each with a small effect of its own. Every species has one favourite and one least favourite food, chosen from what it
+//  - 8 foods, each with a small effect of its own. Every species has one favorite and one least favorite food, chosen from what it
 //    eats (predators like meat, the others insects and plants), the same for every player.
-//  - With a fish's favourite on the hook it bites 1.6× as often; with its least favourite, half as often.
-//  - A food's price follows how rare its fans are. Epic and rarer fish keep their favourite hidden in the Fish Log until caught with it.
+//  - With a fish's favorite on the hook it bites 1.6× as often; with its least favorite, half as often.
+//  - A food's price follows how rare its fans are. Epic and rarer fish keep their favorite hidden in the Fish Log until caught with it.
 // =====================================================================
 const FOOD_FAV=1.6, FOOD_HATE=.5; /* 1.8 let Leeches beat Stardust at Starfall for rare odds (each water's own bait stays the best there: QA) */
 const FOOD_KEYS=Object.keys(BAIT).filter(k=>BAIT[k].food); /* the 8 foods live in b_data.js (so a save using one keeps it on reload) */
-// favourites: from the species' diet, then a stable pick by name (the same for every player, never stored in saves)
+// favorites: from the species' diet, then a stable pick by name (the same for every player, never stored in saves)
 const FISH_FAV={}, FISH_HATE={};
 for(const s of SP){ const pred=isPredator(s), like=FOOD_KEYS.filter(k=>BAIT[k].meat===pred||BAIT[k].meat===null), dis=FOOD_KEYS.filter(k=>BAIT[k].meat===!pred);
   const h=hashStr('food|'+s.id); FISH_FAV[s.id]=like[h%like.length]; FISH_HATE[s.id]=dis[(h>>>5)%dis.length]; }
@@ -15639,16 +15639,16 @@ for(const s of SP){ const pred=isPredator(s), like=FOOD_KEYS.filter(k=>BAIT[k].m
 for(const k of FOOD_KEYS){ const fans=SP.filter(s=>FISH_FAV[s.id]===k), avg=fans.length?fans.reduce((a,s)=>a+Math.pow(s.r,1.5),0)/fans.length:0;
   BAIT[k].price=niceNum(100*Math.pow(1+avg,2.2)); }
 for(const k in BAIT) BAIT[k].id=k;
-// order: everyday baits, water baits, favourite foods, then special lures (junk)
+// order: everyday baits, water baits, favorite foods, then special lures (junk)
 { const keys=Object.keys(BAIT), junk=keys.filter(k=>BAIT[k].junk), food=keys.filter(k=>BAIT[k].food), rest=keys.filter(k=>!junk.includes(k)&&!food.includes(k)), copy={};
   for(const k of keys){ copy[k]=BAIT[k]; delete BAIT[k]; } for(const k of [...rest,...food,...junk]) BAIT[k]=copy[k]; }
 try{ S.bait=Object.assign(baitZero(),S.bait||{}); }catch(e){ oops('cf_foods:Object.assign',e); }
-// a favourite pulls, a least favourite puts off
+// a favorite pulls, a least favorite puts off
 stepOn('catchW', function(w,s,pool,rare,b){ if(!b||!b.food) return w; return FISH_FAV[s.id]===b.id ? w*FOOD_FAV*(1+rodBonus('fav'))*(1+.06*pr('gourmet')) : FISH_HATE[s.id]===b.id ? w*FOOD_HATE : w; });
-// catching a fish on its favourite reveals it in the Fish Log (epic and rarer keep it hidden until then)
+// catching a fish on its favorite reveals it in the Fish Log (epic and rarer keep it hidden until then)
 { const _ja=journalAdd; journalAdd=function(f){ const had=f&&f.sp&&S.journal[f.sp.id]&&S.journal[f.sp.id].fav; const r=_ja.apply(this,arguments); try{ if(had&&S.journal[f.sp.id]) S.journal[f.sp.id].fav=1; if(f&&f.sp&&BAIT[S.baitSel]&&BAIT[S.baitSel].food&&FISH_FAV[f.sp.id]===S.baitSel&&S.journal[f.sp.id]) S.journal[f.sp.id].fav=1; }catch(e){ oops('cf_foods:fav',e); } return r; }; }
 const foodKnown = (sp,j) => sp.r<3 || !!(j&&j.fav) || maxed('gourmet');
-function foodLine(sp,j){ const fv=FISH_FAV[sp.id], ht=FISH_HATE[sp.id]; if(!fv) return ''; return `<div><span>Favourite food</span> ${foodKnown(sp,j)?esc(BAIT[fv].name):'??? <small>(catch it on its favourite)</small>'}</div><div><span>Least favourite</span> ${esc(BAIT[ht].name)}</div>`; }
+function foodLine(sp,j){ const fv=FISH_FAV[sp.id], ht=FISH_HATE[sp.id]; if(!fv) return ''; return `<div><span>Favorite food</span> ${foodKnown(sp,j)?esc(BAIT[fv].name):'??? <small>(catch it on its favorite)</small>'}</div><div><span>Least favorite</span> ${esc(BAIT[ht].name)}</div>`; }
 const foodFans = k => SP.filter(s=>FISH_FAV[s.id]===k);
 // =====================================================================
 // 0.4.9 [11] Paths, rebuilt (director, 2026-11-19: "Add up to a total of 15 Paths that incorporate things from every single tab and
@@ -15672,7 +15672,7 @@ SPEC_TIERS.push(
    ['skywatcher','Sky Watcher','Rainbow, Gilded and Aurora weather are 50% stronger.','']]},
  {lvl:26, name:'Bait', opts:[
    ['thrifty','Thrifty','25% chance a bait is not used up.',''],
-   ['gourmand','Gourmand','A fish’s favourite food pulls it in 40% more often.',''],
+   ['gourmand','Gourmand','A fish’s favorite food pulls it in 40% more often.',''],
    ['chummer','Chummer','+15% bite speed with any bait except worms.','']]},
  {lvl:30, name:'Boardwalk', opts:[
    ['ticketmaster','Ticket Master','+30% tickets from Boardwalk games and prizes.',''],
@@ -15929,7 +15929,7 @@ document.head.insertAdjacentHTML('beforeend','<style>#panel .voy-boons{grid-colu
 // sprinkled in to get coins plus tickets ... Gamble with fish in your cooler maybe?"). Shared by every platform.
 //  - Coin jackpots: any Boardwalk game that pays tickets has a 4% chance of a coin jackpot on top (15–40× your best water's catch).
 //  - Fishmonger's Gamble: stake a fish from your cooler: lose it (and get tickets), or win 1.8×, 3× or 8× its sale price in coins.
-//  - Treasure chests: 120 tickets, pick 1 of 3: tickets, Scales, Nibbles, favourite foods, coins, or a pet color (rarer).
+//  - Treasure chests: 120 tickets, pick 1 of 3: tickets, Scales, Nibbles, favorite foods, coins, or a pet color (rarer).
 //  Every coin win goes through bwEarn (all of it counts toward a voyage's pearls since C25).
 // =====================================================================
 const BW_JACK=.04, CHEST_COST=120;
@@ -15963,7 +15963,7 @@ if(typeof ACT_OK==='object'){ ACT_OK.gamble=(k,i)=>Number.isInteger(i)&&i>=0&&i<
 { const _g=bwGamesHTML; bwGamesHTML=function(){ if(!FEATURE.boardwalkExtras) return _g(); /* switched off (b_data.js FEATURE): the games page without the two cards, so their buttons never exist */ const h=_g(), L=gambleList();
   const gm=bwCard('🐟','#ff6f91','Fishmonger’s Gamble','Stake a fish from your cooler: half the time the Fishmonger keeps it (you get tickets), otherwise you win 1.8×, 3× or even 8× its price in coins. '+(S.gstats.gambles||0)+' played.',
     (gamble?`<div class="val bwx-res" style="color:${gamble.win?'var(--gold)':'var(--muted)'}">${esc(gamble.txt)}</div>`:'')+(L.length?`<div class="bwx-gl">${L.map(x=>`<button class="btn alt sm" data-act="gamble" data-i="${x.i}"><span class="gn">${esc(SPI[x.f.id].name)}</span> · <span class="coin">${fmtShort(x.p)}</span></button>`).join('')}</div>`:'<div class="meta">Your cooler is empty: catch something to stake.</div>'),'');
-  const ch=bwCard('🧰','#c8a26a','Treasure chests',CHEST_COST+' tickets: three chests, pick one. Tickets, Scales, Nibbles, favourite foods, sometimes coins, and rarely a pet color you can’t buy.',
+  const ch=bwCard('🧰','#c8a26a','Treasure chests',CHEST_COST+' tickets: three chests, pick one. Tickets, Scales, Nibbles, favorite foods, sometimes coins, and rarely a pet color you can’t buy.',
     chest?`<div class="ducks">${chest.prizes.map((p,i)=>{ const open=chest.pick>=0; return `<button class="duckb ${open?(i===chest.pick?'picked':'open'):''}" data-act="chestpick" data-i="${i}" ${open?'disabled':''} aria-label="Chest ${i+1}">${open?esc(chestLabel(p)):'🧰'}</button>`; }).join('')}</div>${chest.pick>=0?`<div class="val bwx-res">${esc(chest.msg)}</div>`:''}`:'<div class="bwx-art">🧰 🧰 🧰</div>',
     `<button class="btn${chest&&chest.pick<0?' alt':''}" data-act="chestbuy" ${S.tickets>=CHEST_COST&&!(chest&&chest.pick<0)?'':'disabled'}>${chest?'Another chest':'Open'} · 🎟 ${CHEST_COST}</button>`);
   const k=h.lastIndexOf('</div>'); return k>0 ? h.slice(0,k)+gm+ch+h.slice(k) : h+gm+ch; }; }
@@ -19611,7 +19611,7 @@ function pageDoneRun(){ const P=$('panel'), L=PAGE_DONE[S.tab]; if(P&&L) for(con
         hs.forEach((hh,i)=>{ const a=K.indexOf(hh), b=i+1<hs.length?K.indexOf(hs[i+1]):K.length; out.push({name:txt(hh).replace(/^Fishing\s+/,'')||('Part '+(i+1)),nodes:K.slice(a,b)}); });
         const used=new Set(out.flatMap(g=>g.nodes)); const left=K.filter(c=>!used.has(c)); if(left.length) out[0].nodes=out[0].nodes.concat(left); return out; } },
     journal:{ cells:(P,hd,sub)=>{ const t=txt(sub), m=t.match(/([\d,]+) of ([\d,]+) species/); return [['Species found',m?m[1]+' / '+m[2]:'0'],['Mastery stars',num(txt(P.querySelector('.jrank b')),/(\d+)/)||'0']]; } },
-    pets:{ cells:(P,hd,sub)=>{ const t=txt(sub); let fav=''; try{ fav=S.pet&&PETI[S.pet]?PETI[S.pet].name:''; }catch(e){ oops('cx_pages:fav',e); } return [['Favourite',fav||'None yet'],['Pets found',(num(t,/(\d+) of (\d+) found/)||'0')+' / '+(num(t,/(\d+) of (\d+) found/,2)||'?')]]; } },
+    pets:{ cells:(P,hd,sub)=>{ const t=txt(sub); let fav=''; try{ fav=S.pet&&PETI[S.pet]?PETI[S.pet].name:''; }catch(e){ oops('cx_pages:fav',e); } return [['Favorite',fav||'None yet'],['Pets found',(num(t,/(\d+) of (\d+) found/)||'0')+' / '+(num(t,/(\d+) of (\d+) found/,2)||'?')]]; } },
     settings:{ cells:()=>[['Settings for',(typeof IS_IPHONE==='function'&&IS_IPHONE())?'This iPhone':'This device'],['Saved','Automatically']] },
     stats:{ cells:P=>{ const t=P.textContent||'', b=t.match(/Bite speed[^×]{0,80}(×\s?[\d.]+)/), s=t.match(/Sale price[^×]{0,80}(×\s?[\d.]+)/); /* not Time played: the first card already shows it */
       return [['Level',String(S.lvl)], b?['Bite speed',b[1].replace(/\s/g,'')]:null, s?['Sale price',s[1].replace(/\s/g,'')]:null]; } },
@@ -20121,8 +20121,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 /* the settings button is gold while Settings, Stats or Save is open */
 body.phone-app #menuov .mo-tools .mo-tb.on,body.phone-land #menuov .mo-tools .mo-tb.on{background:var(--mt-gold)!important;border-color:var(--mt-gold-b)!important;color:#2a1c05!important}
 </style>`);
-// Pets: your favourite's "★ Favourite" reads as chosen (gold), not as a greyed-out button
-pageDone('pets',P=>{ if(MOB()) P.querySelectorAll('.tile .btn:disabled').forEach(b=>{ if(/^★\s*Favourite$/.test(b.textContent.trim())) b.classList.add('mt-chosen'); }); }); /* Clean Pages 2: a page step, not a renderPanel layer */
+// Pets: your favorite's "★ Favorite" reads as chosen (gold), not as a greyed-out button
+pageDone('pets',P=>{ if(MOB()) P.querySelectorAll('.tile .btn:disabled').forEach(b=>{ if(/^★\s*Favorite$/.test(b.textContent.trim())) b.classList.add('mt-chosen'); }); }); /* Clean Pages 2: a page step, not a renderPanel layer */
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.phone-app #panel .btn.mt-chosen,body.phone-land #panel .btn.mt-chosen{background:var(--mt-gold)!important;border-color:var(--mt-gold-b)!important;color:#2a1c05!important;opacity:1!important}
 </style>`);
@@ -22605,6 +22605,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Around the buildings: the Maplewoods tree trunk, the Frostbite ice shelf, the Keys pole, the Buffet fork and the Amazon stilts now carry on under the water instead of stopping at the surface.',
   'Buildings touched up: a real outboard motor on the Keys skiff, a proper hammock and taller walls on the Amazon hut, leaves on the Maplewoods branch, a burlap sack on the mill’s hoist, the worn ATLANTIS name on the Trench lifeboat, a striped awning on the Nile boat and a detailed wheelhouse on the trawler.',
   'Fish that didn’t belong were swapped: Stonebrook River now has a Flathead Catfish and a Palomino Trout instead of two Amazon fish, and Saltmarsh Coast a Sea Trout, an Atlantic Halibut and a Porbeagle Shark instead of three tropical ones. Fish you caught stay in your Fish Log under the new names. A few fish drew in the wrong color and now match their names (the Silver Pike, the Lemon Shark, the ghost fish, the Pancake Plaice).',
+  'Fish descriptions checked: the Tiger Muskie and the Scaleless Black Dragonfish no longer share their line with another fish, the Ninespine Stickleback has nine spines, the Owlfish, Harvest Moon Carp, Zander and Pacific Saury no longer promise the wrong time of day, and fish names and notes use American spelling (Gray Mullet, Harbor Cod, Sulfur Goby).',
   '## New in this build · Feats',
   'Feats looks like the PC version now: tap a group on the left to see its feats.',
   'There are 185 feats in 12 groups. Related feats sit together, smallest goal first (10 fish, 100 fish, 500 fish …).',
@@ -22620,6 +22621,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'The Rods page fits one screen. The top bar always keeps Bounties; the water’s name gets shorter instead.',
   'Tackle fits on one screen: all five upgrades show without scrolling.',
   '## New in this build · Fixes',
+  'Spelling: “favorite”, “meters”, “gray” and “harbor” are spelled the American way everywhere in the game.',
   'Line tension and fish temper never go past their limits (60% and 70%), also with a Feats bonus.',
   'Market Rush really adds 30% to sale prices now.',
   'The notes no longer open twice when you start the game.',
@@ -22871,7 +22873,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Fixed: a brand-new save no longer loses most of its Wisdom Pearls the first time the game reloads.',
   '## Test build 2026.11.23-0322',
   'New skill, Second Bite: one more try per bite at ranks 3, 6 and 9, better rare odds on every try after a miss, and at full rank a missed hotspot bite doesn’t break your streak. Water Reader no longer gives the extra try.',
-  'Gourmet: fish caught on their favourite food also sell for more (6% a rank).',
+  'Gourmet: fish caught on their favorite food also sell for more (6% a rank).',
   'Naturalist is now a mastery skill: each mastery star adds a little more value, and at full rank the first star comes at 2 catches.',
   'Candy Maker goes up to rank 10, and each rank gives a small chance that the Nibbles from scrapping are a rarity higher.',
   'Snag Sense says what it does: better at avoiding snags.',
@@ -23081,7 +23083,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   '## Test build 0330 (your list, part 1)',
   'Fight messages are short now: It’s running!, Careful!, Snagged!, Dead Weight; strong fish say Prepare for a fight, this fish is strong! (or Good luck, this fish is out of your league! when it is 10+ stronger than you).',
   'A missed bite keeps your line out; the 5th miss in a row reels in. Reeled in early and Missed a bite say just that. Cast power keeps its words over a hotspot, only its color changes.',
-  'Bait: three groups (Everyday bait, Water baits, Favourite foods), each sorted by price; they open folded, tap a group to open it. Cooler: Sort (Newest, Oldest, Sell value, Aquarium bonus, Species) and Scrap all (same filters as Sell all).',
+  'Bait: three groups (Everyday bait, Water baits, Favorite foods), each sorted by price; they open folded, tap a group to open it. Cooler: Sort (Newest, Oldest, Sell value, Aquarium bonus, Species) and Scrap all (same filters as Sell all).',
   'Also: shorter Heavy fog text and a Weather pop-ups switch in Settings, Stickleback has a new line, only cats purr, oddities and other non-fish say dismiss instead of the cooler line, the three treasure chests sit inside their pop-up.',
   'Phones: a Cooler / Aquarium button beside Settings switches between the two; the aquarium button now reads Expand Tank with the next size under it.',
   '## Fixes earlier in 0.4.9',
@@ -23436,15 +23438,15 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
     } finally{ restore(keep); } return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'ok'}; });
   T('C19 fish a predator swallowed always go to the cooler, even when it is full',()=>{ const cap=gv('cooler'), sp=SP.find(s=>s.r===0&&!s.meme), bigSp=SP.find(s=>s.r>=2&&!s.meme); const sv=save, ts=toast; save=()=>{}; toast=()=>{}; try{ S.cooler=Array.from({length:cap},()=>({id:sp.id,kg:sp.min,value:1,sh:0})); const big=rollFish(bigSp,{noHybrid:true,noPrey:true}); big.prey=[rollFish(sp,{noHybrid:true,noPrey:true}),rollFish(sp,{noHybrid:true,noPrey:true})]; G.fish=big; landFish(); try{ hideCard(); }catch(e){ oops('qa:hideCard',e); } G.st='idle'; const want=cap+3; return S.cooler.length===want?{ok:true,detail:'cooler '+S.cooler.length+' of '+cap}:{ok:false,detail:'cooler '+S.cooler.length+', want '+want}; } finally{ save=sv; toast=ts; } });
   T('C11 Scrap all scraps exactly what Sell all would sell (kept fish stay), C14 cooler sort orders and keeps the real index on every row',()=>{ const e=[]; const sp=SP.filter(s=>s.r===0&&!s.meme).slice(0,3), lg=SP.find(s=>s.r===4); S.settings.sellR='all'; S.settings.sellP=0; S.cooler=[...sp.map((s,j)=>({id:s.id,kg:s.min,value:10+j,sh:0})),{id:lg.id,kg:lg.min,value:999,sh:0}]; const keep=S.cooler.filter(sellKeep).length; act('scrapall',{}); if(S.cooler.length!==keep) e.push('left '+S.cooler.length+', want '+keep); if(S.cooler.some(f=>!sellKeep(f))) e.push('a matching fish survived'); S.cooler=sp.map((s,j)=>({id:s.id,kg:s.min,value:10+j*100,sh:0})); for(const k of ['recent','old','value','aq','species']){ coolSort=k; const L=coolOrder(); if(L.length!==3||new Set(L.map(x=>x.i)).size!==3||L.some(x=>S.cooler[x.i]!==x.f)) e.push(k+': rows lost their index'); } coolSort='value'; const v=coolOrder().map(x=>salePrice(x.f)); if(v[0]<v[1]||v[1]<v[2]) e.push('value not high to low'); coolSort='recent'; if(coolOrder()[0].i!==2) e.push('newest not first'); coolSort='recent'; return e.length?{ok:false,detail:e.join('; ')}:{ok:true,detail:'scrap all + 5 sorts'}; });
-  T('[12] favourite foods: every fish has a favourite and a least favourite, a favourite bites 1.6× as often, rarer fans cost more, epic+ hidden until caught on it, the shop groups them, a save keeps the food in use',()=>{ const e=[];
+  T('[12] favorite foods: every fish has a favorite and a least favorite, a favorite bites 1.6× as often, rarer fans cost more, epic+ hidden until caught on it, the shop groups them, a save keeps the food in use',()=>{ const e=[];
     for(const s of SP){ const fv=FISH_FAV[s.id], ht=FISH_HATE[s.id]; if(!fv||!ht||fv===ht||!BAIT[fv].food||!BAIT[ht].food){ e.push('bad foods for '+s.id); break; } }
     const avgR=k=>{ const f=foodFans(k); return f.reduce((a,s)=>a+Math.pow(s.r,1.5),0)/Math.max(1,f.length); }; const ks=FOOD_KEYS.slice().sort((a,b)=>avgR(a)-avgR(b)); for(let i=1;i<ks.length;i++) if(BAIT[ks[i]].price<BAIT[ks[i-1]].price) e.push(ks[i]+' cheaper than '+ks[i-1]+' with rarer fans');
     const L=S.loc, pool=SP.filter(s=>s.loc===L); const fan=pool.find(s=>FISH_FAV[s.id]); if(fan){ const k=FISH_FAV[fan.id], o0=catchOdds({bait:'worm'}).shares, o1=catchOdds({bait:k}).shares; const sh=(o,id)=>(o.find(x=>x[0].id===id)||[0,0])[1]; const others=o1.filter(x=>FISH_FAV[x[0].id]!==k&&FISH_HATE[x[0].id]!==k).map(x=>x[0].id); const ref=others[0];
-      if(ref){ const r0=sh(o0,fan.id)/sh(o0,ref), r1=sh(o1,fan.id)/sh(o1,ref); if(Math.abs(r1/r0-FOOD_FAV)>.05) e.push('favourite pull ×'+(r1/r0).toFixed(2)); } }
-    const ep=SP.find(s=>s.r>=3); S.journal[ep.id]={n:1,best:1}; if(foodKnown(ep,S.journal[ep.id])) e.push('epic favourite shown before catching it on it');
-    const keep=S.baitSel; S.baitSel=FISH_FAV[ep.id]; journalAdd(rollFish(ep,{noHybrid:true,noPrey:true})); if(!foodKnown(ep,S.journal[ep.id])) e.push('not revealed after catching it on its favourite'); S.baitSel='worm'; journalAdd(rollFish(ep,{noHybrid:true,noPrey:true})); if(!foodKnown(ep,S.journal[ep.id])) e.push('forgotten after a later catch'); S.baitSel=keep;
+      if(ref){ const r0=sh(o0,fan.id)/sh(o0,ref), r1=sh(o1,fan.id)/sh(o1,ref); if(Math.abs(r1/r0-FOOD_FAV)>.05) e.push('favorite pull ×'+(r1/r0).toFixed(2)); } }
+    const ep=SP.find(s=>s.r>=3); S.journal[ep.id]={n:1,best:1}; if(foodKnown(ep,S.journal[ep.id])) e.push('epic favorite shown before catching it on it');
+    const keep=S.baitSel; S.baitSel=FISH_FAV[ep.id]; journalAdd(rollFish(ep,{noHybrid:true,noPrey:true})); if(!foodKnown(ep,S.journal[ep.id])) e.push('not revealed after catching it on its favorite'); S.baitSel='worm'; journalAdd(rollFish(ep,{noHybrid:true,noPrey:true})); if(!foodKnown(ep,S.journal[ep.id])) e.push('forgotten after a later catch'); S.baitSel=keep;
     const o=JSON.parse(JSON.stringify(S)); o.baitSel='krill'; o.bait=Object.assign({},o.bait,{krill:4}); const m=migrate(o); if(m.baitSel!=='krill'||m.bait.krill!==4) e.push('save lost the food in use');
-    S.tab='bait'; openMenu('bait'); const t=$('panel').textContent; if(!/Favourite foods/.test(t)) e.push('no Favourite foods group in the bait shop'); closeMenu();
+    S.tab='bait'; openMenu('bait'); const t=$('panel').textContent; if(!/Favorite foods/.test(t)) e.push('no Favorite foods group in the bait shop'); closeMenu();
     return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:FOOD_KEYS.length+' foods, '+FOOD_KEYS.map(k=>BAIT[k].price).join('/')}; });
   T('[11] Paths: 15 forks from level 5 to 75, every new path works, ranks grow, remove costs the fork fee, the page shows every fork with its fee',()=>{ const e=[];
     if(SPEC_TIERS.length!==15) e.push(SPEC_TIERS.length+' forks'); const ids=SPEC_TIERS.flatMap(T=>T.opts.map(o=>o[0])); if(new Set(ids).size!==ids.length) e.push('duplicate path ids');
@@ -23544,6 +23546,10 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
     try{ for(const Wd of WATERS_NEW){ const SC=V3SCENES[Wd.id]; for(const nt of [0,.9]){ const P=v3palette(Wd.id,nt,.1,0), c=document.createElement('canvas'); c.width=W; c.height=H; try{ SC.land(c.getContext('2d'),P,H*.4,c); for(let t=0;t<130;t+=.25){ SC.live(P,t,H*.4,{x:W*.5,y:H*.2,up:!nt,vis:1}); if(SC.sky) SC.sky(P,t,H*.4); if(SC.fore) SC.fore(P,t); n++; } }catch(er){ e.push(Wd.id+(nt?' night':' day')+' threw: '+er.message); } } } }
     finally{ S.settings.effects=fx0; S.dock=JSON.parse(d0); }
     return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:n+' frames drawn'}; });
+  T('fish names and notes: American spelling, and no two fish share a note (2026-11-30, the fish-description check)',()=>{ const e=[], seen={}; const BR=/\b(grey|colour\w*|armour\w*|honour\w*|harbour|metres?|centimetres|kilometres|centre|traveller|jewellery|labours?|sulphur|favorite|swivelling|recognis\w*|apologis\w*|organis\w*|mum|jumper)\b|-metre\b/i;
+    for(const s of SP){ for(const v of [s.name,s.note||'']){ const m=BR.exec(v); if(m) e.push(s.id+': British "'+m[0]+'" in "'+v.slice(0,50)+'"'); }
+      if(s.note){ if(seen[s.note]) e.push(s.id+' and '+seen[s.note]+' share a note'); else seen[s.note]=s.id; } }
+    return e.length?{ok:false,detail:e.join(" | ")}:{ok:true,detail:SP.length+" fish read"}; });
   T('[2] oddities: 300 with unique ids and names, every new one drawn, water and night rules respected, gold from your best water (≥60% in earlier ones, +10% per repeat to ×3), rarity hidden until found',()=>{ const e=[]; if(JUNK.length!==300) e.push(JUNK.length+' oddities');
     if(new Set(JUNK.map(j=>j.id)).size!==300) e.push('duplicate ids'); if(new Set(JUNK.map(j=>j.name.toLowerCase())).size!==300) e.push('duplicate names'); if(!JUNKI.singingbass) e.push('no singing bass');
     const c=document.createElement('canvas').getContext('2d'); for(const j of JUNK.filter(j=>j.art)){ if(!ODD_ART[j.art]) e.push(j.id+' template '+j.art); try{ drawJunk(c,200,100,j.id); drawJunkAt(c,j.id,50,50,.3,'#06121a'); }catch(er){ e.push(j.id+': '+er.message); } }
@@ -23653,7 +23659,7 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
     try{ const sp=SP.find(s=>s.r===2)||SP[0], fav=FISH_FAV[sp.id];
       /* measured from a clean start (Cam’s Pixel: a rod that already had a Twin Hook read 1.25x): no rod bonus, no Gourmet or Candy Maker ranks */ rodBonus=()=>0; S.perks=Object.assign({},S.perks,{gourmet:0,nibbler:0}); const h0=hybridChance(), n0=nibOdds({id:sp.id}), w0=catchW(sp,[sp],0,BAIT[fav]); rodBonus=k=>({hybrid:.5,nib:.1,fav:.35}[k]||0);
       if(!(hybridChance()>h0*1.49)) e.push('Twin Hook'); if(!(nibOdds({id:sp.id})>n0+.09||nibOdds({id:sp.id})===1)) e.push('Nibble Pouch'); if(!(catchW(sp,[sp],0,BAIT[fav])>w0*1.34)) e.push('Scent Bead'); rodBonus=rb;
-      S.perks=Object.assign({},S.perks,{gourmet:5,nibbler:5}); if(!(catchW(sp,[sp],0,BAIT[fav])>w0*1.29)) e.push('Gourmet'); if(!(nibOdds({id:sp.id})>=Math.min(1,n0+.19))) e.push('Candy Maker'); const ep=SP.find(s=>s.r>=3); if(!foodKnown(ep,{n:1})) e.push('Gourmet max does not show favourites');
+      S.perks=Object.assign({},S.perks,{gourmet:5,nibbler:5}); if(!(catchW(sp,[sp],0,BAIT[fav])>w0*1.29)) e.push('Gourmet'); if(!(nibOdds({id:sp.id})>=Math.min(1,n0+.19))) e.push('Candy Maker'); const ep=SP.find(s=>s.r>=3); if(!foodKnown(ep,{n:1})) e.push('Gourmet max does not show favorites');
       S.tank=Array(10).fill(0).map(()=>({id:sp.id,kg:sp.min,value:1,sh:2,pv:'ancient'})); S.perks.prismkeeper=5; if(Math.abs(titleAura()-(TITLE_AURA_CAP+.1))>1e-9) e.push('Prism Keeper cap '+titleAura());
     } finally{ rodBonus=rb; }
     for(const k of ['grappler','snagwise','gourmet','nibbler','prismkeeper','secondbite','naturalist']){ if(!PERKS[k]) e.push('no skill '+k); if(!MASTERY_FX[k]) e.push(k+' has no max-rank effect'); if(!PERK_GROUPS.some(g=>g[1].includes(k))) e.push(k+' in no group'); }
@@ -24464,12 +24470,12 @@ function drawLookPreview(){ const c=$('lookcv'); if(!c) return; const cx=c.getCo
   { const big=S.pet==='horse'||S.pet==='cow', s=6.4; drawPetStyled(cx,S.pet,Math.max(big?120:70,300-(big?44:31)*s),470,s*(big?.85:1),performance.now()/1000); } drawAngler(cx,300,470,6.4,previewLook(),{t:performance.now()/1000}); }
 // ---------- pets ----------
 function renderPets(P){ const pp=PETI[S.pet];
-  P.innerHTML=`<h2>Pets</h2><p class="sub">Two pets can come fishing with you. Your <b style="color:#ffc94d">★ favourite</b> is always by your side, gives its full bonus and bonds twice as fast. Your <b>companion</b> tags along for half its bonus, a little more as you bond. Some pets are sold here, some are hiding in junk you fish up, and a few join you after big feats. ${S.owned.pets.filter(id=>PETI[id].src!=="gift").length} of ${PETS.filter(p=>p.src!=="gift").length} found.</p>
+  P.innerHTML=`<h2>Pets</h2><p class="sub">Two pets can come fishing with you. Your <b style="color:#ffc94d">★ favorite</b> is always by your side, gives its full bonus and bonds twice as fast. Your <b>companion</b> tags along for half its bonus, a little more as you bond. Some pets are sold here, some are hiding in junk you fish up, and a few join you after big feats. ${S.owned.pets.filter(id=>PETI[id].src!=="gift").length} of ${PETS.filter(p=>p.src!=="gift").length} found.</p>
   ${petCustomHTML()}
   <div class="grid">`+PETS.filter(p=>p.src!=='gift'||S.owned.pets.includes(p.id)).map(p=>{ const own=S.owned.pets.includes(p.id), here=S.pet===p.id, comp=S.pet2===p.id; const val=p.v*(1+.1*pr('petpal'));
-    const act = here ? '<button class="btn alt" disabled>★ Favourite</button>'
-      : comp ? `<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="pet" data-k="${p.id}">★ Make favourite</button><button class="btn sm alt" data-act="pet2off">Send home</button></div>`
-      : own ? `<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="pet" data-k="${p.id}">★ Favourite</button><button class="btn sm alt" data-act="pet2" data-k="${p.id}">Companion</button></div>`
+    const act = here ? '<button class="btn alt" disabled>★ Favorite</button>'
+      : comp ? `<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="pet" data-k="${p.id}">★ Make favorite</button><button class="btn sm alt" data-act="pet2off">Send home</button></div>`
+      : own ? `<div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="pet" data-k="${p.id}">★ Favorite</button><button class="btn sm alt" data-act="pet2" data-k="${p.id}">Companion</button></div>`
       : p.src==='shop' ? `<button class="btn" data-act="buypet" data-k="${p.id}" ${S.money>=p.price?'':'disabled'}>Adopt · <span class="coin">${fmt(p.price)}</span></button>` : `<span class="meta">How to get it: ${esc(petHint(p))}</span>`;
     return `<div class="tile ${here||comp?'done':''}"><canvas width="240" height="140" data-pet="${p.id}" data-own="${own?1:0}" style="width:120px;height:70px;cursor:default"></canvas><h4>${own?esc(petName(p.id)):p.src==='shop'?p.name:'???'}${own&&bondLevel(p.id)?` <span class="meta" style="color:#ff6a9a">♥${bondLevel(p.id)}</span>`:''}</h4>
       <div class="meta">${own||p.src==='shop'?esc(p.d)+' ':''}<span class="aq">${fmtB(p.k,val)}</span></div>${act}</div>`; }).join('')+'</div>';
