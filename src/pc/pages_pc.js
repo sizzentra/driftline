@@ -48,7 +48,7 @@ body.pch-on #menuov #panel.pg08 .pg08-body .btn:not(.sm){min-height:36px;padding
 if(/[?&]test\b/.test(location.search)) window.__pcSpec=async()=>{ const w=ms=>new Promise(r=>setTimeout(r,ms)), out=[]; let n=0;
   const SIZES=new Set([11,12,13,14,15,16,18,20,22]), CTL=new Set([32,36,40,42]);
   /* pages laid out after the director's own sketches have their own title band in place of the strip and the larger sizes he approved ("it looks so small on pc"); only those sizes are let through, on those pages */
-  const OWN={cooler:{band:".ck-head",sizes:[19],ctl:[54]}, bounties:{band:".bq-head",sizes:[17,21,26,38],ctl:[46,50]}, quests:{band:".qp-head",sizes:[],ctl:[]}, rods:{band:".rd-top",sizes:[],ctl:[]}};
+  const OWN={cooler:{band:".ck-head",sizes:[19],ctl:[54]}, bounties:{band:".bq-head",sizes:[17,21,26,38],ctl:[46,50]}, quests:{band:".qp-head",sizes:[],ctl:[]}, rods:{band:".rd-top",sizes:[],ctl:[]}, feats:{band:".ft-rail",sizes:[11,13,14,20,22],ctl:[]} /* the live reader brought back, 2026-11-29: groups on the left */};
   const vis=e=>{ const r=e.getBoundingClientRect(), cs=getComputedStyle(e); return r.width>0&&r.height>0&&cs.visibility!=='hidden'&&cs.display!=='none'; };
   const tabs=[...new Set([...document.querySelectorAll('#tabs [data-tab]')].map(b=>b.dataset.tab).concat(['trophy','events','stats']))];
   for(const t of tabs){ if(PAGES_SKIP.has(t)||t==='settings'||t==='save') continue; try{ openMenu(t); }catch(e){ oops('pc/pages_pc:qc-openMenu',e); continue; } await w(250); const P=$('panel'); if(!P||S.tab!==t) continue; n++;

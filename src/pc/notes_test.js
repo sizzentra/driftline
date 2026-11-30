@@ -6,6 +6,7 @@ const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (ne
   'Rods: Scales moved from the row of pages into the rod card; the presets sit in a card that lines up with the rod card; empty presets say “Save current rod”.',
   'At start, “Let’s fish!” closes the notes for good: the same notes no longer open a second time right after What’s new.',
   'Presets show the rod level as “Lv 10” in their top-right corner, so their words have more room (director).',
+  'Feats is laid out like the live game again: the groups on the left with their progress and reward, the chosen group’s feats on the right (director).',
   '## Test build 2026.11.29-1642',
   'The Rods page fits one screen: on PC the rod, its slots, the presets and all 19 attachments without scrolling; on phones the rod and all three slots, and the attachments show exactly three full rows (director).',
   'Every tackle upgrade costs the same, up to 35 million for the last step, and Line now tops out at 200 lb (director).',
