@@ -20,6 +20,7 @@ const uniq = a => [...new Set(a)];
 // 0.4: a damaged save never crashes loading. Anything with the wrong type (text where a number belongs, a list that is
 // not a list...) falls back to its default, numbers stay finite and never negative, and lists only hold real entries.
 const isObj = v => !!v && typeof v==='object' && !Array.isArray(v);
+const migDone = v => (typeof v==='number'||typeof v==='string')&&+v===1; /* a save's "this step already ran" marker: 1 or "1"; any other type counts as not done, and is never converted (an object from a damaged save could throw: Codex, 2026-12-01) */
 function saveClean(o,d){ const out={}; for(const k of Object.keys(o)){ const v=o[k], dv=d?d[k]:undefined;
     if(dv===undefined||dv===null){ out[k]=v; continue; }
     if(typeof dv==='number'){ const n=typeof v==='string'&&v.trim()!==''?+v:v; if(typeof n==='number'&&isFinite(n)) out[k]=n; continue; }
@@ -38,6 +39,7 @@ function migrate(o,coreOnly){ const d=fresh(), raw=isObj(o)?o:null, m=d; if(raw)
   for(const k of ['cooler','tank','bounties']) if(o[k]) o[k]=o[k].filter(isObj);
   if(o.journal!==undefined&&!isObj(o.journal)) delete o.journal; else if(o.journal) for(const k in o.journal) if(!isObj(o.journal[k])) delete o.journal[k];
   for(const k of ['money','scales','tickets','pearls','xp','tankBank','freeSpins','tides']) if(typeof o[k]==='number') o[k]=Math.max(0,o[k]);
+  if(typeof o.tides==='number') o.tides=Math.min(VOY_MAX,Math.floor(o.tides)); /* F20 (fishing audit 2026-11-30, Codex): a whole number of voyages, never past VOY_MAX, from the first read on */
   if(typeof o.lvl==='number') o.lvl=Math.max(1,Math.floor(o.lvl));
   if(o.rods){ if(o.rods.owned) o.rods.owned=o.rods.owned.filter(x=>typeof x==='string'); /* unknown rods are dropped later, once the rod list exists (bm_ui04) */ if(typeof o.rods.eq!=='string') delete o.rods.eq; }
   if(o.pass){ for(const k of ['xp','lvl','claimed']) if(typeof o.pass[k]==='number') o.pass[k]=Math.max(0,Math.floor(o.pass[k])); if(o.pass.claimed>o.pass.lvl) o.pass.claimed=o.pass.lvl||0; }

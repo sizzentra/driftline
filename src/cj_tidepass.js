@@ -131,8 +131,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // players already past a new exclusive's level get it once (their old claim there was a plain reward)
 const PASS_NEW_L=[22,24,28,33,38,42,48,52,55,58,60,63,66,70,73,76,80,84,88,90,93,96,100];
 /* the next step of migrate() */
-function passCatchUp(m,raw){ try{ if(raw&&raw.passMig!==1&&m.pass&&m.pass.claimed>=22){ m.pass.got=isObj(m.pass.got)?m.pass.got:{};
-      for(const L of PASS_NEW_L){ if(L>m.pass.claimed) break; const [k,id,name]=PASS_SPECIAL[L];
+function passCatchUp(m,raw){ try{ if(raw&&!migDone(raw.passMig)&& /* migDone: a marker saved as "1" re-ran the catch-up (Codex, 2026-12-01) */ m.pass&&m.pass.claimed>=22){ m.pass.got=isObj(m.pass.got)?m.pass.got:{};
+      for(const L of PASS_NEW_L){ if(L>m.pass.claimed) break; const [k,id,name]=PASS_SPECIAL[L]; if(m.pass.got[L]===name) continue; /* already recorded: a save that lost only its marker is not paid twice (Codex, 2026-12-01) */
         if(PASS_NEW_KINDS[k]){ const key=PASS_NEW_KINDS[k]; if(!m.owned[key].includes(id)) m.owned[key].push(id); } else if(k==='tint'){ if(Array.isArray(m.petTints)&&!m.petTints.includes(id)) m.petTints.push(id); }
         else if(k==='pearl') m.pearls=(m.pearls||0)+id; else if(k==='boon') m.boonPts=(m.boonPts||0)+id; m.pass.got[L]=name; } }
     m.passMig=1; }catch(e){ oops('cj_tidepass:isObj',e); } }

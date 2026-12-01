@@ -794,3 +794,9 @@ Director: "Get to work, excited to see the progress tomorrow" (brief, ChatGPT's 
 - Circuit Lake's 31-second screen glitch removed (`w_circuit.js`); lightning (`G.flash`) lights the sky to the horizon at .32 instead of the whole screen at .45 (qc 350).
 - Saltmarsh's lobster shack (`SS.geo`, `cw_saltshack.js`): when the deck caps its width, its walls come down to keep it at least 1.3 times as wide as tall (phones; PC unchanged at 1.34); door about one angler height (qc 351). Checked: all 20 homes at the iPhone size.
 - Starfall island outline softened (dark edge .4 alpha and thinner, lilac inner glow .14) after the director: "The outline around the players island is too obvious".
+
+## Test build 2026-12-01 · Fishing audit batch 4 (old and damaged saves; director: "1 then 2")
+- F04 (`ch_voyage.js` voyClean): Pearl Legacy is seeded from the pearls migrate's core already converted (×0.4 before the pearl rework), never the raw count.
+- F20: the voyage count is floored and capped at `VOY_MAX` = 100,000 (`b_data.js`) in migrate's core, so the start-up read gets it too; the Boon seeding is a direct sum, `voyBoonPtsUpTo(T)`, equal to the old loop.
+- `migDone(v)` (`c_logic.js`): a step's marker counts as done only as 1 or "1" (pearlMig, boonMig, passMig); the Tide Pass catch-up skips a tier already recorded.
+- Proven: QA test "an old save keeps the right Pearl Legacy ... (fishing audit F04, F20)"; saveprobe: current saves identical, old pre-rework saves differ only by Pearl Legacy and the coins it drives. Codex CRITICAL, three rounds: `docs/reviews/codex/2026-12-01_fishing-batch4.md`.

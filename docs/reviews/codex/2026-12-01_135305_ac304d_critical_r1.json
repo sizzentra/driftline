@@ -1,0 +1,52 @@
+{
+  "verdict": "problems_found",
+  "summary": "The closed-form Boon calculation removes the voyage-by-voyage loop and matches its totals for whole counts through the cap. Pearl Legacy can still diverge from the converted pearl balance on a damaged save. Voyage cleanup also leaves fractional counts in place, and applying the cap to the live save on startup depends on an omitted boot fix.",
+  "not_checked": "Static review of the supplied files. The boot-fix key list, full QA assertions, saveprobe results, visual output, and behavior on real phones were outside the supplied evidence.",
+  "findings": [
+    {
+      "id": "F04-version-normalization",
+      "kind": "confirmed_bug",
+      "severity": "important",
+      "category": "save_data",
+      "file": "src/ch_voyage.js",
+      "line": 111,
+      "title": "A damaged pearl version can still seed the unconverted Legacy bonus",
+      "problem": "The core migration checks the sanitized pearl version, while the Legacy migration checks the raw version. The two can make different conversion decisions for the same save.",
+      "evidence": "At src/c_logic.js:23–25, `saveClean` keeps a numeric field only if it becomes a finite number. At src/c_logic.js:69, `if((o.pearlV||1)<2)` therefore treats `pearlV: \"broken\"` as missing and converts 40 pearls to `Math.ceil(40*.4)`, or 16. At src/ch_voyage.js:111, `(raw.pearlV||1)<2` evaluates false for the original string and seeds `pearlOld` at 40. At src/c_logic.js:126–127, each old pearl adds .25 to `coinMult`.",
+      "failure_scenario": "Load a save with 40 pearls, `pearlV: \"broken\"`, and no `pearlMig` marker. The player has 16 spendable pearls but receives 10.0 in the Legacy multiplier contribution where 16 old pearls would contribute 4.0. Saving then records `pearlMig: 1` and preserves the mismatched value.",
+      "suggestion": "Seed Pearl Legacy from the pearl count already sanitized and converted by the core migration. Add a regression case with a malformed version marker alongside the reported legacy conversion case.",
+      "regression_risk": "Keep the `pearlMig` guard so a save with established Pearl Legacy retains its bonus after the player spends pearls.",
+      "confidence": "high"
+    },
+    {
+      "id": "F20-startup-cap",
+      "kind": "suspected_issue",
+      "severity": "important",
+      "category": "state_sync",
+      "file": "src/ch_voyage.js",
+      "line": 110,
+      "title": "The startup save may retain the uncapped voyage count",
+      "problem": "The voyage cap runs in the late migration pass. Applying that corrected count to the live state on a localStorage startup depends on whether `ck_bootfix.js` copies `tides` back to `S`.",
+      "evidence": "At src/c_logic.js:85, startup assigns `S = migrate(JSON.parse(raw), true)`. The `if(coreOnly===true) return m` at src/c_logic.js:71 skips `voyClean(m,raw)` at line 78. The cap is in src/ch_voyage.js:110, and src/ch_voyage.js:128 reads the visible count from `S.tides`. The supplied migration contract says late fields reach startup through `BOOTFIX_KEYS` or an owner-side update. The key list is outside the review packet.",
+      "failure_scenario": "If boot fixup omits `tides`, opening the game with a local save containing `tides: 1e15` can finish promptly while Prestige still shows voyage 1,000,000,000,000,001 and Legacy still uses the damaged count.",
+      "suggestion": "Apply the upper bound in the core migration where `tides` is already normalized. Verify that an ordinary reload with a damaged localStorage save leaves the live `S.tides` at 100,000.",
+      "regression_risk": "Keep Boon seeding and milestone calculation in the late pass so they continue to run after milestone data has loaded.",
+      "confidence": "medium"
+    },
+    {
+      "id": "F20-fractional-tides",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "validation",
+      "file": "src/ch_voyage.js",
+      "line": 110,
+      "title": "Fractional voyage counts produce a mismatched Prestige preview",
+      "problem": "Boon seeding floors a damaged fractional count, but voyage cleanup leaves the fraction in the saved count that Prestige uses.",
+      "evidence": "At src/ch_voyage.js:110, `11.5` passes the finite, nonnegative check and falls below `VOY_MAX`. At line 106, `Math.floor(+T0||0)` seeds points for 11 completed voyages. At line 128, the preview uses `v+1` and requires `nextMs.n===v+1` to include milestone points. With `v=11.5`, the preview compares 12 to 12.5 and offers `3 + floor(12.5/4) = 6` points. Sailor’s Due at voyage 12 adds 2 points, for a total of 8 after 11 completed voyages.",
+      "failure_scenario": "Import a damaged save with `tides: 11.5`. Prestige shows voyage 12.5 and omits Sailor’s Due from the next-voyage preview, even though migration seeds Boon points for 11 completed voyages.",
+      "suggestion": "Floor the count when normalizing `tides` so migration and Prestige use the same whole number. Cover a fractional count just below a milestone in the migration regression test.",
+      "regression_risk": "Valid whole-number counts and their milestone rewards should stay unchanged.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -100,13 +100,17 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
     voyApplyCooler(); save(); try{ renderPanel(); }catch(er){ oops('ch_voyage:renderPanel',er); }
     setTimeout(()=>toast('+'+pts+' Boon points to spend in Prestige, Boons.'+(nest?' Nest Egg: +'+fmt(nest)+' coins.':'')),2400); },0); },true);
 // ---------- saves ----------
+/* the Boon points voyages 1..T would have given (3 + t/4 rounded down each, plus milestone points), worked out directly: it was a loop once per
+   voyage, so a damaged save with a huge voyage count froze loading (F20, fishing audit 2026-11-30); migrate() caps the count at VOY_MAX (b_data.js) */
+function voyBoonPtsUpTo(T){ if(!(T>0)) return 0; /* T: the whole, capped count migrate()'s core leaves (Codex: one place decides the range) */ const q=Math.floor(T/4), r=T%4; let p=3*T+2*q*(q-1)+q*(r+1);
+  for(const ms of VOYAGE_MS) if(ms.n>=1&&ms.n<=T&&ms.fx&&ms.fx.pts) p+=ms.fx.pts; return p; }
 /* a step of migrate() in c_logic.js; raw = the save as it arrived (null when it was not a save at all) */
 function voyClean(m,raw){
-    try{ if(raw&&raw.pearlMig!==1){ m.pearlOld=Math.max(0,Math.floor(+raw.pearls||0)); m.pearlMig=1; }
+    try{ if(raw&&!migDone(raw.pearlMig)){ m.pearlOld=Math.max(0,Math.floor(+m.pearls||0)); m.pearlMig=1; } /* migDone: a damaged save storing the marker as "1" re-ran the step and replaced the Legacy (Codex) */ /* F04 (fishing audit 2026-11-30): the pearls as migrate()'s core already cleaned and converted them (x.4 before the pearl rework), not the raw count, which was 2.5 times too many (and a broken version marker could still slip past, Codex) */
       if(!isFinite(+m.pearlOld)||m.pearlOld<0) m.pearlOld=0; m.pearlOld=Math.floor(m.pearlOld);
       const ps={}; if(isObj(m.pshop)) for(const k of ['gold','xp']){ const n=Math.floor(+m.pshop[k]); if(isFinite(n)&&n>0) ps[k]=Math.min(PSHOP_MAX,n); } m.pshop=ps;
       const bo={}; if(isObj(m.boons)) for(const k in m.boons){ const n=Math.floor(+m.boons[k]); if(BOONI[k]&&isFinite(n)&&n>0) bo[k]=Math.min(5,n); } m.boons=bo;
-      if(raw&&raw.boonMig!==1){ let p=0; const T=Math.max(0,Math.floor(+m.tides||0)); for(let t=1;t<=T;t++){ p+=3+Math.floor(t/4); const ms=VOYAGE_MS.find(x=>x.n===t); if(ms&&ms.fx&&ms.fx.pts) p+=ms.fx.pts; } m.boonPts=Math.max(+m.boonPts||0,p); }
+      if(raw&&!migDone(raw.boonMig)){ m.boonPts=Math.max(+m.boonPts||0,voyBoonPtsUpTo(m.tides)); }
       m.boonMig=1; m.boonPts=Math.max(0,Math.floor(+m.boonPts||0)); if(!isFinite(m.boonPts)) m.boonPts=0; }catch(e){ oops('ch_voyage:Math.max',e); } }
 // ---------- actions ----------
 let voyAll=false;

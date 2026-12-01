@@ -1,0 +1,37 @@
+{
+  "verdict": "problems_found",
+  "summary": "The core now floors and caps voyage counts on both load paths, and the Boon formula matches the old loop for the supplied milestones. Pre-rework Pearl Legacy now uses the converted balance. A string-valued migration marker can still overwrite an already-migrated player's Pearl Legacy.",
+  "not_checked": "No commands or tests were run. The packet includes the Boon parity assertion and reports the other regression results. The startup boot-fix implementation, code outside the supplied files, visual appearance, and real phone behavior were unavailable for verification.",
+  "findings": [
+    {
+      "id": "F04-pearl-migration-marker",
+      "kind": "confirmed_bug",
+      "severity": "important",
+      "category": "save_data",
+      "file": "src/ch_voyage.js",
+      "line": 109,
+      "title": "A string-valued migration marker can erase Pearl Legacy",
+      "problem": "Full migration can overwrite a preserved Pearl Legacy with the player's current spendable pearl balance when a damaged save stores its completed migration marker as a string.",
+      "evidence": "src/c_logic.js:25 converts numeric strings for numeric save fields, and fresh() defines pearlMig as 1. But src/c_logic.js:80 calls `voyClean(m,raw)`, and src/ch_voyage.js:109 checks `raw.pearlMig!==1` before assigning `m.pearlOld=Math.max(0,Math.floor(+m.pearls||0))`. For `pearlV:2, pearlMig:\"1\", pearlOld:40, pearls:0`, the core produces a numeric marker of 1, but the raw string triggers reseeding and replaces 40 with 0.",
+      "failure_scenario": "A player imports an already-migrated save after spending all their pearls. If the save stores the marker as \"1\", they lose the +1,000% coin and XP contribution from 40 old pearls. The next save persists the zero balance with a numeric completion marker.",
+      "suggestion": "Check the validated marker from the incoming save before fresh defaults are merged. Add a regression case where `pearlMig:\"1\"`, `pearlOld:40`, and `pearls:0` preserve 40 old pearls, alongside the existing case where a missing marker seeds Legacy from converted pearls.",
+      "regression_risk": "Checking only the merged `m.pearlMig` would skip migration for genuinely old saves because `fresh()` supplies a completion marker of 1.",
+      "confidence": "high"
+    },
+    {
+      "id": "F20-duplicate-voyage-normalization",
+      "kind": "recommendation",
+      "severity": "minor",
+      "category": "complexity",
+      "file": "src/ch_voyage.js",
+      "line": 105,
+      "title": "Keep voyage-count normalization in the core migration",
+      "problem": "The new Boon sum repeats input validation that its only production caller has already received from the core.",
+      "evidence": "src/c_logic.js:40–41 makes `tides` nonnegative, floors it and caps it at `VOY_MAX`. The migration then calls `voyClean(m,raw)` at line 80, and src/ch_voyage.js:113 passes `m.tides` to `voyBoonPtsUpTo`. The helper repeats coercion, flooring and clamping at line 105. The only other supplied caller, the parity test at src/bn_qa04.js:176, passes integers.",
+      "failure_scenario": "There is no current player-facing failure. A future change to the accepted voyage range or rounding rule could leave load and Boon seeding applying different rules to the same save.",
+      "suggestion": "Have the sum accept the normalized count from `migrate()`. Keep the closed-form parity test and the migration boundary cases.",
+      "regression_risk": "Any future caller that reads an unvalidated count directly would need to normalize it before invoking the sum.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "verdict": "problems_found",
+  "summary": "The round 2 fixes handle numeric markers stored as strings, and the closed-form Boon calculation matches the old loop for normalized voyage counts. Two damaged-save cases remain. A malformed marker can abort migration, and a missing Tide Pass marker can replay a currency reward whose claim is still recorded.",
+  "not_checked": "Static review of the supplied files and call sites only. The previous log reports a regression test for the text Pearl Legacy marker. I could not verify coverage for the Boon and Tide Pass markers, the startup copy-back in ck_bootfix.js, or runtime and device behavior.",
+  "findings": [
+    {
+      "id": "F04-F20-malformed-migration-marker",
+      "kind": "confirmed_bug",
+      "severity": "important",
+      "category": "save_data",
+      "file": "src/ch_voyage.js",
+      "line": 109,
+      "title": "A malformed marker can abort the migration",
+      "problem": "Unary plus invokes object-to-number coercion on the raw save. A damaged JSON object can make that coercion throw, skipping the rest of the migration step. Other wrong-type values, such as true or a single-item array containing 1, coerce to 1 and wrongly suppress migration.",
+      "evidence": "src/ch_voyage.js:109 reads `+raw.pearlMig!==1` inside the same try block as `+raw.boonMig!==1` at line 113. A JSON object with `toString: null` has no callable string conversion, and its default `valueOf` returns the object, so unary plus throws. The catch on line 114 ends the step before either balance is seeded. src/cj_tidepass.js:134 uses the same coercion for `passMig`.",
+      "failure_scenario": "Load a pre-rework save with 100 pearls, 12 voyages, no Boon marker, and `pearlMig` stored as an object with `toString` set to null. The core converts the spendable pearls to 40. Pearl Legacy and Boon points both stay at their defaults of zero. The Boon seed should be 36 base points plus 15 from the voyage count and 2 from the voyage 12 milestone, for 53 points.",
+      "suggestion": "Type-check raw migration markers before numeric conversion. Accept numbers and numeric strings that resolve to 1, and treat other types as invalid. Add a regression case that checks both Pearl Legacy and Boon seeding when the raw Pearl Legacy marker is a malformed object.",
+      "regression_risk": "Keep accepting the string \"1\" and preserve the distinction between a marker present in the raw save and a default marker supplied by fresh().",
+      "confidence": "high"
+    },
+    {
+      "id": "tide-pass-catchup-replays-recorded-currency",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "save_data",
+      "file": "src/cj_tidepass.js",
+      "line": 137,
+      "title": "Tide Pass catch-up repeats recorded currency rewards",
+      "problem": "If an already migrated save loses its top-level `passMig` marker, catch-up pays the currency rewards again even when the save still records those exact rewards in `pass.got`.",
+      "evidence": "src/cj_tidepass.js:133 describes the migration as awarding each new exclusive once. Line 134 enters catch-up when the raw marker is absent and retains an existing `m.pass.got` object. Line 137 adds pearls or Boon points unconditionally, then writes `m.pass.got[L]=name`. The code never checks the record it wrote on the previous migration.",
+      "failure_scenario": "Import a reworked save with Tide Pass level and claimed level both at 24, four spendable pearls, and `pass.got[24]` set to `1 Wisdom Pearl`. If only `passMig` is missing, the import increases the balance to five pearls even though the level 24 reward was already recorded.",
+      "suggestion": "Before adding catch-up currency, check whether that tier already records the exact new reward. Add a regression case for an already migrated save with a missing marker and a separate case for an old save that still needs the reward.",
+      "regression_risk": "Checking for any reward at the tier could suppress legitimate catch-up for players who claimed the old plain reward. Match the specific new reward.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 // The four below are the 0.5 list's switches (Foundation F5, 2026-11-26; docs/reviews/0.5_list.md), all ON: each has one guard at its owner.
 //  fightFeel: Cam's fight (c2_fightfeel.js fishNew); off = the earlier fight in c_logic.js fight().   inspect: the Inspect button on Cooler and Aquarium rows (cz_inspect.js).
 //  boardwalkExtras: Fishmonger's Gamble, Treasure chests and coin jackpots (ci_boardwalk.js).         installWelcome: the install card that opens by itself in a browser (cy_install.js; Settings keeps its button).
+const VOY_MAX = 1e5; /* the most voyages a save can hold: a damaged count is brought back to it when the save loads (F20, c_logic.js migrate) */
 const FEATURE = {controller:false, fightFeel:true, inspect:true, boardwalkExtras:true, installWelcome:true};
 // ---------- data ----------
 const RAR = [

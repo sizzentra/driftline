@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1333';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1405';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -507,6 +507,7 @@ const PLAT={
 // The four below are the 0.5 list's switches (Foundation F5, 2026-11-26; docs/reviews/0.5_list.md), all ON: each has one guard at its owner.
 //  fightFeel: Cam's fight (c2_fightfeel.js fishNew); off = the earlier fight in c_logic.js fight().   inspect: the Inspect button on Cooler and Aquarium rows (cz_inspect.js).
 //  boardwalkExtras: Fishmonger's Gamble, Treasure chests and coin jackpots (ci_boardwalk.js).         installWelcome: the install card that opens by itself in a browser (cy_install.js; Settings keeps its button).
+const VOY_MAX = 1e5; /* the most voyages a save can hold: a damaged count is brought back to it when the save loads (F20, c_logic.js migrate) */
 const FEATURE = {controller:false, fightFeel:true, inspect:true, boardwalkExtras:true, installWelcome:true};
 // ---------- data ----------
 const RAR = [
@@ -1673,6 +1674,7 @@ const uniq = a => [...new Set(a)];
 // 0.4: a damaged save never crashes loading. Anything with the wrong type (text where a number belongs, a list that is
 // not a list...) falls back to its default, numbers stay finite and never negative, and lists only hold real entries.
 const isObj = v => !!v && typeof v==='object' && !Array.isArray(v);
+const migDone = v => (typeof v==='number'||typeof v==='string')&&+v===1; /* a save's "this step already ran" marker: 1 or "1"; any other type counts as not done, and is never converted (an object from a damaged save could throw: Codex, 2026-12-01) */
 function saveClean(o,d){ const out={}; for(const k of Object.keys(o)){ const v=o[k], dv=d?d[k]:undefined;
     if(dv===undefined||dv===null){ out[k]=v; continue; }
     if(typeof dv==='number'){ const n=typeof v==='string'&&v.trim()!==''?+v:v; if(typeof n==='number'&&isFinite(n)) out[k]=n; continue; }
@@ -1691,6 +1693,7 @@ function migrate(o,coreOnly){ const d=fresh(), raw=isObj(o)?o:null, m=d; if(raw)
   for(const k of ['cooler','tank','bounties']) if(o[k]) o[k]=o[k].filter(isObj);
   if(o.journal!==undefined&&!isObj(o.journal)) delete o.journal; else if(o.journal) for(const k in o.journal) if(!isObj(o.journal[k])) delete o.journal[k];
   for(const k of ['money','scales','tickets','pearls','xp','tankBank','freeSpins','tides']) if(typeof o[k]==='number') o[k]=Math.max(0,o[k]);
+  if(typeof o.tides==='number') o.tides=Math.min(VOY_MAX,Math.floor(o.tides)); /* F20 (fishing audit 2026-11-30, Codex): a whole number of voyages, never past VOY_MAX, from the first read on */
   if(typeof o.lvl==='number') o.lvl=Math.max(1,Math.floor(o.lvl));
   if(o.rods){ if(o.rods.owned) o.rods.owned=o.rods.owned.filter(x=>typeof x==='string'); /* unknown rods are dropped later, once the rod list exists (bm_ui04) */ if(typeof o.rods.eq!=='string') delete o.rods.eq; }
   if(o.pass){ for(const k of ['xp','lvl','claimed']) if(typeof o.pass[k]==='number') o.pass[k]=Math.max(0,Math.floor(o.pass[k])); if(o.pass.claimed>o.pass.lvl) o.pass.claimed=o.pass.lvl||0; }
@@ -16199,13 +16202,17 @@ document.addEventListener('click',e=>{ const b=e.target.closest&&e.target.closes
     voyApplyCooler(); save(); try{ renderPanel(); }catch(er){ oops('ch_voyage:renderPanel',er); }
     setTimeout(()=>toast('+'+pts+' Boon points to spend in Prestige, Boons.'+(nest?' Nest Egg: +'+fmt(nest)+' coins.':'')),2400); },0); },true);
 // ---------- saves ----------
+/* the Boon points voyages 1..T would have given (3 + t/4 rounded down each, plus milestone points), worked out directly: it was a loop once per
+   voyage, so a damaged save with a huge voyage count froze loading (F20, fishing audit 2026-11-30); migrate() caps the count at VOY_MAX (b_data.js) */
+function voyBoonPtsUpTo(T){ if(!(T>0)) return 0; /* T: the whole, capped count migrate()'s core leaves (Codex: one place decides the range) */ const q=Math.floor(T/4), r=T%4; let p=3*T+2*q*(q-1)+q*(r+1);
+  for(const ms of VOYAGE_MS) if(ms.n>=1&&ms.n<=T&&ms.fx&&ms.fx.pts) p+=ms.fx.pts; return p; }
 /* a step of migrate() in c_logic.js; raw = the save as it arrived (null when it was not a save at all) */
 function voyClean(m,raw){
-    try{ if(raw&&raw.pearlMig!==1){ m.pearlOld=Math.max(0,Math.floor(+raw.pearls||0)); m.pearlMig=1; }
+    try{ if(raw&&!migDone(raw.pearlMig)){ m.pearlOld=Math.max(0,Math.floor(+m.pearls||0)); m.pearlMig=1; } /* migDone: a damaged save storing the marker as "1" re-ran the step and replaced the Legacy (Codex) */ /* F04 (fishing audit 2026-11-30): the pearls as migrate()'s core already cleaned and converted them (x.4 before the pearl rework), not the raw count, which was 2.5 times too many (and a broken version marker could still slip past, Codex) */
       if(!isFinite(+m.pearlOld)||m.pearlOld<0) m.pearlOld=0; m.pearlOld=Math.floor(m.pearlOld);
       const ps={}; if(isObj(m.pshop)) for(const k of ['gold','xp']){ const n=Math.floor(+m.pshop[k]); if(isFinite(n)&&n>0) ps[k]=Math.min(PSHOP_MAX,n); } m.pshop=ps;
       const bo={}; if(isObj(m.boons)) for(const k in m.boons){ const n=Math.floor(+m.boons[k]); if(BOONI[k]&&isFinite(n)&&n>0) bo[k]=Math.min(5,n); } m.boons=bo;
-      if(raw&&raw.boonMig!==1){ let p=0; const T=Math.max(0,Math.floor(+m.tides||0)); for(let t=1;t<=T;t++){ p+=3+Math.floor(t/4); const ms=VOYAGE_MS.find(x=>x.n===t); if(ms&&ms.fx&&ms.fx.pts) p+=ms.fx.pts; } m.boonPts=Math.max(+m.boonPts||0,p); }
+      if(raw&&!migDone(raw.boonMig)){ m.boonPts=Math.max(+m.boonPts||0,voyBoonPtsUpTo(m.tides)); }
       m.boonMig=1; m.boonPts=Math.max(0,Math.floor(+m.boonPts||0)); if(!isFinite(m.boonPts)) m.boonPts=0; }catch(e){ oops('ch_voyage:Math.max',e); } }
 // ---------- actions ----------
 let voyAll=false;
@@ -16427,8 +16434,8 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // players already past a new exclusive's level get it once (their old claim there was a plain reward)
 const PASS_NEW_L=[22,24,28,33,38,42,48,52,55,58,60,63,66,70,73,76,80,84,88,90,93,96,100];
 /* the next step of migrate() */
-function passCatchUp(m,raw){ try{ if(raw&&raw.passMig!==1&&m.pass&&m.pass.claimed>=22){ m.pass.got=isObj(m.pass.got)?m.pass.got:{};
-      for(const L of PASS_NEW_L){ if(L>m.pass.claimed) break; const [k,id,name]=PASS_SPECIAL[L];
+function passCatchUp(m,raw){ try{ if(raw&&!migDone(raw.passMig)&& /* migDone: a marker saved as "1" re-ran the catch-up (Codex, 2026-12-01) */ m.pass&&m.pass.claimed>=22){ m.pass.got=isObj(m.pass.got)?m.pass.got:{};
+      for(const L of PASS_NEW_L){ if(L>m.pass.claimed) break; const [k,id,name]=PASS_SPECIAL[L]; if(m.pass.got[L]===name) continue; /* already recorded: a save that lost only its marker is not paid twice (Codex, 2026-12-01) */
         if(PASS_NEW_KINDS[k]){ const key=PASS_NEW_KINDS[k]; if(!m.owned[key].includes(id)) m.owned[key].push(id); } else if(k==='tint'){ if(Array.isArray(m.petTints)&&!m.petTints.includes(id)) m.petTints.push(id); }
         else if(k==='pearl') m.pearls=(m.pearls||0)+id; else if(k==='boon') m.boonPts=(m.boonPts||0)+id; m.pass.got[L]=name; } }
     m.passMig=1; }catch(e){ oops('cj_tidepass:isObj',e); } }
@@ -23255,6 +23262,8 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Sprinkles fall only at The Buffet now. Starfall Lake and Mount Olympus get plain rain.',
   'Circuit Lake: the screen-wide glitch flash every half minute is gone.',
   'Lightning lights up the sky only, instead of washing the whole screen white.',
+  '## New in this build · Fixes',
+  'Very old or damaged saves load correctly: the right Pearl Legacy, no freeze on a broken voyage count, no Tide Pass reward paid twice. Your own save is not changed.',
   '## Test build 2026.12.01-1209 · Smoother, and storm clouds',
   'In rain and storms the white fair-weather clouds give way to the storm clouds instead of showing through them, and the low storm clouds are thick, not see-through.',
   'Smoother at Midnight Deep (its rolling sea), Saltmarsh Coast (its swells) and under the aurora. They look the same.',
@@ -24022,6 +24031,18 @@ ui(){ QA.sys='UI';
     const m=migrate(Object.assign(JSON.parse(JSON.stringify(S)),{aq:Object.assign({},S.aq,{hid:[ids[1],'nope',ids[0]],decor:[ids[0]]})})); if(JSON.stringify(m.aq.hid)!==JSON.stringify([ids[0]])) e.push('save loaded hidden list '+JSON.stringify(m.aq.hid));
     return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'ok'}; });
   T('a brand-new save keeps its Wisdom Pearls when it is loaded again (#121: fresh() had no pearlV, so the old-save conversion cut them to 40%)',()=>{ const f=fresh(); f.pearls=10; f.journal={}; const m=migrate(JSON.parse(JSON.stringify(f))); return m.pearls===10&&m.pearlV===2?{ok:true,detail:'10 kept'}:{ok:false,detail:'pearls '+m.pearls+', pearlV '+m.pearlV}; });
+  T('an old save keeps the right Pearl Legacy and loads with a huge voyage count (fishing audit F04, F20)',()=>{ const e=[], ld=o=>migrate(JSON.parse(JSON.stringify(o))), base=()=>{ const f=fresh(); f.journal={}; delete f.pearlMig; delete f.boonMig; return f; };
+    { const f=base(); f.pearlV=1; f.pearls=100; const m=ld(f); if(m.pearlOld!==40||m.pearls!==40) e.push('pre-rework pearls 100 gave legacy '+m.pearlOld+' and '+m.pearls+' pearls (40 and 40 wanted)'); }
+    { const f=base(); f.pearlV='broken'; f.pearls=40; const m=ld(f); if(m.pearlOld!==m.pearls) e.push('a broken version marker gave legacy '+m.pearlOld+' for '+m.pearls+' pearls'); }
+    { const f=base(); f.pearls=100; const m=ld(f); if(m.pearlOld!==100) e.push('a reworked save with 100 pearls gave '+m.pearlOld); }
+    { const f=fresh(); f.journal={}; f.pearlMig='1'; f.pearlOld=40; f.pearls=0; const m=ld(f); if(m.pearlOld!==40) e.push('a converted save with its marker as text lost its legacy: '+m.pearlOld); }
+    { const f=base(); f.pearlV=1; f.pearls=100; f.tides=12; f.pearlMig=JSON.parse('{"toString":null}'); let m=null; try{ m=ld(f); }catch(x){ e.push('a damaged marker object threw: '+x.message); } if(m&&(m.pearlOld!==40||m.boonPts!==voyBoonPtsUpTo(12))) e.push('a damaged marker object gave legacy '+m.pearlOld+' and '+m.boonPts+' Boon points ('+voyBoonPtsUpTo(12)+' wanted)'); }
+    { const L=PASS_NEW_L.find(l=>PASS_SPECIAL[l]&&(PASS_SPECIAL[l][0]==='pearl'||PASS_SPECIAL[l][0]==='boon')); if(L){ const [k,id,name]=PASS_SPECIAL[L], f=fresh(); f.journal={}; delete f.passMig; f.pass=Object.assign({},f.pass,{lvl:L,claimed:L,got:{[L]:name}}); f.pearls=4; f.boonPts=4; const m=ld(f); if(m.pearls!==4||m.boonPts!==4) e.push('a converted save without its Tide Pass marker was paid tier '+L+' again ('+m.pearls+' pearls, '+m.boonPts+' Boon points)');
+      const f2=fresh(); f2.journal={}; delete f2.passMig; f2.pass=Object.assign({},f2.pass,{lvl:L,claimed:L,got:{}}); f2.pearls=4; f2.boonPts=4; const m2=ld(f2); if((k==='pearl'?m2.pearls:m2.boonPts)!==4+id) e.push('an old save still owed tier '+L+' got '+(k==='pearl'?m2.pearls:m2.boonPts)); } else e.push('no pearl or Boon tier among the new Tide Pass tiers'); }
+    let loop=0; for(let t=1;t<=300;t++){ loop+=3+Math.floor(t/4); const ms=VOYAGE_MS.find(x=>x.n===t); if(ms&&ms.fx&&ms.fx.pts) loop+=ms.fx.pts; if(voyBoonPtsUpTo(t)!==loop){ e.push('voyage '+t+': '+voyBoonPtsUpTo(t)+' points, the old loop gave '+loop); break; } }
+    { const f=base(); f.tides=11.5; const m=ld(f), m2=migrate(JSON.parse(JSON.stringify(f)),true); if(m.tides!==11||m2.tides!==11) e.push('11.5 voyages became '+m.tides+' (start-up read '+m2.tides+')'); }
+    const f3=base(); f3.tides=1e15; const a=performance.now(); const m3=ld(f3), ms=performance.now()-a, m4=migrate(JSON.parse(JSON.stringify(f3)),true); if(ms>500) e.push('a voyage count of 1e15 took '+Math.round(ms)+' ms to load'); if(m3.tides!==VOY_MAX||m4.tides!==VOY_MAX||!isFinite(m3.boonPts)) e.push('voyages '+m3.tides+' (start-up read '+m4.tides+'), Boon points '+m3.boonPts);
+    return e.length?{ok:false,detail:e.join('; ')}:{ok:true,detail:'legacy 40, broken marker, text marker, damaged marker, Tide Pass replay and 100 right, points match the old loop to 300, 11.5 voyages read as 11, 1e15 voyages load in '+Math.round(ms)+' ms as '+VOY_MAX}; });
   T('fight pass: with the best gear a top mythic takes 30–60 s, never letting go loses almost every legendary and mythic fish (Cam: tension always matters, but no instant snaps), voyages make fish harder up to a cap',()=>{ const e=[], MAX=[9,10,11,6,9,5], last=LOCS[LOCS.length-1].id;
     const m=(l)=>{ const x=l.match(/: (\d+)% in ([\d.]+|-)s/); return x?{p:+x[1],t:x[2]==='-'?null:+x[2]}:{p:0,t:null}; };
     const a=__fightSim({tides:0, places:[[last,80,MAX,'starrod']], rars:[4,5], players:[['watcher',.18,82],['holder',0,999]], N:36}); /* 36: at 16 the mythic rate swung 69-87% between runs (batch 1), at 24 a run fell to 67% (2026-11-23) */
