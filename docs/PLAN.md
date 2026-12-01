@@ -25,7 +25,7 @@ session, reported in plain words. No new features, waters or Cam rounds until it
 
 ## Open now (the one place for open work and decisions; CLAUDE.md only points here)
 - **When the director is home and ready to sit down (director, 2026-12-01: feel checks wait until then; collected here, asked once):**
-  1. The 20 waters after the building work (test builds 1209): which homes look right, which still look off; especially Stonebrook, Willow Pond (willow, boathouse), the Nile and Maplewoods.
+  1. The 20 waters after the building work: which homes look right, which still look off (before and after on PC and iPhone, all 20: https://claude.ai/artifact/VKz8rPY55wLWMzwUWQaUDz); especially Stonebrook, Willow Pond (willow, boathouse), the Nile and Maplewoods.
   2. The same on the iPhone: homes sized for the angler, the Stonebrook fisherman, the boathouse with no red strip.
   3. Feel: Midnight Deep, Coral, Brine Shelf and Saltmarsh in rain or storms on the PC and the iPhone (and Cam on the Pixel): smoother, and nothing looks different.
   4. Storm clouds: in rain and storms, no white clouds showing through.
