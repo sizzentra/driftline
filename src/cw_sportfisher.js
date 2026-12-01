@@ -18,6 +18,7 @@ const SF = {
     HK.rect(o,g.xs-W*.004,y,W*.002,(wl-y)*.6,HK.dk(c,.3)); HK.rect(o,g.xs-W*.03,y+H*.004,W*.002,(wl-y)*.55,HK.dk(c,.25)); /* the tuna door in the transom */
     HK.rect(o,g.xs-W*.004,wl-H*.024,W*.022,H*.006,'#a8743a'); HK.rect(o,g.xs+W*.016,wl-H*.024,W*.002,H*.01,'#c0c8cc'); /* swim platform */
     q.fillStyle=HK.n(o,HK.dk(c,.45)); q.font='italic bold '+Math.round(H*.013)+'px sans-serif'; q.fillText('REEL DEAL',g.ck-W*.08,(hb+wl)/2+H*.01); /* her name */
+    { q.fillStyle=v3rgba('#06202e',.2); q.beginPath(); q.ellipse(g.x0+g.len*.5,wl+H*.03,g.len*.6,H*.014,0,0,7); q.fill(); q.fillStyle=v3rgba('#06202e',.4); q.fillRect(g.x0,wl-1,g.len,2); q.strokeStyle=v3rgba('#ffffff',.55*(.5+.5*lit)); q.lineWidth=1.2; q.beginPath(); for(let X=g.x0;X<g.xs;X+=W*.012){ q.moveTo(X,wl+H*.002); q.quadraticCurveTo(X+W*.004,wl-H*.003,X+W*.008,wl+H*.002); } q.moveTo(g.xs,wl); q.quadraticCurveTo(g.xs+W*.012,wl-H*.004,g.xs+W*.026,wl+H*.003); q.stroke(); } /* its shadow on the swell, a dark waterline, and foam lapping along the hull and off the transom (overnight 2026-12-01, ChatGPT: water interaction) */
     o.low=Math.max(o.low==null?-1e9:o.low,y-H*.004); },
   /* the cabin behind the cockpit, with a raked windscreen, portholes and a life ring; then the flybridge, wheelhouse or tuna tower on top */
   bridge(o,s,c,hullC){ const g=SF.geo(o), y=g.y, hb=y-H*.05, a=g.cab0, b=g.ck-W*.004, ct=hb-H*.07, q=o.x;

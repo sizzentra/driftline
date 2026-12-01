@@ -3,7 +3,7 @@
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build · Waters',
-  'Willow Pond: the willow is a heavy old tree now, with long curtains that sway in the wind (more in rain and storms), and it shows in the pond’s reflection.',
+  'Willow Pond: the willow is a heavy old tree now, with long curtains that sway in the wind (more in rain and storms), and it shows in the pond’s reflection. The deer that comes to drink looks like a deer.',
   'Stonebrook River: the bridge comes down to both banks on stone ramps, its arches have depth, and pointed piers split the current.',
   'Maplewoods: the treehouse is bolted round the trunk on a beam collar, with braces at both ends.',
   'Frostbite Lake: new mountains, every peak its own shape with ragged snow and a hazy range behind. The ice shelf has a broken edge, with a slab floating beside it.',
@@ -13,7 +13,10 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Hollow Trench: the raft floats on barrels lying in the water.',
   'Ember Springs: the volcano has rugged flanks, and the lava winds down its gullies and pools at the bottom.',
   'Starfall Lake: your island is a real floating rock with flagstones. The islands in the sky each have their own shape, and two far-off ones drift in the haze, one with an old ruin.',
-  'Animal Farm: the sunflowers grow to different heights and face different ways.',
+  'Animal Farm: cows and sheep you can tell apart, some of them grazing, and sunflowers that grow to different heights and face different ways.',
+  'Brine Shelf: your boat sits in the swell with a shadow and foam lapping along its hull.',
+  'Corporate Pond: the skyline’s reflection ripples with the water.',
+  'Saltmarsh Coast: stouter piles and a heavy beam under the deck.',
   'The Buffet: mashed potato mountains with gravy dripping down them, and a cracker pier on wafer posts.',
   'The Nile: three different pyramids, a big one with a capstone, one further off and a small stepped one; the river is a greener river color, and your boat sits lower and flatter in the water.',
   'Circuit Lake: the grid on the water ripples and breaks up, and the neon signs reflect on the water.',

@@ -115,3 +115,18 @@
 - Codex: round 1 (8 points, all fixed), round 2 (4 bugs fixed, 1 suggestion done, 3 suggestions left open with reasons): `docs/reviews/codex/2026-12-01_overnight-environment.md`.
 - Performance "after" (PC 1920x1080 pane, canvas 2829x1431): mean frame gap 7.06 -> 6.07 ms, combinations slower than 120 FPS 110 -> 67 of 440; heaviest is still Midnight Deep in rain or storm (about 15 ms on this 1.5x canvas, roughly twice the pixels of the director's 1080p screen). Phone size (956x440 in the pane): every combination at the screen's full rate, the game's own work under 0.5 ms a frame; scenery rebuilds at most 5.3 ms (Rockies), spread over frames. The pane cannot copy a phone's graphics chip: real phones still need the director's and Cam's check. Note: Codex ran on the same PC during part of the PC run, so its "dropped frames" count (967 -> 1487) is not comparable; the frame gap means are.
 - Open (not done tonight): Codex audit P01 (land recording in stages; measured small now), P04/P06 (Rockies forest and dam caches), P07, P08, P09, P10, P13; Rockies, Brine Shelf, Corporate, Saltmarsh and Coral got only the support/sandbar fixes; animals were not redrawn (deer, farm animals); "water by type" and "depth and less repetition" only in the touches above.
+
+### 02:52 published (first round)
+- Full sweep on all three saves: 57 checks each, 0 failed (29 min). Gate after the last edit: passed.
+- Commit 86584e5, test builds 2026.12.01-0252 on PC and both phone apps (stamps read back); live unchanged (PC 2026.11.21-2220, phones 2026.11.19-2100).
+- Character work restored to the working tree afterwards (uncommitted, as before); bn_qa04.js merged: the character tests plus `__envPerf`.
+- Morning page: https://claude.ai/artifact/MSEPmN37JRyVh6DdLCXXto (before/after sheets by day, night and rain; numbers; what to test).
+- Second round started on the open items (animals, Rockies, Brine Shelf, Corporate, Saltmarsh), to be published once more before morning.
+
+### 02:55 to 03:10 (second round)
+- Animal Farm: cows and sheep redrawn with readable anatomy (boxy body with hip and shoulder bones, tapering legs and hooves, tail, udder, head with horns and ears, some grazing; sheep woolly with a dark face), a little bigger.
+- Willow Pond: the deer redrawn (deep chest, rounded rump, jointed legs, tapering neck, snout, ears, small antlers, white tail).
+- Brine Shelf: the sport-fisher's shadow, waterline and foam along the hull and off the transom.
+- Corporate: the skyline's reflection broken by slow ripple bands.
+- Saltmarsh: stouter piles, a heavy beam under the deck; piles end at wl+H*.08 so the banded water shows below.
+- Left on purpose: the Canadian Rockies (the director's quality reference) were not reshaped tonight; ChatGPT's notes for it stay open in PLAN.

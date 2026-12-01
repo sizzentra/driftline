@@ -38,7 +38,7 @@ V3SCENES.farm={
 };
 WA_MORE.farm={
     shore(x,P,hz){ const road=mix('#d8c090',P.hill,.3+P.night*.5); x.strokeStyle=road; x.lineWidth=H*.006; x.beginPath(); x.moveTo(0,hz-H*.034); x.bezierCurveTo(W*.3,hz-H*.044,W*.6,hz-H*.03,W,hz-H*.04); x.stroke();
-      for(const [px,sh,d] of [[.12,0,1],[.18,1,1],[.22,1,-1],[.33,0,-1],[.4,1,1],[.53,0,1],[.95,1,-1]]){ x.save(); x.translate(W*px,hz-H*.012); x.scale(d,1); waCow(x,0,0,H*.0042,P,!!sh); x.restore(); } },
+      for(const [px,sh,d,gz] of [[.12,0,1,1],[.18,1,1,0],[.22,1,-1,1],[.33,0,-1,0],[.4,1,1,1],[.53,0,1,1],[.95,1,-1,0]]){ x.save(); x.translate(W*px,hz-H*.012); x.scale(d,1); waCow(x,0,0,H*.0052,P,!!sh,!!gz); x.restore(); } /* a little bigger, some grazing (overnight 2026-12-01) */ },
     live(x,P,hz,t){ const FX=S.settings.effects;
       /* map standard (2026-11-21), life after dark: fireflies over the field by the fence, and a barn owl gliding low over the fields now and then */
       if(FX&&P.night>.3) for(let i=0;i<10;i++){ const fx=W*(.06+((i*.137)%.42))+Math.sin(t*.6+i)*W*.008, fy=hz-H*(.03+((i*7)%5)*.006)+Math.sin(t*.8+i*2)*H*.006, a=P.night*(.5+.5*Math.sin(t*2.6+i*1.9)); v3glow(g,fx,fy,H*.01,'rgba(220,255,140,.9)',a*.55); }

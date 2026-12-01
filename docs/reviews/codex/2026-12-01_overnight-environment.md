@@ -26,3 +26,15 @@ Earlier: the performance audit `2026-12-01_003625_6b6e3c_audit_r1.json` (P01 to 
 | DL-R2-06 | recommendation | cache the sunflower heads | open (four flowers in a corner) |
 | DL-R2-07 | recommendation | one gradient for the three reflection bands | done; the incoming alpha is restored |
 | DL-R2-08 | recommendation | build the general rain sprites with v3streak | open (both already share the same sizing rule) |
+
+## Round 3: second round of art and the late first-round changes
+Files: farm animals (`cn_waterart.js` `waCow`, `w_farm.js`), the Willow Pond deer (`w_pond.js`), the sport-fisher's water contact (`cw_sportfisher.js`), Corporate's reflection bands (`w_corporate.js`), Saltmarsh piles and deck beam (`cw_saltshack.js`); and from the first publish, not yet reviewed: staggered home lights (`cv_homefmt.js` `hfLights`), the Nile boat (`cw_reedboat.js`), the Keys channel (`w_keys.js`).
+Result `2026-12-01_025944_6a31bc_critical_r3.json`:
+| id | kind | finding | resolution |
+|---|---|---|---|
+| DL-R3-01 | confirmed bug, minor | the drinking deer's muzzle never reached the water | the neck drops with the dip and the head turns further, so the muzzle meets the waterline |
+| DL-R3-02 | confirmed bug, minor | the sheep's topknot stayed put when it grazed | the topknot is placed from the head |
+| DL-R3-03 | confirmed bug, minor | the Keys channel had opacity steps at its banks | four nested layers at lower opacity feather the banks |
+| DL-R3-04 | suspected, minor | Corporate's ripple bands set the canvas opacity to 1 | the incoming opacity is multiplied in and put back |
+| DL-R3-05 | suspected, minor | the cow's tail changed stroke settings outside a save | the cow is drawn inside its own save/restore |
+| DL-R3-06 | recommendation | compute each light's dusk delay once | open (a hash per light per frame; there are at most a few lights) |

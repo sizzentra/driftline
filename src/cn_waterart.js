@@ -136,11 +136,25 @@ function amzTree(x,base,h,crown,col,dk){ x.fillStyle=dk; x.fillRect(-h*.012+base
 //  Mount Olympus: broken columns on the clouds, an owl on the column by you; Pegasus flies past.
 const waK = (y,hz) => clamp((y-hz)/(H-hz),0,1);
 function waMore(id,part,x,P,hz,t){ const M=WA_MORE[id]; if(M&&M[part]) M[part](x,P,hz,t); }
-function waCow(c,x,y,s,P,sheep){ const N=c0=>mix(c0,P.hill,.12+P.night*.55);
-  if(sheep){ c.fillStyle=N('#2a2a2a'); c.fillRect(x-s*1.2,y-s*.9,s*.3,s*.9); c.fillRect(x+s,y-s*.9,s*.3,s*.9); c.fillStyle=N('#f4f0e8'); c.beginPath(); for(let i=0;i<6;i++){ const bx=x+(i-2.5)*s*.65, by=y-s*1.4+(i%2)*s*.3; c.moveTo(bx+s*.8,by); c.arc(bx,by,s*.8,0,7); } c.fill(); c.fillStyle=N('#2a2a2a'); c.beginPath(); c.ellipse(x+s*2.3,y-s*1.5,s*.6,s*.45,0,0,7); c.fill(); return; }
-  c.fillStyle=N('#2a2626'); for(const lx of [-1.6,-1,1,1.5]) c.fillRect(x+lx*s,y-s,s*.35,s);
-  c.fillStyle=N('#f4f0ea'); c.beginPath(); c.ellipse(x,y-s*1.6,s*2.2,s,0,0,7); c.fill(); c.fillStyle=N('#2a2626'); c.beginPath(); c.ellipse(x-s*.6,y-s*1.8,s*.8,s*.55,.3,0,7); c.moveTo(x+s*1.7,y-s*1.4); c.ellipse(x+s*1.1,y-s*1.4,s*.6,s*.5,-.2,0,7); c.fill();
-  c.fillStyle=N('#f4f0ea'); c.beginPath(); c.ellipse(x+s*2.5,y-s*1.5,s*.7,s*.55,.4,0,7); c.fill(); c.fillStyle=N('#e8a0a0'); c.beginPath(); c.ellipse(x+s*2.9,y-s*1.15,s*.35,s*.28,0,0,7); c.fill(); }
+/* farm animals (overnight batch 2026-12-01, ChatGPT: "a cow should read as a cow, a sheep should read as a sheep ... recognizable anatomy and
+   silhouette"): drawn facing right at (x,y) = between the hooves. A cow: a boxy body with shoulder and hip bones, legs with hooves, a tail, an
+   udder, a head with horns and ears (grazing when graze). A sheep: a woolly body of puffs, a dark face with ears, thin dark legs */
+function waCow(c,x,y,s,P,sheep,graze){ const N=c0=>mix(c0,P.hill,.12+P.night*.55), dk=N('#2a2626');
+  if(sheep){ c.fillStyle=dk; for(const lx of [-1.1,-.6,.7,1.15]) c.fillRect(x+lx*s,y-s*1.1,s*.28,s*1.1);
+    c.fillStyle=N('#f4f0e8'); c.beginPath(); for(const [bx,by,r] of [[-1.3,-1.7,.75],[-.6,-2.05,.8],[.2,-2.1,.8],[.95,-1.85,.75],[-.9,-1.35,.7],[.3,-1.35,.75],[1.1,-1.4,.6]]){ c.moveTo(x+bx*s+r*s,y+by*s); c.arc(x+bx*s,y+by*s,r*s,0,7); } c.fill();
+    const hx=x+s*(graze?1.9:2), hy=y-s*(graze?1.05:2.1); c.fillStyle=dk; c.beginPath(); c.ellipse(hx,hy,s*.62,s*.42,graze?.9:.25,0,7); c.fill(); c.beginPath(); c.ellipse(hx-s*.35,hy-s*.35,s*.3,s*.12,-.6,0,7); c.fill(); /* face and ear */
+    c.fillStyle=N("#fbf8f0"); c.beginPath(); c.arc(hx-s*.55,hy-s*.1,s*.45,0,7); c.fill(); return; } /* a woolly topknot that follows the head (Codex DL-R3-02) */
+  c.save(); /* the cow's own stroke and fill settings stay inside (Codex DL-R3-05) */ c.fillStyle=dk; for(const [lx,w] of [[-1.7,.42],[-1.15,.4],[1.05,.42],[1.55,.4]]){ c.beginPath(); c.moveTo(x+lx*s,y-s*1.3); c.lineTo(x+(lx+w)*s,y-s*1.3); c.lineTo(x+(lx+w*.85)*s,y-s*.15); c.lineTo(x+(lx+w*.15)*s,y-s*.15); c.closePath(); c.fill(); c.fillRect(x+(lx+.02)*s,y-s*.18,w*s,s*.18); } /* legs, tapering, with hooves */
+  const bw=N('#f4f0ea'); c.fillStyle=bw; c.beginPath(); c.moveTo(x-s*2.1,y-s*1.25); c.lineTo(x-s*2.25,y-s*2.2); c.quadraticCurveTo(x-s*2.1,y-s*2.65,x-s*1.6,y-s*2.55); c.lineTo(x+s*1.3,y-s*2.6); c.quadraticCurveTo(x+s*1.75,y-s*2.75,x+s*2,y-s*2.45); c.lineTo(x+s*2.05,y-s*1.4); c.quadraticCurveTo(x,y-s*1.05,x-s*2.1,y-s*1.25); c.closePath(); c.fill(); /* body: hip bone at the back, shoulders at the front, belly sagging a little */
+  c.fillStyle=dk; c.beginPath(); c.ellipse(x-s*.9,y-s*2.05,s*.75,s*.42,.25,0,7); c.moveTo(x+s*1.1,y-s*1.75); c.ellipse(x+s*.65,y-s*1.75,s*.5,s*.36,-.2,0,7); c.moveTo(x-s*1.55,y-s*1.55); c.ellipse(x-s*1.8,y-s*1.55,s*.25,s*.3,0,0,7); c.fill(); /* patches */
+  c.fillStyle=N('#e8a8a8'); c.beginPath(); c.ellipse(x-s*.75,y-s*1.12,s*.32,s*.18,0,0,7); c.fill(); /* udder */
+  c.strokeStyle=dk; c.lineWidth=Math.max(1,s*.18); c.beginPath(); c.moveTo(x-s*2.2,y-s*2.3); c.quadraticCurveTo(x-s*2.55,y-s*1.8,x-s*2.4,y-s*1.25); c.stroke(); c.beginPath(); c.arc(x-s*2.4,y-s*1.15,s*.16,0,7); c.fillStyle=dk; c.fill(); /* tail and its tuft */
+  const hx=x+s*(graze?2.45:2.55), hy=y-s*(graze?1.05:2.55), ang=graze?1.2:.15; c.save(); c.translate(hx,hy); c.rotate(ang);
+  c.fillStyle=bw; c.beginPath(); c.moveTo(-s*.4,-s*.45); c.lineTo(s*.55,-s*.35); c.quadraticCurveTo(s*.95,-s*.05,s*.75,s*.35); c.lineTo(-s*.35,s*.4); c.closePath(); c.fill(); /* head */
+  c.fillStyle=N('#e8a8a8'); c.beginPath(); c.ellipse(s*.78,s*.15,s*.26,s*.24,0,0,7); c.fill(); /* muzzle */
+  c.fillStyle=dk; c.beginPath(); c.ellipse(-s*.35,-s*.55,s*.32,s*.13,-.5,0,7); c.fill(); c.fillStyle=N('#e8e0c8'); c.beginPath(); c.moveTo(-s*.05,-s*.45); c.quadraticCurveTo(-s*.05,-s*.95,s*.2,-s*1.05); c.lineTo(s*.12,-s*.45); c.closePath(); c.fill(); /* ear and horn */
+  c.restore();
+  if(!graze){ c.fillStyle=bw; c.beginPath(); c.moveTo(x+s*1.6,y-s*2.55); c.lineTo(x+s*2.3,y-s*2.9); c.lineTo(x+s*2.5,y-s*2.2); c.lineTo(x+s*1.9,y-s*1.75); c.closePath(); c.fill(); } else { c.fillStyle=bw; c.beginPath(); c.moveTo(x+s*1.7,y-s*2.5); c.lineTo(x+s*2.4,y-s*1.6); c.lineTo(x+s*2.1,y-s*1.2); c.lineTo(x+s*1.8,y-s*1.7); c.closePath(); c.fill(); } c.restore(); } /* the neck */
 function waLeaper(cx,y,s,e,col){ const px=cx+(e-.5)*s*14, py=y-Math.sin(e*Math.PI)*s*5; g.save(); g.translate(px,py); g.rotate(Math.PI*(e-.5)*1.1); g.fillStyle=col;
   g.beginPath(); g.ellipse(0,0,s*2.4,s*.7,0,0,7); g.fill(); g.beginPath(); g.moveTo(-s*.2,-s*.6); g.lineTo(s*.3,-s*1.4); g.lineTo(s*.8,-s*.5); g.fill(); g.beginPath(); g.moveTo(-s*2.2,0); g.lineTo(-s*3.1,-s*.7); g.lineTo(-s*3.1,s*.7); g.fill(); g.beginPath(); g.moveTo(s*2.2,-s*.15); g.lineTo(s*3,0); g.lineTo(s*2.2,s*.3); g.fill(); g.restore(); }
 /* Florida Keys (Cam's list #3): the bridge deck's height at x (flat, with a gentle hump for boats in the middle) */
