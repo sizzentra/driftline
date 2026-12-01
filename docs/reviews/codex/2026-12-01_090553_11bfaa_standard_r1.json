@@ -1,0 +1,52 @@
+{
+  "verdict": "minor_issues",
+  "summary": "Maplewoods’ first two deck posts overlap at 1920×1080 and common landscape aspect ratios. The new water finish uses the correct cached canvas, scale, and origin, with balanced save and restore calls. The new construction work stays on the cache repaint path.",
+  "not_checked": "Static review only. No commands, builds, tests, or visual checks were performed. The supplied code omits HK.supports, HK.fh, HK.deck, and GB.geo, so I could not verify the Buffet’s post placement, Circuit Lake’s exact ring alignment, or Olympus’s final cloud coverage. No regression tests for these changes were supplied. Actual iPhone and Android rendering was not checked.",
+  "findings": [
+    {
+      "id": "ARCH-01",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "calculation",
+      "file": "src/w_maple.js",
+      "line": 195,
+      "title": "Maplewoods’ trunk-side and ladder posts overlap",
+      "problem": "The first two posts are closer together than one post is wide, leaving no open bay for their cross bracing.",
+      "evidence": "src/w_maple.js:189 sets `lx=tx+tw*.75`. Line 195 puts the first two posts at `tx+tw*.9` and `lx+W*.006`, with `pwid=H*.015`. With `tw=H*.05`, at 1920×1080 the centers are 135 and 138.42 and the posts are 16.2 units wide, so they overlap by 12.78 units. Lines 196–197 draw both rectangles and the X brace between those same centers.",
+      "failure_scenario": "At the director’s 1920×1080 viewport, the trunk-side support and the support under the ladder foot merge into one wider shape. The first X brace sits inside the merged posts.",
+      "suggestion": "Place the trunk-side post from the trunk outline on the side away from the ladder. Keep the ladder post under the ladder foot and check that adjacent post bounds leave room for the brace at supported aspect ratios.",
+      "regression_risk": "Moving the trunk-side anchor too far could detach it visually from the trunk or move it beyond the deck edge. The same anchor drives the live ripple.",
+      "confidence": "high"
+    },
+    {
+      "id": "ARCH-02",
+      "kind": "suspected_issue",
+      "severity": "minor",
+      "category": "bug",
+      "file": "src/cw_temple.js",
+      "line": 13,
+      "title": "Olympus masonry joints can extend below the podium",
+      "problem": "The last row of vertical joints is drawn at full height even when only part of the row fits inside the podium.",
+      "evidence": "src/cw_temple.js:12–13 fills the podium to `top+ph`, loops while `yy<top+ph`, and draws each vertical joint with height `H*.018`. If `ph=H*.075`, the last row starts at `top+H*.068` and its joints end at `top+H*.086`, extending `H*.011` past the marble. The cloud layers drawn afterward are translucent and their coverage varies across the foundation.",
+      "failure_scenario": "If the bottom course is partial and the clouds leave a joint exposed, a thin masonry line can show below the stone against the cloud-water.",
+      "suggestion": "Limit each vertical joint’s height to `Math.min(H*.018, top+ph-yy)`.",
+      "regression_risk": "The change trims the joints in a partial bottom course. Full courses and the cloud layers retain their geometry.",
+      "confidence": "medium"
+    },
+    {
+      "id": "ARCH-03",
+      "kind": "recommendation",
+      "severity": "minor",
+      "category": "complexity",
+      "file": "src/w_maple.js",
+      "line": 165,
+      "title": "Maplewoods applies two water-color passes to its trunk",
+      "problem": "The trunk keeps its previous clipped water gradient and then receives the new shared tint and depth fade. The deck posts use the shared pass alone.",
+      "evidence": "src/w_maple.js:164–165 fills and clips the submerged root silhouette, then calls `hfSink(x,P,wl,tx-tw*1.3,tx+tw*1.3,wl+d+1)`. Line 205 calls `hfFinish` on that same canvas. src/cv_homefmt.js:68–69 tints the submerged pixels and erases them with a depth gradient. Both treatments run on each home cache repaint.",
+      "failure_scenario": "A change to the shared water finish can affect the trunk differently from the nearby posts because the trunk arrives with its own water-color gradient already applied.",
+      "suggestion": "Keep the root silhouette and let `hfFinish` handle its water tint and fade. Compare the trunk at the waterline before removing the local gradient, since it supplies some of the current color.",
+      "regression_risk": "Removing `hfSink` can change the trunk’s color near the surface. Preserve the root outline and the approved `blossom` clear depth.",
+      "confidence": "high"
+    }
+  ]
+}

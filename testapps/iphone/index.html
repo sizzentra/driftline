@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-0901';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-0913';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -17342,7 +17342,7 @@ function hfDraw(L,t,night,dockY,pb,P){ const sp=hfSpec(L.id); if(sp.draw&&sp.dra
    2. then the home's reflection is drawn behind what is left: the home above the water line flipped in thin strips, shifted by the ripples
       and fading with depth (the scenery reflects, and so must the home: it never did before; the old live hfReflect was never switched on).
    A home that floats in the sky or on clouds (Starfall, Olympus) sets under:false. */
-const HF_CLEAR={pond:.07,river:.06,coast:.08,frost:.1,rockies:.12,reef:.16,keys:.16,shelf:.06,amazon:.035,deep:.04,trench:.05,ember:.05,farm:.05,buffet:.025,corporate:.06,nile:.04,circuit:.06};
+const HF_CLEAR={pond:.07,river:.06,coast:.08,frost:.1,rockies:.12,reef:.16,keys:.16,shelf:.06,amazon:.035,deep:.04,trench:.05,ember:.05,farm:.05,buffet:.025,corporate:.06,nile:.04,circuit:.06,blossom:.05};
 function hfFinish(o,id,sp){ if(sp.under===false) return; const x=o.x, cvs=x.canvas, T=x.getTransform(), d=T.a, x0=-T.e/d, y0=-T.f/d, w=cvs.width/d, wl=o.wl, P=o.P, depth=H*(HF_CLEAR[id]||.06);
   if(!(wl>y0+4&&wl<y0+cvs.height/d-4)) return;
   const wc=mix(mix(P.wTop||'#5a9aa4',P.wMid||'#3a6a7a',.5),'#0a1020',o.night*.3);
@@ -18617,6 +18617,15 @@ const CP = {
 // =====================================================================
 const TP = {
   geo(o){ const C=BH.cab(o,{h:1.2,ratio:1.4}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.008, w=Math.min(wh*1.45,o.pw*.44), x1=x0+w, et=C.wallTop; return {x0,x1,w,wh,et,ct:et+H*.022,pk:et-w*.2,mid:(x0+x1)/2}; },
+  /* the terrace under the deck (architecture note, 2026-12-01: "a thin horizontal deck supported by rounded cloud shapes ... resting on bubbles";
+     wanted "a coherent classical marble terrace ... visible thickness ... clouds wrap around and partially obscure its foundation"): a solid
+     podium of marble blocks with a moulded cornice under the deck and a plinth course at its foot, its underside lost in the clouds drawn after */
+  podium(o){ const x0=HF.x0(), x1=o.pw, top=o.dockY+HK.fh(), ph=Math.max(H*.075,o.wl-top+H*.02), lit=HK.lit(o), r=v3rng(91), q=o.x;
+    HK.rect(o,x0,top,x1-x0,ph,'#e4e0ec'); for(let yy=top+H*.014,row=0;yy<top+ph;yy+=H*.018,row++){ HK.rect(o,x0,yy,x1-x0,1,'#c4c0d0'); for(let X=x0+(row%2)*W*.012;X<x1;X+=W*(.022+r()*.008)) HK.rect(o,X,yy,1,Math.min(H*.018,top+ph-yy),'#c8c4d4'); } /* joints stop at the podium's foot (Codex ARCH-02) */
+    HK.rect(o,x0,top,x1-x0+W*.004,H*.01,'#f4f2f8'); HK.rect(o,x0,top+H*.01,x1-x0+W*.004,Math.max(2,H*.004),'#b8b4c8'); HK.rect(o,x0,top,x1-x0+W*.004,1,v3rgba('#ffffff',.6*lit)); /* the cornice and its shadow line */
+    const sh=q.createLinearGradient(x0,0,x1,0); sh.addColorStop(0,'rgba(60,50,90,0)'); sh.addColorStop(1,'rgba(60,50,90,.16)'); q.fillStyle=sh; q.fillRect(x0,top,x1-x0,ph); HK.rect(o,x1-W*.006,top+H*.01,W*.006,ph-H*.01,'#cfcadc'); /* the end face catching less light */
+    for(let X=x0+W*.03;X<x1-W*.02;X+=W*.045){ HK.rect(o,X,top+H*.02,W*.016,H*.022,'#d6d2e2'); HK.rect(o,X,top+H*.02,W*.016,1,v3rgba('#ffffff',.5*lit)); } /* sunk panels along the frieze */
+    o.posts.push({x:(x0+x1)/2,w:(x1-x0)/1.24}); },
   base(o,g){ const y=o.dockY; for(let k=0;k<3;k++){ HK.rect(o,g.x0-W*.012+k*W*.004,y-H*.006*(3-k),g.w+W*.024-k*W*.008,H*.006,k%2?'#d8d4e4':'#f0ecf4'); HK.rect(o,g.x0-W*.012+k*W*.004,y-H*.006*(3-k),g.w+W*.024-k*W*.008,1,v3rgba('#ffffff',.5)); } }, /* the stepped base */
   /* the cella's dark doorway with a god's statue inside, then the four columns in front */
   statue(o,g,s,c){ const y=o.dockY-H*.018, a=g.x0+g.w*.25, b=g.x1-g.w*.25, sx=g.mid, sh=(y-g.ct)*.7, sy=y-sh; HK.rect(o,a,g.ct,b-a,y-g.ct,'#3a3448'); HK.rect(o,a,g.ct,b-a,H*.006,'#2a2438');
@@ -19035,7 +19044,7 @@ hfMake('buffet',{ name:'Gingerbread house', hname:'gingerbread house', glow:'255
   look:{walls:[0,'#b8743a'],iroof:[0,'#7a4a22'],door:[0,'#5a3420'],windows:[0,'#7a8ad8'],trim:[1,'#fff6ee'],light:[0,'#ffd060'],seat:[0,'#f4a0b0']}, light:'light',
   seat:'cupcake',
   order:[
-    ['base',(o)=>{ GB.ground(o); HK.supports(o,'#e8c890','wafer',5); HK.deck(o,'#d8a860','cracker'); }], /* a thick cracker deck on wafer posts, edible and built, not a white platter (overnight 2026-12-01, ChatGPT) */
+    ['base',(o)=>{ GB.ground(o); { const g=GB.geo(o); HK.supports(o,'#e8c890','wafer',0,[g.x0+W*.006,g.x1-W*.006,(g.x1+o.pw)/2,o.pw-W*.008]); } /* wafer posts under the house's walls, the span and the deck's end, on a beam */ HK.deck(o,'#d8a860','cracker'); }], /* a thick cracker deck on wafer posts, edible and built, not a white platter (overnight 2026-12-01, ChatGPT) */
     ['walls',(o,s,c)=>GB.walls(o,GB.geo(o),s,c)],
     ['door',(o,s,c)=>GB.door(o,GB.geo(o),s,c)],
     ['windows',(o,s,c)=>GB.windows(o,GB.geo(o),s,c)],
@@ -19078,7 +19087,11 @@ hfMake('circuit',{ name:'Capsule pod', hname:'capsule pod', glow:'255,120,220', 
   look:{pod:[0,'#c8ccd8'],sign:[0,'#ff4ab8'],pad:[0,'#c8ccd8'],thrust:[0,'#3ae8ff'],trim:[1,'#ff4ab8'],light:[0,'#ff4ab8'],seat:[0,'#1a1c22']}, light:'light',
   seat:'gaming',
   order:[
-    ['thrust',(o,s,c)=>HK.supports(o,c,['rings','jets','coils'][s],4)],
+    ['thrust',(o,s,c)=>{ /* the pad hovers, on purpose (architecture note, 2026-12-01: "decide whether the platform is floating, hovering, or supported ... make the intended mechanism visually understandable"): a thruster housing bolted under the pad at each ring, its glow beam reaching down to the ring it holds up on the water */
+      const top=o.dockY+HK.fh(), hw=Math.max(8,W*.016), hh=Math.max(5,H*.014), q=o.x; for(let i=0;i<4;i++){ const px=Math.min(o.pw-hw/2-1,HK.at(o,.08+.89*i/3));
+        const bg=q.createLinearGradient(0,top+hh,0,o.wl); bg.addColorStop(0,v3rgba(c,.45)); bg.addColorStop(1,v3rgba(c,0)); q.fillStyle=bg; q.beginPath(); q.moveTo(px-hw*.3,top+hh); q.lineTo(px+hw*.3,top+hh); q.lineTo(px+hw*.55,o.wl); q.lineTo(px-hw*.55,o.wl); q.closePath(); q.fill();
+        HK.rect(o,px-hw/2,top,hw,hh,'#2a2e38'); HK.rect(o,px-hw/2,top,hw,1,'#5a6070'); HK.rect(o,px-hw*.32,top+hh-Math.max(2,H*.003),hw*.64,Math.max(2,H*.003),c); }
+      HK.supports(o,c,['rings','jets','coils'][s],4); }],
     ['pad',(o,s,c)=>HK.deck(o,c,['chrome','carbon','glass'][s])],
     ['trim',(o,s,c)=>{ if(s) HK.rail(o,c,['','neon','holo','cable'][s]); }],
     ['pod',(o,s,c)=>CP.pod(o,s,c)],
@@ -19093,7 +19106,7 @@ hfMake('olympus',{ under:false /* stands on clouds: no water line */, name:'Marb
   look:{colorder:[0,'#f0ecf4'],pediment:[0,'#d8a830'],statue:[0,'#f0ecf4'],balustrade:[0,'#f0ecf4'],light:[0,'#d8a830'],seat:[0,'#f0ecf4']}, light:'light',
   seat:'marblethrone',
   order:[
-    ['base',(o)=>{ HK.supports(o,'#e8e4f0','column',5); HK.deck(o,'#f0ecf4','marble'); TP.clouds(o); TP.base(o,TP.geo(o)); }],
+    ['base',(o)=>{ TP.podium(o); HK.deck(o,'#f0ecf4','marble'); TP.clouds(o); TP.base(o,TP.geo(o)); }], /* a marble terrace in place of five columns standing on cloud balls */
     ['statue',(o,s,c)=>TP.statue(o,TP.geo(o),s,c)],
     ['colorder',(o,s,c)=>TP.columns(o,TP.geo(o),s,c)],
     ['pediment',(o,s,c)=>TP.pediment(o,TP.geo(o),s,c)],
@@ -19264,7 +19277,7 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   x.strokeStyle=barkD; x.lineWidth=1; for(let k=0;k<6;k++){ const X=tx-tw*.3+k*tw*.12; x.beginPath(); x.moveTo(X,wl); x.bezierCurveTo(X+2,dockY-H*.1,X-2,py,X+1,0); x.stroke(); }
   /* under the surface the trunk goes on down, flaring into roots, and sinks into the murk (it stopped flat at the waterline; 2026-11-30) */
   { const d=H*.14; x.save(); x.fillStyle=bark; x.beginPath(); x.moveTo(tx-tw*.75,wl); x.quadraticCurveTo(tx-tw*.85,wl+d*.6,tx-tw*1.15,wl+d); x.lineTo(tx+tw*1.2,wl+d); x.quadraticCurveTo(tx+tw*.9,wl+d*.6,tx+tw*.8,wl); x.closePath(); x.fill(); x.clip(); /* the murk stays inside the trunk: it showed as a pale box around it (overnight 2026-12-01) */
-    hfSink(x,P,wl,tx-tw*1.3,tx+tw*1.3,wl+d+1); x.restore(); } /* the water's own colours at each depth (overnight 2026-12-01) */
+    x.restore(); } /* the water's colour and the fade come from the shared water line at the end (hfFinish); its own hfSink pass is gone (Codex ARCH-03: two passes) */
   x.fillStyle=v3rgba(P.rim,.15+P.d*.3); x.fillRect(tx+tw*.25,0,1.5,wl-H*.01);
   /* two big limbs holding the platform, and branches up into the crown */
   x.strokeStyle=bark; x.lineCap='round'; x.lineWidth=H*.016; x.beginPath(); x.moveTo(tx,py+H*.01); x.quadraticCurveTo(tx+W*.04,py+H*.02,c1+W*.012,py-H*.002); x.stroke();
@@ -19291,7 +19304,12 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   const lx=tx+tw*.75; x.strokeStyle=N('#c8a878'); x.lineWidth=Math.max(1,H*.002); x.beginPath(); x.moveTo(lx,py); x.lineTo(lx+W*.002,dockY); x.moveTo(lx+W*.012,py); x.lineTo(lx+W*.014,dockY); x.stroke();
   x.strokeStyle=wood; x.lineWidth=Math.max(1,H*.003); for(let k=1;k<9;k++){ const yy=py+(dockY-py)*k/9; x.beginPath(); x.moveTo(lx,yy); x.lineTo(lx+W*.013,yy); x.stroke(); }
   /* the deck: planks on posts standing in the water (their ripples are drawn live), dark under-edge */
-  const posts=[]; x.fillStyle=woodD; for(let k=0;k<5;k++){ const X=W*.03+k*(pw-W*.04)/4, w=H*.012; posts.push(X); const gr=x.createLinearGradient(0,dockY,0,wl+H*.06); gr.addColorStop(0,woodD); gr.addColorStop(.6,mix(woodD,P.wMid,.5)); gr.addColorStop(1,v3rgba(P.wMid,0)); x.fillStyle=gr; x.fillRect(X-w/2,dockY,w,wl+H*.06-dockY); }
+  /* the deck's posts stand under what they carry (building standard, 2026-12-01): one beside the trunk where the deck is bolted to it, one
+     under the ladder's foot, one at the middle of the open span and one at the deck's end, on a beam along the underside, braced; under the
+     water they fade with the rest of the home (hfFinish below) */
+  const posts=[], pX=[tx+tw*.9,(tx+tw+pw)/2,pw-W*.008] /* beside the trunk (by the ladder's foot), mid-span, the deck's end; never two posts closer than a bay (Codex ARCH-01) */, pwid=H*.015, beam=Math.max(4,H*.01); x.fillStyle=woodD; x.fillRect(-4,dockY+H*.012,pw+4,beam);
+  for(const X of pX){ posts.push(X); x.fillStyle=woodD; x.fillRect(X-pwid/2,dockY+H*.012,pwid,wl+H*.2-dockY); x.fillStyle=v3rgba(P.rim,.12+P.d*.2); x.fillRect(X-pwid/2,dockY+H*.012,1.5,wl-dockY); }
+  x.strokeStyle=woodD; x.lineWidth=Math.max(2,H*.004); x.beginPath(); for(let i=1;i<pX.length;i++){ x.moveTo(pX[i-1],dockY+H*.012+beam); x.lineTo(pX[i],wl-H*.012); x.moveTo(pX[i],dockY+H*.012+beam); x.lineTo(pX[i-1],wl-H*.012); } x.stroke(); /* cross bracing between them */
   x.fillStyle=wood; x.fillRect(-4,dockY,pw+4,H*.012); x.fillStyle=woodD; for(let X=-4;X<pw;X+=H*.03) x.fillRect(X,dockY,1,H*.012); x.fillStyle=v3rgba('#000000',.3); x.fillRect(-4,dockY+H*.012,pw+4,H*.004); x.fillStyle=v3rgba(P.rim,.2+P.d*.3); x.fillRect(-4,dockY,pw+4,1);
   /* pumpkins on the deck by the ladder: one carved (its face glows at night, drawn live), two plain */
   for(const [px,s,col] of [[.075,1,'#e07a2a'],[.09,.7,'#d8a030'],[.02,.8,'#c8642a']]){ const X=W*px, r=H*.011*s; x.fillStyle=N(col); x.beginPath(); x.ellipse(X,dockY-r*.8,r*1.25,r*.85,0,0,7); x.fill(); x.fillStyle=N(mix(col,'#000000',.25)); x.fillRect(X-.5,dockY-r*1.6,1,r*1.5); x.fillStyle=N('#4a6a2a'); x.fillRect(X-1,dockY-r*1.9,2,r*.5); }
@@ -19299,6 +19317,7 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   const sx=HF.seatX(), sc=HF.sc(), sh=MLH_SEAT*sc, seat=N('#d9a23a'), seatD=N('#a8781a'); x.fillStyle=seatD; x.fillRect(sx-6*sc,dockY-sh,1.6*sc,sh); x.fillRect(sx+7*sc,dockY-sh*.9,1.6*sc,sh*.9);
   x.fillStyle=seat; x.fillRect(sx-7*sc,dockY-sh-1.6*sc,16*sc,2.4*sc); x.fillRect(sx-8*sc,dockY-sh-9*sc,17*sc,1.6*sc); /* seat and arm */
   for(let k=0;k<4;k++){ x.save(); x.translate(sx-7*sc+k*1.6*sc,dockY-sh); x.rotate(-.35); x.fillRect(0,-17*sc,1.4*sc,17*sc); x.restore(); } /* the back slats */
+  hfFinish({x,wl,P,night:P.night||0},'blossom',{}); /* the shared water line: fade under the surface, the treehouse's reflection (cv_homefmt.js) */
   return {posts,wl}; }
 const MLH_SEAT=13; /* the Adirondack chair's seat height in angler units (the muskoka chair's height) */
 function mlHomeDraw(t,night,dockY,P){ if(!P) return false; const DL=Math.min(DPR||1,2), key=[W,H,DL,dockY,Math.round(night*24),Math.round(P.d*12),Math.round(P.gloom*6),P.rim].join('|');
@@ -23096,7 +23115,12 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Homes and the water',
+  '## New in this build · Homes, round 2',
+  'Maplewoods: the deck stands on three braced posts on a beam instead of five sticks into deep water; they fade under the water, and the treehouse shows in the reflection.',
+  'Mount Olympus: your temple stands on a solid marble terrace with its foot in the clouds, instead of columns on cloud balls.',
+  'Circuit Lake: you can see what keeps the pad up: a thruster under it at each glowing ring.',
+  'The Buffet: the wafer posts stand under the house’s walls and the deck’s end.',
+  '## Test build 2026.12.01-0901 · Homes and the water',
   'Every home’s posts, walls and hulls now fade into the water instead of running down to the bottom of the screen: deep in clear water like Coral’s, almost at once in murky water like the Amazon’s.',
   'Every home has a reflection in the water now, boats too.',
   'Willow Pond, Coral Shallows, Amazon Rainforest and Animal Farm: the posts stand under the building’s walls, the open span and the deck’s end, on a heavy beam, instead of evenly spaced sticks.',

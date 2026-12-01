@@ -29,3 +29,10 @@ Checks after the fixes: gate, start-up and maps pass (`sweep_all -Saves new -Onl
 - ARCH-05, the bay's fill covered the new knee braces: **fixed.** The braces are drawn after the fill.
 
 Checks: the quick check passed except C32 hair (the uncommitted character work, a known failure).
+
+## Round 2, STANDARD round 1 (`2026-12-01_090553_11bfaa_standard_r1.json`)
+- ARCH-01, two Maplewoods posts stood closer than a bay: **fixed.** Three posts now (by the trunk, mid-span, the end).
+- ARCH-02, Olympus joints could run below the podium: **fixed.**
+- ARCH-03, the Maplewoods trunk had two water passes: **fixed.** Its own `hfSink` is removed.
+
+Checks: the quick check passed except C32 hair (the character work). The maps step had only checked a water called `maple`; it now checks `blossom`.

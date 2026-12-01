@@ -162,7 +162,7 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   x.strokeStyle=barkD; x.lineWidth=1; for(let k=0;k<6;k++){ const X=tx-tw*.3+k*tw*.12; x.beginPath(); x.moveTo(X,wl); x.bezierCurveTo(X+2,dockY-H*.1,X-2,py,X+1,0); x.stroke(); }
   /* under the surface the trunk goes on down, flaring into roots, and sinks into the murk (it stopped flat at the waterline; 2026-11-30) */
   { const d=H*.14; x.save(); x.fillStyle=bark; x.beginPath(); x.moveTo(tx-tw*.75,wl); x.quadraticCurveTo(tx-tw*.85,wl+d*.6,tx-tw*1.15,wl+d); x.lineTo(tx+tw*1.2,wl+d); x.quadraticCurveTo(tx+tw*.9,wl+d*.6,tx+tw*.8,wl); x.closePath(); x.fill(); x.clip(); /* the murk stays inside the trunk: it showed as a pale box around it (overnight 2026-12-01) */
-    hfSink(x,P,wl,tx-tw*1.3,tx+tw*1.3,wl+d+1); x.restore(); } /* the water's own colours at each depth (overnight 2026-12-01) */
+    x.restore(); } /* the water's colour and the fade come from the shared water line at the end (hfFinish); its own hfSink pass is gone (Codex ARCH-03: two passes) */
   x.fillStyle=v3rgba(P.rim,.15+P.d*.3); x.fillRect(tx+tw*.25,0,1.5,wl-H*.01);
   /* two big limbs holding the platform, and branches up into the crown */
   x.strokeStyle=bark; x.lineCap='round'; x.lineWidth=H*.016; x.beginPath(); x.moveTo(tx,py+H*.01); x.quadraticCurveTo(tx+W*.04,py+H*.02,c1+W*.012,py-H*.002); x.stroke();
@@ -189,7 +189,12 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   const lx=tx+tw*.75; x.strokeStyle=N('#c8a878'); x.lineWidth=Math.max(1,H*.002); x.beginPath(); x.moveTo(lx,py); x.lineTo(lx+W*.002,dockY); x.moveTo(lx+W*.012,py); x.lineTo(lx+W*.014,dockY); x.stroke();
   x.strokeStyle=wood; x.lineWidth=Math.max(1,H*.003); for(let k=1;k<9;k++){ const yy=py+(dockY-py)*k/9; x.beginPath(); x.moveTo(lx,yy); x.lineTo(lx+W*.013,yy); x.stroke(); }
   /* the deck: planks on posts standing in the water (their ripples are drawn live), dark under-edge */
-  const posts=[]; x.fillStyle=woodD; for(let k=0;k<5;k++){ const X=W*.03+k*(pw-W*.04)/4, w=H*.012; posts.push(X); const gr=x.createLinearGradient(0,dockY,0,wl+H*.06); gr.addColorStop(0,woodD); gr.addColorStop(.6,mix(woodD,P.wMid,.5)); gr.addColorStop(1,v3rgba(P.wMid,0)); x.fillStyle=gr; x.fillRect(X-w/2,dockY,w,wl+H*.06-dockY); }
+  /* the deck's posts stand under what they carry (building standard, 2026-12-01): one beside the trunk where the deck is bolted to it, one
+     under the ladder's foot, one at the middle of the open span and one at the deck's end, on a beam along the underside, braced; under the
+     water they fade with the rest of the home (hfFinish below) */
+  const posts=[], pX=[tx+tw*.9,(tx+tw+pw)/2,pw-W*.008] /* beside the trunk (by the ladder's foot), mid-span, the deck's end; never two posts closer than a bay (Codex ARCH-01) */, pwid=H*.015, beam=Math.max(4,H*.01); x.fillStyle=woodD; x.fillRect(-4,dockY+H*.012,pw+4,beam);
+  for(const X of pX){ posts.push(X); x.fillStyle=woodD; x.fillRect(X-pwid/2,dockY+H*.012,pwid,wl+H*.2-dockY); x.fillStyle=v3rgba(P.rim,.12+P.d*.2); x.fillRect(X-pwid/2,dockY+H*.012,1.5,wl-dockY); }
+  x.strokeStyle=woodD; x.lineWidth=Math.max(2,H*.004); x.beginPath(); for(let i=1;i<pX.length;i++){ x.moveTo(pX[i-1],dockY+H*.012+beam); x.lineTo(pX[i],wl-H*.012); x.moveTo(pX[i],dockY+H*.012+beam); x.lineTo(pX[i-1],wl-H*.012); } x.stroke(); /* cross bracing between them */
   x.fillStyle=wood; x.fillRect(-4,dockY,pw+4,H*.012); x.fillStyle=woodD; for(let X=-4;X<pw;X+=H*.03) x.fillRect(X,dockY,1,H*.012); x.fillStyle=v3rgba('#000000',.3); x.fillRect(-4,dockY+H*.012,pw+4,H*.004); x.fillStyle=v3rgba(P.rim,.2+P.d*.3); x.fillRect(-4,dockY,pw+4,1);
   /* pumpkins on the deck by the ladder: one carved (its face glows at night, drawn live), two plain */
   for(const [px,s,col] of [[.075,1,'#e07a2a'],[.09,.7,'#d8a030'],[.02,.8,'#c8642a']]){ const X=W*px, r=H*.011*s; x.fillStyle=N(col); x.beginPath(); x.ellipse(X,dockY-r*.8,r*1.25,r*.85,0,0,7); x.fill(); x.fillStyle=N(mix(col,'#000000',.25)); x.fillRect(X-.5,dockY-r*1.6,1,r*1.5); x.fillStyle=N('#4a6a2a'); x.fillRect(X-1,dockY-r*1.9,2,r*.5); }
@@ -197,6 +202,7 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   const sx=HF.seatX(), sc=HF.sc(), sh=MLH_SEAT*sc, seat=N('#d9a23a'), seatD=N('#a8781a'); x.fillStyle=seatD; x.fillRect(sx-6*sc,dockY-sh,1.6*sc,sh); x.fillRect(sx+7*sc,dockY-sh*.9,1.6*sc,sh*.9);
   x.fillStyle=seat; x.fillRect(sx-7*sc,dockY-sh-1.6*sc,16*sc,2.4*sc); x.fillRect(sx-8*sc,dockY-sh-9*sc,17*sc,1.6*sc); /* seat and arm */
   for(let k=0;k<4;k++){ x.save(); x.translate(sx-7*sc+k*1.6*sc,dockY-sh); x.rotate(-.35); x.fillRect(0,-17*sc,1.4*sc,17*sc); x.restore(); } /* the back slats */
+  hfFinish({x,wl,P,night:P.night||0},'blossom',{}); /* the shared water line: fade under the surface, the treehouse's reflection (cv_homefmt.js) */
   return {posts,wl}; }
 const MLH_SEAT=13; /* the Adirondack chair's seat height in angler units (the muskoka chair's height) */
 function mlHomeDraw(t,night,dockY,P){ if(!P) return false; const DL=Math.min(DPR||1,2), key=[W,H,DL,dockY,Math.round(night*24),Math.round(P.d*12),Math.round(P.gloom*6),P.rim].join('|');

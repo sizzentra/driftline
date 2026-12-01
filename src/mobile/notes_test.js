@@ -2,7 +2,12 @@
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Homes and the water',
+  '## New in this build · Homes, round 2',
+  'Maplewoods: the deck stands on three braced posts on a beam instead of five sticks into deep water; they fade under the water, and the treehouse shows in the reflection.',
+  'Mount Olympus: your temple stands on a solid marble terrace with its foot in the clouds, instead of columns on cloud balls.',
+  'Circuit Lake: you can see what keeps the pad up: a thruster under it at each glowing ring.',
+  'The Buffet: the wafer posts stand under the house’s walls and the deck’s end.',
+  '## Test build 2026.12.01-0901 · Homes and the water',
   'Every home’s posts, walls and hulls now fade into the water instead of running down to the bottom of the screen: deep in clear water like Coral’s, almost at once in murky water like the Amazon’s.',
   'Every home has a reflection in the water now, boats too.',
   'Willow Pond, Coral Shallows, Amazon Rainforest and Animal Farm: the posts stand under the building’s walls, the open span and the deck’s end, on a heavy beam, instead of evenly spaced sticks.',

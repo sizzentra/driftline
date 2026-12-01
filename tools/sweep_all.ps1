@@ -23,7 +23,8 @@ if (-not $Full -and -not $Only.Count) {
     $pcOnly = @($src | Where-Object { $_ -notlike 'src/pc/*' }).Count -eq 0
     $phOnly = @($src | Where-Object { $_ -notlike 'src/mobile/*' -and $_ -notlike 'src/android/*' -and $_ -notlike 'src/ios/*' }).Count -eq 0
     if (-not $For) { if ($pcOnly) { $For = 'pc' } elseif ($phOnly) { $For = 'phones' } }
-    $waters = @($src | Where-Object { $_ -match '^src/w_([a-z0-9]+)\.js$' } | ForEach-Object { $Matches[1] })
+    $fileToWater = @{ maple = 'blossom' }   # a scene file named after the water's new name keeps the water's old id (Maplewoods = blossom)
+    $waters = @($src | Where-Object { $_ -match '^src/w_([a-z0-9]+)\.js$' -and $Matches[1] -ne 'wardrobe' } | ForEach-Object { $w = $Matches[1]; if ($fileToWater.ContainsKey($w)) { $fileToWater[$w] } else { $w } })
     if ($waters.Count -eq 1) { $Only += 'maps'; $extra += '&water=' + $waters[0] } elseif ($waters.Count -gt 1) { $Only += 'maps' }
   }
   if (-not $Saves.Count) { $Saves = @('mid') }

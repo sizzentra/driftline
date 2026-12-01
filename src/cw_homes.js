@@ -387,7 +387,7 @@ hfMake('buffet',{ name:'Gingerbread house', hname:'gingerbread house', glow:'255
   look:{walls:[0,'#b8743a'],iroof:[0,'#7a4a22'],door:[0,'#5a3420'],windows:[0,'#7a8ad8'],trim:[1,'#fff6ee'],light:[0,'#ffd060'],seat:[0,'#f4a0b0']}, light:'light',
   seat:'cupcake',
   order:[
-    ['base',(o)=>{ GB.ground(o); HK.supports(o,'#e8c890','wafer',5); HK.deck(o,'#d8a860','cracker'); }], /* a thick cracker deck on wafer posts, edible and built, not a white platter (overnight 2026-12-01, ChatGPT) */
+    ['base',(o)=>{ GB.ground(o); { const g=GB.geo(o); HK.supports(o,'#e8c890','wafer',0,[g.x0+W*.006,g.x1-W*.006,(g.x1+o.pw)/2,o.pw-W*.008]); } /* wafer posts under the house's walls, the span and the deck's end, on a beam */ HK.deck(o,'#d8a860','cracker'); }], /* a thick cracker deck on wafer posts, edible and built, not a white platter (overnight 2026-12-01, ChatGPT) */
     ['walls',(o,s,c)=>GB.walls(o,GB.geo(o),s,c)],
     ['door',(o,s,c)=>GB.door(o,GB.geo(o),s,c)],
     ['windows',(o,s,c)=>GB.windows(o,GB.geo(o),s,c)],
@@ -430,7 +430,11 @@ hfMake('circuit',{ name:'Capsule pod', hname:'capsule pod', glow:'255,120,220', 
   look:{pod:[0,'#c8ccd8'],sign:[0,'#ff4ab8'],pad:[0,'#c8ccd8'],thrust:[0,'#3ae8ff'],trim:[1,'#ff4ab8'],light:[0,'#ff4ab8'],seat:[0,'#1a1c22']}, light:'light',
   seat:'gaming',
   order:[
-    ['thrust',(o,s,c)=>HK.supports(o,c,['rings','jets','coils'][s],4)],
+    ['thrust',(o,s,c)=>{ /* the pad hovers, on purpose (architecture note, 2026-12-01: "decide whether the platform is floating, hovering, or supported ... make the intended mechanism visually understandable"): a thruster housing bolted under the pad at each ring, its glow beam reaching down to the ring it holds up on the water */
+      const top=o.dockY+HK.fh(), hw=Math.max(8,W*.016), hh=Math.max(5,H*.014), q=o.x; for(let i=0;i<4;i++){ const px=Math.min(o.pw-hw/2-1,HK.at(o,.08+.89*i/3));
+        const bg=q.createLinearGradient(0,top+hh,0,o.wl); bg.addColorStop(0,v3rgba(c,.45)); bg.addColorStop(1,v3rgba(c,0)); q.fillStyle=bg; q.beginPath(); q.moveTo(px-hw*.3,top+hh); q.lineTo(px+hw*.3,top+hh); q.lineTo(px+hw*.55,o.wl); q.lineTo(px-hw*.55,o.wl); q.closePath(); q.fill();
+        HK.rect(o,px-hw/2,top,hw,hh,'#2a2e38'); HK.rect(o,px-hw/2,top,hw,1,'#5a6070'); HK.rect(o,px-hw*.32,top+hh-Math.max(2,H*.003),hw*.64,Math.max(2,H*.003),c); }
+      HK.supports(o,c,['rings','jets','coils'][s],4); }],
     ['pad',(o,s,c)=>HK.deck(o,c,['chrome','carbon','glass'][s])],
     ['trim',(o,s,c)=>{ if(s) HK.rail(o,c,['','neon','holo','cable'][s]); }],
     ['pod',(o,s,c)=>CP.pod(o,s,c)],
@@ -445,7 +449,7 @@ hfMake('olympus',{ under:false /* stands on clouds: no water line */, name:'Marb
   look:{colorder:[0,'#f0ecf4'],pediment:[0,'#d8a830'],statue:[0,'#f0ecf4'],balustrade:[0,'#f0ecf4'],light:[0,'#d8a830'],seat:[0,'#f0ecf4']}, light:'light',
   seat:'marblethrone',
   order:[
-    ['base',(o)=>{ HK.supports(o,'#e8e4f0','column',5); HK.deck(o,'#f0ecf4','marble'); TP.clouds(o); TP.base(o,TP.geo(o)); }],
+    ['base',(o)=>{ TP.podium(o); HK.deck(o,'#f0ecf4','marble'); TP.clouds(o); TP.base(o,TP.geo(o)); }], /* a marble terrace in place of five columns standing on cloud balls */
     ['statue',(o,s,c)=>TP.statue(o,TP.geo(o),s,c)],
     ['colorder',(o,s,c)=>TP.columns(o,TP.geo(o),s,c)],
     ['pediment',(o,s,c)=>TP.pediment(o,TP.geo(o),s,c)],

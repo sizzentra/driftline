@@ -7,6 +7,15 @@
 // =====================================================================
 const TP = {
   geo(o){ const C=BH.cab(o,{h:1.2,ratio:1.4}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.008, w=Math.min(wh*1.45,o.pw*.44), x1=x0+w, et=C.wallTop; return {x0,x1,w,wh,et,ct:et+H*.022,pk:et-w*.2,mid:(x0+x1)/2}; },
+  /* the terrace under the deck (architecture note, 2026-12-01: "a thin horizontal deck supported by rounded cloud shapes ... resting on bubbles";
+     wanted "a coherent classical marble terrace ... visible thickness ... clouds wrap around and partially obscure its foundation"): a solid
+     podium of marble blocks with a moulded cornice under the deck and a plinth course at its foot, its underside lost in the clouds drawn after */
+  podium(o){ const x0=HF.x0(), x1=o.pw, top=o.dockY+HK.fh(), ph=Math.max(H*.075,o.wl-top+H*.02), lit=HK.lit(o), r=v3rng(91), q=o.x;
+    HK.rect(o,x0,top,x1-x0,ph,'#e4e0ec'); for(let yy=top+H*.014,row=0;yy<top+ph;yy+=H*.018,row++){ HK.rect(o,x0,yy,x1-x0,1,'#c4c0d0'); for(let X=x0+(row%2)*W*.012;X<x1;X+=W*(.022+r()*.008)) HK.rect(o,X,yy,1,Math.min(H*.018,top+ph-yy),'#c8c4d4'); } /* joints stop at the podium's foot (Codex ARCH-02) */
+    HK.rect(o,x0,top,x1-x0+W*.004,H*.01,'#f4f2f8'); HK.rect(o,x0,top+H*.01,x1-x0+W*.004,Math.max(2,H*.004),'#b8b4c8'); HK.rect(o,x0,top,x1-x0+W*.004,1,v3rgba('#ffffff',.6*lit)); /* the cornice and its shadow line */
+    const sh=q.createLinearGradient(x0,0,x1,0); sh.addColorStop(0,'rgba(60,50,90,0)'); sh.addColorStop(1,'rgba(60,50,90,.16)'); q.fillStyle=sh; q.fillRect(x0,top,x1-x0,ph); HK.rect(o,x1-W*.006,top+H*.01,W*.006,ph-H*.01,'#cfcadc'); /* the end face catching less light */
+    for(let X=x0+W*.03;X<x1-W*.02;X+=W*.045){ HK.rect(o,X,top+H*.02,W*.016,H*.022,'#d6d2e2'); HK.rect(o,X,top+H*.02,W*.016,1,v3rgba('#ffffff',.5*lit)); } /* sunk panels along the frieze */
+    o.posts.push({x:(x0+x1)/2,w:(x1-x0)/1.24}); },
   base(o,g){ const y=o.dockY; for(let k=0;k<3;k++){ HK.rect(o,g.x0-W*.012+k*W*.004,y-H*.006*(3-k),g.w+W*.024-k*W*.008,H*.006,k%2?'#d8d4e4':'#f0ecf4'); HK.rect(o,g.x0-W*.012+k*W*.004,y-H*.006*(3-k),g.w+W*.024-k*W*.008,1,v3rgba('#ffffff',.5)); } }, /* the stepped base */
   /* the cella's dark doorway with a god's statue inside, then the four columns in front */
   statue(o,g,s,c){ const y=o.dockY-H*.018, a=g.x0+g.w*.25, b=g.x1-g.w*.25, sx=g.mid, sh=(y-g.ct)*.7, sy=y-sh; HK.rect(o,a,g.ct,b-a,y-g.ct,'#3a3448'); HK.rect(o,a,g.ct,b-a,H*.006,'#2a2438');

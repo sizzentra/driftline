@@ -61,7 +61,7 @@ function hfDraw(L,t,night,dockY,pb,P){ const sp=hfSpec(L.id); if(sp.draw&&sp.dra
    2. then the home's reflection is drawn behind what is left: the home above the water line flipped in thin strips, shifted by the ripples
       and fading with depth (the scenery reflects, and so must the home: it never did before; the old live hfReflect was never switched on).
    A home that floats in the sky or on clouds (Starfall, Olympus) sets under:false. */
-const HF_CLEAR={pond:.07,river:.06,coast:.08,frost:.1,rockies:.12,reef:.16,keys:.16,shelf:.06,amazon:.035,deep:.04,trench:.05,ember:.05,farm:.05,buffet:.025,corporate:.06,nile:.04,circuit:.06};
+const HF_CLEAR={pond:.07,river:.06,coast:.08,frost:.1,rockies:.12,reef:.16,keys:.16,shelf:.06,amazon:.035,deep:.04,trench:.05,ember:.05,farm:.05,buffet:.025,corporate:.06,nile:.04,circuit:.06,blossom:.05};
 function hfFinish(o,id,sp){ if(sp.under===false) return; const x=o.x, cvs=x.canvas, T=x.getTransform(), d=T.a, x0=-T.e/d, y0=-T.f/d, w=cvs.width/d, wl=o.wl, P=o.P, depth=H*(HF_CLEAR[id]||.06);
   if(!(wl>y0+4&&wl<y0+cvs.height/d-4)) return;
   const wc=mix(mix(P.wTop||'#5a9aa4',P.wMid||'#3a6a7a',.5),'#0a1020',o.night*.3);
