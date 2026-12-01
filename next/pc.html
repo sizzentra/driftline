@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test">
 <script>
-window.DL_BUILD='pc'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-2144';
+window.DL_BUILD='pc'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-2157';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -3622,7 +3622,7 @@ const PATCHES = [
 {v:'0.4.7', name:'Full Screen Fix', items:['## PC','The PC layout now shows in full screen too: the one-row header, the clear water with its strip above, the new Fish Log, Feats, Settings and every other PC page. Full screen used to bring back the old layout with the bar at the bottom.']},
 {v:'0.4.6', name:'Hotfix', items:['## PC','Patch notes are a proper reader: the updates you missed are listed on the left, the one you pick on the right with its sections side by side, and Let’s fish! always at the top.','The header stays at the top in narrower windows and with browser zoom (it went back to the bottom under 900 pixels wide). In small windows it turns compact: icon tabs, short counters.','## Everywhere','The tip line no longer shows as an empty bubble, and it hides while a card is open over the water.']},
 {v:'0.4.5', name:'The Big Polish', items:['## PC','One clean header row: level and coins, the sections, your cooler, aquarium and Fish Log, then full screen, search and settings. It stays exactly in place when a menu opens.','The fishing scene is bigger and nothing sits on top of it any more: where you fish, the weather, your next goal, your streak and Rest run along a thin strip just above the water.','Day, night and weather now change continuously, frame by frame: no more steps or pops in the light, at any frame rate.','The Fish Log is one organized screen: every water with its progress on the left, the water’s fish in the middle sorted by rarity, and your hunts plus the picked fish’s records on the right. Start a hunt with the target in a card’s corner.','Feats are one organized board: every feat on one screen, grouped into Catching, Collection, Waters, Legends and myths, Pets, Aquarium and home, Style, Gear, Boardwalk and events, and Progress, each with its count. Finished ones are ticked.','Patch notes are made for a big screen: a wide, dimmed card with the notes sorted into sections side by side.','The count badges on the category tabs are no longer cut off at the top.','A full screen button sits beside search (it turns into Exit full screen while you are in it), and F does the same.','Settings has a PC page: sound, controls, display, gameplay and PC options together on one screen, with full screen, the frame rate counter and every keyboard shortcut.','Set sail again, Pets and Decorate fit on one screen now, and Set sail again is no longer squeezed into narrow columns.','## Everywhere','Weather fits the time of day: rainbows and golden Gilded light only by day, auroras and blood moons only at night. When one of them is due at the wrong hour, it waits for its time, and the forecast shows when it really comes.','Fog says what it does: it makes the water as dark as night, so night fish come out even by day.','Feats are grouped by kind, with the closest to finishing first in each group.','## Phones','Held upright, the goal keeps to one line so the water always fills its frame.','Pets: the filter for your own pets no longer shows on Find more.','## iPhone','Opening the Home Screen app sideways no longer pushes the game down below an empty band, and the game re-checks the notch area whenever you turn the phone.']},
-{v:'0.4.4', name:'PC Polish', items:['PC: clicking Back to fishing, the categories and the page tabs in the menu works again.','Tapping your next goal takes you to the right place: the Fish Log opens on the water the goal is about.','Phones: the top bar has a search button, and the Settings page no longer shows a second gear.','PC: the fishing screen now has the same top bar as the menu, in the same place. The categories sit at the top next to your coins, search and settings, your stats sit right under them, and the water reaches all the way down.','PC: opening and closing the menu is smoother: the top bar stays perfectly still and only the page below changes.','PC: the Dock preview is drawn at full sharpness on big screens.','Settings is labelled next to its gear on PC and on phones held sideways, so it is easy to spot.','PC: much smoother. Sunsets, sunrises and weather changes no longer cause hitches, the first minute after starting is smooth too, and very large or high-resolution screens keep up with fast monitors.','PC: dusk, dawn and weather changes flow smoothly, with many more, smaller steps.','PC: menu pages fit the screen at once: a page that is a little too tall scales itself down to fit, and the Dock and aquarium previews are sized for the screen.','The Dock preview is live: the time of day and every animation keep moving while you decorate.','New in Settings, Display: Frame rate shows how smoothly the game runs.']},
+{v:'0.4.4', name:'PC Polish', items:['## Everywhere','Tapping your next goal takes you to the right place: the Fish Log opens on the water the goal is about.','Settings is labelled next to its gear on PC and on phones held sideways, so it is easy to spot.','The Dock preview is live: the time of day and every animation keep moving while you decorate.','New in Settings, Display: Frame rate shows how smoothly the game runs.','## PC','PC: clicking Back to fishing, the categories and the page tabs in the menu works again.','PC: the fishing screen now has the same top bar as the menu, in the same place. The categories sit at the top next to your coins, search and settings, your stats sit right under them, and the water reaches all the way down.','PC: opening and closing the menu is smoother: the top bar stays perfectly still and only the page below changes.','PC: the Dock preview is drawn at full sharpness on big screens.','PC: much smoother. Sunsets, sunrises and weather changes no longer cause hitches, the first minute after starting is smooth too, and very large or high-resolution screens keep up with fast monitors.','PC: dusk, dawn and weather changes flow smoothly, with many more, smaller steps.','PC: menu pages fit the screen at once: a page that is a little too tall scales itself down to fit, and the Dock and aquarium previews are sized for the screen.','## Phones','Phones: the top bar has a search button, and the Settings page no longer shows a second gear.']},
 {v:'0.4.3', name:'Quick Links', items:['Tap Fishing at in the top bar to choose a water, and tap Cooler to open your cooler, just like Aquarium and Fish Log.','Bait has moved off the top bar: choose it on the Bait list in Tackle, which shows the bait you are using.','Settings has its own gear in the top bar on phones, held upright or sideways.','Fish Log stays in the top bar on every phone held sideways, including the Home Screen app.']},
 {v:'0.4.2', name:'iPhone Hotfix', items:['iPhone: holding your finger on the water to reel no longer brings up the magnifier bubble, in Safari and in the Home Screen app.']},
 {v:'0.4.1', name:'Catching Up', items:[  'Back after a while? The update notes now show everything that arrived while you were away, all in one place, newest first.',  'The 0.4 notes now start with the biggest additions: new fish, voyages, events and more.', ]},
@@ -3730,10 +3730,12 @@ const PATCHES = [
   'The numbers add up: each aquarium fish’s coins per hour add up exactly to the total, short amounts never round up (999,999 coins used to read 1000K), and weekly quests pay exactly what they show.',
  ]},
  {v:'0.3.5.1', name:'Made for Phones', items:[
+  '## On the water',
   'Phones held upright now show everything on one screen: the water stays in view, and only the page you have open scrolls, right above the section bar. No more scrolling the water away and back.',
   'New full-screen button on the water (phones held upright): one tap and the water fills the screen, one more and the menus come back. It shares its setting with the sideways menu button.',
   'Rest is now a proper button on the water, next to the full-screen button, and it glows while you rest.',
   'The tips line sits on the water instead of taking up its own row, and the top bar is slimmer.',
+  '## Menus',
   'Event cards such as patch notes and treasure choices fit on one screen on phones.',
   'The aquarium fits on phones again, held upright or sideways: a wide tank like on PC, with decorations sized to fit.',
   'Fish rows in the Cooler and Aquarium no longer squeeze the fish’s name and details when the menu is narrow: the buttons sit on their own line underneath.',
@@ -3975,21 +3977,26 @@ const PATCHES = [
   'Your code now stays valid for 3 hours, so there’s no rush to type it in.',
   'The Save tab explains the new way to move your progress.' ]},
  {v:'0.2.2', name:'Closer Together', items:[
+  '## Moving progress',
   'Moving progress between phone and PC is much easier, in both directions: tap Send on the device with your progress and type its 6-digit code on the other one. Phones can scan the code instead. Works for any amount of progress, no matter how far you’ve come.',
   'The old “progress is too big for a QR code” problem is gone.',
   'Links still work as a backup, under “Other ways” in the Save tab.',
+  '## Settings',
   'The Settings shortcut now opens moving progress and save codes.',
   'A gift code box in Settings, for when a friend has something special for you.' ]},
  {v:'0.2.1', name:'More of Everything', items:[
+  '## Fish and pets',
   '21 new fish across every water. A few of them are very chill. One is an absolute unit.',
   '10 new pets: some in the pet shop, some in crates, one at the Prize Counter.',
   'Two pets at once: pick a ★ favorite that is always with you and bonds faster, plus a companion that tags along. Pet either one on the dock.',
   'Petting in the Pets tab now has a little animation, and the bond hearts update right away.',
+  '## Gear and skills',
   '6 new rods. Not all of them can be bought.',
   '4 new attachments.',
   '5 new skills, each with its own mastery effect.',
   'A fifth Path opens at level 75.',
   '4 new baits, including some for the far waters.',
+  '## More to find',
   '6 new hats and 3 new outfits.',
   '5 new aquarium decorations and 5 new dock decorations.',
   '6 new pieces of junk to fish up.',
@@ -3997,53 +4004,65 @@ const PATCHES = [
   'A new game on the Boardwalk, and new prizes at the Prize Counter.',
   'A new rare weather.',
   '8 new feats.',
+  '## Menus and saving',
   'Send to my other device: one link (or a QR code) moves your progress between PC and phone. Find it in the Save tab.',
   'All tabs now fit on one screen as a tidy icon grid. No more sideways scrolling. The Encyclopedia is now called the Fish Log.',
   'Settings has a shortcut straight to your save codes.' ]},
  {v:'0.2', name:'Home Waters', items:[
+  '## Waters',
   'Two new waters at the far end of the map, for anglers who think they’ve seen it all.',
   '40 new fish live in them, including a few legends and something rarer still.',
+  'Every water got a visual makeover: distant mountains, reflections, fish leaping in the distance, wildlife, sunbeams, and warmer light at night.',
+  '## Things to do',
   'Home: your dock now goes with you everywhere. Choose its wood, add up to 8 decorations, and the cozier it gets, the better you fish.',
   'The Tide Pass: a 50-level reward track that fills up just by fishing, with special rewards along the way and bonus rewards after.',
   'Fishing derbies: four-minute contests against three rival anglers. Medals pay well.',
-  'Specialisations moved to their own Paths tab.',
-  'Every water got a visual makeover: distant mountains, reflections, fish leaping in the distance, wildlife, sunbeams, and warmer light at night.',
+  'New feats for all of the above.',
+  '## Gear and looks',
   'New hats, outfits and pet colors, some of them only from the Tide Pass.',
   'New gear upgrades for the toughest fish yet.',
+  '## Menus',
+  'Specialisations moved to their own Paths tab.',
   'Phones in landscape now get a side-by-side layout, with the water on the left and menus on the right.',
-  'Every tab has an icon now, and buttons, cards and panels got a polish.',
-  'New feats for all of the above.' ]},
+  'Every tab has an icon now, and buttons, cards and panels got a polish.' ]},
  {v:'0.1.7', name:'Try Before You Buy', items:[
   'Try things on before you buy them: clothes, hats, glasses and outfits on your angler, colors and accessories on your pet, water, floors and decorations in your tank.',
   'Prize Counter items now show a picture, and the wearable ones can be previewed.',
   '14 new shirt patterns are rotating into the clothing shop.',
   'The fishing vest, life jacket and captain’s coat can now be any color.' ]},
  {v:'0.1.6', name:'Choices & Skies', items:[
+  '## Progress',
   'Specialisations: four big choices on your angler’s path, each with a real trade-off. You can switch later, for a fee.',
   'Every skill now unlocks a special effect when fully learned. Some of them change how fishing feels.',
   'Wisdom Pearls can now be traded for permanent relics. Choose wisely.',
+  '## Also new',
   'Keep an eye on the sky. Some rare weather has been spotted, and it isn’t subtle.',
   'The harbourmaster has new kinds of bounties, and now pays in Scales too.',
   'The update banner now tells you which update is waiting.' ]},
  {v:'0.1.5', name:'Rods, Pals & the Big Boardwalk', items:[
+  '## Pets and looks',
   'Pets can now be named, dyed and dressed up. They also really like being petted. Try tapping yours.',
   'Pets you pet often grow closer to you, and their bonus grows with them.',
+  'New pets to meet, new hats, outfits, glasses, hairstyles and beards.',
+  '## Rods and bait',
   'A new Rods tab: a whole collection of rods, attachments and upgrades. Not every rod is for sale…',
   'Scales: a new material from rare catches, used for the finest gear.',
   'New baits on the shelf, some with very particular tastes.',
+  '## Fish',
   'Rarer fish now pay out much more: coins, XP, aquarium income, and sometimes a little extra.',
   'Fishermen whisper about something rarer than Legendary.',
   'More fish in every water. Some of them seem to have spent too long on the internet.',
-  'New pets to meet, new hats, outfits, glasses, hairstyles and beards.',
-  'The aquarium has far more room for decorations, and there are plenty of new ones.',
+  '## Boardwalk and rewards',
   'The Boardwalk got a makeover: new games, tickets, a Prize Counter, and free spins every hour.',
   'Daily tasks and a daily gift.',
+  '## Also new',
+  'The aquarium has far more room for decorations, and there are plenty of new ones.',
   'Bigger game window on large screens and in full screen.',
   'Resetting your progress now needs a typed confirmation, and keeps a backup you can restore.',
   'Patch notes! Hello.' ]},
- {v:'0.1.4', name:'The Boardwalk', items:['Settings with volume controls.','Cozy music and nature sounds.','Aquarium decorating and feeding.','Mastery stars and angler ranks.','Surprise mini-games.','The Boardwalk opens.','Lots of new pets.','A cleaner layout for phones.','A Windows desktop app.','The top bar no longer jumps around.']},
+ {v:'0.1.4', name:'The Boardwalk', items:['## Sound','Settings with volume controls.','Cozy music and nature sounds.','## Things to do','Aquarium decorating and feeding.','Mastery stars and angler ranks.','Surprise mini-games.','The Boardwalk opens.','Lots of new pets.','## Layout and apps','A cleaner layout for phones.','A Windows desktop app.','The top bar no longer jumps around.']},
  {v:'0.1.3', name:'Take It With You', items:['Install Driftline as an app.','Plays offline and updates itself.','Save codes to move your progress between devices.']},
- {v:'0.1.2', name:'The Big Catch', items:['Three new waters.','Many more fish, each with its own fighting style.','Junk, oddities and treasure.','Hotspots.','Aquarium boosts.','A wardrobe, hats and pets.','The encyclopedia.']},
+ {v:'0.1.2', name:'The Big Catch', items:['## Fishing','Three new waters.','Many more fish, each with its own fighting style.','Junk, oddities and treasure.','Hotspots.','## Collecting','Aquarium boosts.','A wardrobe, hats and pets.','The encyclopedia.']},
  {v:'0.1.1', name:'Deeper Waters', items:['Skills, the aquarium, weather, feats and voyages.']},
  {v:'0.1.0', name:'First Cast', items:['Driftline launches. Welcome to the water.']},
 ];
@@ -4249,7 +4268,20 @@ function dailyLogin(){ const k=dayKey(), y=dayKey(new Date(Date.now()-86400000))
 function actClick(a,i,k){ const P=document.getElementById('panel')||document.body, b=document.createElement('button'); b.type='button'; b.dataset.act=a; b.dataset.i=i; if(k!=null) b.dataset.k=k; b.hidden=true; P.appendChild(b); try{ b.click(); } finally{ b.remove(); } }
 
 // ---------- patch notes ----------
-function patchHTML(p){ return `<div class="rar" style="color:var(--gold)">${p.label?esc(p.label):"Update "+p.v}</div><h3>${esc(p.name)}</h3><ul style="text-align:left;margin:8px 0 0;padding-left:20px;line-height:1.55">${p.items.map(i=>i.startsWith("## ")?`<li class="pn-h">${esc(i.slice(3))}</li>`:`<li>${esc(i)}</li>`).join('')}</ul>`; }
+/* patch notes, organized the same way everywhere (director, 2026-11-30: "make sure all patch notes follow this new organized format"):
+   one card per topic in the written order; a list without headings is grouped by its device prefix ("PC:", "Phones:" ...) or shown
+   as one card; device-only cards come last. In the test notes the cards of this build are titled by topic only and every earlier
+   build folds into one closed section. Each device only styles .pn-head / .pn-grid / .pn-sec / .pn-older. */
+const NOTES_DEV=['PC','Phones','iPhone','Android','Tablets'], NOTES_PRE={'PC':'PC','Phones':'Phones','iPhone':'iPhone','Android':'Android','Menus on phones held sideways':'Phones','Menus':'Menus'};
+function notesGroups(p){ const out=[]; let cur=null;
+  if(p.items.some(i=>i.startsWith('## '))){ for(const i of p.items){ if(i.startsWith('## ')){ cur={t:i.slice(3),items:[]}; out.push(cur); } else { if(!cur){ cur={t:'What changed',items:[]}; out.push(cur); } cur.items.push(i); } } }
+  else { const by={}; for(const i of p.items){ const m=i.match(/^([A-Za-z ]+?):\s+(.*)$/); let g='What changed', txt=i; if(m&&NOTES_PRE[m[1]]){ g=NOTES_PRE[m[1]]; txt=m[2].charAt(0).toUpperCase()+m[2].slice(1); } if(!by[g]){ by[g]={t:g,items:[]}; out.push(by[g]); } by[g].items.push(txt); } }
+  const gs=out.filter(g=>g.items.length); return gs.filter(g=>!NOTES_DEV.includes(g.t)).concat(NOTES_DEV.flatMap(t=>gs.filter(g=>g.t===t))); }
+function patchHTML(p,o={}){ let gs=notesGroups(p), old=[]; const test=p.v==='test';
+  if(test){ const now=gs.filter(g=>/^New in this build/i.test(g.t)); if(now.length){ old=gs.filter(g=>!now.includes(g)); gs=now.map(g=>({t:g.t.replace(/^New in this build\s*[·:-]?\s*/i,'')||'This build', items:g.items})); } }
+  const sec=g=>`<section class="pn-sec"><h4>${esc(g.t)}</h4><ul>${g.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>`;
+  return (o.noHead?'':`<div class="pn-head"><div class="rar" style="color:var(--gold)">${p.label?esc(p.label):'Update '+esc(p.v)}</div><h3>${test&&old.length?'New in this test build':esc(p.name)}</h3></div>`)
+    +`<div class="pn-grid">${gs.map(sec).join('')}</div>`+(old.length?`<details class="pn-older"><summary>Earlier test builds (${old.length})</summary><div class="pn-grid">${old.map(sec).join('')}</div></details>`:''); }
 const NOTES_SHOWN=new Set(); /* notes shown since the game opened: the test notes card skips notes the What’s new card just showed (director, 2026-11-29, qc 280: on iPhone "Let’s fish" seemed to do nothing at start, because the same notes opened again right after) */
 function showPatchNotes(p=PATCHES[0], after){ NOTES_SHOWN.add(p); G.st='event'; $('evin').innerHTML=patchHTML(p)+`<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
   if(after) setTimeout(()=>toast(after),400); }
@@ -4260,9 +4292,9 @@ function verNewer(a,b){ const x=verParts(a), y=verParts(b); for(let i=0;i<Math.m
 function missedPatches(seen){ return PATCHES.filter(p=>!seen||verNewer(p.v,seen)); }
 function showWhatsNew(seen, after){ const all=missedPatches(seen); if(all.length<=1) return showPatchNotes(PATCHES[0],after); G.st='event';
   const list=all.slice(0,20), more=all.length-list.length; list.forEach(p=>NOTES_SHOWN.add(p)); // a very old save: the oldest notes stay in Settings, and the card says so
-  $('evin').innerHTML=`<div class="rar" style="color:var(--gold)">${all.length} updates since you last played</div><h3>What’s new</h3><p class="sub" style="margin:4px 0 0">Everything that arrived while you were away, newest first.${more?` The ${more} oldest are in Patch notes under Settings.`:''}</p>`+list.map((p,i)=>`<div style="margin-top:${i?18:12}px;${i?'padding-top:14px;border-top:1px solid var(--line)':''}">${patchHTML(p).replace('<ul style="','<ul style="max-height:none;overflow:visible;')}</div>`).join('')+`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
+  $('evin').innerHTML=`<div class="rar" style="color:var(--gold)">${all.length} updates since you last played</div><h3>What’s new</h3><p class="sub" style="margin:4px 0 0">Everything that arrived while you were away, newest first.${more?` The ${more} oldest are in Patch notes under Settings.`:''}</p>`+list.map((p,i)=>`<div style="margin-top:${i?18:12}px;${i?'padding-top:14px;border-top:1px solid var(--line)':''}">${patchHTML(p)}</div>`).join('')+`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
   if(after) setTimeout(()=>toast(after),400); }
-function allPatchesHTML(){ return (S.owned.pets.includes("lily")?[LILY_PATCH]:[]).concat(S.owned.pets.includes("daxniko")?[PAIR_PATCH]:[]).concat(PATCHES).map(p=>`<details ${p===PATCHES[0]?'open':''} style="margin:6px 0"><summary style="cursor:pointer"><b>${p.label?esc(p.label):"Update "+p.v}</b> · ${esc(p.name)}</summary><ul style="margin:6px 0;padding-left:20px;line-height:1.5">${p.items.map(i=>i.startsWith("## ")?`<li class="pn-h">${esc(i.slice(3))}</li>`:`<li class="meta" style="color:var(--ink)">${esc(i)}</li>`).join('')}</ul></details>`).join(''); }
+function allPatchesHTML(){ return (S.owned.pets.includes("lily")?[LILY_PATCH]:[]).concat(S.owned.pets.includes("daxniko")?[PAIR_PATCH]:[]).concat(PATCHES).map(p=>`<details ${p===PATCHES[0]?'open':''} style="margin:6px 0"><summary style="cursor:pointer"><b>${p.label?esc(p.label):"Update "+p.v}</b> · ${esc(p.name)}</summary><div class="pn-in">${patchHTML(p,{noHead:true})}</div></details>`).join(''); }
 
 // ---------- safe reset ----------
 const BACKUP_KEY='driftline-backup';
@@ -11547,8 +11579,17 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .st-table tbody th{text-align:left;color:var(--ink);font-weight:600} .st-table td.z{color:#ffffff30} .st-table td.t{color:#ffd36a;font-weight:700}
 .st-test{margin-top:14px;border-color:#ff9a5c55} .st-test summary{cursor:pointer}
 </style>`);
-document.head.insertAdjacentHTML('beforeend',`<style>li.pn-h{list-style:none;margin:12px 0 4px -20px;font-weight:800;color:#ffd36a;font-size:13px;letter-spacing:.06em;text-transform:uppercase} li.pn-h:first-child{margin-top:4px}
-#evin ul{max-height:calc(58*var(--uvh,1vh));overflow:auto;padding-right:6px}</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style>
+.pn-head{text-align:center;margin:2px 0 10px} .pn-head h3{margin:2px 0 0}
+.pn-grid{display:flex;flex-direction:column;gap:8px;text-align:left}
+.pn-sec{background:#0e1a2c;border:1px solid #ffffff14;border-radius:12px;padding:9px 12px 7px}
+.pn-sec h4{margin:0 0 5px;font-weight:800;color:#ffd36a;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.pn-sec ul{margin:0;padding-left:18px;line-height:1.5;text-align:left} .pn-sec li{margin:0 0 4px} .pn-sec li:last-child{margin-bottom:0}
+.pn-older{margin-top:12px;text-align:left} .pn-older>summary{cursor:pointer;font-weight:800;color:#9fb4cc;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:6px 2px} .pn-older[open]>summary{margin-bottom:8px}
+.pn-in{margin:6px 0 10px}
+#evin ul{max-height:calc(58*var(--uvh,1vh));overflow:auto;padding-right:6px}
+#evin .pn-sec ul{max-height:none;overflow:visible;padding-right:0}
+#evin:has(.pn-grid){max-height:calc(88*var(--uvh,1vh));overflow-y:auto}</style>`); /* patch notes: one card per topic on every device (director, 2026-11-30); PC widens them in its own files */
 
 // =====================================================================
 // 0.3 Events: a tab for timed events (the fishing derby lives here now, and future events will too).
@@ -14714,26 +14755,17 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 #panel .grid > .feat-cat:first-child{margin-top:0}
 #panel .grid > .feat-cat .meta{text-transform:none;letter-spacing:0;font-weight:700;color:#8fa6bf}
 </style>`);
-// PC: patch notes made for a big screen (director, 2026-11-17: hard to read). A wide card on a dimmed game, each update split into
-// titled section cards laid out side by side; lists without headings are grouped by what they are about (PC, Phones, iPhone,
-// Menus, Everywhere) and the prefix is dropped. Phones keep the narrow card.
-{ const _ph=patchHTML;
-  const groups=p=>{ const out=[]; let cur=null; const hasH=p.items.some(i=>i.startsWith('## '));
-    if(hasH){ for(const i of p.items){ if(i.startsWith('## ')){ cur={t:i.slice(3),items:[]}; out.push(cur); } else { if(!cur){ cur={t:'What changed',items:[]}; out.push(cur); } cur.items.push(i); } } return out; }
-    const PRE=[['PC','PC'],['Phones','Phones'],['iPhone','iPhone'],['Menus on phones held sideways','Phones'],['Menus','Menus']], by={};
-    for(const i of p.items){ const m=i.match(/^([A-Za-z ]+?):\s+(.*)$/); let g='Everywhere', txt=i; if(m){ const hit=PRE.find(([k])=>k===m[1]); if(hit){ g=hit[1]; txt=m[2].charAt(0).toUpperCase()+m[2].slice(1); } } (by[g]=by[g]||[]).push(txt); }
-    return ['Everywhere','Menus','PC','Phones','iPhone'].filter(g=>by[g]).map(g=>({t:g,items:by[g]})); };
-  // changes for every platform first, platform-only changes at the end (director, 2026-11-17)
-  const PLAT=['PC','Phones','iPhone','Android','Tablets'], organized=p=>{ const gs=groups(p); return gs.filter(g=>!PLAT.includes(g.t)).concat(PLAT.flatMap(t=>gs.filter(g=>g.t===t))); };
-  patchHTML=function(p){ if(!document.body.classList.contains('pch-on')){ const gs=organized(p); if(gs.length<2&&!p.items.some(i=>i.startsWith('## '))) return _ph(p); return _ph(Object.assign({},p,{items:gs.flatMap(g=>['## '+g.t].concat(g.items))})); }
-    const gs=organized(p); return `<div class="pn-head"><div class="rar" style="color:var(--gold)">${p.label?esc(p.label):'Update '+esc(p.v)}</div><h3>${esc(p.name)}</h3></div><div class="pn-grid">${gs.map(g=>`<section class="pn-sec"><h4>${esc(g.t)}</h4><ul>${g.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>`).join('')}</div>`; }; }
+// PC: patch notes made for a big screen (director, 2026-11-17: hard to read). A wide card on a dimmed game. The notes are organized
+// once for every device by patchHTML (d3_update.js: one card per topic, in order); PC only widens the cards and flows long lists
+// into two columns (director, 2026-11-30).
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pch-on #evcard{background:rgba(4,9,18,.66)!important}
 body.pch-on #evin:has(.pn-grid){width:min(1080px,calc(92*var(--uvw,1vw)))!important;max-width:none!important;max-height:calc(86*var(--uvh,1vh))!important;padding:22px 26px!important;text-align:left}
 body.pch-on #evin:has(.pn-grid) > .rar,body.pch-on #evin:has(.pn-grid) > h3,body.pch-on #evin:has(.pn-grid) > p.sub{text-align:center}
 body.pch-on #evin .pn-head{text-align:center;margin:6px 0 10px}
 body.pch-on #evin .pn-head h3{font-size:24px;margin:2px 0 0}
-body.pch-on #evin .pn-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
+body.pch-on #evin .pn-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+body.pch-on #evin .pn-sec ul{columns:2 340px;column-gap:32px} body.pch-on #evin .pn-sec li{break-inside:avoid}
 body.pch-on #evin .pn-sec{background:#0e1a2c;border:1px solid #ffffff14;border-radius:14px;padding:12px 14px 10px}
 body.pch-on #evin .pn-sec h4{margin:0 0 6px;font:800 12.5px var(--display,system-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--gold,#ffd36a)}
 body.pch-on #evin .pn-sec ul{margin:0;padding-left:18px;max-height:none!important;overflow:visible!important}
@@ -15121,8 +15153,7 @@ let weather, wxLeft, wxAmt, wxForecast; // set just below (weather that fits the
 // =====================================================================
 { const _sw=showWhatsNew, _sp=showPatchNotes;
   const pc=()=>document.body.classList.contains('pch-on');
-  // short sections side by side; long ones (more than 5 points) full width below, their points flowing in columns
-  const body=p=>{ const d=document.createElement('div'); d.innerHTML=patchHTML(p); const g=d.querySelector('.pn-grid'); if(g){ g.classList.add('pnr-grid'); const secs=[...g.children]; secs.filter(s=>s.querySelectorAll('li').length>5).forEach(s=>{ s.classList.add('wide'); if(p.v!=='test') g.appendChild(s); }); } /* test notes keep newest first: a long section stays where it is (batch 1: the two newest test builds sank below the older ones) */ return d.innerHTML; };
+  const body=p=>patchHTML(p); /* organized once for every device (d3_update.js): one card per topic, in order (2026-11-30) */
   const open=(list,title,sub,after)=>{ list.forEach(p=>NOTES_SHOWN.add(p)); G.st='event'; let cur=0;
     const rail=list.length>1?`<nav class="pnr-rail">${list.map((p,i)=>`<button type="button" class="pnr-it" data-i="${i}" aria-pressed="${i===0}"><span class="pnr-v">${p.label?esc(p.label):'Update '+esc(p.v)}</span><b>${esc(p.name)}</b>${i===0?'<span class="pnr-new">Newest</span>':''}</button>`).join('')}</nav>`:'';
     $('evin').innerHTML=`<div class="pnr${list.length>1?'':' one'}"><header class="pnr-top"><div><div class="rar" style="color:var(--gold)">${title}</div><h3>${sub}</h3></div><button class="btn" data-ev="skip">Let’s fish!</button></header><div class="pnr-main">${rail}<article class="pnr-body">${body(list[0])}</article></div></div>`;
@@ -15131,7 +15162,7 @@ let weather, wxLeft, wxAmt, wxForecast; // set just below (weather that fits the
     $('evcard').hidden=false; if(after) setTimeout(()=>toast(after),400); };
   showWhatsNew=function(seen,after){ if(!pc()) return _sw.apply(this,arguments); const all=missedPatches(seen); if(all.length<=1) return showPatchNotes(PATCHES[0],after);
     const list=all.slice(0,20); open(list,`${all.length} updates since you last played`,'What’s new',after); };
-  showPatchNotes=function(p=PATCHES[0],after){ if(!pc()) return _sp.apply(this,arguments); open([p],p.label?esc(p.label):'Update '+esc(p.v),esc(p.name),after); }; }
+  showPatchNotes=function(p=PATCHES[0],after){ if(!pc()) return _sp.apply(this,arguments); open([p],p.label?esc(p.label):'Update '+esc(p.v),p.v==='test'?'New in this test build':esc(p.name),after); }; }
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pch-on #evin:has(.pnr){width:min(1180px,calc(94*var(--uvw,1vw)))!important;max-width:none!important;height:min(760px,calc(88*var(--uvh,1vh)))!important;max-height:none!important;padding:0!important;overflow:hidden!important;text-align:left;display:flex;flex-direction:column}
 body.pch-on #evin .pnr{display:flex;flex-direction:column;height:100%;min-height:0}
@@ -15150,10 +15181,7 @@ body.pch-on #evin .pnr-it .pnr-new{grid-column:2;grid-row:1 / 3;font-size:10px;f
 body.pch-on #evin .pnr-body{overflow:auto;min-height:0;padding:16px 22px 20px;scrollbar-width:thin}
 body.pch-on #evin .pnr-body .pn-head{text-align:left;margin:0 0 12px}
 body.pch-on #evin .pnr-body .pn-head h3{font-size:20px}
-body.pch-on #evin .pnr-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))!important;gap:14px!important;align-items:stretch!important}
-body.pch-on #evin .pnr-grid .pn-sec.wide{grid-column:1 / -1}
-body.pch-on #evin .pnr-grid .pn-sec.wide ul{columns:3 260px;column-gap:28px}
-body.pch-on #evin .pnr-grid .pn-sec li{font-size:14px;line-height:1.5;break-inside:avoid}
+body.pch-on #evin .pnr-body .pn-sec li{font-size:14px;line-height:1.5;break-inside:avoid}
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pch-on #evin .pnr.one .pnr-body .pn-head{display:none}
@@ -15177,9 +15205,6 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   html body.pch-on #pchead .pch-stats > .st-log::before{content:"📖";font-size:13px}
   html body.pch-on #pchead [data-pch="settings"],html body.pch-on #menuov [data-mo="settings"]{width:42px!important;min-width:42px!important;padding:0!important;justify-content:center}
 }
-/* patch notes reader: a short update spreads across the card instead of sitting in one narrow box */
-body.pch-on #evin .pnr-grid{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))!important}
-body.pch-on #evin .pnr-grid .pn-sec:only-child ul{columns:2 300px;column-gap:28px}
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>
 @media (max-width:1000px){
@@ -15209,11 +15234,7 @@ body.pch-on #evin .pnr.one .pnr-main{flex:0 1 auto}
   /* sections stay in their written order (a long one spans the width where it is: moving long ones to the end hid the newest notes
      at the bottom, director 2026-11-30); in the test notes the cards of this build are titled by topic only, and the earlier test
      builds fold into one closed "Earlier test builds" section */
-  const body=p=>{ const d=document.createElement('div'); d.innerHTML=patchHTML(p); const g=d.querySelector('.pn-grid'); if(g){ g.classList.add('pnr-grid'); [...g.children].forEach(s=>{ if(s.querySelectorAll('li').length>5) s.classList.add('wide'); });
-      if(p.v==='test'){ const older=[]; [...g.children].forEach(s=>{ const h=s.querySelector('h4'), t=h?h.textContent:''; if(/^New in this build/i.test(t)){ const topic=t.replace(/^New in this build\s*[·:-]?\s*/i,''); h.textContent=topic||'This build'; } else older.push(s); });
-        const hd=d.querySelector('.pn-head h3'); if(hd) hd.textContent='New in this test build';
-        if(older.length){ const det=document.createElement('details'); det.className='pn-older'; det.innerHTML=`<summary>Earlier test builds and 0.4.9 summary (${older.length})</summary><div class="pnr-grid"></div>`; const og=det.querySelector('.pnr-grid'); older.forEach(s=>og.appendChild(s)); g.after(det); } } }
-    return d.innerHTML; };
+  const body=p=>patchHTML(p); /* organized once for every device in d3_update.js */
   renderSettings=function(P){ _rs(P); if(!document.body.classList.contains('pch-on')) return; try{
     const tile=[...P.querySelectorAll('.tile')].find(t=>/^Patch notes/.test((t.querySelector('h4')||{}).textContent||'')); if(!tile) return;
     const all=listAll(); if(!pick||!all.some(p=>p.v===pick)) pick=PATCHES[0].v;
@@ -15234,15 +15255,12 @@ body.pch-on #panel .pc-pn .pnr-new{grid-column:2;grid-row:1 / 3;font-size:10px;f
 body.pch-on #panel .pc-pn .pcpn-body{overflow:auto;min-height:0;padding:16px 22px 20px;scrollbar-width:thin}
 body.pch-on #panel .pc-pn .pn-head{text-align:left;margin:0 0 12px}
 body.pch-on #panel .pc-pn .pn-head h3{font-size:22px;margin:2px 0 0}
-body.pch-on #panel .pc-pn .pnr-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start} /* one full-width card per topic, in order, lines in two columns (director, 2026-11-30: side-by-side cards stretched and read out of order) */
-body.pch-on #panel .pc-pn .pnr-grid .pn-sec ul{columns:2 360px;column-gap:34px}
+body.pch-on #panel .pc-pn .pn-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start} /* one full-width card per topic, in order, lines in two columns (director, 2026-11-30: side-by-side cards stretched and read out of order) */
+body.pch-on #panel .pc-pn .pn-grid .pn-sec ul{columns:2 360px;column-gap:34px}
 body.pch-on #panel .pc-pn .pn-sec{background:#0e1a2c;border:1px solid #ffffff14;border-radius:14px;padding:12px 14px 10px}
 body.pch-on #panel .pc-pn .pn-sec h4{margin:0 0 6px;font:800 12.5px var(--display,system-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--gold,#ffd36a)}
 body.pch-on #panel .pc-pn .pn-sec ul{margin:0;padding-left:18px}
 body.pch-on #panel .pc-pn .pn-sec li{font-size:14.5px;line-height:1.55;color:#dbe6f2;margin:0 0 6px;break-inside:avoid}
-body.pch-on #panel .pc-pn .pn-sec.wide{grid-column:1 / -1}
-body.pch-on #panel .pc-pn .pn-sec.wide ul{columns:2 320px;column-gap:30px}
-body.pch-on #panel .pc-pn .pn-sec:only-child ul{columns:2 320px;column-gap:30px}
 body.pch-on #panel .pc-pn .pn-older{margin-top:18px;border-top:1px solid #ffffff14;padding-top:12px}
 body.pch-on #panel .pc-pn .pn-older > summary{cursor:pointer;font:800 13px var(--display,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#9fb4cc;padding:6px 2px;list-style-position:inside}
 body.pch-on #panel .pc-pn .pn-older[open] > summary{margin-bottom:10px}
@@ -21228,7 +21246,7 @@ const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (ne
   'Scales sit in the top bar next to your coins. Your level shows how close the next one is, as a percentage.',
   'Rods: Scales moved into the rod card. Presets show the rod level (“Lv 10”) in the corner.',
   '## New in this build · Fixes',
-  'Patch notes: the newest notes come first again, one topic per card, and older test builds fold away at the bottom. The notes card also pops up when you start fishing straight away.',
+  'Patch notes: every update, old ones too, shows one card per topic, newest notes first; older test builds fold away at the bottom. The notes card also pops up when you start fishing straight away.',
   'Spelling: “favorite”, “meters”, “gray” and “harbor” are spelled the American way everywhere in the game.',
   'Line tension and fish temper never go past their limits (60% and 70%), also with a Feats bonus.',
   'Market Rush really adds 30% to sale prices now, counting every sale bonus you have.',
