@@ -356,7 +356,7 @@ hfMake('starfall',{ under:false /* floats in the sky: no water line */, name:'St
   look:{walls:[0,'#e8e0f4'],dome:[0,'#b88aff'],door:[0,'#6a5ab0'],scope:[1,'#f0d080'],light:[0,'#fff8ff'],seat:[0,'#e8e0f4']}, light:'light',
   seat:'crescent',
   order:[
-    ['base',(o)=>{ SO.ground(o); HK.deck(o,'#9a8cb4','stone'); /* flagstones of the island's own rock, not a white slab laid on top (overnight 2026-12-01, ChatGPT) */ SO.lip(o); }],
+    ['base',(o)=>{ SO.ground(o); HK.deck(o,'#c8aef8','stone'); /* flagstones of the island's own rock, not a white slab laid on top (overnight 2026-12-01, ChatGPT) */ SO.lip(o); }],
     ['walls',(o,s,c)=>SO.walls(o,SO.geo(o),s,c)],
     ['door',(o,s,c)=>SO.door(o,SO.geo(o),s,c)],
     ['dome',(o,s,c)=>SO.dome(o,SO.geo(o),s,c)],

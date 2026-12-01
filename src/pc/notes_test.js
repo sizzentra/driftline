@@ -1,7 +1,13 @@
 // PC test notes (preview builds only; the live game never shows them). Grouped by test build, newest first: new lines go under '## New in this build',
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Smoother, and storm clouds',
+  '## New in this build · Starfall Lake and weather',
+  'Starfall Lake: the observatory and its floating island are colorful now: moonstone walls with a band of gold stars, a glowing round window and a flowering vine, amethyst rock with glowing seams, luminous moss and an underglow.',
+  'Starfall Lake: every crystal glows: the spires on the horizon, the ones on the floating islands and the cluster in the corner.',
+  'Sprinkles fall only at The Buffet now. Starfall Lake and Mount Olympus get plain rain.',
+  'Circuit Lake: the screen-wide glitch flash every half minute is gone.',
+  'Lightning lights up the sky only, instead of washing the whole screen white.',
+  '## Test build 2026.12.01-1209 · Smoother, and storm clouds',
   'In rain and storms the white fair-weather clouds give way to the storm clouds instead of showing through them, and the low storm clouds are thick, not see-through.',
   'Smoother at Midnight Deep (its rolling sea), Saltmarsh Coast (its swells) and under the aurora. They look the same.',
   '## Test build 2026.12.01-1137 · Smoother',

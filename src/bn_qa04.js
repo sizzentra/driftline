@@ -1069,7 +1069,7 @@ const MAP_STD={
   buffet:{m:[33,0,6.6], life:['gummy raft','jelly','candles','sprinkles'], night:['gummy raft','candles']},
   corporate:{m:[25,0,7.5], life:['pigeons','paper plane','helicopter','fountain','ticker'], night:['window lights','ticker','helicopter']},
   nile:{m:[21,0,5.2], life:['crocodile','felucca','caravan','birds'], night:['bats','felucca']},
-  circuit:{m:[31,0,.4], life:['flying cars','neon rain','drones'], night:['flying cars','neon rain']},
+  circuit:{m:[31,0,4], life:['flying cars','neon rain','drones','hologram koi'], night:['flying cars','neon rain']},
   olympus:{m:[41,0,12.3], life:['pegasus','owl','sparkles','thunderbolts'], night:['owl','sparkles']},
 };
 const MAP_COST_CEIL=3.2; // rule 13: no water may cost more than this many times the median water (measured 2026-11-21; heaviest today below it)

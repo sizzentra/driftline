@@ -32,6 +32,17 @@ WA_MORE.circuit={
     live(x,P,hz,t){ if(!S.settings.effects) return; const neon=['#3af0ff','#ff3ab8','#b8ff3a'];
       for(let i=0;i<14;i++){ const cx=W*((i*.0731+.03)%1), sp=.25+(i%4)*.08, q=((t*sp+i*.37)%1), y0=q*hz*1.1; for(let j=0;j<6;j++){ const y=y0-j*H*.018; if(y<0||y>hz) continue; g.fillStyle=v3rgba(neon[i%3],(1-j/6)*.5); g.fillRect(cx,y,2,H*.008); } }
       { const a=t*.35, cx=W*.3+Math.cos(a)*W*.08, cy=hz*.45+Math.sin(a*1.3)*hz*.06; for(let i=0;i<5;i++){ const dx=cx+(i-2)*H*.025, dy=cy+Math.abs(i-2)*H*.01; g.fillStyle='#1a1a2a'; g.fillRect(dx-3,dy-1,6,2); g.fillStyle=(Math.sin(t*5+i)>0)?'#ff4060':'#40ff80'; g.fillRect(dx-.8,dy+1,1.6,1.6); } }
-      { const q=t%31; if(q<.4){ const r=v3rng(Math.floor(t*20)); for(let i=0;i<7;i++){ const y=r()*H, h=H*(.008+r()*.03); g.fillStyle=v3rgba(neon[i%3],.18+r()*.2); g.fillRect((r()-.5)*W*.06,y,W,h); } g.fillStyle='rgba(255,255,255,.06)'; g.fillRect(0,0,W,H); } } } };
+      /* the screen-wide glitch every 31 s (neon bars and a white wash over everything) is gone (director, 2026-12-01: "a giant flash ... covers the entire screen that needs to be removed");
+         the water's moment is now a neon hologram koi: a rooftop projector beams it up over the skyline, it flickers on, swims a short arc for 4 s and fades (a Feel call) */
+      { const q=t%31; if(q<4){ const e=q/4, a=Math.min(1,q/.4,(4-q)/.6)*(Math.sin(t*37)>-.85?1:.45), L=W*.075, cx=W*(.52+e*.16), cy=hz*(.34+Math.sin(e*Math.PI*2)*.05), dir=Math.cos(e*Math.PI*2)*.12, px=W*.6, py=hz-H*.02;
+        g.save(); g.globalCompositeOperation='lighter';
+        g.fillStyle=v3rgba('#3af0ff',.07*a); g.beginPath(); g.moveTo(px-W*.004,py); g.lineTo(cx-L*.4,cy+L*.18); g.lineTo(cx+L*.4,cy+L*.18); g.lineTo(px+W*.004,py); g.closePath(); g.fill(); /* the projector's beam */
+        g.translate(cx,cy); g.rotate(dir); const body=()=>{ g.beginPath(); g.moveTo(L*.5,0); g.quadraticCurveTo(L*.25,-L*.22,-L*.2,-L*.12); g.quadraticCurveTo(-L*.36,-L*.04,-L*.42,0); g.quadraticCurveTo(-L*.36,L*.04,-L*.2,L*.12); g.quadraticCurveTo(L*.25,L*.22,L*.5,0); g.closePath(); };
+        const sw=Math.sin(t*6)*L*.06; g.fillStyle=v3rgba('#3af0ff',.32*a); body(); g.fill();
+        g.fillStyle=v3rgba('#ff3ab8',.4*a); g.beginPath(); g.moveTo(-L*.4,0); g.lineTo(-L*.62,-L*.16+sw); g.lineTo(-L*.56,0); g.lineTo(-L*.62,L*.16+sw); g.closePath(); g.fill(); /* the tail, swishing */
+        g.strokeStyle=v3rgba('#9afcff',.9*a); g.lineWidth=Math.max(1.5,H*.0025); body(); g.stroke(); g.beginPath(); g.moveTo(L*.05,-L*.17); g.quadraticCurveTo(-L*.05,-L*.3,-L*.15,-L*.13); g.stroke(); /* the dorsal fin */
+        g.fillStyle=v3rgba('#ffffff',.9*a); g.beginPath(); g.arc(L*.33,-L*.04,Math.max(1.5,L*.025),0,7); g.fill();
+        g.fillStyle=v3rgba('#3af0ff',.18*a); for(let k=-4;k<=4;k++) g.fillRect(-L*.45,k*L*.045,L*.95,1); /* scan lines */
+        g.restore(); v3glow(g,cx,cy,L*.8,v3rgba('#3af0ff',.6),.35*a); } } } };
 wx3SkyLayer('circuit'); /* weather in the sky (aurora, rainbow, overcast ...); it was missing on the newer waters until 2026-11-30 */
 wx3WaterLayer('circuit'); /* weather on the water (rain rings, storm chop, the rainbow's reflection); missing here until 2026-11-30 */

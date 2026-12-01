@@ -249,7 +249,7 @@ function anglerSc(){ return clamp(H/550,.6,1.25); } /* director, 2026-11-30 ("B"
 let stars=null, drops=null, flakes=null, WXA=1;
 /* rain that fits the water (map standard rule 9): what falls instead of rain drops where rain makes no sense */
 const WX_SNOW=new Set(['frost']); /* rain falls as snow on the frozen lake (director, 2026-11-22: rain makes no sense there) */
-const WX_RAINLOOK={buffet:['#ff5a8a','#5ad0ff','#ffe060','#7ae07a','#ffffff'], starfall:['#ffffff','#d8c8ff','#9ae8ff'], olympus:['#fff4c0','#ffe08a','#ffffff']};
+const WX_RAINLOOK={buffet:['#ff5a8a','#5ad0ff','#ffe060','#7ae07a','#ffffff']}; /* sprinkles only at the Buffet; Starfall and Olympus get plain rain (director, 2026-12-01: "sprinkles raining on some maps isn't supposed to happen") */
 function nightness(p){ let n=0; if(p>=.45&&p<.55) n=(p-.45)/.1; else if(p>=.55&&p<.95) n=1; else if(p>=.95) n=1-(p-.95)/.1; else if(p<.05) n=1-(p+.05)/.1; n=clamp(n,0,1); return n*n*(3-2*n); } /* 0.3.4: eased, so dusk and dawn start and finish gently */
 function tree(x,y,h,col,snow){ g.fillStyle=col; g.beginPath(); g.moveTo(x,y-h); g.lineTo(x-h*.32,y); g.lineTo(x+h*.32,y); g.fill(); if(snow){ g.fillStyle='#f4f8fa'; g.beginPath(); g.moveTo(x,y-h); g.lineTo(x-h*.12,y-h*.62); g.lineTo(x+h*.12,y-h*.62); g.fill(); } }
 function drawFar(L,t,night,hz,wx){
@@ -403,7 +403,7 @@ function draw(now){
     // rain starts as a few light drops and picks up (and thins out again before it stops)
     const n=Math.round(N*wa), slant = wx.k==='Storm'? 10 : 4, RL=WX_RAINLOOK[L.id];
     if(WX_SNOW.has(L.id)){ g.fillStyle='rgba(255,255,255,.85)'; for(let i=0;i<n;i++){ const d=drops[i], r=1+d[2]*1.6, x=((d[0]*W + t*slant*5*d[2] + Math.sin(t*1.3+i)*W*.012)%W+W)%W, y=((d[1]*H + t*(45+d[2]*55))%H); g.globalAlpha=(.45+.45*wa)*(.6+.4*d[2]); g.beginPath(); g.arc(x,y,r,0,7); g.fill(); } g.globalAlpha=1; }
-    else if(RL){ /* map standard rule 9 (weather that fits the water): sprinkles at the Buffet, falling stardust above the clouds; slower and tumbling */
+    else if(RL){ /* map standard rule 9 (weather that fits the water): sprinkles at the Buffet; slower and tumbling */
       for(let i=0;i<n;i++){ const d=drops[i], x=((d[0]*W + t*slant*6*d[2] + Math.sin(t*2+i)*6)%W+W)%W, y=((d[1]*H + t*160*d[2])%H); g.globalAlpha=.35+.5*wa; g.fillStyle=RL[i%RL.length]; if(i%2) g.fillRect(x,y,2.2,2.2); else { g.save(); g.translate(x,y); g.rotate(t*3+i); g.fillRect(-3,-1,6,2); g.restore(); } } g.globalAlpha=1; }
     else { /* rain in three depths (director, 2026-11-30: "Rain is facing the wrong way"): every streak lies along the way its drop moves
          (down and with the wind, like the clouds), far drops fine, faint and slow, near ones longer, brighter and faster; dimmer at night */
@@ -424,7 +424,8 @@ function draw(now){
     for(const f of flakes){ const x=((f[0]*W + Math.sin(t*.8+f[1]*9)*20 + t*8*f[2])%W+W)%W, y=((f[1]*H + t*30*f[2])%H); g.fillRect(x,y,1.6*f[2],1.6*f[2]); } }
   if(wx.k==='Fog'&&wa>.01){ const fg=g.createLinearGradient(0,hz-60,0,H); fg.addColorStop(0,'rgba(210,220,225,0)'); fg.addColorStop(.25,'rgba(210,220,225,'+(.38*wa)+')'); fg.addColorStop(1,'rgba(210,220,225,'+(.12*wa)+')'); g.fillStyle=fg; g.fillRect(0,0,W,H); }
   if(FX && wx.k==='Gilded'){ for(let i=0;i<Math.round(24*wa);i++){ const x=(i*97.3+t*12*(1+i%4))%W, y=hz*.3+((i*53.7+Math.sin(t+i)*20)%(H*.6)); g.fillStyle='rgba(255,215,120,'+(.35+.35*Math.sin(t*3+i))+')'; g.fillRect(x,y,2,2); } }
-  if(FX && G.flash>0){ g.fillStyle='rgba(235,240,255,'+(G.flash*.45)+')'; g.fillRect(0,0,W,H); }
+  if(FX && G.flash>0){ /* lightning lights the sky, fading out at the horizon; it no longer washes the whole screen white (director, 2026-12-01, Circuit Lake: "a giant flash ... covers the entire screen") */
+    const lf=g.createLinearGradient(0,0,0,hz); lf.addColorStop(0,'rgba(235,240,255,'+(G.flash*.32)+')'); lf.addColorStop(1,'rgba(235,240,255,0)'); g.fillStyle=lf; g.fillRect(0,0,W,hz); }
   drawVignette(night); drawDerbyHUD();
   // overlays
   if(G.st==='charging'){ const bw=Math.min(240,W*.4), bxx=(W-bw)/2, byy=castBarY(); g.fillStyle='rgba(5,14,20,.7)'; rr(bxx-4,byy-4,bw+8,22,8); g.fill();
