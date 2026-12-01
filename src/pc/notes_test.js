@@ -41,6 +41,7 @@ const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (ne
   'Scales sit in the top bar next to your coins. Your level shows how close the next one is, as a percentage.',
   'Rods: Scales moved into the rod card. Presets show the rod level (“Lv 10”) in the corner.',
   '## New in this build · Fixes',
+  'Patch notes: the newest notes come first again, one topic per card, and older test builds fold away at the bottom. The notes card also pops up when you start fishing straight away.',
   'Spelling: “favorite”, “meters”, “gray” and “harbor” are spelled the American way everywhere in the game.',
   'Line tension and fish temper never go past their limits (60% and 70%), also with a Feats bonus.',
   'Market Rush really adds 30% to sale prices now, counting every sale bonus you have.',

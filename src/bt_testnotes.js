@@ -8,6 +8,6 @@ function addTestNotes(n){ try{ if(!window.DL_PREVIEW||!n||!Array.isArray(n.items
     const id='dl-test-notes:'+(window.DL_BUILD||'')+':'+hsh; let seen=''; try{ seen=localStorage.getItem('dl-test-notes')||''; }catch(e){ oops('bt_testnotes:localStorage.getItem',e); }
     if(seen===id) return; let tries=0;
     const go=()=>{ if(NOTES_SHOWN.has(n)){ try{ localStorage.setItem('dl-test-notes',id); }catch(e){ oops('bt_testnotes:seen',e); } return; } /* already shown in What’s new (qc 280) */
-      if(G.st!=='idle'||(typeof MENU_OPEN!=='undefined'&&MENU_OPEN)){ if(++tries<20) setTimeout(go,1500); return; }
+      if(G.st!=='idle'||(typeof MENU_OPEN!=='undefined'&&MENU_OPEN)){ tries++; setTimeout(go,tries<20?1500:4000); return; } /* waits until you are free, however long (it gave up after 30 s, so a player who started fishing at once never saw the card; director, 2026-11-30) */
       try{ localStorage.setItem('dl-test-notes',id); }catch(e){ oops('bt_testnotes:localStorage.setItem',e); } try{ showPatchNotes(n); }catch(e){ oops('bt_testnotes:showPatchNotes',e); } };
     setTimeout(go,3500); }catch(e){ oops('bt_testnotes:Array.isArray',e); } }

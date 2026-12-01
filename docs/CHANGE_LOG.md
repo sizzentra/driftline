@@ -709,3 +709,9 @@ From the Claude + Codex fishing audit (`docs/reviews/codex/2026-11-30_fishing_au
 | Grappler at full rank: legendary and mythic opening surges 30% shorter in the new fight (option D) | `c2_fightfeel.js` `ffInit` |
 | Regression tests: the hotspot promise test updated; new tests for F06, B3, B5/B4/F21 and F03/B9/G1/F13 | `bn_qa04.js` |
 | The bug log accepts `codex` as finder and `codex_review` as where found | `build.ps1` |
+
+## Patch notes reader on PC and the test notes card (2026-11-30, test builds 2026.11.30-2144)
+| Change | Where |
+|---|---|
+| Sections stay in their written order (long ones were moved to the end); one full-width card per topic with two columns of lines; in the test notes the cards are titled by topic only and every earlier test build folds into one closed section (qc 327) | `pc/ui_settings_notes.js` |
+| The test notes card waits until the player is free however long it takes (it gave up after 30 s; qc 328) | `bt_testnotes.js` |
