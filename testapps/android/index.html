@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1110';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1137';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -6579,18 +6579,25 @@ function m34ghost(P,t,hz){ const per=105, k=(t%per)/per, cyc=Math.floor(t/per), 
   g.save(); g.globalAlpha=A*.35; g.fillStyle=col; g.fillRect(x-s*12,y+s*1,s*24,s*.6); g.fillRect(x-s*8,y+s*2.4,s*16,s*.5); g.restore(); }
 
 // ---------- storms at sea: steep short chop, foam streaks, and squalls that smear the view ----------
+const M34CH={}; /* the storm chop's picture per water (speed pass, 2026-12-01) */
 function m34chop(P,t,hz,mult){ const st=seaStormK()*mult; if(st<.02) return; const FX=S.settings.effects, foam=mix(P.wTop||'#a8cfdf','#ffffff',.7), N=Math.round((FX?70:30)*Math.min(1.6,st)*gfxK());
   // 2026-11-18 (director: storms drop frames, most on the open sea): every wave used to be two separate fills and a stroke, each
   // with its own color string (about 360 fills a frame). The waves now go into a few shared shapes: one fill for all the shadow
   // sides, one for all the lit faces, and the foam crests in three strengths and three widths. Same picture, a handful of draws.
-  const st1=Math.min(1,st), cShade=v3rgba(P.wBot,.3*st1), cLit=v3rgba(mix(P.wTop,P.wMid,.3),.5*st1);
+  /* speed pass (2026-12-01: the chop's waves and foam were about 2.5 ms of a Midnight Deep storm frame on the PC): they are drawn into a
+     picture of their own, redrawn at most 60 times a second, and laid on the sea with one copy each frame (one picture per water: Midnight
+     Deep and Brine Shelf both use this) */
+  const st1=Math.min(1,st), CH=M34CH[S.loc]||(M34CH[S.loc]={cv:null,k:'',t:-1}), cs=Math.max(1,Math.min(DPR||1,2)*.6), cy0=hz-H*.03 /* room above the horizon for the tallest crest on any screen shape (Codex F04) */, ckey=W+'|'+H+'|'+cs+'|'+mult+'|'+P.key+'|'+Math.round(st*40)+'|'+N; /* the horizon is left out: a moving horizon never forces a redraw every frame (Codex F01) */
+  if(CH.k!==ckey||t-CH.t>=1/60-.002||t<CH.t||Math.abs(hz-(CH.hz==null?hz:CH.hz))>H*.002){ CH.hz=hz; /* a nominal 60 Hz frame always refreshes (Codex F05); a real horizon move redraws */ CH.k=ckey; CH.t=t; const cvs=CH.cv||(CH.cv=document.createElement('canvas')), cw0=Math.ceil(W*cs), ch0=Math.max(1,Math.ceil((H-cy0)*cs)); if(cvs.width!==cw0||cvs.height!==ch0){ cvs.width=cw0; cvs.height=ch0; } const q=cvs.getContext('2d'); q.setTransform(1,0,0,1,0,0); q.clearRect(0,0,cw0,ch0); q.setTransform(cs,0,0,cs,0,-cy0*cs);
+  const cShade=v3rgba(P.wBot,.3*st1), cLit=v3rgba(mix(P.wTop,P.wMid,.3),.5*st1);
   const shade=new Path2D(), lit=new Path2D(), foamP=[0,1,2].map(()=>[0,1,2].map(()=>new Path2D())), foamN=[[0,0,0],[0,0,0],[0,0,0]];
   for(let i=0;i<N;i++){ const r1=((Math.sin(i*12.9898)*43758.5453)%1+1)%1, r2=((Math.sin(i*78.233+4.1)*24634.6345)%1+1)%1, y=hz+H*.015+Math.pow(r2,1.5)*(H-hz)*.95, u=(y-hz)/(H-hz), l=W*(.006+u*.03), x=((r1*W+t*W*(.04+u*.09))%(W*1.12))-W*.06, hb=Math.sin(t*(2.6+(i%5)*.4)+i*1.7), h=l*(.12+.1*hb)*Math.min(1.4,st);
     if(h<=0) continue; shade.moveTo(x-l*.6,y+h*.4); shade.quadraticCurveTo(x,y+h*1.3,x+l*.6,y+h*.4); shade.closePath();
     lit.moveTo(x-l*.6,y+h*.4); lit.quadraticCurveTo(x-l*.1,y-h,x+l*.5,y+h*.3); lit.closePath();
     if(hb>.35){ const a=Math.min(2,Math.floor((hb-.35)/.65*3)), wq=Math.min(2,Math.floor(u*3)); const fp=foamP[a][wq]; foamN[a][wq]++; fp.moveTo(x-l*.3,y-h*.45); fp.quadraticCurveTo(x-l*.05,y-h*.9,x+l*.3,y-h*.2); } }
-  g.fillStyle=cShade; g.fill(shade); g.fillStyle=cLit; g.fill(lit);
-  for(let a=0;a<3;a++) for(let wq=0;wq<3;wq++){ if(!foamN[a][wq]) continue; g.strokeStyle=v3rgba(foam,((a+.5)/3*.65)*.9*st1); g.lineWidth=Math.max(1,((wq+.5)/3)*2.2); g.stroke(foamP[a][wq]); }
+  q.fillStyle=cShade; q.fill(shade); q.fillStyle=cLit; q.fill(lit);
+  for(let a=0;a<3;a++) for(let wq=0;wq<3;wq++){ if(!foamN[a][wq]) continue; q.strokeStyle=v3rgba(foam,((a+.5)/3*.65)*.9*st1); q.lineWidth=Math.max(1,((wq+.5)/3)*2.2); q.stroke(foamP[a][wq]); } }
+  if(CH.cv&&CH.cv.width) g.drawImage(CH.cv,0,cy0,CH.cv.width/cs,CH.cv.height/cs);
   if(!FX) return;
   // rain squalls: grey curtains sweeping across, hiding the horizon as they pass
   const SQ=mult>1.2?4:3; for(let i=0;i<SQ;i++){ const sp=.012+i*.004, cx=(((i*.37+t*sp)%1.5)-.25)*W, cw=W*(.14+i*.05), A=.16*Math.min(1.2,st)*(.7+.3*Math.sin(t*.4+i));
@@ -7389,6 +7396,7 @@ depthMotesLayer('frost');
 // (weather, the float's wake, wind gusts, depth haze and motes) are added here by name, at their place in that order. Its colours stay
 // in V3PAL (f_v3scene.js / f2_areas.js) and shared drawing helpers stay in their files.
 // =====================================================================
+const REEF_CA={cv:null,k:'',t:-1}; /* the light web's own picture (speed pass, 2026-12-01) */
 V3SCENES.reef = {
   land(x,P,hz,cnv){
     // far volcanic islands on the horizon
@@ -7444,14 +7452,19 @@ V3SCENES.reef = {
   live(P,t,hz,sun){ const FX=S.settings.effects, night=P.night, d=P.d;
     v3glitter(P,t,hz,sun);
     // caustics: a wobbling web of light on the sandy bottom, finer far away and bolder close up
-    const ca=(1-night*.85)*(1-P.gloom)*(.13+.06*(1-d))*.4; /* much fainter: at full strength the web read as a net laid over the water (Claude's review) */ if(FX&&ca>.02){ g.save(); g.globalCompositeOperation='lighter'; g.lineJoin='round';
-      const nR=15, nC=30, y0=hz+H*.035, cw=W*1.1/nC, NC=nC+1; /* every grid point once into reused buffers, read by both passes (Codex audit P03: about 1,900 point arrays a frame for 496 points) */
-      const GX=V3CREST.gx||(V3CREST.gx=new Float32Array((nR+1)*NC)), GY=V3CREST.gy||(V3CREST.gy=new Float32Array((nR+1)*NC));
-      for(let r=0;r<=nR;r++){ const k=Math.pow(r/nR,1.35), y=y0+k*(H-y0+H*.05), ch=(H-y0)/nR*(.5+k*1.2); for(let c=0;c<NC;c++){ const j=r*NC+c; GX[j]=-W*.05+c*cw+Math.sin(t*1.05+c*1.7+r*2.3)*cw*.34+Math.sin(c*3.1+r*1.9)*cw*.2; GY[j]=y+Math.cos(t*.85+c*2.1+r*1.3)*ch*.3; } }
-      const line=(at,n)=>{ let j=at(0); g.moveTo(GX[j],GY[j]); for(let i=1;i<n;i++){ const j1=at(i), j2=at(Math.min(n-1,i+1)); g.quadraticCurveTo(GX[j1],GY[j1],(GX[j1]+GX[j2])/2,(GY[j1]+GY[j2])/2); } };
-      for(let r=1;r<=nR;r++){ const k=r/nR, fade=Math.min(1,k*3.2); /* rows fade in with distance: no hard top edge (row 0 is fully faded, so it is skipped) */ g.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.7),ca*(.35+k*.65)*fade*fade); g.lineWidth=.6+k*1.8; g.beginPath(); line(c=>r*NC+c,NC); g.stroke(); }
-      const vg=g.createLinearGradient(0,y0,0,y0+(H-y0)*.4); vg.addColorStop(0,v3rgba(mix(P.wTop,'#ffffff',.7),0)); vg.addColorStop(1,v3rgba(mix(P.wTop,'#ffffff',.7),ca*.75)); for(let c=0;c<=nC;c++){ g.strokeStyle=vg; g.lineWidth=1.1; g.beginPath(); line(r=>r*NC+c,nR+1); g.stroke(); }
-      g.restore(); }
+    const ca=(1-night*.85)*(1-P.gloom)*(.13+.06*(1-d))*.4; /* much fainter: at full strength the web read as a net laid over the water (Claude's review) */ if(FX&&ca>.02){
+      /* speed pass (2026-12-01: the web was 3.6 ms of a 7.9 ms Coral frame on the PC): it is drawn into a picture of its own at a lower
+         density, redrawn at most 50 times a second (it wobbles slowly), and laid on the water with one additive copy each frame. Additive
+         strokes onto a clear picture, then that picture added once, add up to the same light as adding every stroke to the scene */
+      const nR=15, nC=30, y0=hz+H*.035, cw=W*1.1/nC, NC=nC+1, C=REEF_CA, s=Math.max(.75,Math.min(DPR||1,2)*.5), key=W+'|'+H+'|'+hz.toFixed(2)+'|'+s+'|'+P.key+'|'+ca.toFixed(3); /* the palette and the web's strength too (Codex F03) */
+      if(C.k!==key||t-C.t>=.0195||t<C.t){ C.k=key; C.t=t; const cvs=C.cv||(C.cv=document.createElement('canvas')), w=Math.ceil(W*s), h=Math.max(1,Math.ceil((H-y0)*s)); if(cvs.width!==w||cvs.height!==h){ cvs.width=w; cvs.height=h; }
+        const q=cvs.getContext('2d'); q.setTransform(1,0,0,1,0,0); q.globalCompositeOperation='source-over'; q.clearRect(0,0,w,h); q.setTransform(s,0,0,s,0,-y0*s); q.globalCompositeOperation='lighter'; q.lineJoin='round';
+        const GX=V3CREST.gx||(V3CREST.gx=new Float32Array((nR+1)*NC)), GY=V3CREST.gy||(V3CREST.gy=new Float32Array((nR+1)*NC)); /* every grid point once into reused buffers, read by both passes (Codex audit P03) */
+        for(let r=0;r<=nR;r++){ const k=Math.pow(r/nR,1.35), y=y0+k*(H-y0+H*.05), ch=(H-y0)/nR*(.5+k*1.2); for(let c=0;c<NC;c++){ const j=r*NC+c; GX[j]=-W*.05+c*cw+Math.sin(t*1.05+c*1.7+r*2.3)*cw*.34+Math.sin(c*3.1+r*1.9)*cw*.2; GY[j]=y+Math.cos(t*.85+c*2.1+r*1.3)*ch*.3; } }
+        const line=(at,n)=>{ let j=at(0); q.moveTo(GX[j],GY[j]); for(let i=1;i<n;i++){ const j1=at(i), j2=at(Math.min(n-1,i+1)); q.quadraticCurveTo(GX[j1],GY[j1],(GX[j1]+GX[j2])/2,(GY[j1]+GY[j2])/2); } };
+        for(let r=1;r<=nR;r++){ const k=r/nR, fade=Math.min(1,k*3.2); /* rows fade in with distance: no hard top edge (row 0 is fully faded, so it is skipped) */ q.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.7),ca*(.35+k*.65)*fade*fade); q.lineWidth=.6+k*1.8; q.beginPath(); line(c=>r*NC+c,NC); q.stroke(); }
+        const vg=q.createLinearGradient(0,y0,0,y0+(H-y0)*.4); vg.addColorStop(0,v3rgba(mix(P.wTop,'#ffffff',.7),0)); vg.addColorStop(1,v3rgba(mix(P.wTop,'#ffffff',.7),ca*.75)); q.strokeStyle=vg; q.lineWidth=1.1; for(let c=0;c<=nC;c++){ q.beginPath(); line(r=>r*NC+c,nR+1); q.stroke(); } }
+      if(C.cv&&C.cv.width){ g.save(); g.globalCompositeOperation='lighter'; g.drawImage(C.cv,0,y0,C.cv.width/s,C.cv.height/s); g.restore(); } }
     // the sea turtle surfaces now and then for a breath, then glides back down
     { const per=19, k=(t%per)/per; if(k<.32){ const e=k/.32, up=Math.sin(e*Math.PI), tx=W*(.62-e*.12), ty=hz+H*.2+(1-up)*H*.03, s=H*.007, tc=mix('#6a8a4a',P.wMid,Math.min(1,(1-up)*.6+night*.55));
         g.globalAlpha=.35+up*.65; g.fillStyle=mix(tc,'#c8b878',.3); for(const [fx,fy,ro] of [[-1.6,.6,.6+Math.sin(t*3)*.4],[1.4,.7,-.6-Math.sin(t*3)*.4]]){ g.save(); g.translate(tx+fx*s,ty+fy*s); g.rotate(ro); g.beginPath(); g.ellipse(0,s*.8,s*.5,s*1.4,0,0,7); g.fill(); g.restore(); }
@@ -7499,6 +7512,7 @@ depthMotesLayer('reef');
 // (weather, the float's wake, wind gusts, depth haze and motes) are added here by name, at their place in that order. Its colours stay
 // in V3PAL (f_v3scene.js / f2_areas.js) and shared drawing helpers stay in their files.
 // =====================================================================
+const SHELF_SW={cv:null,k:'',t:-1}; /* the swell's own picture (speed pass, 2026-12-01) */
 V3SCENES.shelf = {
   tilt(t){ return Math.sin(t*.42)*.007+Math.sin(t*.17+1)*.004; },
   land(x,P,hz,cnv){
@@ -7521,15 +7535,20 @@ V3SCENES.shelf = {
     v3glitter(P,t,hz,sun);
     // the swell: broad slow rollers with lit faces and darker troughs, breaking into foam here and there
     const foam=mix(P.wTop,'#ffffff',.75), N=6;
+    /* speed pass (2026-12-01: the swell's bands and foam were about 3 ms of a Brine Shelf frame in rain on the PC): the six rollers, their foam and spray are drawn into a picture of their own, redrawn at most 50 times a second (they move slowly), and laid on the sea with one copy each frame; see-through shapes drawn onto a clear picture and then copied once give the same colours as drawing them on the scene */
+    const SC=SHELF_SW, ss=Math.max(1,Math.min(DPR||1,2)*.6), sy0=hz-2, skey=W+'|'+H+'|'+ss+'|'+P.key+'|'+(FX?1:0); /* the horizon is left out: the picture is placed at the current horizon, so a moving horizon never forces a redraw every frame (Codex F01); the effects setting is in (spray, F02) */
+    if(SC.k!==skey||t-SC.t>=.0195||t<SC.t||Math.abs(hz-(SC.hz==null?hz:SC.hz))>H*.002){ SC.k=skey; SC.t=t; SC.hz=hz; const cvs=SC.cv||(SC.cv=document.createElement('canvas')), cw0=Math.ceil(W*ss), ch0=Math.max(1,Math.ceil((H-sy0)*ss)); if(cvs.width!==cw0||cvs.height!==ch0){ cvs.width=cw0; cvs.height=ch0; } const q=cvs.getContext('2d'); q.setTransform(1,0,0,1,0,0); q.globalAlpha=1; q.clearRect(0,0,cw0,ch0); q.setTransform(ss,0,0,ss,0,-sy0*ss);
     for(let r0=0;r0<N;r0++){ const u=((t*.025+r0/N)%1), y=hz+H*.015+Math.pow(u,1.6)*(H-hz)*1.05, amp=1.5+u*H*.028, a=Math.sin(u*Math.PI), sp=W*(.32-u*.1), off=r0*211;
       if(a<.05) continue; const wy=X=>y-amp*(.55+.45*Math.sin((X+off)/sp*Math.PI*2+t*.4)), B=v3crestFill(wy,16,W+16), nB=V3CREST.n; /* the crest once, for both fills (Codex audit P02) */
       const pk=V3CREST.pk||(V3CREST.pk=new Float32Array(13)); for(let k=0;k<=12;k++) pk[k]=.2+.8*Math.max(0,Math.sin(k*1.7+r0*2.1+t*.05+(off%7))); /* the patch strengths once for both gradients, in a reused buffer */
-      const hg=(col,al)=>{ const lg=g.createLinearGradient(0,0,W,0); for(let k=0;k<=12;k++) lg.addColorStop(k/12,v3rgba(col,al*pk[k])); return lg; }; /* patchy along its length, never one even stripe across the screen (Claude's review: "lined paper") */
-      g.fillStyle=hg(P.wBot,.18*a); g.beginPath(); g.moveTo(0,y+amp*3); for(let i=0;i<nB;i++) g.lineTo(i*16,B[i]+amp*1.4); g.lineTo(W,y+amp*4); g.closePath(); g.fill();
-      g.fillStyle=hg(P.wTop,.26*a); g.beginPath(); g.moveTo(0,y+amp); for(let i=0;i<nB;i++) g.lineTo(i*16,B[i]); for(let i=nB-1;i>=0;i--) g.lineTo(i*16,B[i]+amp*.9); g.closePath(); g.fill();
-      g.strokeStyle=v3rgba(foam,.45*a); g.lineWidth=Math.max(1,u*2.6); g.beginPath(); for(let X=0;X<=W;X+=7){ if(V3CN((X+off)*.009+r0*2.3+t*.05)>.5){ const yy=wy(X); g.moveTo(X,yy); g.lineTo(X+7,wy(X+7)); } } g.stroke();
+      const hg=(col,al)=>{ const lg=q.createLinearGradient(0,0,W,0); for(let k=0;k<=12;k++) lg.addColorStop(k/12,v3rgba(col,al*pk[k])); return lg; }; /* patchy along its length, never one even stripe across the screen (Claude's review: "lined paper") */
+      q.fillStyle=hg(P.wBot,.18*a); q.beginPath(); q.moveTo(0,y+amp*3); for(let i=0;i<nB;i++) q.lineTo(i*16,B[i]+amp*1.4); q.lineTo(W,y+amp*4); q.closePath(); q.fill();
+      q.fillStyle=hg(P.wTop,.26*a); q.beginPath(); q.moveTo(0,y+amp); for(let i=0;i<nB;i++) q.lineTo(i*16,B[i]); for(let i=nB-1;i>=0;i--) q.lineTo(i*16,B[i]+amp*.9); q.closePath(); q.fill();
+      q.strokeStyle=v3rgba(foam,.45*a); q.lineWidth=Math.max(1,u*2.6); q.beginPath(); for(let X=0;X<=W;X+=7){ if(V3CN((X+off)*.009+r0*2.3+t*.05)>.5){ const yy=wy(X); q.moveTo(X,yy); q.lineTo(X+7,wy(X+7)); } } q.stroke();
       // spray off the crests nearest you
-      if(FX&&u>.55){ g.fillStyle=v3rgba(foam,.5*a); for(let i=0;i<8;i++){ const X=((i*197+off+t*W*.01)%W), k=((t*1.3+i*.37)%1); if(V3CN((X+off)*.009+r0*2.3+t*.05)<=.5) continue; g.globalAlpha=(1-k)*a; g.beginPath(); g.arc(X+k*W*.01,wy(X)-k*amp*2.5+k*k*amp*2,1+u*1.5,0,7); g.fill(); } g.globalAlpha=1; } }
+      if(FX&&u>.55){ q.fillStyle=v3rgba(foam,.5*a); for(let i=0;i<8;i++){ const X=((i*197+off+t*W*.01)%W), k=((t*1.3+i*.37)%1); if(V3CN((X+off)*.009+r0*2.3+t*.05)<=.5) continue; q.globalAlpha=(1-k)*a; q.beginPath(); q.arc(X+k*W*.01,wy(X)-k*amp*2.5+k*k*amp*2,1+u*1.5,0,7); q.fill(); } q.globalAlpha=1; } }
+    }
+    if(SC.cv&&SC.cv.width) g.drawImage(SC.cv,0,sy0,SC.cv.width/ss,SC.cv.height/ss); /* placed at the current horizon */
     // the bell buoy: rides the swell, rocks, its light blinks after dusk, the bell swings
     { const bx=W*.58, by=hz+H*.12+Math.sin(t*.9)*H*.006, rk=Math.sin(t*.9+.6)*.18, s=H*.006, lit=clamp(night*1.4+d,0,1);
       g.save(); g.translate(bx,by); g.rotate(rk);
@@ -23143,7 +23162,7 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build · Smoother',
-  'Midnight Deep: the storm clouds take far less work to draw, so the water runs smoother in rain and storms. They look the same.',
+  'Smoother on the open sea: Midnight Deep’s storm clouds and storm waves, Coral Shallows’ web of light on the seabed and Brine Shelf’s rolling swell now take far less work to draw. They look the same.',
   '## Test build 2026.12.01-1031 · The last buildings',
   'The Nile: the reed boat sits low in the water, like a real reed boat, instead of standing tall like a bowl.',
   'Maplewoods: the treehouse cabin is bigger, with a door your height, so it no longer looks like a toy against the giant tree.',

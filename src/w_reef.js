@@ -4,6 +4,7 @@
 // (weather, the float's wake, wind gusts, depth haze and motes) are added here by name, at their place in that order. Its colours stay
 // in V3PAL (f_v3scene.js / f2_areas.js) and shared drawing helpers stay in their files.
 // =====================================================================
+const REEF_CA={cv:null,k:'',t:-1}; /* the light web's own picture (speed pass, 2026-12-01) */
 V3SCENES.reef = {
   land(x,P,hz,cnv){
     // far volcanic islands on the horizon
@@ -59,14 +60,19 @@ V3SCENES.reef = {
   live(P,t,hz,sun){ const FX=S.settings.effects, night=P.night, d=P.d;
     v3glitter(P,t,hz,sun);
     // caustics: a wobbling web of light on the sandy bottom, finer far away and bolder close up
-    const ca=(1-night*.85)*(1-P.gloom)*(.13+.06*(1-d))*.4; /* much fainter: at full strength the web read as a net laid over the water (Claude's review) */ if(FX&&ca>.02){ g.save(); g.globalCompositeOperation='lighter'; g.lineJoin='round';
-      const nR=15, nC=30, y0=hz+H*.035, cw=W*1.1/nC, NC=nC+1; /* every grid point once into reused buffers, read by both passes (Codex audit P03: about 1,900 point arrays a frame for 496 points) */
-      const GX=V3CREST.gx||(V3CREST.gx=new Float32Array((nR+1)*NC)), GY=V3CREST.gy||(V3CREST.gy=new Float32Array((nR+1)*NC));
-      for(let r=0;r<=nR;r++){ const k=Math.pow(r/nR,1.35), y=y0+k*(H-y0+H*.05), ch=(H-y0)/nR*(.5+k*1.2); for(let c=0;c<NC;c++){ const j=r*NC+c; GX[j]=-W*.05+c*cw+Math.sin(t*1.05+c*1.7+r*2.3)*cw*.34+Math.sin(c*3.1+r*1.9)*cw*.2; GY[j]=y+Math.cos(t*.85+c*2.1+r*1.3)*ch*.3; } }
-      const line=(at,n)=>{ let j=at(0); g.moveTo(GX[j],GY[j]); for(let i=1;i<n;i++){ const j1=at(i), j2=at(Math.min(n-1,i+1)); g.quadraticCurveTo(GX[j1],GY[j1],(GX[j1]+GX[j2])/2,(GY[j1]+GY[j2])/2); } };
-      for(let r=1;r<=nR;r++){ const k=r/nR, fade=Math.min(1,k*3.2); /* rows fade in with distance: no hard top edge (row 0 is fully faded, so it is skipped) */ g.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.7),ca*(.35+k*.65)*fade*fade); g.lineWidth=.6+k*1.8; g.beginPath(); line(c=>r*NC+c,NC); g.stroke(); }
-      const vg=g.createLinearGradient(0,y0,0,y0+(H-y0)*.4); vg.addColorStop(0,v3rgba(mix(P.wTop,'#ffffff',.7),0)); vg.addColorStop(1,v3rgba(mix(P.wTop,'#ffffff',.7),ca*.75)); for(let c=0;c<=nC;c++){ g.strokeStyle=vg; g.lineWidth=1.1; g.beginPath(); line(r=>r*NC+c,nR+1); g.stroke(); }
-      g.restore(); }
+    const ca=(1-night*.85)*(1-P.gloom)*(.13+.06*(1-d))*.4; /* much fainter: at full strength the web read as a net laid over the water (Claude's review) */ if(FX&&ca>.02){
+      /* speed pass (2026-12-01: the web was 3.6 ms of a 7.9 ms Coral frame on the PC): it is drawn into a picture of its own at a lower
+         density, redrawn at most 50 times a second (it wobbles slowly), and laid on the water with one additive copy each frame. Additive
+         strokes onto a clear picture, then that picture added once, add up to the same light as adding every stroke to the scene */
+      const nR=15, nC=30, y0=hz+H*.035, cw=W*1.1/nC, NC=nC+1, C=REEF_CA, s=Math.max(.75,Math.min(DPR||1,2)*.5), key=W+'|'+H+'|'+hz.toFixed(2)+'|'+s+'|'+P.key+'|'+ca.toFixed(3); /* the palette and the web's strength too (Codex F03) */
+      if(C.k!==key||t-C.t>=.0195||t<C.t){ C.k=key; C.t=t; const cvs=C.cv||(C.cv=document.createElement('canvas')), w=Math.ceil(W*s), h=Math.max(1,Math.ceil((H-y0)*s)); if(cvs.width!==w||cvs.height!==h){ cvs.width=w; cvs.height=h; }
+        const q=cvs.getContext('2d'); q.setTransform(1,0,0,1,0,0); q.globalCompositeOperation='source-over'; q.clearRect(0,0,w,h); q.setTransform(s,0,0,s,0,-y0*s); q.globalCompositeOperation='lighter'; q.lineJoin='round';
+        const GX=V3CREST.gx||(V3CREST.gx=new Float32Array((nR+1)*NC)), GY=V3CREST.gy||(V3CREST.gy=new Float32Array((nR+1)*NC)); /* every grid point once into reused buffers, read by both passes (Codex audit P03) */
+        for(let r=0;r<=nR;r++){ const k=Math.pow(r/nR,1.35), y=y0+k*(H-y0+H*.05), ch=(H-y0)/nR*(.5+k*1.2); for(let c=0;c<NC;c++){ const j=r*NC+c; GX[j]=-W*.05+c*cw+Math.sin(t*1.05+c*1.7+r*2.3)*cw*.34+Math.sin(c*3.1+r*1.9)*cw*.2; GY[j]=y+Math.cos(t*.85+c*2.1+r*1.3)*ch*.3; } }
+        const line=(at,n)=>{ let j=at(0); q.moveTo(GX[j],GY[j]); for(let i=1;i<n;i++){ const j1=at(i), j2=at(Math.min(n-1,i+1)); q.quadraticCurveTo(GX[j1],GY[j1],(GX[j1]+GX[j2])/2,(GY[j1]+GY[j2])/2); } };
+        for(let r=1;r<=nR;r++){ const k=r/nR, fade=Math.min(1,k*3.2); /* rows fade in with distance: no hard top edge (row 0 is fully faded, so it is skipped) */ q.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.7),ca*(.35+k*.65)*fade*fade); q.lineWidth=.6+k*1.8; q.beginPath(); line(c=>r*NC+c,NC); q.stroke(); }
+        const vg=q.createLinearGradient(0,y0,0,y0+(H-y0)*.4); vg.addColorStop(0,v3rgba(mix(P.wTop,'#ffffff',.7),0)); vg.addColorStop(1,v3rgba(mix(P.wTop,'#ffffff',.7),ca*.75)); q.strokeStyle=vg; q.lineWidth=1.1; for(let c=0;c<=nC;c++){ q.beginPath(); line(r=>r*NC+c,nR+1); q.stroke(); } }
+      if(C.cv&&C.cv.width){ g.save(); g.globalCompositeOperation='lighter'; g.drawImage(C.cv,0,y0,C.cv.width/s,C.cv.height/s); g.restore(); } }
     // the sea turtle surfaces now and then for a breath, then glides back down
     { const per=19, k=(t%per)/per; if(k<.32){ const e=k/.32, up=Math.sin(e*Math.PI), tx=W*(.62-e*.12), ty=hz+H*.2+(1-up)*H*.03, s=H*.007, tc=mix('#6a8a4a',P.wMid,Math.min(1,(1-up)*.6+night*.55));
         g.globalAlpha=.35+up*.65; g.fillStyle=mix(tc,'#c8b878',.3); for(const [fx,fy,ro] of [[-1.6,.6,.6+Math.sin(t*3)*.4],[1.4,.7,-.6-Math.sin(t*3)*.4]]){ g.save(); g.translate(tx+fx*s,ty+fy*s); g.rotate(ro); g.beginPath(); g.ellipse(0,s*.8,s*.5,s*1.4,0,0,7); g.fill(); g.restore(); }

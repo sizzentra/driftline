@@ -784,3 +784,4 @@ Director: "Get to work, excited to see the progress tomorrow" (brief, ChatGPT's 
 | Piece | Defined in | Shows up in |
 |---|---|---|
 | `DEEP_SKY`, `deepMass` | `w_deep.js` `sky` | the four storm-cloud bands are painted once per light into wide strips and slid into place each frame; the lightning tops stay live. Measured on the PC pane at 2835x1270: Midnight Deep mean frame gap 12.4 -> 10.0 ms; combinations slower than 120 FPS 77 -> 69 of 440 (mean gap 6.62 -> 6.39 ms) |
+| Speed step 2 | `w_reef.js` `REEF_CA`, `w_shelf.js` `SHELF_SW`, `av_sea034.js` `M34CH` | Coral's light web, Brine Shelf's swell and the storm chop are each drawn into a picture of their own at most 50-60 times a second and copied once a frame. Pane at 2835x1270: combinations slower than 120 FPS 69 -> 53 of 440 (77 before the speed work), mean gap 6.15 ms; Coral 8.3 -> 6.1 ms, Brine Shelf 9.5 -> 6.7 ms, Midnight Deep 12.4 -> 10.0 ms |

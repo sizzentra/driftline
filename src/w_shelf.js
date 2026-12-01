@@ -4,6 +4,7 @@
 // (weather, the float's wake, wind gusts, depth haze and motes) are added here by name, at their place in that order. Its colours stay
 // in V3PAL (f_v3scene.js / f2_areas.js) and shared drawing helpers stay in their files.
 // =====================================================================
+const SHELF_SW={cv:null,k:'',t:-1}; /* the swell's own picture (speed pass, 2026-12-01) */
 V3SCENES.shelf = {
   tilt(t){ return Math.sin(t*.42)*.007+Math.sin(t*.17+1)*.004; },
   land(x,P,hz,cnv){
@@ -26,15 +27,20 @@ V3SCENES.shelf = {
     v3glitter(P,t,hz,sun);
     // the swell: broad slow rollers with lit faces and darker troughs, breaking into foam here and there
     const foam=mix(P.wTop,'#ffffff',.75), N=6;
+    /* speed pass (2026-12-01: the swell's bands and foam were about 3 ms of a Brine Shelf frame in rain on the PC): the six rollers, their foam and spray are drawn into a picture of their own, redrawn at most 50 times a second (they move slowly), and laid on the sea with one copy each frame; see-through shapes drawn onto a clear picture and then copied once give the same colours as drawing them on the scene */
+    const SC=SHELF_SW, ss=Math.max(1,Math.min(DPR||1,2)*.6), sy0=hz-2, skey=W+'|'+H+'|'+ss+'|'+P.key+'|'+(FX?1:0); /* the horizon is left out: the picture is placed at the current horizon, so a moving horizon never forces a redraw every frame (Codex F01); the effects setting is in (spray, F02) */
+    if(SC.k!==skey||t-SC.t>=.0195||t<SC.t||Math.abs(hz-(SC.hz==null?hz:SC.hz))>H*.002){ SC.k=skey; SC.t=t; SC.hz=hz; const cvs=SC.cv||(SC.cv=document.createElement('canvas')), cw0=Math.ceil(W*ss), ch0=Math.max(1,Math.ceil((H-sy0)*ss)); if(cvs.width!==cw0||cvs.height!==ch0){ cvs.width=cw0; cvs.height=ch0; } const q=cvs.getContext('2d'); q.setTransform(1,0,0,1,0,0); q.globalAlpha=1; q.clearRect(0,0,cw0,ch0); q.setTransform(ss,0,0,ss,0,-sy0*ss);
     for(let r0=0;r0<N;r0++){ const u=((t*.025+r0/N)%1), y=hz+H*.015+Math.pow(u,1.6)*(H-hz)*1.05, amp=1.5+u*H*.028, a=Math.sin(u*Math.PI), sp=W*(.32-u*.1), off=r0*211;
       if(a<.05) continue; const wy=X=>y-amp*(.55+.45*Math.sin((X+off)/sp*Math.PI*2+t*.4)), B=v3crestFill(wy,16,W+16), nB=V3CREST.n; /* the crest once, for both fills (Codex audit P02) */
       const pk=V3CREST.pk||(V3CREST.pk=new Float32Array(13)); for(let k=0;k<=12;k++) pk[k]=.2+.8*Math.max(0,Math.sin(k*1.7+r0*2.1+t*.05+(off%7))); /* the patch strengths once for both gradients, in a reused buffer */
-      const hg=(col,al)=>{ const lg=g.createLinearGradient(0,0,W,0); for(let k=0;k<=12;k++) lg.addColorStop(k/12,v3rgba(col,al*pk[k])); return lg; }; /* patchy along its length, never one even stripe across the screen (Claude's review: "lined paper") */
-      g.fillStyle=hg(P.wBot,.18*a); g.beginPath(); g.moveTo(0,y+amp*3); for(let i=0;i<nB;i++) g.lineTo(i*16,B[i]+amp*1.4); g.lineTo(W,y+amp*4); g.closePath(); g.fill();
-      g.fillStyle=hg(P.wTop,.26*a); g.beginPath(); g.moveTo(0,y+amp); for(let i=0;i<nB;i++) g.lineTo(i*16,B[i]); for(let i=nB-1;i>=0;i--) g.lineTo(i*16,B[i]+amp*.9); g.closePath(); g.fill();
-      g.strokeStyle=v3rgba(foam,.45*a); g.lineWidth=Math.max(1,u*2.6); g.beginPath(); for(let X=0;X<=W;X+=7){ if(V3CN((X+off)*.009+r0*2.3+t*.05)>.5){ const yy=wy(X); g.moveTo(X,yy); g.lineTo(X+7,wy(X+7)); } } g.stroke();
+      const hg=(col,al)=>{ const lg=q.createLinearGradient(0,0,W,0); for(let k=0;k<=12;k++) lg.addColorStop(k/12,v3rgba(col,al*pk[k])); return lg; }; /* patchy along its length, never one even stripe across the screen (Claude's review: "lined paper") */
+      q.fillStyle=hg(P.wBot,.18*a); q.beginPath(); q.moveTo(0,y+amp*3); for(let i=0;i<nB;i++) q.lineTo(i*16,B[i]+amp*1.4); q.lineTo(W,y+amp*4); q.closePath(); q.fill();
+      q.fillStyle=hg(P.wTop,.26*a); q.beginPath(); q.moveTo(0,y+amp); for(let i=0;i<nB;i++) q.lineTo(i*16,B[i]); for(let i=nB-1;i>=0;i--) q.lineTo(i*16,B[i]+amp*.9); q.closePath(); q.fill();
+      q.strokeStyle=v3rgba(foam,.45*a); q.lineWidth=Math.max(1,u*2.6); q.beginPath(); for(let X=0;X<=W;X+=7){ if(V3CN((X+off)*.009+r0*2.3+t*.05)>.5){ const yy=wy(X); q.moveTo(X,yy); q.lineTo(X+7,wy(X+7)); } } q.stroke();
       // spray off the crests nearest you
-      if(FX&&u>.55){ g.fillStyle=v3rgba(foam,.5*a); for(let i=0;i<8;i++){ const X=((i*197+off+t*W*.01)%W), k=((t*1.3+i*.37)%1); if(V3CN((X+off)*.009+r0*2.3+t*.05)<=.5) continue; g.globalAlpha=(1-k)*a; g.beginPath(); g.arc(X+k*W*.01,wy(X)-k*amp*2.5+k*k*amp*2,1+u*1.5,0,7); g.fill(); } g.globalAlpha=1; } }
+      if(FX&&u>.55){ q.fillStyle=v3rgba(foam,.5*a); for(let i=0;i<8;i++){ const X=((i*197+off+t*W*.01)%W), k=((t*1.3+i*.37)%1); if(V3CN((X+off)*.009+r0*2.3+t*.05)<=.5) continue; q.globalAlpha=(1-k)*a; q.beginPath(); q.arc(X+k*W*.01,wy(X)-k*amp*2.5+k*k*amp*2,1+u*1.5,0,7); q.fill(); } q.globalAlpha=1; } }
+    }
+    if(SC.cv&&SC.cv.width) g.drawImage(SC.cv,0,sy0,SC.cv.width/ss,SC.cv.height/ss); /* placed at the current horizon */
     // the bell buoy: rides the swell, rocks, its light blinks after dusk, the bell swings
     { const bx=W*.58, by=hz+H*.12+Math.sin(t*.9)*H*.006, rk=Math.sin(t*.9+.6)*.18, s=H*.006, lit=clamp(night*1.4+d,0,1);
       g.save(); g.translate(bx,by); g.rotate(rk);

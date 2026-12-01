@@ -3,7 +3,7 @@
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build · Smoother',
-  'Midnight Deep: the storm clouds take far less work to draw, so the water runs smoother in rain and storms. They look the same.',
+  'Smoother on the open sea: Midnight Deep’s storm clouds and storm waves, Coral Shallows’ web of light on the seabed and Brine Shelf’s rolling swell now take far less work to draw. They look the same.',
   '## Test build 2026.12.01-1031 · The last buildings',
   'The Nile: the reed boat sits low in the water, like a real reed boat, instead of standing tall like a bowl.',
   'Maplewoods: the treehouse cabin is bigger, with a door your height, so it no longer looks like a toy against the giant tree.',

@@ -68,3 +68,11 @@ Checks: the quick check passed except C32 hair (the character work).
 - DL-DEEP-01, the stored strip was drawn squeezed to the strip size instead of its own: **fixed.**
 - DL-DEEP-02, the key rounded the horizon while the paint used it exactly: **fixed.**
 - DL-DEEP-03, the strip and the lightning tops each worked out the masses: **fixed.** `deepMass` serves both.
+
+## Speed: the three stored pictures, STANDARD round 1 (`2026-12-01_112852_6a7011_standard_r1.json`)
+- F01 (important), a moving horizon in the key could force a redraw every frame: **fixed.** The swell and chop leave the horizon out of the key and are placed at the current horizon; only a real move redraws.
+- F02, the swell picture could keep spray after effects were turned off: **fixed.** The effects setting is in its key.
+- F03, the light web could keep the old palette or strength until the next redraw: **fixed.** Both are in its key.
+- F04, the chop picture could cut off the tallest crests: **fixed.** It starts 3% of the screen above the horizon.
+- F05, the 60-a-second limit could skip a nominal 60 Hz frame: **fixed.** A small margin.
+- F06, the density cap at DPR 2 differed from my task text: **left as it is.** The game caps the density at 2 everywhere.
