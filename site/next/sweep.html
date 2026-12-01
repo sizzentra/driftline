@@ -67,6 +67,7 @@ const Q=new URLSearchParams(location.search);
 /* Foundation F1 (2026-11-26): ?save=new|mid|heavy runs every check on that save from tools/saves/ (copied beside this page by the build),
    so a run gives the same result on any machine; the save that was here is put back at the end, and the report goes to sweep_<name>.json */
 const SAVE_NAME=(Q.get('save')||'').replace(/[^a-z0-9_-]/gi,''), ORIG='sweep-orig-save';
+const QA_LAYOUT_ALL=Q.has('qalayout'); /* a second or third save: the simulations already ran on the first one (tools/sweep_all.ps1) */
 async function namedSave(){ const j=await (await fetch('saves/'+SAVE_NAME+'.json',{cache:'no-store'})).json(); return j.save==null?null:(typeof j.save==='string'?j.save:JSON.stringify(j.save)); }
 if(Q.get('only')){ const on=Q.get('only').split(','); document.querySelectorAll('[data-s]').forEach(c=>c.checked=on.includes(c.dataset.s)); }
 if(Q.has('android')) document.querySelector('[data-s="android"]').checked=true;
@@ -130,7 +131,7 @@ async function open(b,w,h,o={}){ if(!o.any&&!inScope(b)) throw SKIP; await blank
   /* on a PC the game under test never goes full screen (2026-11-26): in an invisible browser the phone builds' full-screen request succeeded on the first tap, the frame became 1920x1080, the build stopped being a phone and its pages lost their tabs (qc 252: "mouse wheel" text, missing search and Quests entries). A real phone's full screen is still phone-sized, and the pane refuses the request anyway */
   if(DEV()==='pc') try{ const no=()=>Promise.reject(new Error('no full screen under test')); W.Element.prototype.requestFullscreen=no; W.Element.prototype.webkitRequestFullscreen=no; }catch(e){}
   while(Date.now()-s<25000){ try{ if(W.__ui&&W.__qa&&W.document.getElementById('panel')) break; }catch(e){} await wait(200); }
-  await wait(1500); /* let the first ticks and timers run (a timer's first run goes after loading, #130) */
+  await new Promise(r=>W.requestAnimationFrame(()=>W.requestAnimationFrame(r))); await wait(450); /* let the first frames, ticks and timers run (a timer's first run goes after loading, #130); was a fixed 1.5 s every time a check opened the game (2026-11-30) */
   return W; }
 /* Sharper Tools (2026-11-21): the time limits were made for this PC and the iPhone runs about 8x slower, so every limit is stretched by how
    much slower this device is than the PC (a short fixed piece of work, best of three; the PC takes about 12.5 ms) */
@@ -142,7 +143,7 @@ async function step(sec,name,fn){ const key=sec+' | '+name; const had=R.find(r=>
   try{ const r=await fn(); const ms=performance.now()-s;
     let list=r.list||[], heldN=0; const real=list.filter(x=>{ const hw=heldOf(x); if(hw){ heldN++; return false; } return true; });
     const shown=list.map(x=>{ const hw=heldOf(x); return hw?x+'  ['+hw+']':x; });
-    const ok=r.ok===false||real.length?false:heldN?'held':true; row=add(sec,name,ok,r.detail,ms,shown); }
+    const ok=r.ok===false||real.length?false:heldN?'held':true; row=add(sec,name,ok,r.detail,ms,shown); if(r.times) row.times=r.times; }
   catch(e){ if(e===SKIP){ saveRun(null); status('skipped (other platform): '+name); return null; } row=add(sec,name,false,'threw: '+(e&&e.message||e),performance.now()-s); }
   row.errs=errs; saveRun(null); return row; }
 
@@ -167,12 +168,13 @@ async function boot(label,keep){ for(const [b,w,h] of plan([['pc',1920,1080],['a
 async function paths(){ await step('Start-up with every Path','choose a Path in every tier',async()=>{ const [b,w,h]=plan([['pc',1920,1080]])[0]; const W=await open(b,w,h); const n=W.__pathsAll(); return {detail:n+' tiers chosen and saved'}; });
   await boot('Start-up with every Path',true); }
 
-async function qa(b,w,h){ await step('Test suite (__qa)',b+' '+w+'×'+h,async()=>{ const W=await open(b,w,h); const r=await timed(300000,W.__qa());
-    return {detail:r.pass+' of '+(r.pass+r.fail)+' pass', list:r.fails.map(f=>'['+f.sys+'] '+f.name+': '+f.detail)}; }); }
+async function qa(b,w,h,layout){ await step('Test suite (__qa)',b+' '+w+'×'+h+(layout?' (screen tests)':''),async()=>{ const W=await open(b,w,h); const r=await timed(300000,W.__qa(undefined,{layoutOnly:!!layout}));
+    return {detail:r.pass+' of '+(r.pass+r.fail)+' pass', list:r.fails.map(f=>'['+f.sys+'] '+f.name+': '+f.detail), times:(r.all||[]).map(t=>[t.ms||0,t.sys,t.name.slice(0,90)]).sort((a,c)=>c[0]-a[0])}; }); } /* every test's time, slowest first, in the report (2026-11-30: making the checks faster) */
 
-async function content(extreme){ for(const [b,w,h] of plan(CONTENT_SIZES,[[667,375],[440,460]])) await step(extreme?'Content (extreme save)':'Content (__contentQC)',(b==='pc'?'PC ':'phone ')+w+'×'+h,async()=>{
+async function content(extreme){ const sizes=Q.has('main')?CONTENT_SIZES.filter(([b,w])=>w===956||w===1920):CONTENT_SIZES; /* ?main: the quick check looks at the director's own sizes only (iPhone 956×440, PC 1920×1080); the full sweep keeps all seven */
+  for(const [b,w,h] of plan(sizes,Q.has('main')?[]:[[667,375],[440,460]])) await step(extreme?'Content (extreme save)':'Content (__contentQC)',(b==='pc'?'PC ':'phone ')+w+'×'+h,async()=>{
     const W=await open(b,w,h); const r=await timed(400000,W.__contentQC(extreme?{extreme:true}:{}));
-    return {detail:r.pages+' pages, '+r.tabs+' tabs, '+r.cards+' cards', list:r.list}; }); }
+    return {detail:r.pages+' pages, '+r.tabs+' tabs, '+r.cards+' cards', list:r.list, times:r.timing?Object.entries(r.timing).map(([k,v])=>[Math.round(v),'content',k]):undefined}; }); }
 
 /* C13: picking an option never moves it (__snapQC): every page and tab, phones and PC */
 async function snapAll(){ for(const [b,w,h] of plan([['ios',956,440],['ios',667,375],['pc',1920,1080],['pc',1440,900],['pc',1024,640]],[[667,375]])) await step('Options stay put (__snapQC)',(b==='pc'?'PC ':'phone ')+w+'×'+h,async()=>{ const W=await open(b,w,h); const r=await timed(300000,W.__snapQC()); return {detail:r.pages+' pages, '+r.tabs+' tabs, '+r.taps+' options tapped', list:r.list}; }); }
@@ -233,7 +235,8 @@ async function run(resume){
     if(on('gate')) await gate();
     if(on('boot')) await boot('Start-up',false);
     if(on('paths')) await paths();
-    if(on('qa')){ if(DEV()==='pc'){ await qa('ios',956,440); await qa('pc',1920,1080); await qa('pc',1440,900); if(on('android')) await qa('android',915,412); } else for(const [b,w,h] of plan([])) await qa(b,w,h); }
+    /* the whole suite once per build family (phones share one code path: CLAUDE.md platform rule 6), the extra sizes only the tests a screen size can change */
+    if(on('qa')){ if(DEV()==='pc'){ await qa('ios',956,440,QA_LAYOUT_ALL); await qa('pc',1920,1080,QA_LAYOUT_ALL); await qa('pc',1440,900,true); if(on('android')) await qa('android',915,412,true); } else for(const [b,w,h] of plan([])) await qa(b,w,h,QA_LAYOUT_ALL); }
     if(on('content')) await content(false);
     if(on('extreme')) await content(true);
     if(on('snap')) await snapAll();

@@ -310,7 +310,7 @@ function chooseCatch(){
   if(Math.random() < junkChance()) return Object.assign({kind:'junk', item:pickJunk()}, weak);
   const dm=distanceMods();
   const rare = rareScore(dm, G.lastCast>farAt(), G.inHot, p);
-  let pool=SP.filter(s=>s.loc===S.loc && timeOk(s,p)); if(G.inHot&&G.hotMin){ const mx=Math.max(...pool.map(s=>s.r)), up=pool.filter(s=>s.r>=Math.min(G.hotMin,mx)); if(up.length) pool=up; } /* C29: a hotspot's color is its lowest rarity (or the best this water has at this hour) */ if(maxed('lucky') && !G.simRoll && (S.stats.caught+1)%25===0 && pool.some(s=>s.r>=2)) pool=pool.filter(s=>s.r>=2);
+  let pool=SP.filter(s=>s.loc===S.loc && timeOk(s,p)); if(G.inHot&&G.hotMin){ const mx=Math.max(...pool.map(s=>s.r)), up=pool.filter(s=>s.r>=Math.min(G.hotMin,mx)); if(up.length) pool=up; } /* C29: a hotspot's color is its lowest rarity (or the best this water has at this hour) */ if(maxed('lucky') && !G.simRoll && ((S.stats.caught+1)%25===0||S.stats.luckyOwed===1) && pool.some(s=>s.r>=2)) pool=pool.filter(s=>s.r>=2);
   const ws=pool.map(s=>catchW(s,pool,rare,b));
   let x=Math.random()*ws.reduce((a,c)=>a+c,0), sp=pool[0]; for(let i=0;i<pool.length;i++){ x-=ws[i]; if(x<=0){ sp=pool[i]; break; } }
   return rollFish(sp,{dist:{rare:dm.rare,weight:dm.weight}});
@@ -363,8 +363,8 @@ function landFishCore(){
   const xp = Math.round((5+Math.sqrt(f.value/(f.shiny?4:1))*3)*RAR[sp.r].xp*(f.shiny?2:1)*(1+streakBonus)*xpMult()*(weather().xp||1)*(relic('mentor')?1.25:1)*(spec('collector')&&isNew?3:1)*1);
   /* (Naturalist's Scales for new species moved: it is a mastery skill now, director 2026-11-23) */
   f.demand = demandSp().id===sp.id; if(f.demand) S.stats.demand++; f.streakBonus=streakBonus;
-  { const ce=coolerEntry(f); S.cooler.push(ce); G.lastEntry=ce; } S.stats.caught++; if(f.shiny===2) S.stats.prism=(S.stats.prism||0)+1; if(f.hy) S.stats.hybrid=(S.stats.hybrid||0)+1;
-  const preyB=[]; for(const p of (f.prey||[])){ journalAdd(p); S.stats.caught++; S.cooler.push(coolerEntry(p)); preyB.push(['k','Swallowed '+p.sp.name+' ('+kgStr(p.kg)+'): in your cooler'+(S.cooler.length>gv('cooler')?' (over its limit)':'')]); } /* C19 (director + Cam, 2026-11-20): fish a predator swallowed always go to the cooler, even past its limit */
+  { const ce=coolerEntry(f); S.cooler.push(ce); G.lastEntry=ce; } S.stats.caught++; if(sp.r>=2) S.stats.luckyOwed=0; if(f.shiny===2) S.stats.prism=(S.stats.prism||0)+1; if(f.hy) S.stats.hybrid=(S.stats.hybrid||0)+1;
+  const preyB=[]; for(const p of (f.prey||[])){ journalAdd(p); S.stats.caught++; if(S.stats.caught%25===0) S.stats.luckyOwed=1; /* a swallowed fish took the 25th place: the Lucky Charm guarantee goes to the next catch (fishing audit DL-11, 2026-11-30) */ S.cooler.push(coolerEntry(p)); preyB.push(['k','Swallowed '+p.sp.name+' ('+kgStr(p.kg)+'): in your cooler'+(S.cooler.length>gv('cooler')?' (over its limit)':'')]); } /* C19 (director + Cam, 2026-11-20): fish a predator swallowed always go to the cooler, even past its limit */
   if(f.shiny) S.stats.shiny++; if(f.trophy) S.stats.trophies++; if(f.storm && sp.r>=3) S.stats.stormEpic++; if(f.storm && sp.r>=4) S.stats.stormLeg=(S.stats.stormLeg||0)+1; { const wk=weather().k; if(isNight()) S.stats.night=(S.stats.night||0)+1; if(wk==='Rainbow'&&f.shiny) S.stats.rainbowShiny=(S.stats.rainbowShiny||0)+1; if(wk==='Blood Moon'&&sp.r>=3) S.stats.bloodEpic=(S.stats.bloodEpic||0)+1; } /* feats: Eye of the storm, Night shift, Rainbow's end, Blood moon rising */
   const scl0=RAR[sp.r].sc*(f.shiny?3:1)*(f.trophy?(maxed('trophy')?3:1.5):1)*(relic('luckyscale')?1.2:1), scB=rodBonus('scales');
   const scl=catchScales(scl0,scB); if(scl) S.scales+=scl;

@@ -68,13 +68,16 @@ const PATH_RANKS=[50,150,400,1000,2500], PATH_RN=['','I','II','III','IV','V'];
 const pathRank = id => { const n=(S.pathXP&&S.pathXP[id])||0; let r=0; while(r<5&&n>=PATH_RANKS[r]) r++; return r; };
 const pathPow = id => 1+.1*pathRank(id);
 function pathChosen(){ return S.specs ? Object.values(S.specs).filter(Boolean) : []; }
-function pathMul(k){ let m=1; if(!S||!S.specs) return 1; for(const id of pathChosen()){ const fx=PATH_FX[id]; if(!fx||!fx.mul||fx.mul[k]==null||(fx.when&&!fx.when())) continue; m*=1+(fx.mul[k]-1)*pathPow(id); } return Math.max(.05,m); }
-function pathAdd(k){ let v=0; if(!S||!S.specs) return 0; for(const id of pathChosen()){ const fx=PATH_FX[id]; if(fx&&fx.addv&&fx.addv[k]!=null) v+=fx.addv[k]*(k==='nibplus'?1:pathPow(id)); } return v; }
-function pathSave(){ for(const id of pathChosen()){ const fx=PATH_FX[id]; if(fx&&fx.save&&Math.random()<fx.save*pathPow(id)) return true; } return false; }
+/* the chosen Paths that work now: a Path kept from an earlier voyage works again once you reach its fork's level, as the Prestige page promises
+   (fishing audit B1, 2026-11-30: the newer Paths and their ranks worked from level 1; spec() already followed the rule). Effects and Path XP read this. */
+function pathActive(){ if(!S.specs) return []; const out=[]; for(const ti in S.specs){ const id=S.specs[ti], T=SPEC_TIERS[+ti]; if(id&&T&&S.lvl>=T.lvl) out.push(id); } return out; }
+function pathMul(k){ let m=1; if(!S||!S.specs) return 1; for(const id of pathActive()){ const fx=PATH_FX[id]; if(!fx||!fx.mul||fx.mul[k]==null||(fx.when&&!fx.when())) continue; m*=1+(fx.mul[k]-1)*pathPow(id); } return Math.max(.05,m); }
+function pathAdd(k){ let v=0; if(!S||!S.specs) return 0; for(const id of pathActive()){ const fx=PATH_FX[id]; if(fx&&fx.addv&&fx.addv[k]!=null) v+=fx.addv[k]*(k==='nibplus'?1:pathPow(id)); } return v; }
+function pathSave(){ for(const id of pathActive()){ const fx=PATH_FX[id]; if(fx&&fx.save&&Math.random()<fx.save*pathPow(id)) return true; } return false; }
 const spinEvery = () => SPIN_EVERY/pathMul('spin');
 // bonus keys: the new paths' additions plus +1% sale price and XP per rank of every chosen path
 stepOn('bonus', function(v,k){ if(!S||!S.specs) return v; let add=0;
-    for(const id of pathChosen()){ const fx=PATH_FX[id]; if(fx&&fx.add&&fx.add[k]!=null&&(!fx.when||fx.when())) add+=fx.add[k]*pathPow(id); if(k==='sell'||k==='xp') add+=.01*pathRank(id); }
+    for(const id of pathActive()){ const fx=PATH_FX[id]; if(fx&&fx.add&&fx.add[k]!=null&&(!fx.when||fx.when())) add+=fx.add[k]*pathPow(id); if(k==='sell'||k==='xp') add+=.01*pathRank(id); }
     return BONUS_CAP[k] ? Math.min(BONUS_CAP[k], v+add) : v+add; });
 // weather paths
 { const _w=weather; weather=function(){ const w=_w(); if(!S||!S.specs) return w; const amp=(x,m)=>x>1?1+(x-1)*m:x; let o=w;
@@ -92,8 +95,8 @@ stepOn('rollFish', function(f,sp){ if(f&&sp&&sp.r>=5){ const m=pathMul('mythval'
 { const _v=voyageLegacy; voyageLegacy=function(){ return _v()*pathMul('legacy'); }; }
 stepOn('aqFishBase', function(v,f){ return f&&f.hy ? v*pathMul('hyaq') : v; });
 // ranks grow with every fish landed while a path is chosen
-stepOn('landFish', { before(){ const f=G.fish; return f&&f.kind==='fish'; }, after(was){
-    try{ if(was&&S.specs){ S.pathXP=S.pathXP||{}; for(const id of pathChosen()){ const r0=pathRank(id); S.pathXP[id]=(S.pathXP[id]||0)+1; const r1=pathRank(id);
+stepOn('landFish', { before(){ const f=G.fish; return f&&f.kind==='fish'?pathActive():null; }, after(was){ /* the Paths active when the fish bit: the catch that reopens a Path does not rank it (Codex review, batch 2) */
+    try{ if(was&&S.specs){ S.pathXP=S.pathXP||{}; for(const id of was){ const r0=pathRank(id); S.pathXP[id]=(S.pathXP[id]||0)+1; const r1=pathRank(id);
       if(r1>r0){ const T=SPEC_TIERS.find(T=>T.opts.some(o=>o[0]===id)), o=T&&T.opts.find(o=>o[0]===id); if(o) setTimeout(()=>toast('Path rank up: '+o[1]+' is now rank '+PATH_RN[r1]+'.'),600); } } } }catch(e){ oops('cg_paths:pathChosen',e); } } });
 // saves: pathXP is a plain map of path id → fish landed
 function pathsClean(t){ try{ const px={}; if(t.pathXP&&typeof t.pathXP==='object') for(const k in t.pathXP){ const n=+t.pathXP[k]; if(PATH_FX[k]!==undefined||SPEC_TIERS.some(T=>T.opts.some(op=>op[0]===k))) if(isFinite(n)&&n>0) px[k]=Math.floor(n); } t.pathXP=px;

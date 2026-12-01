@@ -11,7 +11,7 @@ A text fix, a number, one page's look or one water's art: edit → build → `ne
 ## The same steps with the one-command tools (since 2026-11-26)
 1. Edit `src/`.
 2. `powershell -ExecutionPolicy Bypass -File build.ps1 -Preview` (5 seconds; it refuses garbled characters, bad bug-log rows, unused functions and new wrap layers).
-3. Gate and the one check: `powershell -ExecutionPolicy Bypass -File tools/sweep_all.ps1 -Saves new -Only gate,boot` plus the part that covers the change (`-Only gate,content`, `-Only gate,qa`, `-Only gate,maps` ...). In the pane: `next/sweep.html?only=gate&go`.
+3. The checks for what changed: `powershell -ExecutionPolicy Bypass -File tools/sweep_all.ps1` (QUICK, the default since 2026-11-30: it reads the uncommitted files and runs only what they can affect: PC files test PC, phone files the phones, shared files both; any code runs gate, start-up, the test suite and the content check at 1920×1080 and 956×440; a water's scene file adds its map check; one save). Narrower by hand: `-Only gate,boot`, `-Only gate,content`, `-For pc`. In the pane: `next/sweep.html?only=gate&go`.
 4. A change that must not alter anything on screen: `tools/baseline.ps1 -Check` must pass. A change that is meant to alter the look: check, read the list of what changed (it must be only what you meant), then `tools/baseline.ps1 -Make`.
 5. One line under `## New in this build` in `src/pc/notes_test.js` and/or `src/mobile/notes_test.js` (curly apostrophes only).
 6. Publish: the `publish-test` skill. Update CLAUDE.md "Where we left off" (stamp and one line).

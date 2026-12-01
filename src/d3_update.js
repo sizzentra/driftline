@@ -514,6 +514,9 @@ const rodLvl = (id=S.rods.eq) => S.rods.lvl[id]||0;
 function rodAtts(id=S.rods.eq){ return (S.rods.att[id]||[]).filter(a=>ATT_I[a] && S.atts[a]).slice(0,(ROD_I[id]||ROD_I.bamboo).slots); }
 /* what each slot holds, by position ('' = empty): the slot buttons edit stored positions, so the page must show stored positions too
    (fishing audit F06, 2026-11-30: drawing the packed rodAtts() list showed attachments one slot early after a slot was cleared) */
+/* the rod and its attachments stay as they are while a fish is on the line (fishing audit C14, 2026-11-30: changing them mid-fight changed reel,
+   grip and tension live while the spool length stayed the old rod's) */
+function rodBusy(){ if(G.st==='bite'||G.st==='reeling'||G.st==='landing'){ toast('Land your fish first, then change your rod.'); return true; } return false; }
 function rodSlots(id=S.rods.eq){ const n=(ROD_I[id]||ROD_I.bamboo).slots, L=S.rods.att[id]||[]; return Array.from({length:n},(_,i)=>{ const a=L[i]; return a&&ATT_I[a]&&S.atts[a]&&L.indexOf(a)===i ? a : ''; }); }
 function attVal(a){ const t=S.atts[a]||0; return t ? ATT_I[a].v[t-1] : 0; }
 /* Knowledge Rod, new species chance: a fish missing from your Fish Log bites more often, in the one weighting the catch roll and the on-screen
@@ -738,10 +741,10 @@ const CARD_FISH = ['','Minnow','Perch','Trout','Bass','Carp','Pike','Salmon','Tu
 // ---------- actions for this update ----------
 actOn('rodeq rodbuy rodup rodatt attbuy pettint petacc pethat petcol claimall patches safereset restorebk autobk autobkkept duckagain prize', function(b){ const k=b.dataset.k, i=+b.dataset.i;
   switch(b.dataset.act){
-    case 'rodeq': if(S.rods.owned.includes(k)){ S.rods.eq=k; toast('You pick up the '+ROD_I[k].name+'.'); } return 'render';
+    case 'rodeq': if(rodBusy()) return 'skip'; if(S.rods.owned.includes(k)){ S.rods.eq=k; toast('You pick up the '+ROD_I[k].name+'.'); } return 'render';
     case 'rodbuy': { const r=ROD_I[k]; if(!r||r.src!=='shop'||S.rods.owned.includes(k)||S.money<r.price||S.scales<rodScales(r)||!S.unlocked.includes(r.need)) return 'skip'; S.money-=r.price; S.scales-=rodScales(r); S.rods.owned.push(k); S.rods.eq=k; sfx.coin(); toast('New rod: '+r.name+'!'); return 'render'; }
     case 'rodup': { const c=rodUpCost(k); if(rodLvl(k)>=10||S.money<c.coins||S.scales<c.scales) return 'skip'; S.money-=c.coins; S.scales-=c.scales; S.rods.lvl[k]=rodLvl(k)+1; sfx.catch(2); toast(ROD_I[k].name+' is now level '+S.rods.lvl[k]); return 'render'; }
-    case 'rodatt': { const [si,a]=k.split(':'); const id=S.rods.eq, list=(S.rods.att[id]||[]).slice(); list[+si]=a||''; S.rods.att[id]=list.slice(0,rod().slots); return 'render'; }
+    case 'rodatt': { if(rodBusy()) return 'skip'; const [si,a]=k.split(':'); const id=S.rods.eq, list=(S.rods.att[id]||[]).slice(); list[+si]=a||''; S.rods.att[id]=list.slice(0,rod().slots); return 'render'; }
     case 'attbuy': { const t=S.atts[k]||0; if(t>=ATT_MAX) return 'skip'; const c=ATT_COST[t]; if(S.money<c[0]||S.scales<c[1]) return 'skip'; S.money-=c[0]; S.scales-=c[1]; S.atts[k]=t+1; sfx.coin(); toast(ATT_I[k].name+' tier '+(t+1)+'!');
       const cur=S.rods.att[S.rods.eq]||[]; if(!t && cur.filter(Boolean).length<rod().slots && !cur.includes(k)){ const l=cur.slice(); const free=l.findIndex(x=>!x); if(free>=0) l[free]=k; else l.push(k); S.rods.att[S.rods.eq]=l.slice(0,rod().slots); } return 'render'; }
     case 'pettint': { const tt=PET_TINTS.find(x=>x[0]===k); if(!tt) return 'skip'; PET_PV=null; if(!S.petTints.includes(k)){ if(!tt[2]||S.money<tt[2]) return 'skip'; S.money-=tt[2]; S.petTints.push(k); sfx.coin(); } petLook().tint=k; return 'render'; }

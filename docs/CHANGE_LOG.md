@@ -724,3 +724,12 @@ From the Claude + Codex fishing audit (`docs/reviews/codex/2026-11-30_fishing_au
 | PC: its own re-sorting removed (the `patchHTML` wrap in `ui_patch_card.js`, the "wide to the end" moves in `ui_patch_reader.js` and `ui_settings_notes.js`, the dead `.pnr-grid` rules in `ui_header_narrow.js`); PC only widens the cards and flows lines into two columns; the test notes pop-up is titled "New in this test build" | `pc/` |
 | Phones held sideways flow long topic cards into two columns | `mobile/settings08.js` |
 | Every older entry with more than 4 lines and no headings got topic headings (38 in all; no wording changed) | `d3_update.js` PATCHES, `mobile/notes_release.js` |
+
+## Fishing audit fixes, batch 2, and faster checks (2026-11-30, test builds)
+| Change | Where |
+|---|---|
+| Kept Paths work only from their fork's level after setting sail (`pathActive`; feats still count chosen Paths) | `cg_paths.js`, `r_rest.js` |
+| Unlocking a water mid-cast or mid-fight no longer moves you; rods, attachments and presets can't change while a fish is on (`rodBusy`) | `e_ui.js`, `d3_update.js`, `bz_rods06.js` |
+| A perfect hook's rest lasts 1.5 s of real time, no swim either | `c2_fightfeel.js` |
+| A swallowed fish taking the 25th catch carries the Lucky Charm guarantee to the next catch (`S.stats.luckyOwed`, cleared by a rare catch, also in rest mode) | `c_logic.js`, `r_rest.js` |
+| Checks: QUICK by default (picked from the changed files), `-Full` before a huge test patch or a live release; the suite runs once per build family and the extra sizes and saves run only the screen tests (`QA_LOGIC`, `layoutOnly`, `&qalayout`); the content check jumps animations to their end (`qaSettle`); 0.45 s instead of 1.5 s after a game copy loads; the Boardwalk test no longer redraws 2,400 times; the reports list every test's and the content check's times | `tools/sweep_all.ps1`, `tools/sweep.html`, `bn_qa04.js`, skills |

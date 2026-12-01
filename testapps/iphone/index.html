@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-2157';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-2306';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -1968,7 +1968,7 @@ function chooseCatch(){
   if(Math.random() < junkChance()) return Object.assign({kind:'junk', item:pickJunk()}, weak);
   const dm=distanceMods();
   const rare = rareScore(dm, G.lastCast>farAt(), G.inHot, p);
-  let pool=SP.filter(s=>s.loc===S.loc && timeOk(s,p)); if(G.inHot&&G.hotMin){ const mx=Math.max(...pool.map(s=>s.r)), up=pool.filter(s=>s.r>=Math.min(G.hotMin,mx)); if(up.length) pool=up; } /* C29: a hotspot's color is its lowest rarity (or the best this water has at this hour) */ if(maxed('lucky') && !G.simRoll && (S.stats.caught+1)%25===0 && pool.some(s=>s.r>=2)) pool=pool.filter(s=>s.r>=2);
+  let pool=SP.filter(s=>s.loc===S.loc && timeOk(s,p)); if(G.inHot&&G.hotMin){ const mx=Math.max(...pool.map(s=>s.r)), up=pool.filter(s=>s.r>=Math.min(G.hotMin,mx)); if(up.length) pool=up; } /* C29: a hotspot's color is its lowest rarity (or the best this water has at this hour) */ if(maxed('lucky') && !G.simRoll && ((S.stats.caught+1)%25===0||S.stats.luckyOwed===1) && pool.some(s=>s.r>=2)) pool=pool.filter(s=>s.r>=2);
   const ws=pool.map(s=>catchW(s,pool,rare,b));
   let x=Math.random()*ws.reduce((a,c)=>a+c,0), sp=pool[0]; for(let i=0;i<pool.length;i++){ x-=ws[i]; if(x<=0){ sp=pool[i]; break; } }
   return rollFish(sp,{dist:{rare:dm.rare,weight:dm.weight}});
@@ -2021,8 +2021,8 @@ function landFishCore(){
   const xp = Math.round((5+Math.sqrt(f.value/(f.shiny?4:1))*3)*RAR[sp.r].xp*(f.shiny?2:1)*(1+streakBonus)*xpMult()*(weather().xp||1)*(relic('mentor')?1.25:1)*(spec('collector')&&isNew?3:1)*1);
   /* (Naturalist's Scales for new species moved: it is a mastery skill now, director 2026-11-23) */
   f.demand = demandSp().id===sp.id; if(f.demand) S.stats.demand++; f.streakBonus=streakBonus;
-  { const ce=coolerEntry(f); S.cooler.push(ce); G.lastEntry=ce; } S.stats.caught++; if(f.shiny===2) S.stats.prism=(S.stats.prism||0)+1; if(f.hy) S.stats.hybrid=(S.stats.hybrid||0)+1;
-  const preyB=[]; for(const p of (f.prey||[])){ journalAdd(p); S.stats.caught++; S.cooler.push(coolerEntry(p)); preyB.push(['k','Swallowed '+p.sp.name+' ('+kgStr(p.kg)+'): in your cooler'+(S.cooler.length>gv('cooler')?' (over its limit)':'')]); } /* C19 (director + Cam, 2026-11-20): fish a predator swallowed always go to the cooler, even past its limit */
+  { const ce=coolerEntry(f); S.cooler.push(ce); G.lastEntry=ce; } S.stats.caught++; if(sp.r>=2) S.stats.luckyOwed=0; if(f.shiny===2) S.stats.prism=(S.stats.prism||0)+1; if(f.hy) S.stats.hybrid=(S.stats.hybrid||0)+1;
+  const preyB=[]; for(const p of (f.prey||[])){ journalAdd(p); S.stats.caught++; if(S.stats.caught%25===0) S.stats.luckyOwed=1; /* a swallowed fish took the 25th place: the Lucky Charm guarantee goes to the next catch (fishing audit DL-11, 2026-11-30) */ S.cooler.push(coolerEntry(p)); preyB.push(['k','Swallowed '+p.sp.name+' ('+kgStr(p.kg)+'): in your cooler'+(S.cooler.length>gv('cooler')?' (over its limit)':'')]); } /* C19 (director + Cam, 2026-11-20): fish a predator swallowed always go to the cooler, even past its limit */
   if(f.shiny) S.stats.shiny++; if(f.trophy) S.stats.trophies++; if(f.storm && sp.r>=3) S.stats.stormEpic++; if(f.storm && sp.r>=4) S.stats.stormLeg=(S.stats.stormLeg||0)+1; { const wk=weather().k; if(isNight()) S.stats.night=(S.stats.night||0)+1; if(wk==='Rainbow'&&f.shiny) S.stats.rainbowShiny=(S.stats.rainbowShiny||0)+1; if(wk==='Blood Moon'&&sp.r>=3) S.stats.bloodEpic=(S.stats.bloodEpic||0)+1; } /* feats: Eye of the storm, Night shift, Rainbow's end, Blood moon rising */
   const scl0=RAR[sp.r].sc*(f.shiny?3:1)*(f.trophy?(maxed('trophy')?3:1.5):1)*(relic('luckyscale')?1.2:1), scB=rodBonus('scales');
   const scl=catchScales(scl0,scB); if(scl) S.scales+=scl;
@@ -2612,7 +2612,7 @@ function ffInit(){ const f=G.fish; G.surge3=null;
   else if(f&&f.kind==='fish'&&fishRank(f)>=2&&G.d0<25){ G.ffOpen=true; G.ffRest=.35; }
   G.swim=null; G.swimT=rnd(FF.SWIM_EVERY[0],FF.SWIM_EVERY[1]); G.swStep=0; G.swNext=0; G.swN=0;
   if(G.perfect){ G.ffOpen=false; G.ffRest=Math.max(FF.PERFECT_REST,G.ffRest); } /* Cam: a perfect hook holds the fish still for 1.5 s */
-  G.combo=0; G.pops=[]; G.ppw=0; G.tell=null; G.prevRin=0; G.dartNext=false; G.dartLeft=0; G.grooveT=0; G.reelHold=0; G.restHold=0; G.ffMin=0; G.lastK=null; G.dQ=0; if(G.perfect) feelPop('Perfect hook!'); /* Feel lab */ }
+  G.combo=0; G.pops=[]; G.ppw=0; G.tell=null; G.prevRin=0; G.dartNext=false; G.dartLeft=0; G.grooveT=0; G.reelHold=0; G.restHold=0; G.ffMin=G.perfect?FF.PERFECT_REST:0; /* a perfect hook: no move for 1.5 s of real time (fishing audit F18, 2026-11-30: the rest ran faster as temper rose) */ G.lastK=null; G.dQ=0; if(G.perfect) feelPop('Perfect hook!'); /* Feel lab */ }
 // how often the fish acts, from its temper: 1x calm, up to FF.TEMPER_RATE x at full temper (Cam: full temper = rapid moves)
 const ffRate = () => 1+(FF.TEMPER_RATE-1)*clamp((G.temper||0)/3,0,1);
 /* the weight a fish fights with: a small hybrid fights as one of its usual size (Cam, round 4: "weight does not reduce a small hybrid's fight", nor do the light-fish line rules apply) */
@@ -2670,7 +2670,7 @@ function fightNew(dt){
   else if(!G.ffA){ G.ffRest-=dt*ffRate(); G.ffMin=Math.max(0,(G.ffMin||0)-dt); if(G.ffRest<=0&&G.ffMin<=0){ if(G.sta<=0&&Math.random()>.12) G.ffRest=rnd(2,4); /* Cam: a tired fish rarely moves */ else { G.swim=null; const k=ffPick(f,rk,waterDeep(S.loc)), st=k==='run'?ffRunStyle(f):null; if(FEEL.tell>0&&k!=='jump'){ G.tell={k,st,t:FEEL.tell}; G.ev='tell'; sfx.warn(); } else ffStart(f,rk,tk,I,lively,k,st); } } }
   // between moves: still, or swimming toward you (Cam: unannounced; 0.25-3 s; rarer fish less often and for shorter)
   if(!G.ffA && G.sta>0){ if(G.swim){ G.swim.t-=dt; if(G.swim.t<=0) G.swim=null; }
-    G.swimT-=dt; if(G.swimT<=0){ G.swimT=rnd(FF.SWIM_EVERY[0],FF.SWIM_EVERY[1]); if(!G.swim && Math.random()<FF.SWIM_P[tk]) G.swim={t:clamp(rnd(FF.SWIM_T[0],FF.SWIM_T[1])*(1-.1*tk),FF.SWIM_T[0],FF.SWIM_T[1]), k:rnd(FF.SWIM_K[0],FF.SWIM_K[1])}; } }
+    G.swimT-=dt; if(G.swimT<=0){ G.swimT=rnd(FF.SWIM_EVERY[0],FF.SWIM_EVERY[1]); if(!G.swim && !(G.ffMin>0) && Math.random()<FF.SWIM_P[tk]) G.swim={t:clamp(rnd(FF.SWIM_T[0],FF.SWIM_T[1])*(1-.1*tk),FF.SWIM_T[0],FF.SWIM_T[1]), k:rnd(FF.SWIM_K[0],FF.SWIM_K[1])}; } }
   else if(G.ffA) G.swim=null;
   let gainK=G.surge3?0:(G.swim?G.swim.k:1), outV=0, tenRate=0; const A=G.ffA; const runV=(.8+1.0*rel)*(1+.06*tk)*(1+.2*Math.log10(1+kg))*(.5+.5*G.sta)*I*gearK*(1-rodBonus('grip'))*(1-.04*pr('grappler'));
   if(A){ A.t+=dt;
@@ -4132,6 +4132,9 @@ const rodLvl = (id=S.rods.eq) => S.rods.lvl[id]||0;
 function rodAtts(id=S.rods.eq){ return (S.rods.att[id]||[]).filter(a=>ATT_I[a] && S.atts[a]).slice(0,(ROD_I[id]||ROD_I.bamboo).slots); }
 /* what each slot holds, by position ('' = empty): the slot buttons edit stored positions, so the page must show stored positions too
    (fishing audit F06, 2026-11-30: drawing the packed rodAtts() list showed attachments one slot early after a slot was cleared) */
+/* the rod and its attachments stay as they are while a fish is on the line (fishing audit C14, 2026-11-30: changing them mid-fight changed reel,
+   grip and tension live while the spool length stayed the old rod's) */
+function rodBusy(){ if(G.st==='bite'||G.st==='reeling'||G.st==='landing'){ toast('Land your fish first, then change your rod.'); return true; } return false; }
 function rodSlots(id=S.rods.eq){ const n=(ROD_I[id]||ROD_I.bamboo).slots, L=S.rods.att[id]||[]; return Array.from({length:n},(_,i)=>{ const a=L[i]; return a&&ATT_I[a]&&S.atts[a]&&L.indexOf(a)===i ? a : ''; }); }
 function attVal(a){ const t=S.atts[a]||0; return t ? ATT_I[a].v[t-1] : 0; }
 /* Knowledge Rod, new species chance: a fish missing from your Fish Log bites more often, in the one weighting the catch roll and the on-screen
@@ -4356,10 +4359,10 @@ const CARD_FISH = ['','Minnow','Perch','Trout','Bass','Carp','Pike','Salmon','Tu
 // ---------- actions for this update ----------
 actOn('rodeq rodbuy rodup rodatt attbuy pettint petacc pethat petcol claimall patches safereset restorebk autobk autobkkept duckagain prize', function(b){ const k=b.dataset.k, i=+b.dataset.i;
   switch(b.dataset.act){
-    case 'rodeq': if(S.rods.owned.includes(k)){ S.rods.eq=k; toast('You pick up the '+ROD_I[k].name+'.'); } return 'render';
+    case 'rodeq': if(rodBusy()) return 'skip'; if(S.rods.owned.includes(k)){ S.rods.eq=k; toast('You pick up the '+ROD_I[k].name+'.'); } return 'render';
     case 'rodbuy': { const r=ROD_I[k]; if(!r||r.src!=='shop'||S.rods.owned.includes(k)||S.money<r.price||S.scales<rodScales(r)||!S.unlocked.includes(r.need)) return 'skip'; S.money-=r.price; S.scales-=rodScales(r); S.rods.owned.push(k); S.rods.eq=k; sfx.coin(); toast('New rod: '+r.name+'!'); return 'render'; }
     case 'rodup': { const c=rodUpCost(k); if(rodLvl(k)>=10||S.money<c.coins||S.scales<c.scales) return 'skip'; S.money-=c.coins; S.scales-=c.scales; S.rods.lvl[k]=rodLvl(k)+1; sfx.catch(2); toast(ROD_I[k].name+' is now level '+S.rods.lvl[k]); return 'render'; }
-    case 'rodatt': { const [si,a]=k.split(':'); const id=S.rods.eq, list=(S.rods.att[id]||[]).slice(); list[+si]=a||''; S.rods.att[id]=list.slice(0,rod().slots); return 'render'; }
+    case 'rodatt': { if(rodBusy()) return 'skip'; const [si,a]=k.split(':'); const id=S.rods.eq, list=(S.rods.att[id]||[]).slice(); list[+si]=a||''; S.rods.att[id]=list.slice(0,rod().slots); return 'render'; }
     case 'attbuy': { const t=S.atts[k]||0; if(t>=ATT_MAX) return 'skip'; const c=ATT_COST[t]; if(S.money<c[0]||S.scales<c[1]) return 'skip'; S.money-=c[0]; S.scales-=c[1]; S.atts[k]=t+1; sfx.coin(); toast(ATT_I[k].name+' tier '+(t+1)+'!');
       const cur=S.rods.att[S.rods.eq]||[]; if(!t && cur.filter(Boolean).length<rod().slots && !cur.includes(k)){ const l=cur.slice(); const free=l.findIndex(x=>!x); if(free>=0) l[free]=k; else l.push(k); S.rods.att[S.rods.eq]=l.slice(0,rod().slots); } return 'render'; }
     case 'pettint': { const tt=PET_TINTS.find(x=>x[0]===k); if(!tt) return 'skip'; PET_PV=null; if(!S.petTints.includes(k)){ if(!tt[2]||S.money<tt[2]) return 'skip'; S.money-=tt[2]; S.petTints.push(k); sfx.coin(); } petLook().tint=k; return 'render'; }
@@ -11037,7 +11040,7 @@ function restTick(dt){ if(!S.settings.rest){ G.st='idle'; return; } RST.t+=dt; p
   else if(RST.phase==='reel'){ RST.k+=dt/11; const x0=castX(.55), x1=W*.24; G.bob.x=x0+(x1-x0)*RST.k+Math.sin(RST.t*3)*2; G.bob.y=waterY(G.bob.x); if(Math.random()<dt*1.5) splash(G.bob.x,G.bob.y,5);
     if(RST.k>=1){ restLand(); } } }
 function restLand(){ const f=chooseCatch(); splash(G.bob.x,G.bob.y,18); sfx.pull();
-  if(f.kind==='fish'){ journalAdd(f); S.cooler.push(coolerEntry(f)); S.stats.caught++; for(const p of (f.prey||[])){ journalAdd(p); if(S.cooler.length<gv('cooler')) S.cooler.push(coolerEntry(p)); }
+  if(f.kind==='fish'){ journalAdd(f); S.cooler.push(coolerEntry(f)); S.stats.caught++; if(f.sp&&f.sp.r>=2) S.stats.luckyOwed=0; /* the Lucky Charm guarantee is paid (Codex review, batch 2) */ for(const p of (f.prey||[])){ journalAdd(p); if(S.cooler.length<gv('cooler')) S.cooler.push(coolerEntry(p)); }
     const xp=Math.round((5+Math.sqrt(f.value)*3)*RAR[f.sp.r].xp*xpMult()*(pr("dozer")>=5?1:.6)); addXP(xp); checkBounties(f.sp,f.kg); checkBounties2(f);
     toast('While resting you caught a '+(f.shiny===2?PRISM[f.pv].n+' prismatic ':f.shiny?'shiny ':'')+(f.hy?'hybrid ':'')+f.sp.name+' ('+kgStr(f.kg)+')'+(f.prey&&f.prey.length?', with a '+f.prey[0].sp.name+' inside':'')+'.'); sfx.catch(f.sp.r); }
   else if(f.kind==='junk'){ S.junk[f.item.id]=(S.junk[f.item.id]||0)+1; const c=earn(curLoc().loot*rnd(.8,1.2)*coinMult()); toast('While resting you fished up '+f.item.name+' (+'+fmt(c)+' coins).'); }
@@ -11074,7 +11077,7 @@ if(/[?&]test\b/.test(location.search)) window.__fightSim=(opts)=>{ const B=__bal
  return out; };
 /* Pet Nap (Rest path, batch 5, replaces Homebody with the decorations): while you rest, each pet with you gains a bond point every
    minute (the favorite two), up to 20 a day from napping. First version; the amount is tuned in the balance batch. */
-function petNap(dt){ if(!pathChosen().includes('petnap')) return; RST.nap=(RST.nap||0)+dt; if(RST.nap<60) return; RST.nap=0; const today=dayKey();
+function petNap(dt){ if(!pathActive().includes('petnap')) return; RST.nap=(RST.nap||0)+dt; if(RST.nap<60) return; RST.nap=0; const today=dayKey();
   for(const id of [S.pet,S.pet2]){ if(!id||!PETI[id]) continue; const b=S.bond[id]||(S.bond[id]={xp:0,day:today,today:0}); if(b.napDay!==today){ b.napDay=today; b.nap=0; } if(b.nap>=20) continue; b.nap++; b.xp+=id===S.pet?2:1; } }
 
 // =====================================================================
@@ -15236,7 +15239,7 @@ rpInit();
 /* every load runs rpClean: a step of migrate() in c_logic.js */
 // keep the preset in use matching what you hold
 function rpSync(){ try{ const i=S.rodPreset; if(i<0||!S.rodPresets[i]||!S.rods.owned.includes(S.rods.eq)) return; S.rodPresets[i]={rod:S.rods.eq, att:(S.rods.att[S.rods.eq]||[]).slice(0,rod().slots)}; }catch(e){ oops('bz_rods06:owned.includes',e); } }
-function rpUse(i){ const p=S.rodPresets[i]; if(!p||!S.rods.owned.includes(p.rod)) return false; S.rods.eq=p.rod; S.rods.att[p.rod]=p.att.filter(a=>!a||S.atts[a]).slice(0,ROD_I[p.rod].slots); S.rodPreset=i; save(); return true; }
+function rpUse(i){ const p=S.rodPresets[i]; if(!p||!S.rods.owned.includes(p.rod)||rodBusy()) return false; S.rods.eq=p.rod; S.rods.att[p.rod]=p.att.filter(a=>!a||S.atts[a]).slice(0,ROD_I[p.rod].slots); S.rodPreset=i; save(); return true; }
 function rpSave(i){ if(!S.rods.owned.includes(S.rods.eq)) return false; S.rodPresets[i]={rod:S.rods.eq, att:(S.rods.att[S.rods.eq]||[]).slice(0,rod().slots)}; S.rodPreset=i; save(); return true; }
 function rpClear(i){ S.rodPresets[i]=null; if(S.rodPreset===i) S.rodPreset=-1; save(); }
 rpLive=true; /* from here on every save() runs rpSync first (c_logic.js) */
@@ -15819,13 +15822,16 @@ const PATH_RANKS=[50,150,400,1000,2500], PATH_RN=['','I','II','III','IV','V'];
 const pathRank = id => { const n=(S.pathXP&&S.pathXP[id])||0; let r=0; while(r<5&&n>=PATH_RANKS[r]) r++; return r; };
 const pathPow = id => 1+.1*pathRank(id);
 function pathChosen(){ return S.specs ? Object.values(S.specs).filter(Boolean) : []; }
-function pathMul(k){ let m=1; if(!S||!S.specs) return 1; for(const id of pathChosen()){ const fx=PATH_FX[id]; if(!fx||!fx.mul||fx.mul[k]==null||(fx.when&&!fx.when())) continue; m*=1+(fx.mul[k]-1)*pathPow(id); } return Math.max(.05,m); }
-function pathAdd(k){ let v=0; if(!S||!S.specs) return 0; for(const id of pathChosen()){ const fx=PATH_FX[id]; if(fx&&fx.addv&&fx.addv[k]!=null) v+=fx.addv[k]*(k==='nibplus'?1:pathPow(id)); } return v; }
-function pathSave(){ for(const id of pathChosen()){ const fx=PATH_FX[id]; if(fx&&fx.save&&Math.random()<fx.save*pathPow(id)) return true; } return false; }
+/* the chosen Paths that work now: a Path kept from an earlier voyage works again once you reach its fork's level, as the Prestige page promises
+   (fishing audit B1, 2026-11-30: the newer Paths and their ranks worked from level 1; spec() already followed the rule). Effects and Path XP read this. */
+function pathActive(){ if(!S.specs) return []; const out=[]; for(const ti in S.specs){ const id=S.specs[ti], T=SPEC_TIERS[+ti]; if(id&&T&&S.lvl>=T.lvl) out.push(id); } return out; }
+function pathMul(k){ let m=1; if(!S||!S.specs) return 1; for(const id of pathActive()){ const fx=PATH_FX[id]; if(!fx||!fx.mul||fx.mul[k]==null||(fx.when&&!fx.when())) continue; m*=1+(fx.mul[k]-1)*pathPow(id); } return Math.max(.05,m); }
+function pathAdd(k){ let v=0; if(!S||!S.specs) return 0; for(const id of pathActive()){ const fx=PATH_FX[id]; if(fx&&fx.addv&&fx.addv[k]!=null) v+=fx.addv[k]*(k==='nibplus'?1:pathPow(id)); } return v; }
+function pathSave(){ for(const id of pathActive()){ const fx=PATH_FX[id]; if(fx&&fx.save&&Math.random()<fx.save*pathPow(id)) return true; } return false; }
 const spinEvery = () => SPIN_EVERY/pathMul('spin');
 // bonus keys: the new paths' additions plus +1% sale price and XP per rank of every chosen path
 stepOn('bonus', function(v,k){ if(!S||!S.specs) return v; let add=0;
-    for(const id of pathChosen()){ const fx=PATH_FX[id]; if(fx&&fx.add&&fx.add[k]!=null&&(!fx.when||fx.when())) add+=fx.add[k]*pathPow(id); if(k==='sell'||k==='xp') add+=.01*pathRank(id); }
+    for(const id of pathActive()){ const fx=PATH_FX[id]; if(fx&&fx.add&&fx.add[k]!=null&&(!fx.when||fx.when())) add+=fx.add[k]*pathPow(id); if(k==='sell'||k==='xp') add+=.01*pathRank(id); }
     return BONUS_CAP[k] ? Math.min(BONUS_CAP[k], v+add) : v+add; });
 // weather paths
 { const _w=weather; weather=function(){ const w=_w(); if(!S||!S.specs) return w; const amp=(x,m)=>x>1?1+(x-1)*m:x; let o=w;
@@ -15843,8 +15849,8 @@ stepOn('rollFish', function(f,sp){ if(f&&sp&&sp.r>=5){ const m=pathMul('mythval'
 { const _v=voyageLegacy; voyageLegacy=function(){ return _v()*pathMul('legacy'); }; }
 stepOn('aqFishBase', function(v,f){ return f&&f.hy ? v*pathMul('hyaq') : v; });
 // ranks grow with every fish landed while a path is chosen
-stepOn('landFish', { before(){ const f=G.fish; return f&&f.kind==='fish'; }, after(was){
-    try{ if(was&&S.specs){ S.pathXP=S.pathXP||{}; for(const id of pathChosen()){ const r0=pathRank(id); S.pathXP[id]=(S.pathXP[id]||0)+1; const r1=pathRank(id);
+stepOn('landFish', { before(){ const f=G.fish; return f&&f.kind==='fish'?pathActive():null; }, after(was){ /* the Paths active when the fish bit: the catch that reopens a Path does not rank it (Codex review, batch 2) */
+    try{ if(was&&S.specs){ S.pathXP=S.pathXP||{}; for(const id of was){ const r0=pathRank(id); S.pathXP[id]=(S.pathXP[id]||0)+1; const r1=pathRank(id);
       if(r1>r0){ const T=SPEC_TIERS.find(T=>T.opts.some(o=>o[0]===id)), o=T&&T.opts.find(o=>o[0]===id); if(o) setTimeout(()=>toast('Path rank up: '+o[1]+' is now rank '+PATH_RN[r1]+'.'),600); } } } }catch(e){ oops('cg_paths:pathChosen',e); } } });
 // saves: pathXP is a plain map of path id → fish landed
 function pathsClean(t){ try{ const px={}; if(t.pathXP&&typeof t.pathXP==='object') for(const k in t.pathXP){ const n=+t.pathXP[k]; if(PATH_FX[k]!==undefined||SPEC_TIERS.some(T=>T.opts.some(op=>op[0]===k))) if(isFinite(n)&&n>0) px[k]=Math.floor(n); } t.pathXP=px;
@@ -22742,6 +22748,9 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'A challenge you finish in its last second counts as a win. Trophy Weigh-in rivals no longer get your own catch bonuses.',
   'Path ranks and Second Hook twins are saved right away with the catch. Loading another save no longer keeps the old save’s Feats group bonuses.',
   'Fighter’s Grip and Grappler now say what they really do. Grappler at full rank makes legendary and mythic opening surges shorter.',
+  'After setting sail, a Path you kept works again once you reach its level (some worked from level 1). The perfect hook’s pause always lasts its full 1.5 seconds.',
+  'Unlocking a water while a fish is on no longer pulls you there; travel once you reel in. Rods and attachments can’t be swapped mid-fight.',
+  'Lucky Charm: if a swallowed fish lands as your 25th catch, the guaranteed rare fish comes on your next catch instead.',
   '## New in this build · Angler size',
   'The angler, his pets and his shadow are smaller next to the buildings, so homes no longer look like dollhouses beside him.',
   '## New in this build · Weather',
@@ -23279,7 +23288,7 @@ const snap=()=>JSON.stringify(S);
 function restore(s){ const o=JSON.parse(s); for(const k of Object.keys(S)) delete S[k]; Object.assign(S,o); }
 /* every page a player can open: side-panel sections, More, AND the pages reached from the top bar (Cooler, Aquarium, Home, Fish Log...), which belong to no section on phones (2026-11-19: checks that walked only MENU_SECS never saw the pages in the director's screenshots). Shared by __qa and __contentQC. */
 const qaAllPages=()=>[...new Set([...MENU_SECS.flatMap(s=>s.tabs),...MENU_MORE.tabs,...[...$('tabs').querySelectorAll(':scope > [data-tab]')].map(b=>b.dataset.tab),'trophy'])].filter(t=>t&&t!=='dash');
-function T(name,fn){ const s0=snap(); const g0={st:G.st}; let r; const cv0=window.__cvBytes, t0=performance.now(), cvN=window.__cvAll.length; try{ r=fn(); }catch(e){ r={ok:false, detail:'THREW '+(e&&e.message)+' '+String(e&&e.stack||'').split('\n')[1]}; }
+function T(name,fn){ if(QA.layoutOnly&&QA_LOGIC.test(name)) return true; /* a simulation: already run once on this build's first size */ const s0=snap(); const g0={st:G.st}; let r; const cv0=window.__cvBytes, t0=performance.now(), cvN=window.__cvAll.length; try{ r=fn(); }catch(e){ r={ok:false, detail:'THREW '+(e&&e.message)+' '+String(e&&e.stack||'').split('\n')[1]}; }
   finally{ try{ restore(s0); G.st=g0.st==="idle"?"idle":G.st; }catch(e){ oops('qa:restore',e); } try{ window.__cvFree(cvN); }catch(e){ oops('qa:window.__cvFree',e); } /* #151: the pictures this test drew and dropped are released before the next test */ }
   const ok=r===true||!!(r&&r.ok===true); QA.R.push({sys:QA.sys, name, ok, detail:r===true?'':(r&&r.detail!=null?String(r.detail):String(r)), cvMB:+((window.__cvBytes-cv0)/1048576).toFixed(1), ms:Math.round(performance.now()-t0)}); return ok; }
 function TOLD(name,fn){ return T('old fight (Tester tools › Fishing: Old): '+name,()=>{ const k=FISH_OLD; FISH_OLD=true; try{ return fn(); } finally{ FISH_OLD=k; } }); } /* Cam's fight feel: the old fight's own tests run with the switch on Old */
@@ -23606,6 +23615,13 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
       const tier=SPEC_TIERS.findIndex(T=>T.lvl<=S.lvl&&T.opts.some(o=>PATH_FX[o[0]]!==undefined)); if(tier>=0){ const pid=SPEC_TIERS[tier].opts.find(o=>PATH_FX[o[0]]!==undefined)[0]; S.specs={}; S.specs[tier]=pid; S.pathXP={}; let saved=null; save=()=>{ saved=JSON.parse(JSON.stringify(S.pathXP||{})); };
         const sp=SP.find(s=>s.loc===S.loc&&!s.meme); G.fish=rollFish(sp,{noHybrid:true,noPrey:true}); G.st='landing'; landFish(); try{ hideCard(); }catch(x){ oops('qa:hideCard',x); } G.st='idle'; if(!saved||saved[pid]!==1) e.push('the last save after a catch did not hold the new Path XP: '+JSON.stringify(saved)); }
     } finally{ save=sv; toast=ts; restore(keep); } return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'ok'}; });
+  T('fishing audit 2026-11-30, batch 2: kept Paths work only from their level, no rod change mid-fight, a perfect hook rests 1.5 s, a swallowed fish never takes the Lucky Charm guarantee (B1, C14, F18, DL-11)',()=>{ const e=[], keep=snap(), sv=save, ts=toast; save=()=>{}; toast=()=>{}; try{
+      const ti=SPEC_TIERS.findIndex(T=>T.lvl>1), pid=ti>=0&&SPEC_TIERS[ti].opts[0][0]; if(pid){ S.specs={}; S.specs[ti]=pid; S.lvl=1; if(pathActive().includes(pid)) e.push('a Path works below its level'); if(!pathChosen().includes(pid)) e.push('the Path was forgotten'); S.lvl=SPEC_TIERS[ti].lvl; if(!pathActive().includes(pid)) e.push('the Path does not work at its level'); }
+      const own=S.rods.owned.slice(), other=RODS.find(r=>r.id!==S.rods.eq); if(other){ if(!own.includes(other.id)) S.rods.owned.push(other.id); const eq0=S.rods.eq; G.st='reeling'; act('rodeq',{k:other.id}); if(S.rods.eq!==eq0) e.push('the rod changed mid-fight'); G.st='idle'; act('rodeq',{k:other.id}); if(S.rods.eq!==other.id) e.push('the rod does not change when idle'); }
+      if(fishNew()){ G.fish=rollFish(SP.find(s=>s.r>=2&&!s.meme),{noHybrid:true,noPrey:true}); G.perfect=true; G.lastCast=.9; ffInit(); if(!(G.ffMin>=FF.PERFECT_REST-1e-9)) e.push('perfect hook rest '+G.ffMin); G.perfect=false; G.fish=null; G.st='idle'; }
+      const sp=SP.find(s=>s.r===0&&!s.meme&&!isPredator(s)), big=SP.find(s=>s.r>=2&&!s.meme&&s.id!==sp.id); S.stats.caught=23; S.stats.luckyOwed=0; S.cooler=[]; const f=rollFish(sp,{noHybrid:true,noPrey:true}); f.prey=[rollFish(sp,{noHybrid:true,noPrey:true})]; G.fish=f; G.st='landing'; landFish(); try{ hideCard(); }catch(x){ oops('qa:hideCard',x); } G.st='idle'; if(S.stats.caught!==25||!S.stats.luckyOwed) e.push('the guarantee was not carried over ('+S.stats.caught+', '+S.stats.luckyOwed+')');
+      G.fish=rollFish(big,{noHybrid:true,noPrey:true}); G.st='landing'; landFish(); try{ hideCard(); }catch(x){ oops('qa:hideCard',x); } G.st='idle'; if(S.stats.luckyOwed) e.push('the guarantee stayed after a rare catch');
+    } finally{ save=sv; toast=ts; G.st='idle'; G.fish=null; restore(keep); } return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'ok'}; });
   T('fishing audit 2026-11-30: the Scales chance rod never pays fewer Scales than no rod (B3)',()=>{ const e=[], R=Math.random; try{ Math.random=()=>.9999;
       for(const b of [.4,.5,1,1.2,1.5,2.25,3,3.6,4.5,9]) for(const k of [0,.15,.3,.6,1]){ const got=catchScales(b,k), floor=Math.round(b); if(got<floor) e.push(b+' with +'+k+': '+got+' < '+floor); }
       Math.random=()=>0; if(catchScales(1.5,.15)!==3) e.push('the extra part never comes: '+catchScales(1.5,.15));
@@ -23636,7 +23652,7 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
     S.tab='bait'; openMenu('bait'); const t=$('panel').textContent; if(!/Favorite foods/.test(t)) e.push('no Favorite foods group in the bait shop'); closeMenu();
     return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:FOOD_KEYS.length+' foods, '+FOOD_KEYS.map(k=>BAIT[k].price).join('/')}; });
   T('[11] Paths: 15 forks from level 5 to 75, every new path works, ranks grow, remove costs the fork fee, the page shows every fork with its fee',()=>{ const e=[];
-    if(SPEC_TIERS.length!==15) e.push(SPEC_TIERS.length+' forks'); const ids=SPEC_TIERS.flatMap(T=>T.opts.map(o=>o[0])); if(new Set(ids).size!==ids.length) e.push('duplicate path ids');
+    S.lvl=Math.max(S.lvl,99); /* every fork open: a kept Path works only from its level (fishing audit B1) */ if(SPEC_TIERS.length!==15) e.push(SPEC_TIERS.length+' forks'); const ids=SPEC_TIERS.flatMap(T=>T.opts.map(o=>o[0])); if(new Set(ids).size!==ids.length) e.push('duplicate path ids');
     const lv=PATH_ORDER.map(i=>SPEC_TIERS[i].lvl); if(lv[0]!==5||lv[lv.length-1]!==75) e.push('levels '+lv.join(','));
     for(const T of SPEC_TIERS.slice(5)) for(const o of T.opts) if(!PATH_FX[o[0]]) e.push(o[0]+' has no effect');
     for(let i=1;i<PATH_ORDER.length;i++) if(specFee(PATH_ORDER[i])<specFee(PATH_ORDER[i-1])) e.push('fee falls at '+SPEC_TIERS[PATH_ORDER[i]].name);
@@ -23985,7 +24001,7 @@ T('page tabs: a part hidden by a page tab never stays on screen (a forced style 
     window.__off=off0; return e.length?{ok:false,detail:e.slice(0,6).join(' | ')}:{ok:true}; });
   T('Boardwalk pays prizes: duck, scratch and higher-or-lower never pay coins; wear prizes are never duplicates or prize-counter items; owning everything pays tickets',()=>{ const e=[]; S.specs={}; S.pathXP={}; /* ticket amounts are without Paths (Ticket Master raises them); T() puts the save back */ S.money=1e12; const m0=S.money, B=bestLoot(); let cost=0;
     // feats are paused while the games run: a hat won at the duck pond can finish "Hat trick" (2,000 coins), which is the feat paying, not the game
-    const cf=checkFeats; checkFeats=function(){}; try{ for(let i=0;i<300;i++){ act('duckagain'); act('duckpick',{i:i%6}); duck=null; act('buyscratch'); act('scratchall'); scratch=null; act('hilostart'); act('hilo',{k:hilo&&hilo.card<=7?'hi':'lo'}); if(hilo&&!hilo.done&&hilo.streak) act('hilocash'); hilo=null; cost+=B*5; } } finally{ checkFeats=cf; }
+    const cf=checkFeats, rp=renderPanel; checkFeats=function(){}; renderPanel=function(){}; /* the payouts are checked, not the page: redrawing it 2,400 times took 35 s on phones (2026-11-30) */ try{ for(let i=0;i<300;i++){ act('duckagain'); act('duckpick',{i:i%6}); duck=null; act('buyscratch'); act('scratchall'); scratch=null; act('hilostart'); act('hilo',{k:hilo&&hilo.card<=7?'hi':'lo'}); if(hilo&&!hilo.done&&hilo.streak) act('hilocash'); hilo=null; cost+=B*5; } } finally{ checkFeats=cf; renderPanel=rp; }
     if(S.money!==m0-cost) e.push('games paid '+fmt(S.money-(m0-cost))+' coins');
     const left=bwWearPool().length; /* wear left to win after the games (a save that owns everything has none: then there is nothing to draw) */ const seen=new Set(); let r, guard=0; while((r=bwWearPrize(guard%3===0))&&guard++<2000){ const key=r.wear.kind+':'+r.wear.id; if(seen.has(key)) e.push('duplicate '+key); seen.add(key); if((r.wear.kind==='petacc'&&r.wear.id in PRIZE_ACC)||(r.wear.kind==='pettint'&&r.wear.id in PRIZE_TINT)) e.push('prize-counter item '+key); }
     if(!seen.size&&left) e.push('no wear prizes at all'); if(bwWearPool().length||bwPool().some(x=>!bwOwned(x))) e.push('pool not empty after drawing everything');
@@ -24056,7 +24072,17 @@ fuzz(){ QA.sys='Adversarial';
 }};
 // fixed-phase helper for synchronous tests (the async __setPhase also hunts for clear weather)
 function __setPhaseSync(ph){ for(let k=0;k<80;k++){ const cur=(window.__realNow()/1000%CYCLE)/CYCLE; window.__off=((ph-cur+1)%1)*CYCLE*1000+k*CYCLE*1000; if(weather().k==='Clear') return true; } return false; }
-window.__qa=async(groups)=>{ QA.R=[]; const keep=snap(), tab=S.tab, off=window.__off; QA.realSave=QA.realSave||save; QA.realToast=QA.realToast||toast; clearTimeout(QA.settleT); const os=QA.realSave, ot=QA.realToast; save=function(){}; window.__qaToasts=new Set(); toast=function(m){ try{ __qaToasts.add(String(m)); }catch(e){ oops('qa:__qaToasts.add',e); } }; /* every pop-up the tests cause is kept for the text check (__textInv) */
+/* layout-only runs (2026-11-30, faster checks without losing any): the extra screen sizes and the extra saves only run the tests whose result
+   can depend on the screen or the save's pages; the simulations and rule checks run once per build on the first size (QA_LOGIC, plus every
+   group but 'ui') */
+const QA_LOGIC=/^(fight pass|each water bait|Cam’s fight feel|Cam’s fish feel|old fight \(|Boardwalk pays prizes|fishing audit|C29 hotspots|C19 fish a predator|C32 hair)/;
+/* bring the page to where it ends up instead of waiting a fixed time: two frames, then every running animation or transition that ends (never
+   the looping ones) is jumped to its end, the same state it reaches on its own; anything still moving gets at most the old fixed wait
+   (2026-11-30: the content check waited 220 ms a page and 180 ms a tab for the menu's slide-in) */
+async function qaSettle(cap){ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); const A=document.getAnimations().filter(a=>a.playState==='running'&&!(a.effect&&a.effect.getTiming&&a.effect.getTiming().iterations===Infinity));
+  for(const a of A){ try{ a.finish(); }catch(e){ /* quiet: an animation with no end cannot be finished; it is waited for below */ } } await new Promise(r=>requestAnimationFrame(r));
+  if(A.length) await Promise.race([Promise.all(A.map(a=>a.finished.catch(()=>{ /* quiet: a cancelled animation rejects, by design */ }))),new Promise(r=>setTimeout(r,cap))]); }
+window.__qa=async(groups,opts={})=>{ QA.layoutOnly=!!opts.layoutOnly; if(QA.layoutOnly&&!groups) groups=['ui']; QA.R=[]; const keep=snap(), tab=S.tab, off=window.__off; QA.realSave=QA.realSave||save; QA.realToast=QA.realToast||toast; clearTimeout(QA.settleT); const os=QA.realSave, ot=QA.realToast; save=function(){}; window.__qaToasts=new Set(); toast=function(m){ try{ __qaToasts.add(String(m)); }catch(e){ oops('qa:__qaToasts.add',e); } }; /* every pop-up the tests cause is kept for the text check (__textInv) */
   try{ for(const g of (groups||Object.keys(GROUPS))) GROUPS[g]();
     // async: save codes
     QA.sys='Saves'; const i=QA.R.findIndex(r=>r.name.startsWith('save code')); try{ const ref=JSON.parse(snap()); const c=await makeCode(); const o=await readCode(c); const diff=['money','lvl','journal','unlocked','hunts','docks','dock','gear','cooler','tank'].filter(k=>JSON.stringify(o[k])!==JSON.stringify(ref[k])); if(i>=0) QA.R[i]={sys:'Saves',name:QA.R[i].name,ok:!diff.length&&c.startsWith('DL'),detail:!diff.length?'code '+c.length+' chars':'differs: '+diff.join(',')}; }catch(e){ if(i>=0) QA.R[i]={sys:'Saves',name:QA.R[i].name,ok:false,detail:'THREW '+e.message}; }
@@ -24094,21 +24120,25 @@ window.__creatureBox=id=>{ const sp=SPI[id]; if(!sp) return null; const c=docume
 // the save back afterwards. {only:[pages]} checks just those pages; {keepOpen:true} leaves the last one open to look at. Rules 5 (result + buttons visible together on phones) and 6 (alignment) are checked by eye.
 const CONTENT_QC_EXCEPT={ pc:['Fishmonger’s Gamble'] }; /* approved exceptions to rule 4 (no room for a picture), listed in PLATFORM_DESIGN */
 function contentQCExtreme(){ if(window.DL_PREVIEW) testerUnlock('all'); S.money=1e15; S.tickets=999999999; S.scales=999999999; const cap=gv('cooler'); const L=SP.filter(s=>s&&s.name).sort((a,b)=>b.name.length-a.name.length).slice(0,12); S.cooler=[]; for(let i=0;i<cap;i++){ const s=L[i%L.length]; S.cooler.push({ab:{k:'bite',t:0,w:.8},id:s.id,kg:999.9,sh:1,tr:0,value:9e11}); } }
-if(/[?&]test\b/.test(location.search)) window.__contentQC=async(o={})=>{ const wait=ms=>new Promise(r=>setTimeout(r,ms)), plat=window.DL_BUILD||'', exc=CONTENT_QC_EXCEPT[plat]||[]; const keep=snap(), os=save, ot=toast; const out=new Set(); let pages=0, tabs=0, cards=0, state=null;
-  const box=e=>{ if(e.closest("details:not([open])")&&!e.closest("summary")) return null; /* folded away: not on screen */ const r=e.getBoundingClientRect(); if(r.width<1||r.height<1||!e.getClientRects().length) return null; const cs=getComputedStyle(e); if(cs.visibility==='hidden'||+cs.opacity<.05) return null; return r; };
+if(/[?&]test\b/.test(location.search)) window.__contentQC=async(o={})=>{ const wait=ms=>new Promise(r=>setTimeout(r,ms)), settle=qaSettle, plat=window.DL_BUILD||'', exc=CONTENT_QC_EXCEPT[plat]||[]; const keep=snap(), os=save, ot=toast; const out=new Set(); let pages=0, tabs=0, cards=0, state=null;
+  /* one page's measurements are taken once and reused within a check (2026-11-30: each card walked its elements three times and asked
+     for every size and style again; the page does not change while it is checked) */
+  let BC=null, SC=null; const csOf=e=>{ if(SC){ let s=SC.get(e); if(!s){ s=getComputedStyle(e); SC.set(e,s); } return s; } return getComputedStyle(e); };
+  const boxRaw=e=>{ if(e.closest("details:not([open])")&&!e.closest("summary")) return null; /* folded away: not on screen */ const r=e.getBoundingClientRect(); if(r.width<1||r.height<1||!e.getClientRects().length) return null; const cs=csOf(e); if(cs.visibility==='hidden'||+cs.opacity<.05) return null; return r; };
+  const box=e=>{ if(!BC) return boxRaw(e); if(BC.has(e)) return BC.get(e); const v=boxRaw(e); BC.set(e,v); return v; };
   const box2=e=>{ const r=box(e); if(!r) return null; return (e.matches('button,canvas,input,img,svg')||own(e))?r:null; }; /* content parts only */
   const own=e=>[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());
   const name=e=>(e.textContent||'').trim().replace(/\s+/g,' ').slice(0,28);
-  const floating=(e,c)=>{ for(let p=e;p&&p!==c;p=p.parentElement){ const ps=getComputedStyle(p).position; if(ps==='absolute'||ps==='fixed'||ps==='sticky') return true; } return false; };
-  const cardOf=h=>{ for(let p=h.parentElement;p&&p.id!=='panel';p=p.parentElement){ const cs=getComputedStyle(p); const bg=(cs.backgroundImage&&cs.backgroundImage!=='none')||!/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(cs.backgroundColor); if(bg&&parseFloat(cs.borderTopLeftRadius)>=6&&p.getBoundingClientRect().height>40) return p; } return null; };
-  const clipR=(e,c)=>{ /* each text line's box, trimmed by every box between it and the card that hides its overflow (a 3-line clamp hides line 4) */ let R=[...e.getClientRects()].map(r=>({left:r.left,top:r.top,right:r.right,bottom:r.bottom})); for(let p=e.parentElement;p&&p!==c.parentElement;p=p.parentElement){ const cs=getComputedStyle(p); if(cs.overflowX==='visible'&&cs.overflowY==='visible') continue; const q=p.getBoundingClientRect(); R=R.map(r=>({left:Math.max(r.left,q.left),top:Math.max(r.top,q.top),right:Math.min(r.right,q.right),bottom:Math.min(r.bottom,q.bottom)})).filter(r=>r.right-r.left>1&&r.bottom-r.top>1); } return R; };
+  const floating=(e,c)=>{ for(let p=e;p&&p!==c;p=p.parentElement){ const ps=csOf(p).position; if(ps==='absolute'||ps==='fixed'||ps==='sticky') return true; } return false; };
+  const cardOf=h=>{ for(let p=h.parentElement;p&&p.id!=='panel';p=p.parentElement){ const cs=csOf(p); const bg=(cs.backgroundImage&&cs.backgroundImage!=='none')||!/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(cs.backgroundColor); if(bg&&parseFloat(cs.borderTopLeftRadius)>=6&&p.getBoundingClientRect().height>40) return p; } return null; };
+  const clipR=(e,c)=>{ /* each text line's box, trimmed by every box between it and the card that hides its overflow (a 3-line clamp hides line 4) */ let R=[...e.getClientRects()].map(r=>({left:r.left,top:r.top,right:r.right,bottom:r.bottom})); for(let p=e.parentElement;p&&p!==c.parentElement;p=p.parentElement){ const cs=csOf(p); if(cs.overflowX==='visible'&&cs.overflowY==='visible') continue; const q=p.getBoundingClientRect(); R=R.map(r=>({left:Math.max(r.left,q.left),top:Math.max(r.top,q.top),right:Math.min(r.right,q.right),bottom:Math.min(r.bottom,q.bottom)})).filter(r=>r.right-r.left>1&&r.bottom-r.top>1); } return R; };
   const picSel='canvas,img,svg,.bwx-art,.ducks,.hilocard,.scratch,.wheelwrap';
   const hasPic=(c,h)=>{ const hb=h.getBoundingClientRect(); for(const e of c.querySelectorAll(picSel)){ const r=box(e); if(r&&r.width>=40&&r.height>=36&&r.top>=hb.bottom-2) return true; } return false; };
-  const check=(where,into)=>{ const P=$('panel'); if(!P) return; const seen=new Set(), groups=new Map();
+  const checkRaw=(where,into)=>{ const P=$('panel'); if(!P) return; const seen=new Set(), groups=new Map();
     for(const h of P.querySelectorAll('h4')){ if(!box(h)) continue; const c=cardOf(h); if(!c||seen.has(c)) continue; seen.add(c); cards++; const cr=c.getBoundingClientRect(), title=name(h);
       /* rule 5: nothing spills out of its card */ for(const e of c.querySelectorAll('*')){ const r=box(e); if(!r||floating(e,c)||(window.__inHScroll&&__inHScroll(e))||!(own(e)||e.matches("button,input,select,textarea"))) continue; /* content only: text and controls (a decoration overhanging by a few px is a look choice) */ const sp=Math.max(cr.top-r.top,r.bottom-cr.bottom,cr.left-r.left,r.right-cr.right); if(sp>1.5){ into.add(where+' / '+title+': "'+name(e)+'" spills '+Math.round(sp)+' px out of the card'); break; } }
       /* rule 5: text parts never overlap each other */ const T=[...c.querySelectorAll('*')].filter(e=>own(e)&&box(e)&&!floating(e,c)).slice(0,80); let ov=false; for(let i=0;i<T.length&&!ov;i++){ const A=clipR(T[i],c); for(let j=i+1;j<T.length;j++){ if(T[i].contains(T[j])||T[j].contains(T[i])) continue; /* line by line: a wrapped inline part covers its neighbour only in its outer box */ const B=clipR(T[j],c); if(A.some(a=>B.some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2))){ into.add(where+' / '+title+': "'+name(T[i])+'" overlaps "'+name(T[j])+'"'); ov=true; break; } } }
-      /* rule 1: nothing cut by its box; names on cards wrap instead of "…" */ for(const e of T){ const cs=getComputedStyle(e); if(e.children.length>2) continue; const hid=cs.overflow==='hidden'||cs.overflowX==='hidden'||cs.textOverflow==='ellipsis'; if(!hid) continue; const btn=!!e.closest('button,.btn,[class*="chip"],.bdg,[class*="badge"]'); if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>2){ if(cs.textOverflow==='ellipsis'){ if(!btn) into.add(where+' / '+title+': "'+name(e)+'" ends in … on a card (rule 1: names on cards wrap to 2 lines)'); } else into.add(where+' / '+title+': "'+name(e)+'" is cut by its box'); } else if(e.scrollHeight>e.clientHeight+1&&!cs.webkitLineClamp?.match(/^\d/)&&e.clientHeight>2) into.add(where+' / '+title+': "'+name(e)+'" is cut at the bottom'); }
+      /* rule 1: nothing cut by its box; names on cards wrap instead of "…" */ for(const e of T){ const cs=csOf(e); if(e.children.length>2) continue; const hid=cs.overflow==='hidden'||cs.overflowX==='hidden'||cs.textOverflow==='ellipsis'; if(!hid) continue; const btn=!!e.closest('button,.btn,[class*="chip"],.bdg,[class*="badge"]'); if(e.scrollWidth>e.clientWidth+1&&e.clientWidth>2){ if(cs.textOverflow==='ellipsis'){ if(!btn) into.add(where+' / '+title+': "'+name(e)+'" ends in … on a card (rule 1: names on cards wrap to 2 lines)'); } else into.add(where+' / '+title+': "'+name(e)+'" is cut by its box'); } else if(e.scrollHeight>e.clientHeight+1&&!cs.webkitLineClamp?.match(/^\d/)&&e.clientHeight>2) into.add(where+' / '+title+': "'+name(e)+'" is cut at the bottom'); }
       /* rule 3: no empty cards */ const body=[...c.querySelectorAll('*')].filter(e=>e!==h&&!h.contains(e)&&box(e)&&(own(e)||e.matches('button,'+picSel))); if(!body.length) into.add(where+' / '+title+': the card is empty');
       /* rule 4: collect groups */ const g=c.parentElement; if(!groups.has(g)) groups.set(g,[]); groups.get(g).push({title, pic:hasPic(c,h)}); }
     for(const L of groups.values()){ if(L.length<2) continue; const n=L.filter(x=>x.pic).length; if(n&&n<L.length) for(const x of L) if(!x.pic&&!exc.includes(x.title)) into.add(where+' / '+x.title+': no picture while '+n+' of '+L.length+' cards beside it have one (rule 4)'); }
@@ -24116,14 +24146,16 @@ if(/[?&]test\b/.test(location.search)) window.__contentQC=async(o={})=>{ const w
        keyboard or Space; PC never says Tap; curly apostrophes only */
     { const tw=document.createTreeWalker(P,NodeFilter.SHOW_TEXT); let tn; while((tn=tw.nextNode())){ const v=tn.nodeValue; if(!v||!/[A-Za-z]/.test(v)) continue; const el=tn.parentElement; if(!el||!box(el)) continue; const s=v.trim().replace(/\s+/g,' ').slice(0,70); for(const bad of textBad(v)) into.add(where+' / text: '+bad+' in "'+s+'"'); } }
   };
+  const check=(where,into)=>{ BC=new Map(); SC=new Map(); try{ return checkRaw(where,into); } finally{ BC=null; SC=null; } }; /* the measurements of one look at one page, then forgotten */
   const look=async where=>{ const a=new Set(); check(where,a); if(!a.size) return; await wait(650); const b=new Set(); check(where,b); for(const x of b) if(a.has(x)) out.add(x); }; /* report only what is still wrong a moment later (a page still settling measures as broken) */
   try{ save=function(){}; toast=function(){}; /* browsing pages must not change the save (rule: a test puts the save back) */ if(o.extreme){ contentQCExtreme(); state={cooler:S.cooler.length, coins:fmtShort(S.money), longest:S.cooler[0]&&SPI[S.cooler[0].id]?SPI[S.cooler[0].id].name:"", pets:(S.owned.pets||[]).length}; }
     await Promise.race([Promise.all(document.getAnimations().map(a=>a.finished.catch(()=>{ /* quiet: a cancelled animation rejects, by design */ }))),wait(1500)]);
-    for(const t of (o.only||qaAllPages())){ try{ openMenu(t); }catch(e){ out.add(t+': page threw '+e.message); continue; } pages++; await wait(220); await look(t); const nav=[...document.querySelectorAll('#menuov .sect-nav [data-sect], #panel .sect-nav [data-sect]')]; for(let i=0;i<nav.length;i++){ const b=[...document.querySelectorAll('#menuov .sect-nav [data-sect], #panel .sect-nav [data-sect]')][i]; if(!b) break; b.click(); tabs++; await wait(180); await look(t+' › '+((typeof tabShownName==='function'?tabShownName(b):b.textContent)||'').trim().replace(/\d+$/,'')); } }
+    const TM={open:0,settle:0,look:0}, tm=async(k,f)=>{ const t0=performance.now(); try{ return await f(); } finally{ TM[k]+=performance.now()-t0; } }; window.__contentTM=TM; /* where the check's time goes (2026-11-30) */
+    for(const t of (o.only||qaAllPages())){ try{ await tm('open',()=>openMenu(t)); }catch(e){ out.add(t+': page threw '+e.message); continue; } pages++; await tm('settle',()=>settle(220)); await tm('look',()=>look(t)); const nav=[...document.querySelectorAll('#menuov .sect-nav [data-sect], #panel .sect-nav [data-sect]')]; for(let i=0;i<nav.length;i++){ const b=[...document.querySelectorAll('#menuov .sect-nav [data-sect], #panel .sect-nav [data-sect]')][i]; if(!b) break; await tm('open',()=>b.click()); tabs++; await tm('settle',()=>settle(180)); await tm('look',()=>look(t+' › '+((typeof tabShownName==='function'?tabShownName(b):b.textContent)||'').trim().replace(/\d+$/,''))); } }
     /* mini-game pop-ups (C18, 2026-11-20: the three chests overflowed the pop-up on phones): every part stays inside the pop-up */
     if(!o.only) { try{ closeMenu(); }catch(e){ oops('qa:closeMenu#3',e); } for(const k of ['chest','knot','memory','skip']){ try{ openEvent(k); }catch(e){ out.add('mini-game '+k+': threw '+e.message); continue; } await wait(250); const box=$('evin'); if(box){ const q=box.getBoundingClientRect(); for(const e of box.querySelectorAll('*')){ const r=box2(e); if(!r) continue; const sp=Math.max(q.top-r.top,r.bottom-q.bottom,q.left-r.left,r.right-q.right); if(sp>1.5){ out.add('mini-game '+k+': "'+(name(e)||e.tagName.toLowerCase())+'" spills '+Math.round(sp)+' px out of the pop-up'); break; } } } try{ clearInterval(MG&&MG.iv); }catch(e){ oops('qa:clearInterval',e); } const ec=$('evcard'); if(ec) ec.hidden=true; G.st='idle'; } }
   } finally{ try{ if(!o.keepOpen) closeMenu(); }catch(e){ oops('qa:closeMenu#4',e); } restore(keep); save=os; toast=ot; try{ renderPanel(); }catch(e){ oops('qa:renderPanel#2',e); } }
-  const L=[...out]; return {build:plat, size:innerWidth+'x'+innerHeight, extreme:!!o.extreme, state, pages, tabs, cards, issues:L.length, list:L.slice(0,120)}; };
+  const L=[...out]; return {build:plat, size:innerWidth+'x'+innerHeight, extreme:!!o.extreme, state, pages, tabs, cards, issues:L.length, list:L.slice(0,120), timing:window.__contentTM}; };
 // test builds: __snapQC() checks that picking an option never moves the menu (C13, Cam, 2026-11-20: "the customization menu never snaps
 // or moves when an option is picked"). On every page and page tab it taps up to three option buttons (anything that shows a chosen state,
 // aria-pressed) near the top, middle and bottom, and measures where the tapped button is before and after: it must stay where it was.
@@ -24733,7 +24765,7 @@ $('panel').addEventListener('click',e=>{ const b=e.target.closest('[data-act]');
       S.nib=nibHalve(); /* [19] half of every species' Nibbles expire on a new voyage */ S.stats.runEarned=0; S.stats.runBw=0; confirmBox=null; fillBounties(); sfx.catch(4); toast('You set sail again: +'+n+' Wisdom Pearl'+(n===1?'':'s')+' to spend ('+S.pearls+' in all) in the Pearl shop or on relics.'); break; }
     case 'resetok': { S=fresh(); S.savedAt=Date.now(); confirmBox=null; G.st='idle'; encLoc=null; encSel=null; fillBounties(); toast('Progress reset. A fresh start at Willow Pond.'); break; }
     case 'reroll': { const bo=S.bounties[i]; const c=bountySwapCost(bo); if(S.money<c) return; S.money-=c; S.bounties[i]=newBounty(bo.loc||S.loc); break; }
-    case 'unlock': { const i=locIdx(k), L=LOCS[i]; if(!L||S.unlocked.includes(k)||S.money<locCost(L)||!unlockMet(i)||!locPrevOk(i)) return; /* the requirement is checked here too, not only on the button */ S.money-=locCost(L); S.unlocked.push(k); if(L.eg){ if(!Array.isArray(S.egPaid)) S.egPaid=[]; if(!S.egPaid.includes(k)) S.egPaid.push(k); } S.loc=k; G.hot=null; fillBounties(); sfx.catch(2); toast('Welcome to '+L.name); break; }
+    case 'unlock': { const i=locIdx(k), L=LOCS[i]; if(!L||S.unlocked.includes(k)||S.money<locCost(L)||!unlockMet(i)||!locPrevOk(i)) return; /* the requirement is checked here too, not only on the button */ S.money-=locCost(L); S.unlocked.push(k); if(L.eg){ if(!Array.isArray(S.egPaid)) S.egPaid=[]; if(!S.egPaid.includes(k)) S.egPaid.push(k); } sfx.catch(2); if(G.st!=='idle'&&G.st!=='rest'){ fillBounties(); toast(L.name+' unlocked. Reel in your line, then travel there.'); break; } /* never moved mid-cast or mid-fight, as Travel (fishing audit C14, 2026-11-30) */ S.loc=k; G.hot=null; fillBounties(); if(G.st==='rest') restCast(); toast('Welcome to '+L.name); break; }
     case 'goto': if(G.st==='rest'){ S.loc=k; G.hot=null; restCast(); toast('Travelled to '+LOCS[locIdx(k)].name+'. Still resting.'); break; } /* resting travels too and keeps resting (director, 2026-11-22: Travel did nothing while resting) */ if(G.st!=='idle'){ toast('Reel in your line first, then travel.'); return; } S.loc=k; G.hot=null; toast('Travelled to '+LOCS[locIdx(k)].name); break;
     case 'encloc': if(k==='junk'||LOCS[locIdx(k)]) encLoc=k; encSel=null; break;
     case 'bloc': bLoc=k; bPick=false; break;
