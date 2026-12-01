@@ -300,7 +300,7 @@ $('panel').addEventListener('click',e=>{ const b=e.target.closest('[data-act]');
     case 'respec': { const c=50*S.lvl; if(S.money<c) return; S.money-=c; S.perks={}; toast('Skills reset. Points refunded.'); break; }
     case 'buygear': { const lv=S.gear[k], c=GEAR[k].cost[lv+1]; if(c==null||S.money<c) return; S.money-=c; S.gear[k]++; sfx.coin(); toast(GEAR[k].name+' upgraded to level '+S.gear[k]); break; }
     case 'buybait': { const bt=BAIT[k]; if(!bt||bt.junk||!(bt.pack>0)||!(bt.scales>0||bt.price>0)) return; if(bt.scales){ if(S.scales<bt.scales) return; S.scales-=bt.scales; S.bait[k]+=bt.pack; } else { const n=+b.dataset.n||1, cost=n>1?bt.price*4.5:bt.price; if(S.money<cost) return; S.money-=cost; S.bait[k]+=bt.pack*n; } if(S.baitSel==='worm') S.baitSel=k; sfx.coin(); toast('Bought '+bt.name); break; }
-    case 'usebait': S.baitSel=k; break;
+    case 'usebait': if(lineBusy('bait')) return; S.baitSel=k; break;
     case 'claim': { const bo=S.bounties[i]; if(!bo||!bDone(bo)) return; const pk=bountyBoth()?'both':k; if(pk!=='both'&&pk!=='sc'&&pk!=='cr') return; /* the pick: Scales or the Nibble crate; the Bounty Ledger relic pays both (bs_rules05.js) */ bountyGive(bo,pk); S.bounties.splice(i,1); fillBounties(); sfx.coin(); break; }
     case 'retire': { if(!canRetire()) return; confirmBox='retire'; break; }
     case 'reset': confirmBox='reset'; break;
@@ -329,7 +329,7 @@ $('panel').addEventListener('click',e=>{ const b=e.target.closest('[data-act]');
   checkFeats(); save(); refreshAll(); });
 
 function renderBait(){ const sel=$('bait'); sel.innerHTML=Object.entries(BAIT).filter(([k])=>k==='worm'||S.bait[k]>0||S.baitSel===k||!BAIT[k].junk).map(([k,b])=>`<option value="${k}" ${S.baitSel===k?'selected':''} ${k!=='worm'&&S.bait[k]<=0?'disabled':''}>${b.name}${k==='worm'?'':' ('+S.bait[k]+')'}</option>`).join(''); }
-$('bait').addEventListener('change',e=>{ S.baitSel=e.target.value; e.target.blur(); save(); if(S.tab==='shop') renderPanel(); });
+$('bait').addEventListener('change',e=>{ if(lineBusy('bait')){ e.target.value=S.baitSel; return; } S.baitSel=e.target.value; e.target.blur(); save(); if(S.tab==='shop') renderPanel(); });
 $('settingsbtn').addEventListener('click',e=>{ e.currentTarget.blur(); startAudio(); setTab('settings'); $('panel').scrollIntoView({behavior:'smooth',block:'start'}); });
 function refreshAll(){ lastHud=''; renderBait(); setTab(S.tab||'cooler'); hud(); }
 

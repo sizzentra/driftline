@@ -4,7 +4,7 @@
 
 Column key: **Impact** = how much a player notices. **Ease** = how big the fix is. **Risk** = regression risk. **Changes gameplay?** = whether it changes how the game plays compared with today (beyond fixing something that is plainly broken).
 
-**Status (2026-11-30, evening):** Batch 1 and Fighter's Grip / Grappler option A + D are **built on the test copies** (approved: "yes build both"), with regression tests and two Codex rounds (`2026-11-30_fishing-batch1.md`). Not committed or published. New from the Codex rounds: **DL-11** (a swallowed fish can push the catch count past a Lucky Charm milestone, skipping the guaranteed rare 25th fish) joins Batch 2. **DL-05** (an oddity hooked on a sparkling cast ends the cast without its shiny) and the **Give up** wording on ranked challenges join the decisions.
+**Status (2026-11-30, night):** Batches 1, 2 and 3 are built and published to the test builds (Batch 3 measured B10 as no problem: about 0.1 ms of a 2.85 ms frame); left: the decisions list. Earlier: Batch 1 and Fighter's Grip / Grappler option A + D are **built on the test copies** (approved: "yes build both"), with regression tests and two Codex rounds (`2026-11-30_fishing-batch1.md`). Not committed or published. New from the Codex rounds: **DL-11** (a swallowed fish can push the catch count past a Lucky Charm milestone, skipping the guaranteed rare 25th fish) joins Batch 2. **DL-05** (an oddity hooked on a sparkling cast ends the cast without its shiny) and the **Give up** wording on ranked challenges join the decisions.
 
 ## Batch 1: confirmed bugs, fix as described (built)
 Each is broken against its own text or rule. Fixing it restores what the game already promises, with no new design.

@@ -733,3 +733,11 @@ From the Claude + Codex fishing audit (`docs/reviews/codex/2026-11-30_fishing_au
 | A perfect hook's rest lasts 1.5 s of real time, no swim either | `c2_fightfeel.js` |
 | A swallowed fish taking the 25th catch carries the Lucky Charm guarantee to the next catch (`S.stats.luckyOwed`, cleared by a rare catch, also in rest mode) | `c_logic.js`, `r_rest.js` |
 | Checks: QUICK by default (picked from the changed files), `-Full` before a huge test patch or a live release; the suite runs once per build family and the extra sizes and saves run only the screen tests (`QA_LOGIC`, `layoutOnly`, `&qalayout`); the content check jumps animations to their end (`qaSettle`); 0.45 s instead of 1.5 s after a game copy loads; the Boardwalk test no longer redraws 2,400 times; the reports list every test's and the content check's times | `tools/sweep_all.ps1`, `tools/sweep.html`, `bn_qa04.js`, skills |
+
+## Fishing audit fixes, batch 3 (2026-11-30, test builds)
+| Change | Where |
+|---|---|
+| No bait change from the bite to the landing (`lineBusy`, shared with the rod guard); waiting with the line out still allows it | `d3_update.js`, `e_ui.js` |
+| One per-fish fight reset (`ffFishReset`): a swallowing predator starts its own fight (no old move, cue, pull window, opening surge or used Second winds) and its stats count from its first update | `c2_fightfeel.js`, `n_play.js` |
+| Another water's odds (hunts) read from that water with a middle cast and no Second Bite boost from here | `c_logic.js` `catchOdds` |
+| Measured, unchanged: full-aquarium bonus cost about 0.1 ms of a 2.85 ms fight frame | (audit B10) |

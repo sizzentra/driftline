@@ -331,3 +331,6 @@
 "330","2026-11-30","Unlocking a water moved you there mid-cast or mid-fight (Travel refuses), and rods or attachments could be changed while a fish was on","ui-logic","claude","codex_review","3","qa","fixed","unknown","next test build"
 "331","2026-11-30","A perfect hook's 1.5 s rest ran faster as the fish's temper rose, so the fish could move early","ui-logic","codex","codex_review","3","qa","fixed","unknown","next test build"
 "332","2026-11-30","A swallowed fish counted as the 25th catch skipped the Lucky Charm guarantee of a rare fish","balance","codex","codex_review","3","qa","fixed","unknown","next test build"
+"333","2026-11-30","Bait could be switched after the bite: the fish was rolled with the old bait while the new one (or none) was spent and its favorite credited","shared-state","claude","codex_review","3","qa","fixed","unknown","next test build"
+"334","2026-11-30","A swallowing predator inherited the first fish's move, cue, pull window, opening surge and used Second winds, and its first update used the prey's stats","shared-state","claude","codex_review","3","qa","fixed","unknown","next test build"
+"335","2026-11-30","Hunt odds for another water used the current water's bait bonus, weather, last cast and Second Bite boost","shared-state","codex","codex_review","3","qa","fixed","unknown","next test build"

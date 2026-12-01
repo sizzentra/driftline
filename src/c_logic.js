@@ -322,12 +322,12 @@ function catchW(s,pool,rare,b){ return thenRun('catchW',catchWCore(s,pool,rare,b
 function catchWCore(s,pool,rare,b){ return rarBase(s,pool)*rareMul(rare,RAR[s.r].f)*(b.beh&&b.beh.includes(s.beh)?1.9:1)*(b.legend&&s.r>=4?b.legend:1)*(spec('mythseeker')&&s.r>=4?1.4:1); }
 // the real chance of each rarity on your next normal cast here (no hotspot, not a far cast), from the same weights as a
 // catch; opts can try a different bait or rod or extra Lucky Charm ranks, so cards can show exactly what a choice changes
-function catchOdds(opts={}){ const keep={bait:S.baitSel, rod:S.rods&&S.rods.eq, perks:S.perks};
-  try{ if(opts.bait) S.baitSel=opts.bait; if(opts.rod&&S.rods) S.rods.eq=opts.rod; if(opts.lucky!=null) S.perks=Object.assign({},S.perks,{lucky:opts.lucky});
-    const p=phase(), b=BAIT[S.baitSel], rare=rareScore(distanceMods(), !!opts.far, !!opts.hot, p), pool=SP.filter(s=>s.loc===(opts.loc||S.loc) && timeOk(s,p));
+function catchOdds(opts={}){ const keep={bait:S.baitSel, rod:S.rods&&S.rods.eq, perks:S.perks, loc:S.loc, missN:G.missN}, away=!!opts.loc&&opts.loc!==S.loc; /* another water's odds: read as if standing there with a middle cast (fishing audit F15, 2026-11-30: its bait bonus, weather and the last cast came from the current water) */
+  try{ if(away){ S.loc=opts.loc; G.missN=0; } /* nor a missed bite's Second Bite boost here (Codex review, batch 3) */ if(opts.bait) S.baitSel=opts.bait; if(opts.rod&&S.rods) S.rods.eq=opts.rod; if(opts.lucky!=null) S.perks=Object.assign({},S.perks,{lucky:opts.lucky});
+    const p=phase(), b=BAIT[S.baitSel], rare=rareScore(away?{rare:0,weight:1}:distanceMods(), !!opts.far, !!opts.hot, p), pool=SP.filter(s=>s.loc===(opts.loc||S.loc) && timeOk(s,p));
     const ws=pool.map(s=>opts.mul?rarBase(s,pool)*opts.mul(rare,RAR[s.r].f):catchW(s,pool,rare,b)), tot=ws.reduce((a,c)=>a+c,0)||1, by=[0,0,0,0,0,0]; pool.forEach((s,i)=>by[s.r]+=ws[i]/tot);
     const ev=opts.ev?pool.reduce((a,s,i)=>a+ws[i]/tot*opts.ev(s),0):0; return {by, epic:by[3]+by[4]+by[5], legend:by[4]+by[5], ev, rare, shares:pool.map((s,i)=>[s,ws[i]/tot])}; }
-  finally{ S.baitSel=keep.bait; if(S.rods) S.rods.eq=keep.rod; S.perks=keep.perks; } }
+  finally{ S.loc=keep.loc; G.missN=keep.missN; S.baitSel=keep.bait; if(S.rods) S.rods.eq=keep.rod; S.perks=keep.perks; } }
 const fmtOdds = x => x>=.1 ? (x*100).toFixed(0)+'%' : x>=.01 ? (x*100).toFixed(1)+'%' : (x*100).toFixed(2)+'%';
 function hookIt(){ const perfect = (G.waitT - (G.biteEnd - hookWin())) < .3*hookWin(); G.fish = G.pend || chooseCatch(); G.pend=null; G.missN=0; G.hotShiny=false; /* the hotspot's shiny promise is spent on the catch that is hooked (fishing audit B2) */ /* Second Bite's odds boost ends once a fish is hooked (Cam, 2026-11-23) */ G.perfect = perfect;
   if(S.baitSel!=='worm'&&!pathSave()){ S.bait[S.baitSel]=Math.max(0,S.bait[S.baitSel]-1); if(S.bait[S.baitSel]===0) toast(BAIT[S.baitSel].name+' used up. Back to worms.'); renderBait(); save(); }

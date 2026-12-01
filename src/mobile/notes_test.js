@@ -16,6 +16,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'After setting sail, a Path you kept works again once you reach its level (some worked from level 1). The perfect hook’s pause always lasts its full 1.5 seconds.',
   'Unlocking a water while a fish is on no longer pulls you there; travel once you reel in. Rods and attachments can’t be swapped mid-fight.',
   'Lucky Charm: if a swallowed fish lands as your 25th catch, the guaranteed rare fish comes on your next catch instead.',
+  'Bait stays as it was from the bite until you land the fish. A predator that swallows your catch starts its own fight from scratch. Hunt odds for other waters are now read from that water.',
   '## New in this build · Angler size',
   'The angler, his pets and his shadow are smaller next to the buildings, so homes no longer look like dollhouses beside him.',
   '## New in this build · Weather',

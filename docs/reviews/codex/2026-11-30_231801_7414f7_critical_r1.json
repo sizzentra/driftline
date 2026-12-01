@@ -1,0 +1,67 @@
+{
+  "verdict": "problems_found",
+  "summary": "The two supplied bait controls honor the lock from bite through landing. The predator reset still carries over an opening surge and move cues, and the swap frame still uses the swallowed fish's stats. Other-water odds still inherit the current cast's Second Bite bonus.",
+  "not_checked": "Static review of the supplied excerpts only. No builds or tests were run. Artwork, real-device behavior, the full bait handlers and automatic bait paths, weather internals, and species data for a naturally occurring surge-and-swallow overlap were unavailable.",
+  "findings": [
+    {
+      "id": "B6-1",
+      "kind": "confirmed_bug",
+      "severity": "important",
+      "category": "state_sync",
+      "file": "src/c2_fightfeel.js",
+      "line": 101,
+      "title": "A predator inherits the swallowed fish's move cues",
+      "problem": "The swap clears the active move but leaves its event cue unless that cue is a warning. It also leaves an open Perfect Pull window, so the predator can lose stamina for a reaction to the swallowed fish's move.",
+      "evidence": "src/n_play.js:59 assigns `G.fish=nf` and calls `ffFishReset()`. At src/c2_fightfeel.js:101, the reset uses `G.ffA=null; G.tell=null; if(G.ev==='tell') G.ev=null` and leaves `G.ppw` untouched. At lines 234–235, `fightMsg()` still returns `Pull now!` for an open window and checks jump, dive, and shake cues before `G.run`. Line 217 can spend the stale window against the predator's newly reset `G.sta`.",
+      "failure_scenario": "A predator swallows a fish during a jump. The HUD can still say \"Reel!\" while reeling adds tension against the predator's line strip. If the swap happens during an open Perfect Pull window, pressing reel can also remove 7.5% of the predator's stamina with the Middle preset.",
+      "suggestion": "Clear `G.ev` and `G.ppw` in `ffFishReset()` while preserving the predator's `G.strip` and `G.run`. Exercise the actual swap with an active jump and with an open pull window. The supplied test at src/bn_qa04.js:351 calls the reset helper directly and checks other fields.",
+      "regression_risk": "Keep the predator's running message and line strip intact. Verify that a normal fish still opens a Perfect Pull window when its own move ends.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6-2",
+      "kind": "suspected_issue",
+      "severity": "important",
+      "category": "calculation",
+      "file": "src/c2_fightfeel.js",
+      "line": 213,
+      "title": "The prey's opening surge can stack with the predator's line strip",
+      "problem": "The swap clears the legacy `G.surge` but leaves the new fight's `G.surge3` active. If a predator takes over during an opening surge, both mechanics add tension.",
+      "evidence": "src/c2_fightfeel.js:103 and :107 clear and create `G.surge3` in `ffInit()`, outside `ffFishReset()`. src/n_play.js:59 starts `G.strip`, sets `G.surge=null`, and calls `ffFishReset()`. At src/c2_fightfeel.js:213 and :215, both blocks can then run. At full reel input they add `(45 + 30) * tensionMult()` tension per second, compared with `30 * tensionMult()` from the strip alone. The earliest ordinary swap is about `1.4 + 1.4 * .62 = 2.268` seconds into the fight, before a three-second surge ends. The supplied species data does not establish an eligible live pairing.",
+      "failure_scenario": "A qualifying predator swallows a close-hooked rare fish about 2.3 seconds into its three-second surge. Reeling during the remaining overlap adds tension from both fish, increasing the chance of a snap.",
+      "suggestion": "Move `G.surge3=null` into `ffFishReset()` and keep creation of the opening surge in `ffInit()`. Add a swap test with a surge still active and verify that only the strip adds its extra tension.",
+      "regression_risk": "Preserve the approved opening surge for an ordinary close hook and the predator's own strip after a swap.",
+      "confidence": "high"
+    },
+    {
+      "id": "F15-1",
+      "kind": "confirmed_bug",
+      "severity": "important",
+      "category": "calculation",
+      "file": "src/c_logic.js",
+      "line": 327,
+      "title": "Other-water hunt odds inherit the current cast's retry bonus",
+      "problem": "The other-water preview neutralizes cast distance but still applies Second Bite from a missed bite on the current water.",
+      "evidence": "src/c_logic.js:326–327 temporarily sets `S.loc` and calls `rareScore(away?{rare:0,weight:1}:distanceMods(), ...)`. At line 302, `rareScore()` still multiplies by `(G.missN>0?1+.05*pr('secondbite'):1)`. Line 618 increments `G.missN` and can return to waiting for another attempt. src/bl_hunts04.js:45 displays the species share from `catchOdds({loc:s.loc})`. With one miss and Second Bite at rank 5, a target-water rare score of 1.00 becomes 1.25. A fresh cast has `G.missN=0` and uses 1.00.",
+      "failure_scenario": "Miss a bite with Second Bite learned, then inspect a hunted fish at another water while waiting for the retry. Its displayed chance reflects the missed bite at the water you are currently fishing.",
+      "suggestion": "Give `rareScore()` an explicit retry input and disable it for other-water previews. Add a regression check that varies `G.missN` while comparing the same target-water odds. The supplied check at src/bn_qa04.js:352 verifies the water and species pool.",
+      "regression_risk": "Preserve Second Bite for actual retries and keep the target water's bait and weather effects in the preview.",
+      "confidence": "high"
+    },
+    {
+      "id": "B6-3",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "state_sync",
+      "file": "src/c2_fightfeel.js",
+      "line": 143,
+      "title": "The predator's first fight update uses the prey's stats",
+      "problem": "The swap installs the predator and resets its stamina, but the rest of that update still calculates fight behavior from the prey.",
+      "evidence": "src/c2_fightfeel.js:143 captures `const f=G.fish` before line 144 calls `eatTick(dt)`. src/n_play.js:59 replaces `G.fish` and sets `G.sta=1`. Back in src/c2_fightfeel.js:145–147, `f` still supplies prismatic behavior, rank, weight, and strength. Line 194 uses those values to drain the predator's stamina if the player reels on that update.",
+      "failure_scenario": "A rare predator swallows a common fish while the player reels. The first stamina change after the swap uses the common fish's fight parameters. The next update uses the predator's.",
+      "suggestion": "Keep the empty-line and oddity checks before `eatTick()`, then read `G.fish` for the fight calculations after the swap can occur. Verify the replacement fish is used on the same update in the swap test.",
+      "regression_risk": "Keep oddities on the `snagFight()` path and advance the predator event only once per update.",
+      "confidence": "high"
+    }
+  ]
+}

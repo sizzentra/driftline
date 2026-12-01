@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-2306';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.11.30-2335';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -1980,12 +1980,12 @@ function catchW(s,pool,rare,b){ return thenRun('catchW',catchWCore(s,pool,rare,b
 function catchWCore(s,pool,rare,b){ return rarBase(s,pool)*rareMul(rare,RAR[s.r].f)*(b.beh&&b.beh.includes(s.beh)?1.9:1)*(b.legend&&s.r>=4?b.legend:1)*(spec('mythseeker')&&s.r>=4?1.4:1); }
 // the real chance of each rarity on your next normal cast here (no hotspot, not a far cast), from the same weights as a
 // catch; opts can try a different bait or rod or extra Lucky Charm ranks, so cards can show exactly what a choice changes
-function catchOdds(opts={}){ const keep={bait:S.baitSel, rod:S.rods&&S.rods.eq, perks:S.perks};
-  try{ if(opts.bait) S.baitSel=opts.bait; if(opts.rod&&S.rods) S.rods.eq=opts.rod; if(opts.lucky!=null) S.perks=Object.assign({},S.perks,{lucky:opts.lucky});
-    const p=phase(), b=BAIT[S.baitSel], rare=rareScore(distanceMods(), !!opts.far, !!opts.hot, p), pool=SP.filter(s=>s.loc===(opts.loc||S.loc) && timeOk(s,p));
+function catchOdds(opts={}){ const keep={bait:S.baitSel, rod:S.rods&&S.rods.eq, perks:S.perks, loc:S.loc, missN:G.missN}, away=!!opts.loc&&opts.loc!==S.loc; /* another water's odds: read as if standing there with a middle cast (fishing audit F15, 2026-11-30: its bait bonus, weather and the last cast came from the current water) */
+  try{ if(away){ S.loc=opts.loc; G.missN=0; } /* nor a missed bite's Second Bite boost here (Codex review, batch 3) */ if(opts.bait) S.baitSel=opts.bait; if(opts.rod&&S.rods) S.rods.eq=opts.rod; if(opts.lucky!=null) S.perks=Object.assign({},S.perks,{lucky:opts.lucky});
+    const p=phase(), b=BAIT[S.baitSel], rare=rareScore(away?{rare:0,weight:1}:distanceMods(), !!opts.far, !!opts.hot, p), pool=SP.filter(s=>s.loc===(opts.loc||S.loc) && timeOk(s,p));
     const ws=pool.map(s=>opts.mul?rarBase(s,pool)*opts.mul(rare,RAR[s.r].f):catchW(s,pool,rare,b)), tot=ws.reduce((a,c)=>a+c,0)||1, by=[0,0,0,0,0,0]; pool.forEach((s,i)=>by[s.r]+=ws[i]/tot);
     const ev=opts.ev?pool.reduce((a,s,i)=>a+ws[i]/tot*opts.ev(s),0):0; return {by, epic:by[3]+by[4]+by[5], legend:by[4]+by[5], ev, rare, shares:pool.map((s,i)=>[s,ws[i]/tot])}; }
-  finally{ S.baitSel=keep.bait; if(S.rods) S.rods.eq=keep.rod; S.perks=keep.perks; } }
+  finally{ S.loc=keep.loc; G.missN=keep.missN; S.baitSel=keep.bait; if(S.rods) S.rods.eq=keep.rod; S.perks=keep.perks; } }
 const fmtOdds = x => x>=.1 ? (x*100).toFixed(0)+'%' : x>=.01 ? (x*100).toFixed(1)+'%' : (x*100).toFixed(2)+'%';
 function hookIt(){ const perfect = (G.waitT - (G.biteEnd - hookWin())) < .3*hookWin(); G.fish = G.pend || chooseCatch(); G.pend=null; G.missN=0; G.hotShiny=false; /* the hotspot's shiny promise is spent on the catch that is hooked (fishing audit B2) */ /* Second Bite's odds boost ends once a fish is hooked (Cam, 2026-11-23) */ G.perfect = perfect;
   if(S.baitSel!=='worm'&&!pathSave()){ S.bait[S.baitSel]=Math.max(0,S.bait[S.baitSel]-1); if(S.bait[S.baitSel]===0) toast(BAIT[S.baitSel].name+' used up. Back to worms.'); renderBait(); save(); }
@@ -2440,7 +2440,7 @@ function maybeEatEvent(dt){ const f=G.fish; if(!f||f.kind!=='fish'||G.eat||G.eat
   G.eatDone=true; const pool=SP.filter(s=>s.loc===S.loc && timeOk(s,phase()) && isPredator(s) && s.min>=f.kg*2.2 && s.r<=f.sp.r+2); if(!pool.length) return;
   const pred=pick(pool); G.eat={t:0,dur:1.4,sp:pred,swapped:false}; sfx.warn(); }
 function eatTick(dt){ const E=G.eat; if(!E) return; E.t+=dt;
-  if(!E.swapped && E.t>=E.dur*.62){ E.swapped=true; const prey=G.fish, nf=rollFish(E.sp,{}); nf.prey=[prey].concat(prey.prey||[]); nf.value=Math.round(nf.value*1.5*pathMul('eatval')); nf.ate=true; G.fish=nf; G.maxOut+=12; G.strip={t:0,dur:EAT_STRIP_T,from:G.d,to:Math.max(G.d,Math.min(G.maxOut-3,EAT_RUN_MAX,Math.max(EAT_RUN_M[fishRank(nf)],G.d+3)))}; /* Cam, 2026-11-23: the predator runs out to at most 45 m for a mythic, less for commoner ones, never past 50 m from shore (it used to zoom off the screen) */ /* C22: the line goes out over a few seconds (fight tick), not at once */ G.sta=1; G.ten=Math.max(G.ten,28); G.temper=0; G.run=true; G.runT=rnd(.8,1.4); G.fightT=0; G.surge=null; G.surgeN=0; /* 0.4.9 (director): the big fish strips line out (a little, up to all of it) and the fight starts over at full strength; landing it pays +50% */
+  if(!E.swapped && E.t>=E.dur*.62){ E.swapped=true; const prey=G.fish, nf=rollFish(E.sp,{}); nf.prey=[prey].concat(prey.prey||[]); nf.value=Math.round(nf.value*1.5*pathMul('eatval')); nf.ate=true; G.fish=nf; G.maxOut+=12; G.strip={t:0,dur:EAT_STRIP_T,from:G.d,to:Math.max(G.d,Math.min(G.maxOut-3,EAT_RUN_MAX,Math.max(EAT_RUN_M[fishRank(nf)],G.d+3)))}; /* Cam, 2026-11-23: the predator runs out to at most 45 m for a mythic, less for commoner ones, never past 50 m from shore (it used to zoom off the screen) */ /* C22: the line goes out over a few seconds (fight tick), not at once */ G.sta=1; G.ten=Math.max(G.ten,28); G.temper=0; G.run=true; G.runT=rnd(.8,1.4); G.fightT=0; G.surge=null; G.surgeN=0; if(fishNew()) ffFishReset(); /* the predator starts its own fight: no move, warning or used Second winds carried over (fishing audit B6) */ /* 0.4.9 (director): the big fish strips line out (a little, up to all of it) and the fight starts over at full strength; landing it pays +50% */
     splash(G.bob.x,G.bob.y,28); sfx.gulp(); if(V3ON) vib([60,40,90]); toast(gv("finder")>=5?'Something bigger just swallowed your '+(S.journal[prey.sp.id]?prey.sp.name.toLowerCase():'catch')+'! Land it to keep both, for 50% more coins.':'Something bigger just swallowed your catch! Land it to keep both, for 50% more coins.'); /* the first fish stays a surprise; the top Fish Finder names it if you have caught that species (director, 2026-11-19) */ }
   if(E.t>=E.dur) G.eat=null; }
 function drawEat(t){ const E=G.eat; if(!E) return; if(G.st!=="reeling"){ G.eat=null; return; } /* a fight that ends mid-grab takes the shadow with it */ const k=clamp(E.t/(E.dur*.62),0,1), e=1-Math.pow(1-k,2.4), len=60+Math.min(90,Math.sqrt(E.sp.max)*10);
@@ -2604,13 +2604,16 @@ function ffAvg(loc){ if(FF_AVG[loc]) return FF_AVG[loc]; const ps=SP.filter(s=>s
 // how many tries a bite gives before it's gone (Cam's list #10): one to start; Quick Reflexes at ranks 5 and 10 and a full Water Reader add one each
 const hookTries = () => 1 + (pr('reflex')>=5?1:0) + (pr('reflex')>=10?1:0) + (pr('secondbite')>=1?1:0) + (pr('secondbite')>=5?1:0) + (pr('secondbite')>=10?1:0); /* Second Bite ranks 1, 5 and 10 (Cam, 2026-11-23; were 3, 6 and 9) */
 // a fresh fight on the new rules (called by hookIt)
+/* everything that belongs to one fish's fight: its move, warning, chains, dives, swims, tiredness and Second winds. A new hook starts from it,
+   and so does a predator that swallows the hooked fish (fishing audit B6, 2026-11-30: the predator carried on the first fish's move and used winds) */
+function ffFishReset(){ G.ffA=null; G.tell=null; G.ev=null; G.ppw=0; G.surge3=null; G.ffRest=rnd(.7,1.4); G.ffMin=0; G.lrPrev=0; G.lrEnd=-99; G.chainOn=false; G.chainN=0; G.chainCD=0; G.diveN=0; G.jumpLeft=0; G.jumpNext=false; G.dartNext=false; G.dartLeft=0; G.tiredT=0; G.swUsed=false; G.noReelT=0; G.fullT=0; G.jumpAway=false; G.dive=null; G.dd=0;
+  G.swim=null; G.swimT=rnd(FF.SWIM_EVERY[0],FF.SWIM_EVERY[1]); G.swStep=0; G.swNext=0; G.swN=0; }
 function ffInit(){ const f=G.fish; G.surge3=null;
   G.d0=G.d=Math.max(3, FF.FAR_M*clamp(G.lastCast,0,1)); G.dd=0; G.maxOut=FF.SPOOL_M+rodSpool();
-  G.ffA=null; G.ffRest=rnd(.7,1.4); G.lrPrev=0; G.lrEnd=-99; G.chainOn=false; G.chainN=0; G.chainCD=0; G.diveN=0; G.jumpLeft=0; G.jumpNext=false; G.tiredT=0; G.swUsed=false; G.noReelT=0; G.fullT=0; G.jumpAway=false; G.dive=null; G.ffOpen=false;
+  ffFishReset(); G.ffOpen=false;
   /* Cam (section 2): a rare fish hooked close in runs first to gain some ground */
   if(f&&f.kind==='fish'&&fishRank(f)>=2&&FEEL.runs){ if(G.lastCast<=FF.EARLY_CAST&&!G.perfect){ const rr=fishRank(f), du=(3+(rr-2)*2/3)*(rr>=4&&maxed('grappler')?.7:1); /* Grappler at full rank: legendary and mythic surges 30% shorter, as its card says (it only reached the old fight; fishing audit G1, 2026-11-30) */ G.surge3={t:0,dur:du,m:[0,0,2.5,4,5.5,7][rr]*du/3}; G.ffRest=du+.4; } } /* Cam, round 4: a rare-or-better fish hooked on a 65% cast or shorter pulls line for its first 3 s (rare) to 5 s (mythic), more the rarer it is (was 40% and 3 s, director 2026-11-23) */
   else if(f&&f.kind==='fish'&&fishRank(f)>=2&&G.d0<25){ G.ffOpen=true; G.ffRest=.35; }
-  G.swim=null; G.swimT=rnd(FF.SWIM_EVERY[0],FF.SWIM_EVERY[1]); G.swStep=0; G.swNext=0; G.swN=0;
   if(G.perfect){ G.ffOpen=false; G.ffRest=Math.max(FF.PERFECT_REST,G.ffRest); } /* Cam: a perfect hook holds the fish still for 1.5 s */
   G.combo=0; G.pops=[]; G.ppw=0; G.tell=null; G.prevRin=0; G.dartNext=false; G.dartLeft=0; G.grooveT=0; G.reelHold=0; G.restHold=0; G.ffMin=G.perfect?FF.PERFECT_REST:0; /* a perfect hook: no move for 1.5 s of real time (fishing audit F18, 2026-11-30: the rest ran faster as temper rose) */ G.lastK=null; G.dQ=0; if(G.perfect) feelPop('Perfect hook!'); /* Feel lab */ }
 // how often the fish acts, from its temper: 1x calm, up to FF.TEMPER_RATE x at full temper (Cam: full temper = rapid moves)
@@ -2645,8 +2648,8 @@ function ffEnd(f,tk,lively){ const was=G.ffA; G.ffA=null; G.ev=null; G.run=false
   G.ffRest=rest*rnd(.8,1.2); if(FEEL.runs) G.ffMin=was&&was.k==='run'?1.2:.6; } /* real-time floors: 1.2 s after a run, 0.6 s after anything, however hot the fish (director, 2026-11-23: runs mustn't crowd out the rest) */
 function fightNew(dt){
   if(!G.fish){ G.st='idle'; return; }
-  const f=G.fish; if(f.kind!=='fish'){ snagFight(dt); return; } /* (no screen flash on any hook since Cam's round 7, 2026-11-25) */
-  maybeEatEvent(dt); eatTick(dt);
+  if(G.fish.kind!=='fish'){ snagFight(dt); return; } /* (no screen flash on any hook since Cam's round 7, 2026-11-25) */
+  maybeEatEvent(dt); eatTick(dt); const f=G.fish; if(!f) return; /* read after the swallow can swap the fish, so the predator's own stats count from its first update (Codex review, batch 3) */
   if(f.shiny===2){ G.behT=(G.behT||0)-dt; if(G.behT<=0){ G.behT=rnd(2.2,3.6); const ks=Object.keys(BEH); f.beh=ks[Math.floor(Math.random()*ks.length)]; } }
   const rk=fishRank(f), tk=Math.min(5,rk+(f.shiny===2?1:0)) /* Cam: titled shinies fight much harder */, B=BEH[f.beh]||BEH.calm, wc=ffWeightClass(f), kg=ffKg(f);
   const AV=ffAvg(S.loc), rel=clamp(((f.str||1)/AV.str+kg/AV.kg)/2,.3,3), over=clamp(fishPull(f)/Math.max(.1,anglerStr()),.2,4), gearK=clamp(Math.sqrt(over),.6,1.6), strong=over>1; /* stronger than your tackle (Cam, round 4) */
@@ -4134,7 +4137,10 @@ function rodAtts(id=S.rods.eq){ return (S.rods.att[id]||[]).filter(a=>ATT_I[a] &
    (fishing audit F06, 2026-11-30: drawing the packed rodAtts() list showed attachments one slot early after a slot was cleared) */
 /* the rod and its attachments stay as they are while a fish is on the line (fishing audit C14, 2026-11-30: changing them mid-fight changed reel,
    grip and tension live while the spool length stayed the old rod's) */
-function rodBusy(){ if(G.st==='bite'||G.st==='reeling'||G.st==='landing'){ toast('Land your fish first, then change your rod.'); return true; } return false; }
+/* the same for the bait from the bite on: the fish on the line was rolled with the bait in use then (fishing audit B8, 2026-11-30: switching
+   after the bite spent the new bait, or none, and credited the new food's favorite) */
+function lineBusy(what){ if(G.st==='bite'||G.st==='reeling'||G.st==='landing'){ toast('Land your fish first, then change your '+what+'.'); return true; } return false; }
+function rodBusy(){ return lineBusy('rod'); }
 function rodSlots(id=S.rods.eq){ const n=(ROD_I[id]||ROD_I.bamboo).slots, L=S.rods.att[id]||[]; return Array.from({length:n},(_,i)=>{ const a=L[i]; return a&&ATT_I[a]&&S.atts[a]&&L.indexOf(a)===i ? a : ''; }); }
 function attVal(a){ const t=S.atts[a]||0; return t ? ATT_I[a].v[t-1] : 0; }
 /* Knowledge Rod, new species chance: a fish missing from your Fish Log bites more often, in the one weighting the catch roll and the on-screen
@@ -22725,6 +22731,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'After setting sail, a Path you kept works again once you reach its level (some worked from level 1). The perfect hook’s pause always lasts its full 1.5 seconds.',
   'Unlocking a water while a fish is on no longer pulls you there; travel once you reel in. Rods and attachments can’t be swapped mid-fight.',
   'Lucky Charm: if a swallowed fish lands as your 25th catch, the guaranteed rare fish comes on your next catch instead.',
+  'Bait stays as it was from the bite until you land the fish. A predator that swallows your catch starts its own fight from scratch. Hunt odds for other waters are now read from that water.',
   '## New in this build · Angler size',
   'The angler, his pets and his shadow are smaller next to the buildings, so homes no longer look like dollhouses beside him.',
   '## New in this build · Weather',
@@ -23589,6 +23596,11 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
       const tier=SPEC_TIERS.findIndex(T=>T.lvl<=S.lvl&&T.opts.some(o=>PATH_FX[o[0]]!==undefined)); if(tier>=0){ const pid=SPEC_TIERS[tier].opts.find(o=>PATH_FX[o[0]]!==undefined)[0]; S.specs={}; S.specs[tier]=pid; S.pathXP={}; let saved=null; save=()=>{ saved=JSON.parse(JSON.stringify(S.pathXP||{})); };
         const sp=SP.find(s=>s.loc===S.loc&&!s.meme); G.fish=rollFish(sp,{noHybrid:true,noPrey:true}); G.st='landing'; landFish(); try{ hideCard(); }catch(x){ oops('qa:hideCard',x); } G.st='idle'; if(!saved||saved[pid]!==1) e.push('the last save after a catch did not hold the new Path XP: '+JSON.stringify(saved)); }
     } finally{ save=sv; toast=ts; restore(keep); } return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'ok'}; });
+  T('fishing audit 2026-11-30, batch 3: no bait change from the bite on, a swallowing predator starts its own fight, another water’s odds read from that water (B8, B6, F15)',()=>{ const e=[], keep=snap(), sv=save, ts=toast; save=()=>{}; toast=()=>{}; try{
+      const other=Object.keys(BAIT).find(k=>k!==S.baitSel&&k!=='worm'&&!BAIT[k].junk); if(other){ S.bait[other]=5; const b0=S.baitSel; G.st='bite'; act('usebait',{k:other}); if(S.baitSel!==b0) e.push('bait changed during a bite'); G.st='waiting'; act('usebait',{k:other}); if(S.baitSel!==other) e.push('bait does not change while waiting'); G.st='idle'; }
+      if(fishNew()){ G.fish=rollFish(SP.find(s=>s.r>=2&&!s.meme),{noHybrid:true,noPrey:true}); G.perfect=false; G.lastCast=.9; ffInit(); G.ffA={k:'run',t:1,style:'long'}; G.tell={k:'jump',t:.5}; G.swUsed=true; G.swN=2; G.ev='jump'; G.ppw=1; G.surge3={t:0,dur:3,m:4}; ffFishReset(); if(G.ffA||G.tell||G.swUsed||G.swN||G.ev||G.ppw||G.surge3) e.push('fight state left after a reset'); G.fish=null; G.st='idle'; }
+      const here=S.loc, far=LOCS.find(L=>L.id!==here&&SP.some(s=>s.loc===L.id)); if(far){ const o=catchOdds({loc:far.id}); if(S.loc!==here) e.push('the water was not put back'); const m0=G.missN; S.perks.secondbite=PERKS.secondbite?PERKS.secondbite.max:0; G.missN=1; const o1=catchOdds({loc:far.id}); G.missN=m0; if(Math.abs(o1.rare-o.rare)>1e-9&&S.perks.secondbite) e.push('a missed bite here changed another water’s odds'); if(!o.shares.length||o.shares.some(([s])=>s.loc!==far.id)) e.push('odds not from '+far.id); }
+    } finally{ save=sv; toast=ts; G.st='idle'; G.fish=null; restore(keep); } return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'ok'}; });
   T('fishing audit 2026-11-30, batch 2: kept Paths work only from their level, no rod change mid-fight, a perfect hook rests 1.5 s, a swallowed fish never takes the Lucky Charm guarantee (B1, C14, F18, DL-11)',()=>{ const e=[], keep=snap(), sv=save, ts=toast; save=()=>{}; toast=()=>{}; try{
       const ti=SPEC_TIERS.findIndex(T=>T.lvl>1), pid=ti>=0&&SPEC_TIERS[ti].opts[0][0]; if(pid){ S.specs={}; S.specs[ti]=pid; S.lvl=1; if(pathActive().includes(pid)) e.push('a Path works below its level'); if(!pathChosen().includes(pid)) e.push('the Path was forgotten'); S.lvl=SPEC_TIERS[ti].lvl; if(!pathActive().includes(pid)) e.push('the Path does not work at its level'); }
       const own=S.rods.owned.slice(), other=RODS.find(r=>r.id!==S.rods.eq); if(other){ if(!own.includes(other.id)) S.rods.owned.push(other.id); const eq0=S.rods.eq; G.st='reeling'; act('rodeq',{k:other.id}); if(S.rods.eq!==eq0) e.push('the rod changed mid-fight'); G.st='idle'; act('rodeq',{k:other.id}); if(S.rods.eq!==other.id) e.push('the rod does not change when idle'); }
@@ -24729,7 +24741,7 @@ $('panel').addEventListener('click',e=>{ const b=e.target.closest('[data-act]');
     case 'respec': { const c=50*S.lvl; if(S.money<c) return; S.money-=c; S.perks={}; toast('Skills reset. Points refunded.'); break; }
     case 'buygear': { const lv=S.gear[k], c=GEAR[k].cost[lv+1]; if(c==null||S.money<c) return; S.money-=c; S.gear[k]++; sfx.coin(); toast(GEAR[k].name+' upgraded to level '+S.gear[k]); break; }
     case 'buybait': { const bt=BAIT[k]; if(!bt||bt.junk||!(bt.pack>0)||!(bt.scales>0||bt.price>0)) return; if(bt.scales){ if(S.scales<bt.scales) return; S.scales-=bt.scales; S.bait[k]+=bt.pack; } else { const n=+b.dataset.n||1, cost=n>1?bt.price*4.5:bt.price; if(S.money<cost) return; S.money-=cost; S.bait[k]+=bt.pack*n; } if(S.baitSel==='worm') S.baitSel=k; sfx.coin(); toast('Bought '+bt.name); break; }
-    case 'usebait': S.baitSel=k; break;
+    case 'usebait': if(lineBusy('bait')) return; S.baitSel=k; break;
     case 'claim': { const bo=S.bounties[i]; if(!bo||!bDone(bo)) return; const pk=bountyBoth()?'both':k; if(pk!=='both'&&pk!=='sc'&&pk!=='cr') return; /* the pick: Scales or the Nibble crate; the Bounty Ledger relic pays both (bs_rules05.js) */ bountyGive(bo,pk); S.bounties.splice(i,1); fillBounties(); sfx.coin(); break; }
     case 'retire': { if(!canRetire()) return; confirmBox='retire'; break; }
     case 'reset': confirmBox='reset'; break;
@@ -24758,7 +24770,7 @@ $('panel').addEventListener('click',e=>{ const b=e.target.closest('[data-act]');
   checkFeats(); save(); refreshAll(); });
 
 function renderBait(){ const sel=$('bait'); sel.innerHTML=Object.entries(BAIT).filter(([k])=>k==='worm'||S.bait[k]>0||S.baitSel===k||!BAIT[k].junk).map(([k,b])=>`<option value="${k}" ${S.baitSel===k?'selected':''} ${k!=='worm'&&S.bait[k]<=0?'disabled':''}>${b.name}${k==='worm'?'':' ('+S.bait[k]+')'}</option>`).join(''); }
-$('bait').addEventListener('change',e=>{ S.baitSel=e.target.value; e.target.blur(); save(); if(S.tab==='shop') renderPanel(); });
+$('bait').addEventListener('change',e=>{ if(lineBusy('bait')){ e.target.value=S.baitSel; return; } S.baitSel=e.target.value; e.target.blur(); save(); if(S.tab==='shop') renderPanel(); });
 $('settingsbtn').addEventListener('click',e=>{ e.currentTarget.blur(); startAudio(); setTab('settings'); $('panel').scrollIntoView({behavior:'smooth',block:'start'}); });
 function refreshAll(){ lastHud=''; renderBait(); setTab(S.tab||'cooler'); hud(); }
 

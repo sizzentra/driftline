@@ -516,7 +516,10 @@ function rodAtts(id=S.rods.eq){ return (S.rods.att[id]||[]).filter(a=>ATT_I[a] &
    (fishing audit F06, 2026-11-30: drawing the packed rodAtts() list showed attachments one slot early after a slot was cleared) */
 /* the rod and its attachments stay as they are while a fish is on the line (fishing audit C14, 2026-11-30: changing them mid-fight changed reel,
    grip and tension live while the spool length stayed the old rod's) */
-function rodBusy(){ if(G.st==='bite'||G.st==='reeling'||G.st==='landing'){ toast('Land your fish first, then change your rod.'); return true; } return false; }
+/* the same for the bait from the bite on: the fish on the line was rolled with the bait in use then (fishing audit B8, 2026-11-30: switching
+   after the bite spent the new bait, or none, and credited the new food's favorite) */
+function lineBusy(what){ if(G.st==='bite'||G.st==='reeling'||G.st==='landing'){ toast('Land your fish first, then change your '+what+'.'); return true; } return false; }
+function rodBusy(){ return lineBusy('rod'); }
 function rodSlots(id=S.rods.eq){ const n=(ROD_I[id]||ROD_I.bamboo).slots, L=S.rods.att[id]||[]; return Array.from({length:n},(_,i)=>{ const a=L[i]; return a&&ATT_I[a]&&S.atts[a]&&L.indexOf(a)===i ? a : ''; }); }
 function attVal(a){ const t=S.atts[a]||0; return t ? ATT_I[a].v[t-1] : 0; }
 /* Knowledge Rod, new species chance: a fish missing from your Fish Log bites more often, in the one weighting the catch roll and the on-screen

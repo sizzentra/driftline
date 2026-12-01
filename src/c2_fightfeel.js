@@ -96,13 +96,16 @@ function ffAvg(loc){ if(FF_AVG[loc]) return FF_AVG[loc]; const ps=SP.filter(s=>s
 // how many tries a bite gives before it's gone (Cam's list #10): one to start; Quick Reflexes at ranks 5 and 10 and a full Water Reader add one each
 const hookTries = () => 1 + (pr('reflex')>=5?1:0) + (pr('reflex')>=10?1:0) + (pr('secondbite')>=1?1:0) + (pr('secondbite')>=5?1:0) + (pr('secondbite')>=10?1:0); /* Second Bite ranks 1, 5 and 10 (Cam, 2026-11-23; were 3, 6 and 9) */
 // a fresh fight on the new rules (called by hookIt)
+/* everything that belongs to one fish's fight: its move, warning, chains, dives, swims, tiredness and Second winds. A new hook starts from it,
+   and so does a predator that swallows the hooked fish (fishing audit B6, 2026-11-30: the predator carried on the first fish's move and used winds) */
+function ffFishReset(){ G.ffA=null; G.tell=null; G.ev=null; G.ppw=0; G.surge3=null; G.ffRest=rnd(.7,1.4); G.ffMin=0; G.lrPrev=0; G.lrEnd=-99; G.chainOn=false; G.chainN=0; G.chainCD=0; G.diveN=0; G.jumpLeft=0; G.jumpNext=false; G.dartNext=false; G.dartLeft=0; G.tiredT=0; G.swUsed=false; G.noReelT=0; G.fullT=0; G.jumpAway=false; G.dive=null; G.dd=0;
+  G.swim=null; G.swimT=rnd(FF.SWIM_EVERY[0],FF.SWIM_EVERY[1]); G.swStep=0; G.swNext=0; G.swN=0; }
 function ffInit(){ const f=G.fish; G.surge3=null;
   G.d0=G.d=Math.max(3, FF.FAR_M*clamp(G.lastCast,0,1)); G.dd=0; G.maxOut=FF.SPOOL_M+rodSpool();
-  G.ffA=null; G.ffRest=rnd(.7,1.4); G.lrPrev=0; G.lrEnd=-99; G.chainOn=false; G.chainN=0; G.chainCD=0; G.diveN=0; G.jumpLeft=0; G.jumpNext=false; G.tiredT=0; G.swUsed=false; G.noReelT=0; G.fullT=0; G.jumpAway=false; G.dive=null; G.ffOpen=false;
+  ffFishReset(); G.ffOpen=false;
   /* Cam (section 2): a rare fish hooked close in runs first to gain some ground */
   if(f&&f.kind==='fish'&&fishRank(f)>=2&&FEEL.runs){ if(G.lastCast<=FF.EARLY_CAST&&!G.perfect){ const rr=fishRank(f), du=(3+(rr-2)*2/3)*(rr>=4&&maxed('grappler')?.7:1); /* Grappler at full rank: legendary and mythic surges 30% shorter, as its card says (it only reached the old fight; fishing audit G1, 2026-11-30) */ G.surge3={t:0,dur:du,m:[0,0,2.5,4,5.5,7][rr]*du/3}; G.ffRest=du+.4; } } /* Cam, round 4: a rare-or-better fish hooked on a 65% cast or shorter pulls line for its first 3 s (rare) to 5 s (mythic), more the rarer it is (was 40% and 3 s, director 2026-11-23) */
   else if(f&&f.kind==='fish'&&fishRank(f)>=2&&G.d0<25){ G.ffOpen=true; G.ffRest=.35; }
-  G.swim=null; G.swimT=rnd(FF.SWIM_EVERY[0],FF.SWIM_EVERY[1]); G.swStep=0; G.swNext=0; G.swN=0;
   if(G.perfect){ G.ffOpen=false; G.ffRest=Math.max(FF.PERFECT_REST,G.ffRest); } /* Cam: a perfect hook holds the fish still for 1.5 s */
   G.combo=0; G.pops=[]; G.ppw=0; G.tell=null; G.prevRin=0; G.dartNext=false; G.dartLeft=0; G.grooveT=0; G.reelHold=0; G.restHold=0; G.ffMin=G.perfect?FF.PERFECT_REST:0; /* a perfect hook: no move for 1.5 s of real time (fishing audit F18, 2026-11-30: the rest ran faster as temper rose) */ G.lastK=null; G.dQ=0; if(G.perfect) feelPop('Perfect hook!'); /* Feel lab */ }
 // how often the fish acts, from its temper: 1x calm, up to FF.TEMPER_RATE x at full temper (Cam: full temper = rapid moves)
@@ -137,8 +140,8 @@ function ffEnd(f,tk,lively){ const was=G.ffA; G.ffA=null; G.ev=null; G.run=false
   G.ffRest=rest*rnd(.8,1.2); if(FEEL.runs) G.ffMin=was&&was.k==='run'?1.2:.6; } /* real-time floors: 1.2 s after a run, 0.6 s after anything, however hot the fish (director, 2026-11-23: runs mustn't crowd out the rest) */
 function fightNew(dt){
   if(!G.fish){ G.st='idle'; return; }
-  const f=G.fish; if(f.kind!=='fish'){ snagFight(dt); return; } /* (no screen flash on any hook since Cam's round 7, 2026-11-25) */
-  maybeEatEvent(dt); eatTick(dt);
+  if(G.fish.kind!=='fish'){ snagFight(dt); return; } /* (no screen flash on any hook since Cam's round 7, 2026-11-25) */
+  maybeEatEvent(dt); eatTick(dt); const f=G.fish; if(!f) return; /* read after the swallow can swap the fish, so the predator's own stats count from its first update (Codex review, batch 3) */
   if(f.shiny===2){ G.behT=(G.behT||0)-dt; if(G.behT<=0){ G.behT=rnd(2.2,3.6); const ks=Object.keys(BEH); f.beh=ks[Math.floor(Math.random()*ks.length)]; } }
   const rk=fishRank(f), tk=Math.min(5,rk+(f.shiny===2?1:0)) /* Cam: titled shinies fight much harder */, B=BEH[f.beh]||BEH.calm, wc=ffWeightClass(f), kg=ffKg(f);
   const AV=ffAvg(S.loc), rel=clamp(((f.str||1)/AV.str+kg/AV.kg)/2,.3,3), over=clamp(fishPull(f)/Math.max(.1,anglerStr()),.2,4), gearK=clamp(Math.sqrt(over),.6,1.6), strong=over>1; /* stronger than your tackle (Cam, round 4) */
