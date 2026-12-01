@@ -792,3 +792,4 @@ Director: "Get to work, excited to see the progress tomorrow" (brief, ChatGPT's 
 - Every Starfall crystal glows (`w_starfall.js`): horizon spires get a halo baked into the stored scenery; island-top and corner crystals glow stronger.
 - `WX_RAINLOOK` (`d_draw.js`): only The Buffet keeps sprinkles; Starfall and Olympus get plain rain (qc 349).
 - Circuit Lake's 31-second screen glitch removed (`w_circuit.js`); lightning (`G.flash`) lights the sky to the horizon at .32 instead of the whole screen at .45 (qc 350).
+- Saltmarsh's lobster shack (`SS.geo`, `cw_saltshack.js`): when the deck caps its width, its walls come down to keep it at least 1.3 times as wide as tall (phones; PC unchanged at 1.34); door about one angler height (qc 351). Checked: all 20 homes at the iPhone size.

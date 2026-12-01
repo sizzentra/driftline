@@ -7,8 +7,12 @@
 // Parts: siding, roof, door, windows, gear, lamp, seat.
 // =====================================================================
 const SS = {
-  geo(o){ const C=BH.cab(o,{h:1.45,ratio:1.3}), wh=C.wh, x0=Math.max(HF.x0(),0)-W*.004, w=Math.min(wh*1.9,o.pw*.56) /* wider for its height (architecture note, 2026-12-01) */, x1=x0+w, rx=x0+w*.7, ry=C.wallTop-w*.34, lt=C.wallTop+wh*.3;
-    return {x0,x1,vx:Math.max(x0,0),wallTop:C.wallTop,rx,ry,lt,wh,w}; },
+  geo(o){ const C=BH.cab(o,{h:1.45,ratio:1.3}), x0=Math.max(HF.x0(),0)-W*.004, w=Math.min(C.wh*1.9,o.pw*.56) /* wider for its height (architecture note, 2026-12-01) */,
+      /* the deck follows the screen's width and the angler its height, so on a wide, short phone the width cap made the shack tall and narrow
+         with a door taller than the angler (director's iPhone, 2026-12-01: "doesn't look sized proper on mobile"): the walls come down to keep
+         it at least 1.3 times as wide as tall; PC is unchanged (its cap leaves 1.34) */
+      wh=Math.min(C.wh,w/1.3), wallTop=o.dockY-wh, x1=x0+w, rx=x0+w*.7, ry=wallTop-w*.34, lt=wallTop+wh*.3;
+    return {x0,x1,vx:Math.max(x0,0),wallTop,rx,ry,lt,wh,w}; },
   /* the gable-end wall up to the roof line (a saltbox: the shore-side wall is lower) */
   walls(o,g,kind,c){ const q=o.x, y=o.dockY; q.save(); q.beginPath(); q.moveTo(g.x0,y); q.lineTo(g.x0,g.lt); q.lineTo(g.rx,g.ry); q.lineTo(g.x1,g.wallTop); q.lineTo(g.x1,y); q.closePath(); q.clip(); BH.walls(o,{x0:g.x0,x1:g.x1,vx:g.x0,wallTop:g.ry},kind,c); q.restore();
     HK.rect(o,g.x1-W*.003,g.wallTop,W*.003,y-g.wallTop,HK.dk(c,.3)); HK.rect(o,g.x0,y-H*.006,g.w,H*.006,HK.dk(c,.35)); /* corner board and sill */ },

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1308';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1314';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -18131,8 +18131,12 @@ const MH = {
 // Parts: siding, roof, door, windows, gear, lamp, seat.
 // =====================================================================
 const SS = {
-  geo(o){ const C=BH.cab(o,{h:1.45,ratio:1.3}), wh=C.wh, x0=Math.max(HF.x0(),0)-W*.004, w=Math.min(wh*1.9,o.pw*.56) /* wider for its height (architecture note, 2026-12-01) */, x1=x0+w, rx=x0+w*.7, ry=C.wallTop-w*.34, lt=C.wallTop+wh*.3;
-    return {x0,x1,vx:Math.max(x0,0),wallTop:C.wallTop,rx,ry,lt,wh,w}; },
+  geo(o){ const C=BH.cab(o,{h:1.45,ratio:1.3}), x0=Math.max(HF.x0(),0)-W*.004, w=Math.min(C.wh*1.9,o.pw*.56) /* wider for its height (architecture note, 2026-12-01) */,
+      /* the deck follows the screen's width and the angler its height, so on a wide, short phone the width cap made the shack tall and narrow
+         with a door taller than the angler (director's iPhone, 2026-12-01: "doesn't look sized proper on mobile"): the walls come down to keep
+         it at least 1.3 times as wide as tall; PC is unchanged (its cap leaves 1.34) */
+      wh=Math.min(C.wh,w/1.3), wallTop=o.dockY-wh, x1=x0+w, rx=x0+w*.7, ry=wallTop-w*.34, lt=wallTop+wh*.3;
+    return {x0,x1,vx:Math.max(x0,0),wallTop,rx,ry,lt,wh,w}; },
   /* the gable-end wall up to the roof line (a saltbox: the shore-side wall is lower) */
   walls(o,g,kind,c){ const q=o.x, y=o.dockY; q.save(); q.beginPath(); q.moveTo(g.x0,y); q.lineTo(g.x0,g.lt); q.lineTo(g.rx,g.ry); q.lineTo(g.x1,g.wallTop); q.lineTo(g.x1,y); q.closePath(); q.clip(); BH.walls(o,{x0:g.x0,x1:g.x1,vx:g.x0,wallTop:g.ry},kind,c); q.restore();
     HK.rect(o,g.x1-W*.003,g.wallTop,W*.003,y-g.wallTop,HK.dk(c,.3)); HK.rect(o,g.x0,y-H*.006,g.w,H*.006,HK.dk(c,.35)); /* corner board and sill */ },
@@ -23246,6 +23250,7 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
   '## New in this build · Starfall Lake and weather',
   'Starfall Lake: the observatory and its floating island are colorful now: moonstone walls with a band of gold stars, a glowing round window and a flowering vine, amethyst rock with glowing seams, luminous moss and an underglow.',
+  'Saltmarsh Coast: the lobster shack keeps its shape on phone screens (it was tall and narrow, with a door taller than the angler).',
   'Starfall Lake: every crystal glows: the spires on the horizon, the ones on the floating islands and the cluster in the corner.',
   'Sprinkles fall only at The Buffet now. Starfall Lake and Mount Olympus get plain rain.',
   'Circuit Lake: the screen-wide glitch flash every half minute is gone.',
