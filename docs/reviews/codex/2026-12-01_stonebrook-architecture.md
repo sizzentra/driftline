@@ -76,3 +76,7 @@ Checks: the quick check passed except C32 hair (the character work).
 - F04, the chop picture could cut off the tallest crests: **fixed.** It starts 3% of the screen above the horizon.
 - F05, the 60-a-second limit could skip a nominal 60 Hz frame: **fixed.** A small margin.
 - F06, the density cap at DPR 2 differed from my task text: **left as it is.** The game caps the density at 2 everywhere.
+
+## Speed step 3 and the storm clouds, STANDARD round 1 (`2026-12-01_120521_e4517f_standard_r1.json`)
+- DL-01, fading clouds still hid the stars: **fixed.** The star mask follows the same fade.
+- DL-02 and DL-03, the limits sit a hair under 50 and 60 a second: **left as they are, by design.** On a 120 Hz screen they redraw every third and every second frame.

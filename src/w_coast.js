@@ -4,6 +4,7 @@
 // (weather, the float's wake, wind gusts, depth haze and motes) are added here by name, at their place in that order. Its colours stay
 // in V3PAL (f_v3scene.js / f2_areas.js) and shared drawing helpers stay in their files.
 // =====================================================================
+const COAST_SW={cv:null,k:'',t:-1}; /* the swells' picture (speed pass, 2026-12-01) */
 V3SCENES.coast = {
   land(x,P,hz,cnv){
     // the open sea runs to the horizon on the left; low dunes and a rocky headland rise on the right
@@ -54,13 +55,18 @@ V3SCENES.coast = {
     { const sw=Math.sin(t*.9)*W*.006; g.fillStyle=v3rgba(mix(P.wTop,'#ffffff',.7),.55); g.beginPath(); g.moveTo(W*.5,hz+1); for(let i=0;i<=20;i++){ const u=i/20, X=W*(.5+u*.5)+sw*u; g.lineTo(X,hz+1.5+Math.sin(u*25+t*2)*.8+u*H*.004); } g.lineTo(W,hz); g.closePath(); g.fill(); }
     // rolling swells, each with a lit face and a foamy crest, coming in toward you
     const foam=mix(P.wTop,'#ffffff',.78), N=7;
+    /* speed pass (2026-12-01: about 3.5 ms of a Saltmarsh frame on the PC): the swells and their foam go into a picture of their own, redrawn at most 50 times a second, laid on the sea with one copy a frame (as Brine Shelf's swell) */
+    const CC=COAST_SW, cs2=Math.max(1,Math.min(DPR||1,2)*.6), cy2=hz-2, ckey2=W+'|'+H+'|'+cs2+'|'+P.key+'|'+(FX?1:0);
+    if(CC.k!==ckey2||t-CC.t>=.0195||t<CC.t||Math.abs(hz-(CC.hz==null?hz:CC.hz))>H*.002){ CC.k=ckey2; CC.t=t; CC.hz=hz; const cvs=CC.cv||(CC.cv=document.createElement('canvas')), cw0=Math.ceil(W*cs2), ch0=Math.max(1,Math.ceil((H-cy2)*cs2)); if(cvs.width!==cw0||cvs.height!==ch0){ cvs.width=cw0; cvs.height=ch0; } const q=cvs.getContext('2d'); q.setTransform(1,0,0,1,0,0); q.globalAlpha=1; q.clearRect(0,0,cw0,ch0); q.setTransform(cs2,0,0,cs2,0,-cy2*cs2);
     for(let r0=0;r0<N;r0++){ const u=((t*.035+r0/N)%1), y=hz+H*.02+Math.pow(u,1.5)*(H-hz)*1.02, amp=1+u*H*.012, a=Math.sin(u*Math.PI), sp=W*(.18-u*.06), off=r0*137;
       if(a<.05) continue;
-      g.fillStyle=v3rgba(P.wTop,.22*a); g.beginPath(); g.moveTo(0,y+amp*2);
-      for(let X=0;X<=W+8;X+=8){ const yy=y-amp*(.6+.4*Math.sin((X+off)/sp*Math.PI*2+t*.6)); g.lineTo(X,yy); } g.lineTo(W,y+amp*2.5); g.closePath(); g.fill();
-      g.strokeStyle=v3rgba(foam,.5*a); g.lineWidth=Math.max(1,u*2.2); g.beginPath();
-      for(let X=0;X<=W;X+=6){ const yy=y-amp*(.6+.4*Math.sin((X+off)/sp*Math.PI*2+t*.6)), on=V3CN((X+off)*.012+r0*3.1)>.42; if(on){ g.moveTo(X,yy); g.lineTo(X+6,yy-.2); } } g.stroke();
-      if(FX&&u>.35){ g.fillStyle=v3rgba(foam,.35*a); for(let i=0;i<10;i++){ const fx=((i*173+off)%W), fy=y+amp*(1.2+((i*31)%7)*.25); g.fillRect(fx,fy,2+u*3,1); } } }
+      q.fillStyle=v3rgba(P.wTop,.22*a); q.beginPath(); q.moveTo(0,y+amp*2);
+      for(let X=0;X<=W+8;X+=8){ const yy=y-amp*(.6+.4*Math.sin((X+off)/sp*Math.PI*2+t*.6)); q.lineTo(X,yy); } q.lineTo(W,y+amp*2.5); q.closePath(); q.fill();
+      q.strokeStyle=v3rgba(foam,.5*a); q.lineWidth=Math.max(1,u*2.2); q.beginPath();
+      for(let X=0;X<=W;X+=6){ const yy=y-amp*(.6+.4*Math.sin((X+off)/sp*Math.PI*2+t*.6)), on=V3CN((X+off)*.012+r0*3.1)>.42; if(on){ q.moveTo(X,yy); q.lineTo(X+6,yy-.2); } } q.stroke();
+      if(FX&&u>.35){ q.fillStyle=v3rgba(foam,.35*a); for(let i=0;i<10;i++){ const fx=((i*173+off)%W), fy=y+amp*(1.2+((i*31)%7)*.25); q.fillRect(fx,fy,2+u*3,1); } } }
+    }
+    if(CC.cv&&CC.cv.width) g.drawImage(CC.cv,0,cy2,CC.cv.width/cs2,CC.cv.height/cs2);
     // gulls glide on the wind
     if(night<.7){ for(let i=0;i<3;i++){ const per=24+i*7, k=((t+i*9)%per)/per, gx=W*(1.1-k*1.3), gy=hz*(.35+i*.14)+Math.sin(t*.8+i)*hz*.03, s=H*(.006+i*.0015), fl=Math.sin(t*(3+i)+i)*.7;
         g.strokeStyle=v3rgba(mix('#ffffff',P.top,night*.8),.9); g.lineWidth=Math.max(1,s*.5); g.beginPath(); g.moveTo(gx-s*2.2,gy-s*fl*.8); g.quadraticCurveTo(gx-s,gy-s*(.4+fl*.6),gx,gy); g.quadraticCurveTo(gx+s,gy-s*(.4+fl*.6),gx+s*2.2,gy-s*fl*.8); g.stroke(); } }

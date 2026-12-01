@@ -153,7 +153,8 @@ function v3Scene(L,t,p,night,dusk,gloom,hz,wx){
   // stars (twinkling) after dusk
   if(night>.05 && gloom<.5 && !SC.overcast){ if(!v3Scene.st||v3Scene.st.w!==W){ const r=v3rng(3); v3Scene.st={w:W,a:Array.from({length:90},()=>[r()*W,r()*hz*.85,r(),.6+r()*1.1])}; }
     /* a star never shows through a cloud (director, 2026-11-22): the clouds are see-through at their edges, so stars inside one are skipped */
-    const cl=SC.noClouds?[]:[0,1,2].map(i=>{ const cw=W*(.16+i*.05), cx=((t*(2.2+i)+i*W*.45)%(W+cw*2))-cw, cy=hz*(.3+i*.17), chh=hz*(.09-i*.015); return [cx-cw*.05,cx+cw*1.05,cy-chh*1.1,cy+chh*.2]; });
+    const wkS=typeof wx3k==='function'?wx3k():'', waS=typeof wx3A==='function'?wx3A():0, keepS=1-(wkS==='Storm'?.97:wkS==='Rain'?.85:0)*waS; /* the same fade as the clouds below: a cloud mostly faded out by rain no longer hides the stars (Codex DL-01) */
+    const cl=SC.noClouds||keepS<.5?[]:[0,1,2].map(i=>{ const cw=W*(.16+i*.05), cx=((t*(2.2+i)+i*W*.45)%(W+cw*2))-cw, cy=hz*(.3+i*.17), chh=hz*(.09-i*.015); return [cx-cw*.05,cx+cw*1.05,cy-chh*1.1,cy+chh*.2]; });
     g.fillStyle='#ffffff'; for(const s of v3Scene.st.a){ if(cl.some(c=>s[0]>c[0]&&s[0]<c[1]&&s[1]>c[2]&&s[1]<c[3])) continue; g.globalAlpha=night*(1-gloom)*(.3+.7*Math.abs(Math.sin(t*.7+s[2]*11))); g.fillRect(s[0],s[1],s[3],s[3]); } g.globalAlpha=1; }
   // sun or moon on the game's clock (same path as before)
   const sa=((p+.05)%1), up=sa<.55, k=up?sa/.55:(sa-.55)/.45, sx=W*(.1+.8*k), sy=hz-Math.sin(k*Math.PI)*hz*.8+10;
@@ -163,12 +164,15 @@ function v3Scene(L,t,p,night,dusk,gloom,hz,wx){
   if(!up&&typeof wx3BloodMoonDisc==='function'&&wx3k()==='Blood Moon'&&wx3A()>.01) wx3BloodMoonDisc(sx,sy,wx3A()); // the blood moon is the moon (2026-11-17)
   if(SC.skyBack) SC.skyBack(P,t,hz); /* weather in the sky (aurora, rainbow, blood moon tint, gilded rays) sits behind the clouds */
   // soft clouds: a bumpy top made of overlapping puffs, a flat base, lighter on top, lit underside; drifting
-  for(let i=0;i<(SC.noClouds?0:3);i++){ const cw=W*(.16+i*.05), cx=((t*(2.2+i)+i*W*.45)%(W+cw*2))-cw, cy=hz*(.3+i*.17), chh=hz*(.09-i*.015);
-    const cc=mix(P.cloud,mix('#6a727e',P.top||'#101830',night*.7),Math.min(1,gloom*1.2)), cg=g.createLinearGradient(0,cy-chh,0,cy); cg.addColorStop(0,v3rgba(mix(cc,'#ffffff',.25*(1-gloom)),.85*(1-gloom*.15))); cg.addColorStop(1,v3rgba(cc,.8*(1-gloom*.15))); /* clouds go grey in rain and storms, never white puffs under a storm sky (overnight 2026-12-01) */
+  /* in rain and storms the fair-weather clouds give way to the storm cover drawn behind them (wx3Sky), fading out as it comes in; before,
+     they stayed on top and showed through the storm clouds (director, 2026-12-01: "storm clouds are transparent over the white clouds") */
+  const wk0=typeof wx3k==='function'?wx3k():'', wa0=typeof wx3A==='function'?wx3A():0, keepC=1-(wk0==='Storm'?.97:wk0==='Rain'?.85:0)*wa0;
+  for(let i=0;i<(SC.noClouds||keepC<.02?0:3);i++){ const cw=W*(.16+i*.05), cx=((t*(2.2+i)+i*W*.45)%(W+cw*2))-cw, cy=hz*(.3+i*.17), chh=hz*(.09-i*.015);
+    const cc=mix(P.cloud,mix('#6a727e',P.top||'#101830',night*.7),Math.min(1,gloom*1.2)), cg=g.createLinearGradient(0,cy-chh,0,cy); cg.addColorStop(0,v3rgba(mix(cc,'#ffffff',.25*(1-gloom)),.85*(1-gloom*.15)*keepC)); cg.addColorStop(1,v3rgba(cc,.8*(1-gloom*.15)*keepC)); /* clouds go grey in rain and storms, never white puffs under a storm sky (overnight 2026-12-01) */
     g.save(); g.beginPath(); g.rect(cx-cw*.2,cy-chh*2,cw*1.4,chh*2); g.clip(); g.fillStyle=cg; g.beginPath();
     for(const [f,rw,rh] of [[.14,.16,.38],[.3,.2,.7],[.5,.24,.95],[.68,.19,.66],[.84,.15,.42],[.42,.3,.4],[.7,.28,.3]]) g.ellipse(cx+cw*f,cy-chh*rh*.35,cw*rw,chh*rh*.75,0,0,7);
     g.fill(); g.restore();
-    g.fillStyle=v3rgba(P.cloudLit,.75*Math.max(0,1-gloom*1.3)); g.beginPath(); g.moveTo(cx+cw*.05,cy); g.quadraticCurveTo(cx+cw*.5,cy+chh*.16,cx+cw*.95,cy); g.quadraticCurveTo(cx+cw*.5,cy-chh*.12,cx+cw*.05,cy); g.fill(); }
+    g.fillStyle=v3rgba(P.cloudLit,.75*Math.max(0,1-gloom*1.3)*keepC); g.beginPath(); g.moveTo(cx+cw*.05,cy); g.quadraticCurveTo(cx+cw*.5,cy+chh*.16,cx+cw*.95,cy); g.quadraticCurveTo(cx+cw*.5,cy-chh*.12,cx+cw*.05,cy); g.fill(); }
   if(SC.sky) SC.sky(P,t,hz);
   g.restore();
   // the still land and water, from the cache (scaled a hair so the drift never shows an edge)

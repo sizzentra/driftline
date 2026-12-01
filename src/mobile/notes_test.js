@@ -2,7 +2,10 @@
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Smoother',
+  '## New in this build · Smoother, and storm clouds',
+  'In rain and storms the white fair-weather clouds give way to the storm clouds instead of showing through them, and the low storm clouds are thick, not see-through.',
+  'Smoother at Midnight Deep (its rolling sea), Saltmarsh Coast (its swells) and under the aurora. They look the same.',
+  '## Test build 2026.12.01-1137 · Smoother',
   'Smoother on the open sea: Midnight Deep’s storm clouds and storm waves, Coral Shallows’ web of light on the seabed and Brine Shelf’s rolling swell now take far less work to draw. They look the same.',
   '## Test build 2026.12.01-1031 · The last buildings',
   'The Nile: the reed boat sits low in the water, like a real reed boat, instead of standing tall like a bowl.',

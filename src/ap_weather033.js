@@ -29,7 +29,7 @@ function wx3Sky(P,t,hz){ const k=wx3k(), a=wx3A(); if(a<.01) return; const night
     // full-density screen every frame tripled the scene's cost on phones (2026-11-17 QC).
     const AU=wx3Sky.au||(wx3Sky.au={c:document.createElement('canvas'),t:-1,w:0,h:0}), q=.5, cw=Math.max(8,Math.ceil(W*q)), chh=Math.max(8,Math.ceil(hz*.62*q));
     /* director, 2026-11-22 ("choppy, as if drawn in steps"): high graphics repaint the curtains every frame in strips half as wide; phones keep ~20 a second */
-    const HI=typeof gfxHigh==='function'&&gfxHigh(); if(AU.w!==cw||AU.h!==chh||Math.abs(t-AU.t)>(HI?0:.05)){ if(AU.w!==cw||AU.h!==chh){ AU.c.width=cw; AU.c.height=chh; AU.w=cw; AU.h=chh; }
+    const HI=typeof gfxHigh==='function'&&gfxHigh(); if(AU.w!==cw||AU.h!==chh||Math.abs(t-AU.t)>(HI?1/60-.002:.05) /* high graphics: up to 60 refreshes a second, still smooth for slow curtains, half the work on a 120 Hz screen (speed pass, 2026-12-01: about 2 ms of a Starfall frame) */){ if(AU.w!==cw||AU.h!==chh){ AU.c.width=cw; AU.c.height=chh; AU.w=cw; AU.h=chh; }
       AU.t=t; const o=AU.c.getContext('2d'); o.setTransform(1,0,0,1,0,0); o.clearRect(0,0,cw,chh); o.setTransform(q,0,0,q,0,0); o.globalCompositeOperation='lighter';
       /* overnight batch 2026-12-01 (ChatGPT: the aurora "should feel like soft moving curtains", not stripes): each ribbon is one folded curtain,
          brightest along its lower hem and fading up, its height breathing along its length, with a few faint rays inside it; one shape per
@@ -50,7 +50,7 @@ function wx3Sky(P,t,hz){ const k=wx3k(), a=wx3A(); if(a<.01) return; const night
       moon and stars, then two rows of low ragged cloud racing with the wind */
     const st=k==='Storm', col=mix(st?'#4e5662':'#7c8694',P.top||'#101830',night*.75), dk=mix(col,'#000000',.3);
     const og=g.createLinearGradient(0,0,0,hz); og.addColorStop(0,v3rgba(col,a*(st?.86:.66))); og.addColorStop(.7,v3rgba(col,a*(st?.62:.42))); og.addColorStop(1,v3rgba(col,a*(st?.4:.22))); g.fillStyle=og; g.fillRect(0,0,W,hz+1);
-    for(let row=0;row<2;row++){ g.fillStyle=v3rgba(row?dk:mix(col,'#ffffff',.08),a*(st?.75:.55)*(row?1:.8));
+    for(let row=0;row<2;row++){ g.fillStyle=v3rgba(row?dk:mix(col,'#ffffff',.08),a*(st?.96:.86)*(row?1:.94)); /* nearly solid: low storm cloud is thick (director, 2026-12-01: storm clouds were see-through) */
       for(let i=0;i<6;i++){ const sp=(st?.025:.012)*(1+row*.6), cw=W*(.22+(i%3)*.08), cx=((i*.31+row*.17+t*sp*(1+i%2*.4))%1.4)*W-W*.2, cy=hz*(.1+(i%3)*.13+row*.12); g.beginPath(); g.ellipse(cx,cy,cw*.5,hz*.05,0,0,7); g.ellipse(cx+cw*.25,cy+hz*.02,cw*.35,hz*.045,0,0,7); g.ellipse(cx-cw*.28,cy+hz*.025,cw*.3,hz*.04,0,0,7); g.fill(); } } }
 }
 function wx3SkyLayer(id){ m33wrap(id,'skyBack',function(P,t,hz){ wx3Sky(P,t,hz); }); } /* each older water file adds it (src/w_<id>.js); 'skyBack' is drawn behind the clouds (director, 2026-11-22: the aurora covered them) */

@@ -1,0 +1,52 @@
+{
+  "verdict": "minor_issues",
+  "summary": "The fair-weather cloud fade leaves the star mask at full strength. The swell and aurora refresh timers also allow rates above their stated caps.",
+  "not_checked": "Static review of the supplied files and caller excerpts. Visual appearance, actual frame pacing and performance on PC, Android, and iPhone, and behavior in code outside the supplied material remain unverified.",
+  "findings": [
+    {
+      "id": "DL-01",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "logic",
+      "file": "src/f_v3scene.js",
+      "line": 156,
+      "title": "Fading clouds still mask stars at full strength",
+      "problem": "Weather reduces the opacity of the cloud puffs and their lit undersides, while their star mask continues to remove stars entirely.",
+      "evidence": "src/f_v3scene.js:156 builds the mask with `const cl=SC.noClouds?[]:[0,1,2].map(...)`. Line 157 uses `if(cl.some(...)) continue` to skip stars. Lines 168–170 calculate `keepC` and apply it to cloud rendering only. At Rain with `wa0=.8`, `keepC=1-.85*.8=.32`, but a star inside the mask still contributes zero.",
+      "failure_scenario": "On a rainy night with `night>.05`, `gloom<.5`, and no scene overcast, stars inside drifting cloud bounds disappear or reappear abruptly even after the fair-weather clouds have largely faded.",
+      "suggestion": "Compute `keepC` before the star pass and use the same value to fade the mask. Preserve full masking in fair weather and skip mask construction whenever the cloud draw is skipped.",
+      "regression_risk": "Preserve the director's fair-weather star masking and the existing `SC.noClouds` and `SC.overcast` behavior.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-02",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "performance",
+      "file": "src/w_coast.js",
+      "line": 60,
+      "title": "The swell timer permits more than 50 redraws per second",
+      "problem": "Both swell caches use a 19.5 ms minimum interval for ordinary animation redraws. A 50 Hz cap requires 20 ms.",
+      "evidence": "src/w_coast.js:60 checks `t-CC.t>=.0195` and sets `CC.t=t` when it redraws. src/w_deep.js:43 does the same with `t-DC.t>=.0195`. With stable keys and frames 19.6 ms apart, every frame repaints the picture, yielding `1/.0196 ≈ 51.02` redraws per second.",
+      "failure_scenario": "When frames arrive about 19.6 ms apart, both waters rebuild their swell pictures every frame and exceed the stated redraw budget.",
+      "suggestion": "Use a 20 ms minimum for ordinary animation redraws in both caches. Keep the immediate invalidations for changes to the cache inputs.",
+      "regression_risk": "Verify the cadence around 50 Hz so floating-point rounding does not cause regular frame skips.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-03",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "performance",
+      "file": "src/ap_weather033.js",
+      "line": 32,
+      "title": "High-graphics aurora can repaint more than 60 times per second",
+      "problem": "The 2 ms allowance lowers the high-graphics repaint threshold to about 14.67 ms.",
+      "evidence": "src/ap_weather033.js:32 checks `Math.abs(t-AU.t)>(HI?1/60-.002:.05)`, and line 33 sets `AU.t=t` on each repaint. At 200 Hz, three frames take 15 ms, which passes the threshold and yields `200/3 ≈ 66.67` repaints per second even with stable canvas dimensions.",
+      "failure_scenario": "On a 200 Hz display running at its refresh rate, Aurora redraws its curtains about 67 times per second, increasing rendering work beyond the intended cap.",
+      "suggestion": "Use a 60 Hz repaint schedule that accommodates frame timestamp jitter while keeping the sustained repaint rate at or below 60 Hz.",
+      "regression_risk": "Check that high graphics stays smooth at 60 and 120 Hz and that canvas size changes still repaint immediately.",
+      "confidence": "high"
+    }
+  ]
+}

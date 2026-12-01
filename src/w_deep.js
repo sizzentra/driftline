@@ -2,7 +2,7 @@
 // Midnight Deep: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene itself, then every piece drawn on top, in the
 // order they draw (each hook: land = the cached still scenery, sky, live = moving things, fore = the bottom edge). Shared layers
 // (weather, the float's wake, wind gusts, depth haze and motes) are added here by name, at their place in that order. Its colours stay
-const DEEP_LOBES=[[-.32,.05,.3,.6],[0,-.12,.36,.85],[.3,0,.28,.62],[-.1,.15,.42,.45]]; const DEEP_SKY={k:'',c:[],y:[],h:[]}; function deepMass(b,i,hz){ const PER=W*1.7; return [(i*W*.21+b*W*.13)%PER,hz*(.07+b*.19)+hz*(((i*29+b*5)%10)/10-.5)*.06,W*(.2+((i*37+b*11)%10)/10*.22),hz*(.08+((i*53+b*7)%10)/10*.08)]; } /* one storm-cloud mass: its place in the wrap period, height, width and depth; shared by the stored strip and the live lightning tops (Codex DL-DEEP-03) */ /* the storm-cloud bands' stored strips */ /* the shape of every storm cloud mass, made once (Codex DL-07) */
+const DEEP_LOBES=[[-.32,.05,.3,.6],[0,-.12,.36,.85],[.3,0,.28,.62],[-.1,.15,.42,.45]]; const DEEP_SKY={k:'',c:[],y:[],h:[]}; const DEEP_SW={cv:null,k:'',t:-1}; /* the rollers' picture (speed pass) */ function deepMass(b,i,hz){ const PER=W*1.7; return [(i*W*.21+b*W*.13)%PER,hz*(.07+b*.19)+hz*(((i*29+b*5)%10)/10-.5)*.06,W*(.2+((i*37+b*11)%10)/10*.22),hz*(.08+((i*53+b*7)%10)/10*.08)]; } /* one storm-cloud mass: its place in the wrap period, height, width and depth; shared by the stored strip and the live lightning tops (Codex DL-DEEP-03) */ /* the storm-cloud bands' stored strips */ /* the shape of every storm cloud mass, made once (Codex DL-07) */
 // in V3PAL (f_v3scene.js / f2_areas.js) and shared drawing helpers stay in their files.
 // =====================================================================
 V3SCENES.deep = {
@@ -38,12 +38,17 @@ V3SCENES.deep = {
   live(P,t,hz,sun){ const FX=S.settings.effects, fl=this.flash(t);
     // a huge swell: tall dark rollers with streaked faces and wind-torn crests
     const foam=mix(P.wTop,'#ffffff',.6), N=6;
+    /* speed pass (2026-12-01): the rollers, their foam and spray go into a picture of their own, redrawn at most 50 times a second and on every change of the lightning's light, and laid on the sea with one copy a frame (as Brine Shelf's swell) */
+    const DC=DEEP_SW, ds=Math.max(1,Math.min(DPR||1,2)*.6), dy0=hz-2, dkey=W+'|'+H+'|'+ds+'|'+P.key+'|'+(FX?1:0)+'|'+Math.round(fl*12);
+    if(DC.k!==dkey||t-DC.t>=.0195||t<DC.t||Math.abs(hz-(DC.hz==null?hz:DC.hz))>H*.002){ DC.k=dkey; DC.t=t; DC.hz=hz; const cvs=DC.cv||(DC.cv=document.createElement('canvas')), cw0=Math.ceil(W*ds), ch0=Math.max(1,Math.ceil((H-dy0)*ds)); if(cvs.width!==cw0||cvs.height!==ch0){ cvs.width=cw0; cvs.height=ch0; } const q=cvs.getContext('2d'); q.setTransform(1,0,0,1,0,0); q.globalAlpha=1; q.clearRect(0,0,cw0,ch0); q.setTransform(ds,0,0,ds,0,-dy0*ds);
     for(let r0=0;r0<N;r0++){ const u=((t*.03+r0/N)%1), y=hz+H*.02+Math.pow(u,1.5)*(H-hz)*1.05, amp=2+u*H*.045, a=Math.sin(u*Math.PI), sp=W*(.38-u*.12), off=r0*173;
       if(a<.05) continue; const wy=X=>y-amp*(.5+.5*Math.sin((X+off)/sp*Math.PI*2+t*.5)), B=v3crestFill(wy,16,W+16), nB=V3CREST.n; /* the crest once, for both fills (Codex audit P02) */
-      g.fillStyle=v3rgba(P.wBot,.3*a); g.beginPath(); g.moveTo(0,y+amp*3); for(let i=0;i<nB;i++) g.lineTo(i*16,B[i]+amp*1.6); g.lineTo(W,y+amp*4); g.closePath(); g.fill();
-      g.fillStyle=v3rgba(mix(P.wTop,'#dfe8ff',fl*.6),(.2+fl*.25)*a); g.beginPath(); g.moveTo(0,y+amp); for(let i=0;i<nB;i++) g.lineTo(i*16,B[i]); for(let i=nB-1;i>=0;i--) g.lineTo(i*16,B[i]+amp*.8); g.closePath(); g.fill();
-      g.strokeStyle=v3rgba(foam,.4*a); g.lineWidth=Math.max(1,u*3); g.beginPath(); for(let X=0;X<=W;X+=12){ if(V3CN((X+off)*.011+r0*1.7+t*.08)>.45){ g.moveTo(X,wy(X)); g.lineTo(X+12,wy(X+12)); } } g.stroke();
-      if(FX&&u>.4){ g.fillStyle=v3rgba(foam,.45*a); for(let i=0;i<10;i++){ const X=((i*151+off+t*W*.03)%W), k=((t*1.6+i*.31)%1); g.globalAlpha=(1-k)*a*.8; g.beginPath(); g.arc(X-k*W*.02,wy(X)-k*amp*1.6+k*k*amp,1+u*1.4,0,7); g.fill(); } g.globalAlpha=1; } }
+      q.fillStyle=v3rgba(P.wBot,.3*a); q.beginPath(); q.moveTo(0,y+amp*3); for(let i=0;i<nB;i++) q.lineTo(i*16,B[i]+amp*1.6); q.lineTo(W,y+amp*4); q.closePath(); q.fill();
+      q.fillStyle=v3rgba(mix(P.wTop,'#dfe8ff',fl*.6),(.2+fl*.25)*a); q.beginPath(); q.moveTo(0,y+amp); for(let i=0;i<nB;i++) q.lineTo(i*16,B[i]); for(let i=nB-1;i>=0;i--) q.lineTo(i*16,B[i]+amp*.8); q.closePath(); q.fill();
+      q.strokeStyle=v3rgba(foam,.4*a); q.lineWidth=Math.max(1,u*3); q.beginPath(); for(let X=0;X<=W;X+=12){ if(V3CN((X+off)*.011+r0*1.7+t*.08)>.45){ q.moveTo(X,wy(X)); q.lineTo(X+12,wy(X+12)); } } q.stroke();
+      if(FX&&u>.4){ q.fillStyle=v3rgba(foam,.45*a); for(let i=0;i<10;i++){ const X=((i*151+off+t*W*.03)%W), k=((t*1.6+i*.31)%1); q.globalAlpha=(1-k)*a*.8; q.beginPath(); q.arc(X-k*W*.02,wy(X)-k*amp*1.6+k*k*amp,1+u*1.4,0,7); q.fill(); } q.globalAlpha=1; } }
+    }
+    if(DC.cv&&DC.cv.width) g.drawImage(DC.cv,0,dy0,DC.cv.width/ds,DC.cv.height/ds);
     // a whale's tail lifts out of the swell, pours water, and slides back under
     { const per=23, k=(t%per)/per; if(k<.22){ const e=k/.22, up=Math.sin(e*Math.PI), wx=W*.7, wy=hz+H*.16, s=H*.024, wc=mix('#26303a',P.wMid,.12+P.night*.3);
         g.save(); g.beginPath(); g.rect(0,0,W,wy); g.clip(); g.translate(wx,wy+(1-up)*s*7); g.rotate((e-.5)*.4); g.fillStyle=wc;
@@ -88,3 +93,4 @@ m33wrap('deep','fore',function(P,t){ const b=H+2, base=H*.95, SK=1+seaStormK()*1
   g.strokeStyle='rgba(232,240,244,.6)'; g.lineWidth=Math.max(1.4,H*.003); g.beginPath(); for(let X=-8;X<=W+8;X+=10){ const y=base-Math.abs(Math.sin(X/W*5-t*(.9+SK*.15)))*H*.03*SK; X===-8?g.moveTo(X,y):g.lineTo(X,y); } g.stroke();
 });
 depthMotesLayer('deep');
+V3SCENES.deep.noClouds=true; /* its own storm deck is the sky: no fair-weather clouds showing through it (director, 2026-12-01) */
