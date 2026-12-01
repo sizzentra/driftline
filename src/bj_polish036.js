@@ -35,9 +35,7 @@ function pcFit(){ const w=document.querySelector('.wrap'); if(!w) return; if(!do
 (function(){ let on=null; const apply=()=>{ const v=PC_APP(); if(v!==on){ on=v; document.body.classList.toggle('pc-app',v); document.documentElement.classList.toggle('pc-app',v); if(v) window.scrollTo(0,0); }
     pcFit(); try{ resize(); }catch(e){ oops('bj_polish036:resize',e); } };
   addEventListener('resize',apply); document.addEventListener('fullscreenchange',()=>setTimeout(apply,80)); setTimeout(apply,0); })();
-const _stageHOverride_036=stageHOverride;
-stageHOverride=function(W,H){ const o=_stageHOverride_036(W,H); if(o) return o; if(!document.body.classList.contains('pc-app')) return 0;
-  return Math.max(260,Math.min(Math.round(W*.5),Math.round(innerHeight/UIZ*.38))); };
+//@layer pc pc/stage_height.js
 { let lastTab=null; panelStep({ before(){ const P=$('panel'), same=S.tab===lastTab, keep=P?P.scrollTop:0; return {P,same,keep}; }, after({P,same,keep}){ try{ if(document.body.classList.contains('pc-app')&&P) P.scrollTop=same?keep:0; }catch(e){ oops('bj_polish036:classList.contains',e); } lastTab=S.tab; } }); }
 document.head.insertAdjacentHTML('beforeend',`<style>
 html.pc-app{overflow:hidden;height:100%}
@@ -52,8 +50,7 @@ body.pc-app #panel::-webkit-scrollbar{width:8px} body.pc-app #panel::-webkit-scr
 const PC_WIDE=()=>document.body.classList.contains('pc-app')&&innerWidth>=980&&innerWidth/innerHeight>=1.2;
 (function(){ const apply=()=>{ const v=PC_WIDE(); if(document.body.classList.contains('pc-wide')!==v){ document.body.classList.toggle('pc-wide',v); try{ resize(); }catch(e){ oops('bj_polish036:resize#2',e); } } };
   addEventListener('resize',()=>setTimeout(apply,0)); document.addEventListener('fullscreenchange',()=>setTimeout(apply,120)); setTimeout(apply,30); })();
-const _stageHOverride_036b=stageHOverride;
-stageHOverride=function(W,H){ if(document.body.classList.contains('pc-wide')){ const hud=document.querySelector('.hud'), top=hud?hud.getBoundingClientRect().bottom:60; return Math.max(300,Math.min(Math.round(W*.52),Math.round((innerHeight-top-56)/UIZ))); } return _stageHOverride_036b(W,H); };
+/* (a wide-PC height rule here was always overridden by the later one below; removed, code tidy 2026-12-01) */
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pc-wide .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,calc(32*var(--uvw,1vw)),540px);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:14px;row-gap:8px;max-width:none}
 body.pc-wide .wrap > .hud{grid-column:1 / -1;grid-row:1}
@@ -70,8 +67,7 @@ body.pc-wide #tabs.secmode .secdot{right:4px}
   // fishing mode (0.4) keeps the tip on the water in every layout; #tabs may live inside the menu by then
   const apply=()=>{ const bc=document.body.classList, wide=bc.contains('pc-wide')||bc.contains('dl-fish'); if(!wide&&placed&&$('tabs')&&$('tabs').parentNode!==home) return; if(wide&&!placed){ stage.appendChild(hint); placed=true; } else if(!wide&&placed&&!document.body.classList.contains('phone-app')){ const tabs=$('tabs'); if(tabs&&tabs.parentNode===home) home.insertBefore(hint,tabs); else home.appendChild(hint); placed=false; } };
   addEventListener('resize',()=>setTimeout(apply,10)); setTimeout(apply,60); })();
-const _stageHOverride_036c=stageHOverride;
-stageHOverride=function(W,H){ if(document.body.classList.contains('pc-wide')){ const hud=document.querySelector('.hud'), top=hud?hud.getBoundingClientRect().bottom:60; return Math.max(300,Math.min(Math.round(W*1.15),Math.round((innerHeight-top-22)/UIZ))); } return _stageHOverride_036c(W,H); };
+/* the wide layout's water height: in the PC step above */
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pc-wide #stage{position:relative}
 body.pc-wide #stage > #hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;margin:0;max-width:calc(100% - 200px);width:max-content;padding:5px 12px;border-radius:12px;background:#0a1220b8;border:1px solid #ffffff1a;color:#dbe7f3;font-size:12.5px;line-height:1.35;text-align:center;pointer-events:none}
@@ -86,7 +82,7 @@ body.pc-wide .wrap > #panel{grid-row:3}
 // page when tapped. It follows the game's own rules (species found at the last water, then coins, then open it), so a
 // new player knows where they are going without a tutorial.
 // ---------------------------------------------------------------------
-function nextGoal(){ if(!S.stats.caught) return {t:'Catch your first fish', sub:'Hold on the water, let go to cast', tab:null};
+function goalBase(){ /* the plain next goal; nextGoal (bl_hunts04.js) adds the cooler, live events and hunts on top, in named steps (code tidy, 2026-12-01) */  if(!S.stats.caught) return {t:'Catch your first fish', sub:'Hold on the water, let go to cast', tab:null};
   const i=LOCS.findIndex(L=>!S.unlocked.includes(L.id));
   if(i>0){ const L=LOCS[i], prev=LOCS[i-1], have=voyCatchAt(prev.id), need=unlockNeed(), cost=locCost(L);
     if(have<need) return {t:'Catch '+need+' fish at '+prev.name, sub:have+' / '+need+' caught this voyage, then '+fmtShort(cost)+' coins opens '+L.name, p:have/need, tab:'map', loc:prev.id};
@@ -140,8 +136,7 @@ body.pc-app:not(.pc-wide) #hint{margin:2px 0}
 // PC: hide the menus (the same switch phones use, remembered on this device). The handle on the water's right edge, or
 // the M key, collapses the page column so the water fills the window, and brings it back.
 // ---------------------------------------------------------------------
-const _stageHOverride_036d=stageHOverride;
-stageHOverride=function(W,H){ const b=document.body.classList; if(b.contains('pc-app')&&b.contains('side-off')){ const hud=document.querySelector('.hud'), top=hud?hud.getBoundingClientRect().bottom:60; return Math.max(300,Math.min(Math.round(W*.62),Math.round((innerHeight-top-22)/UIZ))); } return _stageHOverride_036d(W,H); };
+/* the collapsed side panel's water height: in the PC step above */
 addEventListener('keydown',e=>{ if(e.key!=='m'&&e.key!=='M'||e.ctrlKey||e.metaKey||e.altKey) return; const t=(document.activeElement&&document.activeElement.tagName)||''; if(/INPUT|TEXTAREA|SELECT/.test(t)) return; if(!document.body.classList.contains('pc-app')) return; const b=$('sidetog'); if(b){ e.preventDefault(); b.click(); } });
 (function(){ const b=$('sidetog'); if(b) b.addEventListener('click',()=>setTimeout(()=>{ try{ pcFit(); resize(); }catch(e){ oops('bj_polish036:pcFit',e); } },60)); })();
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -202,8 +197,8 @@ const _renderShop_04=renderShop;
 renderShop=function(P){ _renderShop_04(P); try{ const cur=P.querySelector('.tk-cur'); if(!cur) return; const on=!!S.settings.autoBait; const b=document.createElement('button'); b.className='btn alt sm'; b.dataset.act='autobait'; b.setAttribute('aria-pressed',on); b.title='When your bait runs out, buy one more pack automatically if you have the coins'; b.textContent=on?'Auto-restock: on':'Auto-restock: off'; b.style.marginLeft='auto'; cur.appendChild(b); }catch(e){ oops('bj_polish036:P.querySelector',e); } };
 actOn('autobait', function(){ S.settings.autoBait=!S.settings.autoBait; save(); toast(S.settings.autoBait?'Bait will restock itself when it runs out (if you have the coins).':'Bait restocking is off.'); return 'render'; });
 // 2) A full cooler shows on the water before you try to cast
-const _nextGoal_qol=nextGoal;
-nextGoal=function(){ if(S.cooler&&S.cooler.length>=gv('cooler')&&!S.chal) return {t:'Your cooler is full', sub:(PLAT.touch()?'Tap':'Click')+' to sell or keep your catch', p:1, tab:'cooler', ready:true}; return _nextGoal_qol(); };
+/* the goal without live events: a full cooler first, then the plain goal */
+function goalNoEvents(){ if(S.cooler&&S.cooler.length>=gv('cooler')&&!S.chal) return {t:'Your cooler is full', sub:(PLAT.touch()?'Tap':'Click')+' to sell or keep your catch', p:1, tab:'cooler', ready:true}; return goalBase(); }
 // 3) Keyboard shortcuts on PC: 1-5 sections, [ ] previous and next page, M hide menus, / search, Esc closes, ? shows them
 const KEYS=[['1 - 5','Open a section (Fishing, Gear, Collection, Home, Rewards)'],['[  ]','Previous / next page in the section'],['Space','Cast and reel (hold)'],['M','Hide or show the menus'],['/','Search, or browse every page'],['Esc','Close a card or the search'],['?','Show these shortcuts']];
 function showKeys(){ if(G.st!=='idle'&&G.st!=='waiting') return; G.st='event'; $('evin').innerHTML=`<div class="rar" style="color:var(--gold)">Keyboard</div><h3>Shortcuts</h3><div class="list keys">${KEYS.map(k=>`<div class="row spread prize"><kbd>${k[0]}</kbd><span>${k[1]}</span></div>`).join('')}</div><button class="btn" data-ev="skip">Got it</button>`; $('evcard').hidden=false; }
@@ -231,10 +226,8 @@ body.pc-wide #panel .wd-nav button{min-width:0}
 // Water thumbnails (Waters page) are painted at a fixed wide shape, whatever shape the water has on this screen
 // (with the taller water of the new layouts they came out as a cropped middle band: no sky, no mountains)
 // ---------------------------------------------------------------------
-const _v3Thumb_04=v3Thumb;
 /* painted at the picture's own size (840 px wide), not at the screen's sharpness (director, 2026-11-22: the map pictures took long to
    appear; on a 3x iPhone each one painted about 9 times the pixels it kept) */
-v3Thumb=function(id){ if(V3THUMB[id]) return V3THUMB[id]; const oH=H, oD=DPR, cw=cv.width, ch=cv.height, want=Math.min(oH,Math.round(W/2.6)), d=840/W;
-  try{ H=want; DPR=d; cv.width=840; cv.height=Math.round(want*d); return _v3Thumb_04(id); } finally{ H=oH; DPR=oD; cv.width=cw; cv.height=ch; g.setTransform(DPR,0,0,DPR,0,0); } };
+/* (now inside v3Thumb itself, ar_ember033.js) */
 document.head.insertAdjacentHTML('beforeend',`<style>#panel .loc .sw2{background-position:50% 40%!important}</style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>#panel .wd-nav .wl{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1;text-align:center}</style>`);

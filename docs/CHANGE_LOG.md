@@ -800,3 +800,11 @@ Director: "Get to work, excited to see the progress tomorrow" (brief, ChatGPT's 
 - F20: the voyage count is floored and capped at `VOY_MAX` = 100,000 (`b_data.js`) in migrate's core, so the start-up read gets it too; the Boon seeding is a direct sum, `voyBoonPtsUpTo(T)`, equal to the old loop.
 - `migDone(v)` (`c_logic.js`): a step's marker counts as done only as 1 or "1" (pearlMig, boonMig, passMig); the Tide Pass catch-up skips a tier already recorded.
 - Proven: QA test "an old save keeps the right Pearl Legacy ... (fishing audit F04, F20)"; saveprobe: current saves identical, old pre-rework saves differ only by Pearl Legacy and the coins it drives. Codex CRITICAL, three rounds: `docs/reviews/codex/2026-12-01_fishing-batch4.md`.
+
+## Test build 2026-12-01 · Code tidy, F6 follow-up 1 (director: "1"); nothing a player sees changes
+- `setTab` (e_ui.js): the wrappers from bm_ui04.js and u_tackle.js folded in, in the order they ran.
+- `nextGoal`: named steps `goalBase` (bj_polish036) -> `goalNoEvents` -> `goalLive` (bk_events036) -> `nextGoal` (bl_hunts04); callers of the old `_nextGoal_036` use `goalNoEvents`.
+- `stageHOverride` (c_logic.js): `stageHBase` (the phone layer's own) plus value steps `stepOn('stageH', ...)`; PC's three rules are one step in `src/pc/stage_height.js` (a `//@layer pc` line in bj_polish036.js); one dead wide-PC rule removed.
+- `drawJunkZ` (d8_v21.js): later files add drawers with `JUNK_ART.push`, asked newest first.
+- `v3Thumb` (ar_ember033.js): its three save/restore wrappers folded in around `v3ThumbDraw`; it checks before touching the canvas.
+- Wrap layers PC 149 -> 130, phones 165 -> 146. Proven with the baseline, saveprobe and direct comparisons; Codex CRITICAL two rounds: `docs/reviews/codex/2026-12-01_code-tidy-1.md`. Rollback: `rollback/before-tidy-1205`.

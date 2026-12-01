@@ -83,7 +83,11 @@ function checkBounties(sp,kg){ const done=[]; for(const b of S.bounties){ if(b.s
 
 // ---------- panels ----------
 let confirmBox = null, encLoc = null, encSel = null;
-function setTab(t){ if(S.tab!==t) confirmBox=null; S.tab=t; for(const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.tab===t?'true':'false'); renderPanel(); }
+/* one function (code tidy, 2026-12-01: the three wrappers from bm_ui04.js and u_tackle.js folded in, in the order they ran): remember the last
+   page, no page means the dashboard, open the menu for a page, fold the bait lists on a new visit, draw, then the menu's heading */
+function setTab(t){ if(t&&t!==DASH){ try{ S.settings.lastPage=t; }catch(e){ oops('e_ui:settings.lastPage',e); } }
+  if(!t) t=DASH; if(t!==DASH) MENU_WANT=true; menuMode(); if(t!==S.tab) baitFold=[true,true,true]; /* every visit opens folded */
+  if(S.tab!==t) confirmBox=null; S.tab=t; for(const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.tab===t?'true':'false'); renderPanel(); menuHead(); }
 $('tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(b){ setTab(b.dataset.tab); save(); b.scrollIntoView({block:'nearest',inline:'nearest'}); } });
 $('panel').addEventListener('click',e=>{ const b=e.target.closest('[data-tabgo]'); if(b){ setTab(b.dataset.tabgo); save(); } });
 /* pictures a page redraw threw away are released at once (2026-11-20, #151): iPhone Safari keeps a removed picture's memory until it

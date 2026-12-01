@@ -1,0 +1,37 @@
+{
+  "verdict": "minor_issues",
+  "summary": "Both round-two fixes address the reported causes. The PC height step checks the collapsed panel first, then the wide layout, and uses the narrow fallback only when no earlier height applies. A rejected thumbnail request now returns before touching the live canvas or scenery caches. Two minor recommendations remain.",
+  "not_checked": "Browser rendering, layout measurements, Android and iPhone behavior, and build order beyond the supplied excerpts and prior review were not independently verified. The prior log reports parity checks, but no regression test for the rejected-thumbnail path was included.",
+  "findings": [
+    {
+      "id": "DL-R2-01",
+      "kind": "recommendation",
+      "severity": "minor",
+      "category": "rule_violation",
+      "file": "src/bj_polish036.js",
+      "line": 40,
+      "title": "The rewritten PC height rule remains in shared code",
+      "problem": "Platform rule 5 requires moving existing platform-specific code to its platform folder when changing it. The consolidated PC height rule still lives in a shared file.",
+      "evidence": "src/bj_polish036.js:40–42 registers `stepOn('stageH',...)` and selects the height using `pc-app`, `side-off`, and `pc-wide`. The diff replaces the old PC wrappers with this shared registration. RULES.md platform rules 2 and 5 place changed PC-specific code under `src/pc/`.",
+      "failure_scenario": "The shared resize chain still carries the PC layout rule in phone builds. The supplied code does not establish a player-visible phone regression.",
+      "suggestion": "Move the registration to a PC layer at the same load position using the existing layer marker mechanism. Keep the shared height dispatcher in c_logic.js.",
+      "regression_risk": "Moving the registration later could change its precedence relative to the two `dl-fish` steps in bm_ui04.js. Verify the registration order and phone layout parity.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-R2-02",
+      "kind": "recommendation",
+      "severity": "minor",
+      "category": "complexity",
+      "file": "src/ar_ember033.js",
+      "line": 26,
+      "title": "Thumbnail validation is repeated across the only draw path",
+      "problem": "An uncached thumbnail request that passes validation searches the water list twice and checks the same prerequisites in both functions.",
+      "evidence": "src/ar_ember033.js:25–26 checks the cache, uses `LOCS.some(l=>l.id===id)`, and validates the scene and effective height. Line 29 calls `v3ThumbDraw(id)`, whose first line at 31 repeats the cache and scene checks, uses `LOCS.find(l=>l.id===id)`, and checks the already-validated height. CALLERS.md lists only that call to `v3ThumbDraw`.",
+      "failure_scenario": "Each uncached valid request repeats work before drawing. A later change to either guard could also leave the checks out of sync. No current player-visible failure was identified.",
+      "suggestion": "Find the water and calculate the thumbnail height once in `v3Thumb`, validate both before any mutation, then pass the resolved water to the draw helper.",
+      "regression_risk": "Keep the cache-hit return and every rejection check ahead of the canvas and cache mutations. Preserve the existing height calculation and restore logic.",
+      "confidence": "high"
+    }
+  ]
+}

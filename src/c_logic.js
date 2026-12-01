@@ -265,8 +265,10 @@ const sfx = {
 // ---------- canvas ----------
 //@layer mobile mobile/canvas_opaque.js
 const cv=$('cv'), g=cv.getContext('2d'); let W=800,H=400,DPR=1, UIZ=1; /* UIZ: the PC interface zoom (pc/ui_display.js); 1 everywhere else */
-// the water's height override: none by default; layers and later files replace or wrap it (the phone layer has its own)
-function stageHOverride(W,H){ return 0; }
+// the water's height override (code tidy, 2026-12-01): a base, none by default (the phone layer has its own stageHBase), then value steps
+// stepOn('stageH', (v,W,H)=>...) in the order the files load; a later step that has a height for this screen wins, otherwise it hands on v
+function stageHBase(W,H){ return 0; }
+function stageHOverride(W,H){ return thenRun('stageH',stageHBase(W,H),W,H); }
 function resize(){ const r=cv.parentElement.getBoundingClientRect(); W=Math.max(280,cv.parentElement.clientWidth||r.width); /* the inside of the water frame, not its border: the picture is drawn at exactly the size it is shown, never rescaled (it was 2 px too wide, which blurred it a little and cost a rescale every frame) */ const portrait=(window.innerHeight/UIZ)>(window.innerWidth/UIZ)*1.15;
   const fs=!!document.fullscreenElement, shortLand=!portrait && (window.innerHeight/UIZ)<560; const app=portrait&&(window.innerWidth/UIZ)<=700; /* 0.3.5.2: phones held upright use the one-screen layout, so the water leaves room for the menu */ const maxH=portrait?(window.innerHeight/UIZ)*(app?.40:.56):shortLand?(window.innerHeight/UIZ)-70:Math.max(520,(window.innerHeight/UIZ)*(fs?.8:.66));
   H=clamp(Math.round(W*(portrait?(app?.74:.82):fs?.56:shortLand?.62:.5)),shortLand?180:app?200:250,Math.round(maxH)); if(typeof stageHOverride==="function"){ const o=stageHOverride(W,H); if(o) H=o; } DPR=UIZ===1?renderDPR(W,H):Math.round(renderDPR(W*UIZ,H*UIZ)*UIZ*100)/100;

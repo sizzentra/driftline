@@ -1,0 +1,22 @@
+{
+  "verdict": "minor_issues",
+  "summary": "The oddity dispatcher preserves the previous newest-first order and fallback. The thumbnail refactor retains a redundant cache check and resets the live canvas before checking whether it can draw a thumbnail.",
+  "not_checked": "This was a static review of the supplied files. I did not independently verify artwork, real-device behavior, the reported hash comparisons, or the former bj_polish036.js and bm_ui04.js wrapper bodies.",
+  "findings": [
+    {
+      "id": "DL-01",
+      "kind": "recommendation",
+      "severity": "minor",
+      "category": "complexity",
+      "file": "src/ar_ember033.js",
+      "line": 28,
+      "title": "Validate thumbnail requests before resizing the live canvas",
+      "problem": "The thumbnail entry point can reject unusable requests before changing scene state. The draw helper also repeats the entry point's cache check, even though its only supplied caller has already passed that check.",
+      "evidence": "src/ar_ember033.js:25 checks `if(V3THUMB[id]) return V3THUMB[id];`. Lines 26–28 set aside scene caches and assign `cv.width=840; cv.height=Math.round(want*d);` before calling `v3ThumbDraw(id)`. Line 30 repeats the cache check, then returns `null` if the location or scene is missing or the drawing dimensions fail `W>40&&H>40`. Line 29 restores the canvas dimensions and transform. Assigning the canvas dimensions clears its bitmap, and restoring the dimensions leaves it empty until the next draw.",
+      "failure_scenario": "An uncached request for a missing scene or an undersized viewport returns `null` without drawing a thumbnail. It still clears and resizes the game canvas, which leaves the live scene blank until its next repaint if the canvas is visible.",
+      "suggestion": "Check the cache, resolve the location and scene, and validate `W>40&&want>40` in `v3Thumb` before swapping caches or resizing the canvas. Pass the resolved location to the draw helper and remove its duplicate cache check. The reported successful-thumbnail hashes do not cover the early return. Add a regression check that an unusable request leaves the live canvas and its dimensions intact.",
+      "regression_risk": "Keep the height check against `want`, the height used for the thumbnail. Checking the live `H` instead can admit a thumbnail that the existing draw helper would reject.",
+      "confidence": "high"
+    }
+  ]
+}

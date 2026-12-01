@@ -73,8 +73,8 @@ let huntFlash=null;
     P.querySelectorAll('[data-hunt]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const r=toggleHunt(b.dataset.hunt); toast((r.ok?'🎯 ':'')+r.msg); if(r.full){ huntFlash=L.id; setTimeout(()=>{ huntFlash=null; },900); } try{ if(r.ok){ const fn=sfx[r.on?'hot':'lost']; fn&&fn(); } }catch(er){ oops('bl_hunts04:fn',er); } renderPanel(); });
   }catch(e){ console.error(e); } }; }
 // on the water: the goal chip mentions your hunts here
-const _nextGoal_hunt=nextGoal;
-nextGoal=function(){ const gl=_nextGoal_hunt(); const n=huntsAt(S.loc).length; if(n&&gl&&!gl.live&&!gl.ready) gl.sub=(gl.sub?gl.sub+' · ':'')+'🎯 hunting '+n+' here'; return gl; };
+/* nextGoal, the one the goal chip shows: goalLive, plus the hunts here */
+function nextGoal(){ const gl=goalLive(); const n=huntsAt(S.loc).length; if(n&&gl&&!gl.live&&!gl.ready) gl.sub=(gl.sub?gl.sub+' · ':'')+'🎯 hunting '+n+' here'; return gl; }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #panel .hunt-bar{margin:8px 0 10px;border-color:#ffb36a55}
 #panel .hunt-bar.flash{animation:huntFlash .8s ease}

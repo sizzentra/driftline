@@ -123,7 +123,10 @@ function drawDecorZ(c,id,t,h){ const {R,Ci,E,P}=h;
     case 'mushroomhouse': R(-12,-30,24,30,'#f4ecdc'); c.fillStyle='#d8403a'; c.beginPath(); c.ellipse(0,-32,30,20,0,Math.PI,0); c.fill(); for(const [x,y,r] of [[-14,-40,4],[4,-46,5],[16,-36,3.5]]) Ci(x,y,r,'#fff'); R(-5,-16,10,16,'#8a5a3a'); Ci(8,-22,3,'#ffe08a'); break;
     case 'ufo': c.save(); c.rotate(-.3); E(0,-14,30,9,'#a8b0b8'); c.fillStyle='rgba(154,216,255,.7)'; c.beginPath(); c.ellipse(0,-20,13,11,0,Math.PI,0); c.fill(); for(let i=0;i<5;i++) Ci(-20+i*10,-12,2,Math.sin(t*4+i)>0?'#5aff8a':'#ff5a8a'); c.restore(); c.fillStyle='rgba(200,255,200,.12)'; c.beginPath(); c.moveTo(-8,-10); c.lineTo(8,-10); c.lineTo(20,0); c.lineTo(-20,0); c.fill(); break;
   } }
-function drawJunkZ(c,id,R,Ci,E,P,Ln){ switch(id){
+/* the oddity drawers added by later files (code tidy, 2026-12-01; they were four wrappers): each draws its own oddities and answers false for any
+   other id; the newest is asked first, then this file's own list */
+const JUNK_ART=[];
+function drawJunkZ(c,id,R,Ci,E,P,Ln){ for(let i=JUNK_ART.length-1;i>=0;i--) if(JUNK_ART[i](c,id,R,Ci,E,P,Ln)!==false) return; switch(id){
     case 'rubberchicken': E(0,10,22,46,'#ffd23a',.9); Ci(36,-24,14,'#ffd23a'); P([48,-26,66,-20,48,-16],'#ff8a2a'); P([30,-36,34,-48,40,-36],'#ff4a4a'); Ci(40,-28,3,'#111'); break;
     case 'vhs': R(-70,-40,140,80,'#1a1a1a'); R(-50,-24,100,30,'#f4f0e8'); Ci(-26,18,12,'#444'); Ci(26,18,12,'#444'); R(-40,-18,80,6,'#c8553a'); break;
     case 'pizzabox': R(-70,-14,140,40,'#d8b07a'); R(-70,-20,140,8,'#c8a06a'); c.fillStyle='#c8302a'; c.font='800 20px system-ui'; c.textAlign='center'; c.fillText('PIZZA',0,12); break;

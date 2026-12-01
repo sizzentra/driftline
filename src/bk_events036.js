@@ -77,13 +77,13 @@ setInterval(()=>{ chalExpire();
     if(stale){ renderPanel(); return; }
     document.querySelectorAll('[data-evleft]').forEach(el=>{ const k=el.dataset.evleft, e=SCHED.find(x=>x.id===k); const ms=e?(schedLeft(e)||schedNext(e)):k==='chal'&&S.chal?Math.max(0,S.chal.until-Date.now()):(S.chalCd&&S.chalCd[k]||0)-Date.now(); el.textContent=mmss(Math.max(0,Math.ceil(ms/1000))); }); } },1000);
 // what the water's goal chip shows while something is live: your challenge first, then a live scheduled event
-const _nextGoal_036=nextGoal;
-nextGoal=function(){ const c=S.chal; if(c){ const C=CHAL[c.id], left=mmss(Math.max(0,Math.ceil((c.until-Date.now())/1000)));
+/* goalLive: a challenge or a live event in front of the goal */
+function goalLive(){ const c=S.chal; if(c){ const C=CHAL[c.id], left=mmss(Math.max(0,Math.ceil((c.until-Date.now())/1000)));
     const wrong=S.loc!==c.loc?' (at '+LOCS[locIdx(c.loc)].name+')':'';
     if(C.ranked) return {t:C.icon+' '+C.name+' · '+left+wrong, sub:(c.best?'Your best '+wFix(c.best,2)+' · place '+chalPlace(c):'No fish weighed yet')+' · to beat: '+wFix(Math.max(...c.rivals.map(r=>r[1])),2), p:Math.min(1,c.best/Math.max(...c.rivals.map(r=>r[1]))), tab:'events', live:true};
     return {t:C.icon+' '+C.name+' · '+left+wrong, sub:C.rule(c)+': '+c.prog+' / '+c.need, p:c.prog/c.need, tab:'events', live:true}; }
   const e=liveScheds()[0]; if(e){ const l=schedLeft(e); return {t:e.icon+' '+e.name+' · '+mmss(Math.ceil(l/1000))+' left', sub:e.what+' at every water', p:l/(e.len*MIN), tab:'events', live:true}; }
-  return _nextGoal_036(); };
+  return goalNoEvents(); }
 // the Events page
 function evRewardTxt(m){ const r=chalReward(m); return `<span class="coin">${fmtShort(r.coins)}</span> · ${r.scales} Scales · ${r.tickets} tickets`; }
 function schedCal(){ const items=SCHED.map(e=>({e, live:schedLeft(e), next:schedNext(e)})).sort((a,b)=>(a.live?-1e12+a.live:a.next)-(b.live?-1e12+b.live:b.next));

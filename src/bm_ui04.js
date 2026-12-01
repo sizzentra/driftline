@@ -77,7 +77,7 @@ function menuMode(){ const open=MENU_WANT; if(open===MENU_OPEN) return; MENU_OPE
 addEventListener('popstate',()=>{ if(menuHist){ menuHist=false; if(MENU_OPEN) closeMenu(); } });
 function closeMenu(){ if(!MENU_OPEN&&!MENU_WANT) return; MENU_WANT=false; setTab(DASH); save(); }
 function toggleMenu(){ if(MENU_OPEN) closeMenu(); else openMenu(DASH); }
-{ const _st=setTab; setTab=function(t){ if(!t) t=DASH; if(t!==DASH) MENU_WANT=true; menuMode(); _st(t); menuHead(); }; }
+/* setTab opens the menu and sets its heading itself (e_ui.js) */
 function menuHead(){ if(!MENU_OPEN) return; const pz=MO.querySelector('.mo-pause'), busy=!['idle','rest','result','event'].includes(G.st); if(pz.hidden===busy) pz.hidden=!busy;
   }
 MO.addEventListener('click',e=>{ const b=e.target.closest('[data-mo]'); if(!b) return; e.stopPropagation(); const m=b.dataset.mo;
@@ -303,7 +303,7 @@ if(window.__dlUnreadable) setTimeout(()=>toast(localStorage.getItem(AUTO_BK)?'Yo
 // =====================================================================
 document.body.classList.add('dl-fish'); document.documentElement.classList.add('dl-fish');
 try{ document.body.classList.remove('side-off'); localStorage.setItem('driftline-side-off','0'); }catch(e){ oops('bm_ui04:classList.remove',e); } // the old "hide menus" switch has nothing left to hide
-{ const _sho04=stageHOverride; stageHOverride=function(W,H){ try{ const w=document.querySelector('.wrap'), st=$('stage'); if(w&&st&&document.body.classList.contains('dl-fish')){ const h=Math.round((w.getBoundingClientRect().bottom-st.getBoundingClientRect().top)/UIZ); if(h>140) return h; } }catch(e){ oops('bm_ui04:document.querySelector',e); } return _sho04(W,H); }; }
+stepOn('stageH',v=>{ try{ const w=document.querySelector('.wrap'), st=$('stage'); if(w&&st&&document.body.classList.contains('dl-fish')){ const h=Math.round((w.getBoundingClientRect().bottom-st.getBoundingClientRect().top)/UIZ); if(h>140) return h; } }catch(e){ oops('bm_ui04:document.querySelector',e); } return v; });
 addEventListener('orientationchange',()=>setTimeout(()=>{ try{ resize(); }catch(e){ oops('bm_ui04:resize',e); } },300));
 if(window.visualViewport) visualViewport.addEventListener('resize',()=>{ clearTimeout(window.__dlvv); window.__dlvv=setTimeout(()=>{ try{ resize(); }catch(e){ oops('bm_ui04:resize#2',e); } },120); });
 // the water's chip says where you are too (the top bar on phones has no room for the name of the water)
@@ -852,7 +852,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // carry their own counts. 'dash' stays only as the internal "menu closed / fishing" state.
 // =====================================================================
 function menuLastPage(){ const ok=t=>!!t&&t!==DASH&&(MENU_SECS.some(s=>s.tabs.includes(t))||MENU_MORE.tabs.includes(t)); const l=S.settings&&S.settings.lastPage; return ok(l)?l:'cooler'; }
-{ const _st05=setTab; setTab=function(t){ if(t&&t!==DASH){ try{ S.settings.lastPage=t; }catch(e){ oops('bm_ui04:settings.lastPage',e); } } return _st05.apply(this,arguments); }; }
+/* the last page is remembered in setTab itself (e_ui.js) */
 function openMenu(t){ if(!t||t===DASH) t=menuLastPage(); MENU_WANT=true; setTab(t); save(); };
 
 // =====================================================================
@@ -939,7 +939,7 @@ body.v3 .btn:disabled .coin,body.v3 .btn[disabled] .coin{color:#a9b9cc!important
 { const wrap=document.querySelector('.wrap'), st=$('stage'); if(wrap&&st&&CD){ st.after(CD); }
   const hint=$('hint'); const keepHint=()=>{ if(hint&&st&&hint.parentElement!==st) st.appendChild(hint); }; keepHint(); addEventListener('resize',()=>setTimeout(keepHint,120)); setTimeout(keepHint,400);
   // the picture is exactly the water's box (the bar below or beside it is not part of the water)
-  const _sho06=stageHOverride; stageHOverride=function(W,H){ try{ if(document.body.classList.contains('dl-fish')){ const h=Math.round(st.clientHeight); if(h>140) return h; } }catch(e){ oops('bm_ui04:classList.contains',e); } return _sho06(W,H); }; }
+  stepOn('stageH',v=>{ try{ if(document.body.classList.contains('dl-fish')){ const h=Math.round(st.clientHeight); if(h>140) return h; } }catch(e){ oops('bm_ui04:classList.contains',e); } return v; }); }
 document.head.insertAdjacentHTML('beforeend',`<style>
 html body.dl-fish .wrap > #catdock{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;z-index:2;flex:0 0 auto;margin:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#14223a,#0f1a2e);border:1px solid var(--line,#26385180)}
 /* on the water: Rest bottom left, the tip just above it in the middle */
@@ -1232,7 +1232,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 document.head.insertAdjacentHTML('beforeend',`<style>#fpsbox{position:absolute;right:10px;bottom:10px;z-index:5;padding:3px 8px;border-radius:8px;background:#06101ccc;border:1px solid #ffffff22;color:#9fe8c9;font:700 11px/1.3 ui-monospace,Consolas,monospace;pointer-events:none}#fpsbox[hidden]{display:none}</style>`);
 // A water thumbnail is drawn on the game canvas; afterwards the game's own scenery picture is put back, so the next frame does not
 // have to redraw the whole landscape (that cost a long frame per thumbnail, twice).
-{ const _vt=v3Thumb; v3Thumb=function(id){ if(V3THUMB[id]) return V3THUMB[id]; const c=V3CACHE, p=V3PREV; try{ return _vt(id); } finally{ V3CACHE=c; V3PREV=p; v3palette.k=null; } }; }
+/* v3Thumb keeps the stored scene pictures itself (ar_ember033.js) */
 //@layer pc pc/ui_fit.js
 //@layer pc pc/scene_light.js
 // opening or closing the menu changes the layout under the water: measure the water again on the next frame (does not depend on

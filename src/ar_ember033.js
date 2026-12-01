@@ -19,7 +19,16 @@ function embHillY(hz,X){ const segs=[[[-2,hz-H*.135],[W*.06,hz-H*.15],[W*.14,hz-
 // =====================================================================
 var THUMB_CLEAR=false;
 const _wx3k_th = wx3k; wx3k = function(){ return THUMB_CLEAR?'Clear':_wx3k_th(); };
-function v3Thumb(id){ if(V3THUMB[id]) return V3THUMB[id]; const L=LOCS.find(l=>l.id===id); if(!L||!V3SCENES[id]||!(W>40&&H>40)) return null;
+/* a water's thumbnail (code tidy, 2026-12-01: three wrappers from bj_polish036.js, bm_ui04.js and cd_efficiency.js folded in): the scene's own stored
+   pictures and the willow's are set aside so the thumbnail paints fresh and leaves them untouched; it is painted at its own size (840 px wide,
+   not the screen's sharpness: director, 2026-11-22, the map pictures took long on a 3x iPhone); everything is put back afterwards */
+function v3Thumb(id){ if(V3THUMB[id]) return V3THUMB[id];
+  const L=LOCS.find(l=>l.id===id); if(!L||!V3SCENES[id]||!(W>40&&Math.min(H,Math.round(W/2.6))>40)) return null; /* nothing to draw: the scene and the canvas are left as they are (Codex, 2026-12-01) */
+  const c=V3CACHE, p=V3PREV, wl={c:V3WIL.c,t:V3WIL.t,k:V3WIL.k,geo:V3WIL.geo}; V3CACHE=null; V3PREV=null; V3WIL.c=[]; V3WIL.t=[]; V3WIL.k=""; V3WIL.geo=null;
+  const oH=H, oD=DPR, cw=cv.width, ch=cv.height, want=Math.min(oH,Math.round(W/2.6)), d=840/W;
+  try{ H=want; DPR=d; cv.width=840; cv.height=Math.round(want*d); return v3ThumbDraw(id,L); }
+  finally{ H=oH; DPR=oD; cv.width=cw; cv.height=ch; g.setTransform(DPR,0,0,DPR,0,0); V3CACHE=c; V3PREV=p; V3WIL.c=wl.c; V3WIL.t=wl.t; V3WIL.k=wl.k; V3WIL.geo=wl.geo; v3palette.k=null; } }
+function v3ThumbDraw(id,L){ /* called by v3Thumb only, once the water, its scene and the size are checked */
   const oWXA=WXA; try{ THUMB_CLEAR=true; WXA=0; v3palette.k=null; const hz=HZ(), t=(function(){ let tt=42; if(typeof sfEvent==="function") while(sfEvent(tt).into<=SF_DUR+1) tt+=1.7; return tt; })(), p=.3, /* a calm moment between events */ gloom=id==='deep'?.1:0;
     g.save(); g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H);
     v3Scene(L,t,p,0,0,gloom,hz,{k:'Clear'}); v3Platform(L,t,0,H*.6,0); v3Fore(L,t,0); g.restore();

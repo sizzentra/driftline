@@ -21,7 +21,7 @@ const baitSorted=list=>list.slice().sort((x,y)=>baitGrp(x[1])-baitGrp(y[1])||bai
 let baitFold=[true,true,true];
 const baitFoldHead=(g,n,open)=>`<button type="button" class="bt-fold" data-act="baitfold" data-k="${g}" aria-expanded="${open}"><span class="bt-fold-t">${BAIT_GROUPS[g][0]} <em>${n}</em></span><span class="bt-fold-s">${BAIT_GROUPS[g][1]}</span></button>`;
 function baitGroupsHTML(list){ const L=baitSorted(list); return '<div class="tk-list tk-groups">'+[0,1,2].map(g=>{ const rows=L.filter(e=>baitGrp(e[1])===g); if(!rows.length) return ''; const open=!baitFold[g]; return baitFoldHead(g,rows.length,open)+(open?`<div class="tk-list">${rows.map(baitRow).join('')}</div>`:''); }).join('')+'</div>'; } /* one wrapper: the phone Bait page copies the shop's .tk-list */
-{ const _st=setTab; setTab=function(t){ if(t!==S.tab) baitFold=[true,true,true]; return _st.apply(this,arguments); }; } /* every visit opens folded */
+/* setTab folds the bait lists on every new visit (e_ui.js) */
 actOn('baitfold', function(b){ const g=+b.dataset.k; if(g>=0&&g<3) baitFold[g]=!baitFold[g]; return 'render'; }); /* F6 slice 3: a second line here folded the groups again on "tackleview bait", but the tackleview action below always answered first, so it never ran (qc 262); removed with the chain, nothing changes */
 function renderShop(P){ const shopBait=Object.entries(BAIT).filter(([k,b])=>k!=='worm'&&!b.junk), junkBait=Object.entries(BAIT).filter(([k,b])=>b.junk), cur=BAIT[S.baitSel]||BAIT.worm;
   const gearTiles = Object.entries(GEAR).filter(([k])=>k!=='cooler').map(([k,G2])=>{ /* the Cooler upgrade lives on the Cooler page (coolerUpHTML, e_ui.js) */ const lv=S.gear[k], max=G2.lv.length-1, next=lv<max?G2.cost[lv+1]:0;

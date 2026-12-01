@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1405';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1503';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -1923,8 +1923,10 @@ const sfx = {
 try{ const c0=document.getElementById('cv'); if(c0) c0.getContext('2d',{alpha:false}); }catch(e){ oops('mobile/canvas_opaque:document.getElementById',e); }
 
 const cv=$('cv'), g=cv.getContext('2d'); let W=800,H=400,DPR=1, UIZ=1; /* UIZ: the PC interface zoom (pc/ui_display.js); 1 everywhere else */
-// the water's height override: none by default; layers and later files replace or wrap it (the phone layer has its own)
-function stageHOverride(W,H){ return 0; }
+// the water's height override (code tidy, 2026-12-01): a base, none by default (the phone layer has its own stageHBase), then value steps
+// stepOn('stageH', (v,W,H)=>...) in the order the files load; a later step that has a height for this screen wins, otherwise it hands on v
+function stageHBase(W,H){ return 0; }
+function stageHOverride(W,H){ return thenRun('stageH',stageHBase(W,H),W,H); }
 function resize(){ const r=cv.parentElement.getBoundingClientRect(); W=Math.max(280,cv.parentElement.clientWidth||r.width); /* the inside of the water frame, not its border: the picture is drawn at exactly the size it is shown, never rescaled (it was 2 px too wide, which blurred it a little and cost a rescale every frame) */ const portrait=(window.innerHeight/UIZ)>(window.innerWidth/UIZ)*1.15;
   const fs=!!document.fullscreenElement, shortLand=!portrait && (window.innerHeight/UIZ)<560; const app=portrait&&(window.innerWidth/UIZ)<=700; /* 0.3.5.2: phones held upright use the one-screen layout, so the water leaves room for the menu */ const maxH=portrait?(window.innerHeight/UIZ)*(app?.40:.56):shortLand?(window.innerHeight/UIZ)-70:Math.max(520,(window.innerHeight/UIZ)*(fs?.8:.66));
   H=clamp(Math.round(W*(portrait?(app?.74:.82):fs?.56:shortLand?.62:.5)),shortLand?180:app?200:250,Math.round(maxH)); if(typeof stageHOverride==="function"){ const o=stageHOverride(W,H); if(o) H=o; } DPR=UIZ===1?renderDPR(W,H):Math.round(renderDPR(W*UIZ,H*UIZ)*UIZ*100)/100;
@@ -4989,7 +4991,10 @@ function drawDecorZ(c,id,t,h){ const {R,Ci,E,P}=h;
     case 'mushroomhouse': R(-12,-30,24,30,'#f4ecdc'); c.fillStyle='#d8403a'; c.beginPath(); c.ellipse(0,-32,30,20,0,Math.PI,0); c.fill(); for(const [x,y,r] of [[-14,-40,4],[4,-46,5],[16,-36,3.5]]) Ci(x,y,r,'#fff'); R(-5,-16,10,16,'#8a5a3a'); Ci(8,-22,3,'#ffe08a'); break;
     case 'ufo': c.save(); c.rotate(-.3); E(0,-14,30,9,'#a8b0b8'); c.fillStyle='rgba(154,216,255,.7)'; c.beginPath(); c.ellipse(0,-20,13,11,0,Math.PI,0); c.fill(); for(let i=0;i<5;i++) Ci(-20+i*10,-12,2,Math.sin(t*4+i)>0?'#5aff8a':'#ff5a8a'); c.restore(); c.fillStyle='rgba(200,255,200,.12)'; c.beginPath(); c.moveTo(-8,-10); c.lineTo(8,-10); c.lineTo(20,0); c.lineTo(-20,0); c.fill(); break;
   } }
-function drawJunkZ(c,id,R,Ci,E,P,Ln){ switch(id){
+/* the oddity drawers added by later files (code tidy, 2026-12-01; they were four wrappers): each draws its own oddities and answers false for any
+   other id; the newest is asked first, then this file's own list */
+const JUNK_ART=[];
+function drawJunkZ(c,id,R,Ci,E,P,Ln){ for(let i=JUNK_ART.length-1;i>=0;i--) if(JUNK_ART[i](c,id,R,Ci,E,P,Ln)!==false) return; switch(id){
     case 'rubberchicken': E(0,10,22,46,'#ffd23a',.9); Ci(36,-24,14,'#ffd23a'); P([48,-26,66,-20,48,-16],'#ff8a2a'); P([30,-36,34,-48,40,-36],'#ff4a4a'); Ci(40,-28,3,'#111'); break;
     case 'vhs': R(-70,-40,140,80,'#1a1a1a'); R(-50,-24,100,30,'#f4f0e8'); Ci(-26,18,12,'#444'); Ci(26,18,12,'#444'); R(-40,-18,80,6,'#c8553a'); break;
     case 'pizzabox': R(-70,-14,140,40,'#d8b07a'); R(-70,-20,140,8,'#c8a06a'); c.fillStyle='#c8302a'; c.font='800 20px system-ui'; c.textAlign='center'; c.fillText('PIZZA',0,12); break;
@@ -6371,7 +6376,16 @@ function embHillY(hz,X){ const segs=[[[-2,hz-H*.135],[W*.06,hz-H*.15],[W*.14,hz-
 // =====================================================================
 var THUMB_CLEAR=false;
 const _wx3k_th = wx3k; wx3k = function(){ return THUMB_CLEAR?'Clear':_wx3k_th(); };
-function v3Thumb(id){ if(V3THUMB[id]) return V3THUMB[id]; const L=LOCS.find(l=>l.id===id); if(!L||!V3SCENES[id]||!(W>40&&H>40)) return null;
+/* a water's thumbnail (code tidy, 2026-12-01: three wrappers from bj_polish036.js, bm_ui04.js and cd_efficiency.js folded in): the scene's own stored
+   pictures and the willow's are set aside so the thumbnail paints fresh and leaves them untouched; it is painted at its own size (840 px wide,
+   not the screen's sharpness: director, 2026-11-22, the map pictures took long on a 3x iPhone); everything is put back afterwards */
+function v3Thumb(id){ if(V3THUMB[id]) return V3THUMB[id];
+  const L=LOCS.find(l=>l.id===id); if(!L||!V3SCENES[id]||!(W>40&&Math.min(H,Math.round(W/2.6))>40)) return null; /* nothing to draw: the scene and the canvas are left as they are (Codex, 2026-12-01) */
+  const c=V3CACHE, p=V3PREV, wl={c:V3WIL.c,t:V3WIL.t,k:V3WIL.k,geo:V3WIL.geo}; V3CACHE=null; V3PREV=null; V3WIL.c=[]; V3WIL.t=[]; V3WIL.k=""; V3WIL.geo=null;
+  const oH=H, oD=DPR, cw=cv.width, ch=cv.height, want=Math.min(oH,Math.round(W/2.6)), d=840/W;
+  try{ H=want; DPR=d; cv.width=840; cv.height=Math.round(want*d); return v3ThumbDraw(id,L); }
+  finally{ H=oH; DPR=oD; cv.width=cw; cv.height=ch; g.setTransform(DPR,0,0,DPR,0,0); V3CACHE=c; V3PREV=p; V3WIL.c=wl.c; V3WIL.t=wl.t; V3WIL.k=wl.k; V3WIL.geo=wl.geo; v3palette.k=null; } }
+function v3ThumbDraw(id,L){ /* called by v3Thumb only, once the water, its scene and the size are checked */
   const oWXA=WXA; try{ THUMB_CLEAR=true; WXA=0; v3palette.k=null; const hz=HZ(), t=(function(){ let tt=42; if(typeof sfEvent==="function") while(sfEvent(tt).into<=SF_DUR+1) tt+=1.7; return tt; })(), p=.3, /* a calm moment between events */ gloom=id==='deep'?.1:0;
     g.save(); g.setTransform(DPR,0,0,DPR,0,0); g.clearRect(0,0,W,H);
     v3Scene(L,t,p,0,0,gloom,hz,{k:'Clear'}); v3Platform(L,t,0,H*.6,0); v3Fore(L,t,0); g.restore();
@@ -10852,8 +10866,7 @@ if(S&&S.look&&S.look.hairStyle==='coils') S.look.hairStyle='curly';
  ['ancientcoin','Ancient Coin',3,{c:8,scales:6},'A face nobody remembers on a coin everybody wants.'],
  ['megtooth','Megalodon Tooth',3,{c:12,scales:10},'Bigger than your hand. Let us not think about the mouth it came from.'],
 ].forEach(a=>{ const j={id:a[0],name:a[1],t:a[2],e:a[3],q:a[4]}; JUNK.push(j); JUNKI[j.id]=j; });
-const _drawJunkZ_0 = drawJunkZ;
-drawJunkZ = function(c,id,R,Ci,E,P,Ln){ const T=(txt,x,y,sz,col)=>{ c.fillStyle=col; c.font='800 '+sz+'px system-ui'; c.textAlign='center'; c.fillText(txt,x,y); };
+JUNK_ART.push(function(c,id,R,Ci,E,P,Ln){ const T=(txt,x,y,sz,col)=>{ c.fillStyle=col; c.font='800 '+sz+'px system-ui'; c.textAlign='center'; c.fillText(txt,x,y); };
   switch(id){
     case 'sock': P([-20,-60,20,-60,24,20,50,34,48,56,-6,54,-24,30],'#e8e4dc'); R(-20,-60,40,12,'#c8553a'); R(-22,-30,44,6,'#3a6f9a'); break;
     case 'rubberduck': E(0,18,52,32,'#ffd23a'); Ci(28,-22,24,'#ffd23a'); P([48,-22,70,-14,48,-8],'#ff8a2a'); Ci(34,-28,4,'#111'); E(-12,12,22,12,'#f2c018'); break;
@@ -10875,7 +10888,7 @@ drawJunkZ = function(c,id,R,Ci,E,P,Ln){ const T=(txt,x,y,sz,col)=>{ c.fillStyle=
     case 'goblet': R(-26,44,52,12,'#d8b048'); R(-6,4,12,40,'#d8b048'); P([-40,-50,40,-50,26,6,-26,6],'#e8c058'); Ci(-14,-26,7,'#e8302a'); Ci(14,-26,7,'#3a8ae8'); Ci(0,-12,7,'#4ac860'); break;
     case 'ancientcoin': Ci(0,0,52,'#c8963a'); Ci(0,0,44,'#e8b850'); E(4,-4,16,22,'#b8862a'); E(-6,-18,10,6,'#b8862a'); for(let i=0;i<14;i++){ const a=i/14*Math.PI*2; Ci(Math.cos(a)*48,Math.sin(a)*48,2.5,'#8a6a1a'); } break;
     case 'megtooth': P([-46,40,0,-66,46,40,0,30],'#f0e8d0'); P([-46,40,0,30,46,40,30,54,-30,54],'#8a7a5a'); for(let i=0;i<6;i++){ c.fillStyle='rgba(120,100,70,.35)'; c.fillRect(-40+i*8,30-i*14,4,8); } break;
-    default: _drawJunkZ_0(c,id,R,Ci,E,P,Ln); } };
+    default: return false; } });
 // =====================================================================
 // 0.3.6: fourteen more oddities, bringing the collection to 100.
 // Format: [id, name, tier 0-3, effect {c: coins (× best catch), buff: [kind, amount, minutes]}, note]
@@ -10897,8 +10910,7 @@ drawJunkZ = function(c,id,R,Ci,E,P,Ln){ const T=(txt,x,y,sz,col)=>{ c.fillStyle=
  ['kraken','Kraken Figurehead',3,{c:14,buff:['rare',.4,8]},'Carved from a sunken ship’s bow. Its eyes follow you.'],
 ].forEach(a=>{ if(JUNKI[a[0]]) return; const j={id:a[0],name:a[1],t:a[2],e:a[3],q:a[4]}; JUNK.push(j); JUNKI[j.id]=j; });
 
-const _drawJunkZ_036 = drawJunkZ;
-drawJunkZ = function(c,id,R,Ci,E,P,Ln){ switch(id){
+JUNK_ART.push(function(c,id,R,Ci,E,P,Ln){ switch(id){
   case 'flipflop': E(0,4,30,64,'#3ab8d8',-.25); E(0,4,22,56,'#5ad0e8',-.25); Ln([-4,-30,-22,10],'#f8f0e0',6); Ln([-4,-30,16,8],'#f8f0e0',6); Ci(-4,-30,6,'#e8e0d0'); break;
   case 'traffic': P([-50,50,50,50,40,36,-40,36],'#2a2a30'); P([-36,36,36,36,10,-62,-10,-62],'#f8782a'); P([-26,6,26,6,20,-18,-20,-18],'#f8f8f0'); P([-16,-32,16,-32,12,-46,-12,-46],'#f8f8f0'); break;
   case 'controller': E(-30,6,30,26,'#3a3a44'); E(30,6,30,26,'#3a3a44'); R(-30,-16,60,40,'#3a3a44'); R(-44,0,22,7,'#1a1a20'); R(-36,-8,7,22,'#1a1a20'); Ci(30,-6,6,'#e8483a'); Ci(42,6,6,'#4ac860'); Ci(18,6,6,'#3a8ae8'); Ci(30,18,6,'#f4d23a'); break;
@@ -10914,7 +10926,7 @@ drawJunkZ = function(c,id,R,Ci,E,P,Ln){ switch(id){
   case 'geode': E(0,0,58,50,'#7a6a5a'); E(0,0,44,36,'#4a2a6a'); P([-30,0,-14,-26,0,-6,14,-30,30,0,14,26,0,8,-14,28],'#a86ad8'); P([-10,-4,0,-18,10,-4,0,10],'#e0b8ff'); break;
   case 'kraken': { for(let i=0;i<5;i++){ const x0=-32+i*16, dir=i<2?-1:i>2?1:(i%2?1:-1); for(let k=0;k<=12;k++){ const u=k/12, x=x0+dir*Math.sin(u*Math.PI*.9)*16, y=18+u*50; Ci(x,y,7-u*4.6,'#4a6a5a'); } Ci(x0+dir*2,66,3,'#4a6a5a'); }
     E(0,-16,40,46,'#5a7a6a'); E(-8,-36,14,8,'#6a8a7a',-.4); Ci(-14,-22,9,'#f8e070'); Ci(14,-22,9,'#f8e070'); E(-14,-22,2.4,6,'#1a1a1a'); E(14,-22,2.4,6,'#1a1a1a'); P([-50,20,50,20,40,30,-40,30],'#8a5a2a'); break; }
-  default: _drawJunkZ_036(c,id,R,Ci,E,P,Ln); } };
+  default: return false; } });
 [['cassette','Mixtape',0,{buff:['xp',.25,5]},'"Fishing Bangers Vol. 3". Someone made this with love.'],
  ['snorkel','Snorkel Mask',0,{c:.4},'Fogged up, but it has seen the bottom of the lake.'],
  ['yoyo','Glow Yo-yo',1,{buff:['reel',.35,5]},'Walk the dog. Reel the fish. Same wrist.'],
@@ -10922,8 +10934,7 @@ drawJunkZ = function(c,id,R,Ci,E,P,Ln){ switch(id){
  ['mermaidcomb','Mermaid’s Comb',2,{c:4.5,buff:['calm',.35,5]},'Mother-of-pearl, with a single long green hair caught in it.'],
  ['shipbell','Sunken Ship’s Bell',3,{c:12,buff:['treasure',.5,8]},'Engraved with a ship’s name nobody can find on any chart.'],
 ].forEach(a=>{ if(JUNKI[a[0]]) return; const j={id:a[0],name:a[1],t:a[2],e:a[3],q:a[4]}; JUNK.push(j); JUNKI[j.id]=j; });
-const _drawJunkZ_036b = drawJunkZ;
-drawJunkZ = function(c,id,R,Ci,E,P,Ln){ switch(id){
+JUNK_ART.push(function(c,id,R,Ci,E,P,Ln){ switch(id){
   case 'cassette': R(-70,-40,140,84,'#2a2a30'); R(-56,-28,112,40,'#f0d8a0'); Ci(-28,-8,13,'#3a3a44'); Ci(28,-8,13,'#3a3a44'); Ci(-28,-8,5,'#f0d8a0'); Ci(28,-8,5,'#f0d8a0'); P([-40,44,40,44,30,24,-30,24],'#4a4a54'); break;
   case 'snorkel': E(-10,0,58,38,'#2a7ab8'); E(-10,0,46,28,'rgba(190,230,255,.75)'); R(52,-70,14,80,'#f8d23a'); E(59,-72,10,6,'#f8d23a'); R(-74,-8,16,16,'#1a4a7a'); break;
   case 'yoyo': Ln([0,-80,0,-24],'#e8e4dc',3); Ci(0,8,40,'#7af0a8'); Ci(0,8,28,'#4ac880'); Ci(0,8,8,'#e8f8ee'); break;
@@ -10931,7 +10942,7 @@ drawJunkZ = function(c,id,R,Ci,E,P,Ln){ switch(id){
   case 'mermaidcomb': P([-60,-10,60,-10,52,-34,-52,-34],'#e8dcf0'); for(let i=0;i<12;i++) R(-54+i*9.6,-10,5,46,'#d8c8e8'); E(0,-28,26,10,'#f0e8ff'); Ln([20,20,40,40,30,64],'#4ac880',2); break;
   case 'shipbell': { R(-6,-72,12,16,'#5a4a2a'); const prof=k=>{ const pts=[]; for(let i=0;i<=16;i++){ const u=i/16, y=-58+u*98, w=(10+28*Math.pow(u,1.6)+16*Math.pow(u,6))*k; pts.push(w,y); } return pts; }; const side=k=>{ const a=prof(k), out=[]; for(let i=0;i<a.length;i+=2) out.push(a[i],a[i+1]); for(let i=a.length-2;i>=0;i-=2) out.push(-a[i],a[i+1]); return out; };
     P(side(1),'#c8963a'); P(side(.62).map((v,i)=>i%2?v+4:v),'#e8b850'); R(-56,38,112,8,'#a87a28'); Ci(0,52,9,'#7a5a1a'); break; }
-  default: _drawJunkZ_036b(c,id,R,Ci,E,P,Ln); } };
+  default: return false; } });
 if(/[?&]test\b/.test(location.search)) window.__junkN=()=>JUNK.length;
 if(/[?&]test\b/.test(location.search)) window.__oddSheet=(ids,save)=>{ const cols=7, cv=document.createElement('canvas'); const rows=Math.ceil(ids.length/cols); cv.width=cols*150; cv.height=rows*2*130; const x=cv.getContext('2d'); x.fillStyle='#1c3a4a'; x.fillRect(0,0,cv.width,cv.height);
   ids.forEach((id,i)=>{ const cx=(i%cols)*150+75, cy=Math.floor(i/cols)*130+60; drawJunkAt(x,id,cx,cy,.55,null); drawJunkAt(x,id,cx,cy+rows*130,.55,'#0a1a24'); x.fillStyle='#fff'; x.font='10px sans-serif'; x.textAlign='center'; x.fillText(id,cx,cy+58); }); __post(save,cv.toDataURL()); return ids.length; };
@@ -10959,8 +10970,7 @@ function oddSil(c,id,x,y,s,col){ const m=c.getTransform?c.getTransform():{a:1}, 
   let spr=ODD_SPR[key]; if(!spr){ const S=Math.ceil(300*q), cv=document.createElement('canvas'); cv.width=S; cv.height=S; const x2=cv.getContext('2d'); _drawJunkAt_036(x2,id,S/2,S/2,q,col); x2.globalCompositeOperation='source-in'; x2.fillStyle=col; x2.fillRect(0,0,S,S); spr=ODD_SPR[key]={cv,S}; ODD_SPR_N++; }
   const d=spr.S/q*s; c.drawImage(spr.cv,x-d/2,y-d/2,d,d); }
 // 0.3.6: the Rusty Old Rod and the Lost Tackle Box had no drawing (they showed a plain grey circle)
-const _drawJunkZ_036c = drawJunkZ;
-drawJunkZ = function(c,id,R,Ci,E,P,Ln){ switch(id){
+JUNK_ART.push(function(c,id,R,Ci,E,P,Ln){ switch(id){
   case 'oldrod': Ln([88,-84,90,-26],'#d8d4c8',1.6); Ln([90,-26,90,-14,84,-9,79,-15],'#a8a8b0',3);
     Ln([-60,52,16,-22],'#7a4a2c',9); Ln([16,-22,88,-84],'#9a6a44',5); for(const [x,y] of [[-6,-4],[30,-34],[60,-60],[84,-80]]){ Ci(x,y,4.5,'#5a5a5a'); Ci(x,y,2,'#2a3a4a'); }
     for(const [x,y,r] of [[-30,24,4],[4,-10,3],[44,-46,3]]) Ci(x,y,r,'#a0522d');
@@ -10970,7 +10980,7 @@ drawJunkZ = function(c,id,R,Ci,E,P,Ln){ switch(id){
     Ln([-26,-34,-26,-52,26,-52,26,-34],'#22302a',8); R(-9,-14,18,13,'#c8a040'); R(-5,-10,10,4,'#8a6a20');
     P([-50,-8,-44,-20,-38,-8],'#ff7a3a'); P([30,-8,36,-18,42,-8],'#f8d23a'); Ln([-44,-20,-44,-26,-40,-28],'#b8b8c0',2.5);
     E(46,58,15,6,'#ff8a3a'); Ci(56,56,2.2,'#1a1a1a'); Ln([30,60,24,70,30,74],'#b8b8c0',2.5); break;
-  default: _drawJunkZ_036c(c,id,R,Ci,E,P,Ln); } };
+  default: return false; } });
 
 // =====================================================================
 // 0.3 Boardwalk, redesigned in the game's own look: a painted night pier at the top, a wallet,
@@ -11125,7 +11135,7 @@ const baitSorted=list=>list.slice().sort((x,y)=>baitGrp(x[1])-baitGrp(y[1])||bai
 let baitFold=[true,true,true];
 const baitFoldHead=(g,n,open)=>`<button type="button" class="bt-fold" data-act="baitfold" data-k="${g}" aria-expanded="${open}"><span class="bt-fold-t">${BAIT_GROUPS[g][0]} <em>${n}</em></span><span class="bt-fold-s">${BAIT_GROUPS[g][1]}</span></button>`;
 function baitGroupsHTML(list){ const L=baitSorted(list); return '<div class="tk-list tk-groups">'+[0,1,2].map(g=>{ const rows=L.filter(e=>baitGrp(e[1])===g); if(!rows.length) return ''; const open=!baitFold[g]; return baitFoldHead(g,rows.length,open)+(open?`<div class="tk-list">${rows.map(baitRow).join('')}</div>`:''); }).join('')+'</div>'; } /* one wrapper: the phone Bait page copies the shop's .tk-list */
-{ const _st=setTab; setTab=function(t){ if(t!==S.tab) baitFold=[true,true,true]; return _st.apply(this,arguments); }; } /* every visit opens folded */
+/* setTab folds the bait lists on every new visit (e_ui.js) */
 actOn('baitfold', function(b){ const g=+b.dataset.k; if(g>=0&&g<3) baitFold[g]=!baitFold[g]; return 'render'; }); /* F6 slice 3: a second line here folded the groups again on "tackleview bait", but the tackleview action below always answered first, so it never ran (qc 262); removed with the chain, nothing changes */
 function renderShop(P){ const shopBait=Object.entries(BAIT).filter(([k,b])=>k!=='worm'&&!b.junk), junkBait=Object.entries(BAIT).filter(([k,b])=>b.junk), cur=BAIT[S.baitSel]||BAIT.worm;
   const gearTiles = Object.entries(GEAR).filter(([k])=>k!=='cooler').map(([k,G2])=>{ /* the Cooler upgrade lives on the Cooler page (coolerUpHTML, e_ui.js) */ const lv=S.gear[k], max=G2.lv.length-1, next=lv<max?G2.cost[lv+1]:0;
@@ -12410,7 +12420,7 @@ body.phone-app #towater{display:none!important}
 
 // ---------- full-screen water on phones held upright: the same toggle and saved setting as phones held sideways ----------
 // One tap and the water fills the screen (menus hidden, the top bar stays); one more tap and the menus come back.
-stageHOverride=function(W,H){ /* replaces the core one explicitly (a second declaration of the same name is refused by the build) */ if(!(document.body.classList.contains('phone-app')&&document.body.classList.contains('side-off'))) return 0;
+stageHBase=function(W,H){ /* the phone's own base, replacing the core one (a second declaration of the same name is refused by the build); later steps still run on top */ if(!(document.body.classList.contains('phone-app')&&document.body.classList.contains('side-off'))) return 0;
   const hud=document.querySelector('.hud'), top=hud?hud.getBoundingClientRect().bottom:0; return Math.max(240,Math.round(window.innerHeight-top-14)); };
 // re-measure the water whenever the toggle flips (the sideways code already does this; upright needs it too)
 { const t=$('sidetog'); if(t) t.addEventListener('click',()=>setTimeout(()=>{ try{ resize(); }catch(e){ oops('mobile/ay_phone035:resize#2',e); } },40)); }
@@ -13165,9 +13175,7 @@ function pcFit(){ const w=document.querySelector('.wrap'); if(!w) return; if(!do
 (function(){ let on=null; const apply=()=>{ const v=PC_APP(); if(v!==on){ on=v; document.body.classList.toggle('pc-app',v); document.documentElement.classList.toggle('pc-app',v); if(v) window.scrollTo(0,0); }
     pcFit(); try{ resize(); }catch(e){ oops('bj_polish036:resize',e); } };
   addEventListener('resize',apply); document.addEventListener('fullscreenchange',()=>setTimeout(apply,80)); setTimeout(apply,0); })();
-const _stageHOverride_036=stageHOverride;
-stageHOverride=function(W,H){ const o=_stageHOverride_036(W,H); if(o) return o; if(!document.body.classList.contains('pc-app')) return 0;
-  return Math.max(260,Math.min(Math.round(W*.5),Math.round(innerHeight/UIZ*.38))); };
+
 { let lastTab=null; panelStep({ before(){ const P=$('panel'), same=S.tab===lastTab, keep=P?P.scrollTop:0; return {P,same,keep}; }, after({P,same,keep}){ try{ if(document.body.classList.contains('pc-app')&&P) P.scrollTop=same?keep:0; }catch(e){ oops('bj_polish036:classList.contains',e); } lastTab=S.tab; } }); }
 document.head.insertAdjacentHTML('beforeend',`<style>
 html.pc-app{overflow:hidden;height:100%}
@@ -13182,8 +13190,7 @@ body.pc-app #panel::-webkit-scrollbar{width:8px} body.pc-app #panel::-webkit-scr
 const PC_WIDE=()=>document.body.classList.contains('pc-app')&&innerWidth>=980&&innerWidth/innerHeight>=1.2;
 (function(){ const apply=()=>{ const v=PC_WIDE(); if(document.body.classList.contains('pc-wide')!==v){ document.body.classList.toggle('pc-wide',v); try{ resize(); }catch(e){ oops('bj_polish036:resize#2',e); } } };
   addEventListener('resize',()=>setTimeout(apply,0)); document.addEventListener('fullscreenchange',()=>setTimeout(apply,120)); setTimeout(apply,30); })();
-const _stageHOverride_036b=stageHOverride;
-stageHOverride=function(W,H){ if(document.body.classList.contains('pc-wide')){ const hud=document.querySelector('.hud'), top=hud?hud.getBoundingClientRect().bottom:60; return Math.max(300,Math.min(Math.round(W*.52),Math.round((innerHeight-top-56)/UIZ))); } return _stageHOverride_036b(W,H); };
+/* (a wide-PC height rule here was always overridden by the later one below; removed, code tidy 2026-12-01) */
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pc-wide .wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(380px,calc(32*var(--uvw,1vw)),540px);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:14px;row-gap:8px;max-width:none}
 body.pc-wide .wrap > .hud{grid-column:1 / -1;grid-row:1}
@@ -13200,8 +13207,7 @@ body.pc-wide #tabs.secmode .secdot{right:4px}
   // fishing mode (0.4) keeps the tip on the water in every layout; #tabs may live inside the menu by then
   const apply=()=>{ const bc=document.body.classList, wide=bc.contains('pc-wide')||bc.contains('dl-fish'); if(!wide&&placed&&$('tabs')&&$('tabs').parentNode!==home) return; if(wide&&!placed){ stage.appendChild(hint); placed=true; } else if(!wide&&placed&&!document.body.classList.contains('phone-app')){ const tabs=$('tabs'); if(tabs&&tabs.parentNode===home) home.insertBefore(hint,tabs); else home.appendChild(hint); placed=false; } };
   addEventListener('resize',()=>setTimeout(apply,10)); setTimeout(apply,60); })();
-const _stageHOverride_036c=stageHOverride;
-stageHOverride=function(W,H){ if(document.body.classList.contains('pc-wide')){ const hud=document.querySelector('.hud'), top=hud?hud.getBoundingClientRect().bottom:60; return Math.max(300,Math.min(Math.round(W*1.15),Math.round((innerHeight-top-22)/UIZ))); } return _stageHOverride_036c(W,H); };
+/* the wide layout's water height: in the PC step above */
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pc-wide #stage{position:relative}
 body.pc-wide #stage > #hint{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;margin:0;max-width:calc(100% - 200px);width:max-content;padding:5px 12px;border-radius:12px;background:#0a1220b8;border:1px solid #ffffff1a;color:#dbe7f3;font-size:12.5px;line-height:1.35;text-align:center;pointer-events:none}
@@ -13216,7 +13222,7 @@ body.pc-wide .wrap > #panel{grid-row:3}
 // page when tapped. It follows the game's own rules (species found at the last water, then coins, then open it), so a
 // new player knows where they are going without a tutorial.
 // ---------------------------------------------------------------------
-function nextGoal(){ if(!S.stats.caught) return {t:'Catch your first fish', sub:'Hold on the water, let go to cast', tab:null};
+function goalBase(){ /* the plain next goal; nextGoal (bl_hunts04.js) adds the cooler, live events and hunts on top, in named steps (code tidy, 2026-12-01) */  if(!S.stats.caught) return {t:'Catch your first fish', sub:'Hold on the water, let go to cast', tab:null};
   const i=LOCS.findIndex(L=>!S.unlocked.includes(L.id));
   if(i>0){ const L=LOCS[i], prev=LOCS[i-1], have=voyCatchAt(prev.id), need=unlockNeed(), cost=locCost(L);
     if(have<need) return {t:'Catch '+need+' fish at '+prev.name, sub:have+' / '+need+' caught this voyage, then '+fmtShort(cost)+' coins opens '+L.name, p:have/need, tab:'map', loc:prev.id};
@@ -13270,8 +13276,7 @@ body.pc-app:not(.pc-wide) #hint{margin:2px 0}
 // PC: hide the menus (the same switch phones use, remembered on this device). The handle on the water's right edge, or
 // the M key, collapses the page column so the water fills the window, and brings it back.
 // ---------------------------------------------------------------------
-const _stageHOverride_036d=stageHOverride;
-stageHOverride=function(W,H){ const b=document.body.classList; if(b.contains('pc-app')&&b.contains('side-off')){ const hud=document.querySelector('.hud'), top=hud?hud.getBoundingClientRect().bottom:60; return Math.max(300,Math.min(Math.round(W*.62),Math.round((innerHeight-top-22)/UIZ))); } return _stageHOverride_036d(W,H); };
+/* the collapsed side panel's water height: in the PC step above */
 addEventListener('keydown',e=>{ if(e.key!=='m'&&e.key!=='M'||e.ctrlKey||e.metaKey||e.altKey) return; const t=(document.activeElement&&document.activeElement.tagName)||''; if(/INPUT|TEXTAREA|SELECT/.test(t)) return; if(!document.body.classList.contains('pc-app')) return; const b=$('sidetog'); if(b){ e.preventDefault(); b.click(); } });
 (function(){ const b=$('sidetog'); if(b) b.addEventListener('click',()=>setTimeout(()=>{ try{ pcFit(); resize(); }catch(e){ oops('bj_polish036:pcFit',e); } },60)); })();
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -13332,8 +13337,8 @@ const _renderShop_04=renderShop;
 renderShop=function(P){ _renderShop_04(P); try{ const cur=P.querySelector('.tk-cur'); if(!cur) return; const on=!!S.settings.autoBait; const b=document.createElement('button'); b.className='btn alt sm'; b.dataset.act='autobait'; b.setAttribute('aria-pressed',on); b.title='When your bait runs out, buy one more pack automatically if you have the coins'; b.textContent=on?'Auto-restock: on':'Auto-restock: off'; b.style.marginLeft='auto'; cur.appendChild(b); }catch(e){ oops('bj_polish036:P.querySelector',e); } };
 actOn('autobait', function(){ S.settings.autoBait=!S.settings.autoBait; save(); toast(S.settings.autoBait?'Bait will restock itself when it runs out (if you have the coins).':'Bait restocking is off.'); return 'render'; });
 // 2) A full cooler shows on the water before you try to cast
-const _nextGoal_qol=nextGoal;
-nextGoal=function(){ if(S.cooler&&S.cooler.length>=gv('cooler')&&!S.chal) return {t:'Your cooler is full', sub:(PLAT.touch()?'Tap':'Click')+' to sell or keep your catch', p:1, tab:'cooler', ready:true}; return _nextGoal_qol(); };
+/* the goal without live events: a full cooler first, then the plain goal */
+function goalNoEvents(){ if(S.cooler&&S.cooler.length>=gv('cooler')&&!S.chal) return {t:'Your cooler is full', sub:(PLAT.touch()?'Tap':'Click')+' to sell or keep your catch', p:1, tab:'cooler', ready:true}; return goalBase(); }
 // 3) Keyboard shortcuts on PC: 1-5 sections, [ ] previous and next page, M hide menus, / search, Esc closes, ? shows them
 const KEYS=[['1 - 5','Open a section (Fishing, Gear, Collection, Home, Rewards)'],['[  ]','Previous / next page in the section'],['Space','Cast and reel (hold)'],['M','Hide or show the menus'],['/','Search, or browse every page'],['Esc','Close a card or the search'],['?','Show these shortcuts']];
 function showKeys(){ if(G.st!=='idle'&&G.st!=='waiting') return; G.st='event'; $('evin').innerHTML=`<div class="rar" style="color:var(--gold)">Keyboard</div><h3>Shortcuts</h3><div class="list keys">${KEYS.map(k=>`<div class="row spread prize"><kbd>${k[0]}</kbd><span>${k[1]}</span></div>`).join('')}</div><button class="btn" data-ev="skip">Got it</button>`; $('evcard').hidden=false; }
@@ -13361,11 +13366,9 @@ body.pc-wide #panel .wd-nav button{min-width:0}
 // Water thumbnails (Waters page) are painted at a fixed wide shape, whatever shape the water has on this screen
 // (with the taller water of the new layouts they came out as a cropped middle band: no sky, no mountains)
 // ---------------------------------------------------------------------
-const _v3Thumb_04=v3Thumb;
 /* painted at the picture's own size (840 px wide), not at the screen's sharpness (director, 2026-11-22: the map pictures took long to
    appear; on a 3x iPhone each one painted about 9 times the pixels it kept) */
-v3Thumb=function(id){ if(V3THUMB[id]) return V3THUMB[id]; const oH=H, oD=DPR, cw=cv.width, ch=cv.height, want=Math.min(oH,Math.round(W/2.6)), d=840/W;
-  try{ H=want; DPR=d; cv.width=840; cv.height=Math.round(want*d); return _v3Thumb_04(id); } finally{ H=oH; DPR=oD; cv.width=cw; cv.height=ch; g.setTransform(DPR,0,0,DPR,0,0); } };
+/* (now inside v3Thumb itself, ar_ember033.js) */
 document.head.insertAdjacentHTML('beforeend',`<style>#panel .loc .sw2{background-position:50% 40%!important}</style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>#panel .wd-nav .wl{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.1;text-align:center}</style>`);
 // =====================================================================
@@ -13447,13 +13450,13 @@ setInterval(()=>{ chalExpire();
     if(stale){ renderPanel(); return; }
     document.querySelectorAll('[data-evleft]').forEach(el=>{ const k=el.dataset.evleft, e=SCHED.find(x=>x.id===k); const ms=e?(schedLeft(e)||schedNext(e)):k==='chal'&&S.chal?Math.max(0,S.chal.until-Date.now()):(S.chalCd&&S.chalCd[k]||0)-Date.now(); el.textContent=mmss(Math.max(0,Math.ceil(ms/1000))); }); } },1000);
 // what the water's goal chip shows while something is live: your challenge first, then a live scheduled event
-const _nextGoal_036=nextGoal;
-nextGoal=function(){ const c=S.chal; if(c){ const C=CHAL[c.id], left=mmss(Math.max(0,Math.ceil((c.until-Date.now())/1000)));
+/* goalLive: a challenge or a live event in front of the goal */
+function goalLive(){ const c=S.chal; if(c){ const C=CHAL[c.id], left=mmss(Math.max(0,Math.ceil((c.until-Date.now())/1000)));
     const wrong=S.loc!==c.loc?' (at '+LOCS[locIdx(c.loc)].name+')':'';
     if(C.ranked) return {t:C.icon+' '+C.name+' · '+left+wrong, sub:(c.best?'Your best '+wFix(c.best,2)+' · place '+chalPlace(c):'No fish weighed yet')+' · to beat: '+wFix(Math.max(...c.rivals.map(r=>r[1])),2), p:Math.min(1,c.best/Math.max(...c.rivals.map(r=>r[1]))), tab:'events', live:true};
     return {t:C.icon+' '+C.name+' · '+left+wrong, sub:C.rule(c)+': '+c.prog+' / '+c.need, p:c.prog/c.need, tab:'events', live:true}; }
   const e=liveScheds()[0]; if(e){ const l=schedLeft(e); return {t:e.icon+' '+e.name+' · '+mmss(Math.ceil(l/1000))+' left', sub:e.what+' at every water', p:l/(e.len*MIN), tab:'events', live:true}; }
-  return _nextGoal_036(); };
+  return goalNoEvents(); }
 // the Events page
 function evRewardTxt(m){ const r=chalReward(m); return `<span class="coin">${fmtShort(r.coins)}</span> · ${r.scales} Scales · ${r.tickets} tickets`; }
 function schedCal(){ const items=SCHED.map(e=>({e, live:schedLeft(e), next:schedNext(e)})).sort((a,b)=>(a.live?-1e12+a.live:a.next)-(b.live?-1e12+b.live:b.next));
@@ -13578,8 +13581,8 @@ let huntFlash=null;
     P.querySelectorAll('[data-hunt]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); const r=toggleHunt(b.dataset.hunt); toast((r.ok?'🎯 ':'')+r.msg); if(r.full){ huntFlash=L.id; setTimeout(()=>{ huntFlash=null; },900); } try{ if(r.ok){ const fn=sfx[r.on?'hot':'lost']; fn&&fn(); } }catch(er){ oops('bl_hunts04:fn',er); } renderPanel(); });
   }catch(e){ console.error(e); } }; }
 // on the water: the goal chip mentions your hunts here
-const _nextGoal_hunt=nextGoal;
-nextGoal=function(){ const gl=_nextGoal_hunt(); const n=huntsAt(S.loc).length; if(n&&gl&&!gl.live&&!gl.ready) gl.sub=(gl.sub?gl.sub+' · ':'')+'🎯 hunting '+n+' here'; return gl; };
+/* nextGoal, the one the goal chip shows: goalLive, plus the hunts here */
+function nextGoal(){ const gl=goalLive(); const n=huntsAt(S.loc).length; if(n&&gl&&!gl.live&&!gl.ready) gl.sub=(gl.sub?gl.sub+' · ':'')+'🎯 hunting '+n+' here'; return gl; }
 document.head.insertAdjacentHTML('beforeend',`<style>
 #panel .hunt-bar{margin:8px 0 10px;border-color:#ffb36a55}
 #panel .hunt-bar.flash{animation:huntFlash .8s ease}
@@ -13716,7 +13719,7 @@ function menuMode(){ const open=MENU_WANT; if(open===MENU_OPEN) return; MENU_OPE
 addEventListener('popstate',()=>{ if(menuHist){ menuHist=false; if(MENU_OPEN) closeMenu(); } });
 function closeMenu(){ if(!MENU_OPEN&&!MENU_WANT) return; MENU_WANT=false; setTab(DASH); save(); }
 function toggleMenu(){ if(MENU_OPEN) closeMenu(); else openMenu(DASH); }
-{ const _st=setTab; setTab=function(t){ if(!t) t=DASH; if(t!==DASH) MENU_WANT=true; menuMode(); _st(t); menuHead(); }; }
+/* setTab opens the menu and sets its heading itself (e_ui.js) */
 function menuHead(){ if(!MENU_OPEN) return; const pz=MO.querySelector('.mo-pause'), busy=!['idle','rest','result','event'].includes(G.st); if(pz.hidden===busy) pz.hidden=!busy;
   }
 MO.addEventListener('click',e=>{ const b=e.target.closest('[data-mo]'); if(!b) return; e.stopPropagation(); const m=b.dataset.mo;
@@ -13944,7 +13947,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>@media (orientation:landsca
 // =====================================================================
 document.body.classList.add('dl-fish'); document.documentElement.classList.add('dl-fish');
 try{ document.body.classList.remove('side-off'); localStorage.setItem('driftline-side-off','0'); }catch(e){ oops('bm_ui04:classList.remove',e); } // the old "hide menus" switch has nothing left to hide
-{ const _sho04=stageHOverride; stageHOverride=function(W,H){ try{ const w=document.querySelector('.wrap'), st=$('stage'); if(w&&st&&document.body.classList.contains('dl-fish')){ const h=Math.round((w.getBoundingClientRect().bottom-st.getBoundingClientRect().top)/UIZ); if(h>140) return h; } }catch(e){ oops('bm_ui04:document.querySelector',e); } return _sho04(W,H); }; }
+stepOn('stageH',v=>{ try{ const w=document.querySelector('.wrap'), st=$('stage'); if(w&&st&&document.body.classList.contains('dl-fish')){ const h=Math.round((w.getBoundingClientRect().bottom-st.getBoundingClientRect().top)/UIZ); if(h>140) return h; } }catch(e){ oops('bm_ui04:document.querySelector',e); } return v; });
 addEventListener('orientationchange',()=>setTimeout(()=>{ try{ resize(); }catch(e){ oops('bm_ui04:resize',e); } },300));
 if(window.visualViewport) visualViewport.addEventListener('resize',()=>{ clearTimeout(window.__dlvv); window.__dlvv=setTimeout(()=>{ try{ resize(); }catch(e){ oops('bm_ui04:resize#2',e); } },120); });
 // the water's chip says where you are too (the top bar on phones has no room for the name of the water)
@@ -14602,7 +14605,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 // carry their own counts. 'dash' stays only as the internal "menu closed / fishing" state.
 // =====================================================================
 function menuLastPage(){ const ok=t=>!!t&&t!==DASH&&(MENU_SECS.some(s=>s.tabs.includes(t))||MENU_MORE.tabs.includes(t)); const l=S.settings&&S.settings.lastPage; return ok(l)?l:'cooler'; }
-{ const _st05=setTab; setTab=function(t){ if(t&&t!==DASH){ try{ S.settings.lastPage=t; }catch(e){ oops('bm_ui04:settings.lastPage',e); } } return _st05.apply(this,arguments); }; }
+/* the last page is remembered in setTab itself (e_ui.js) */
 function openMenu(t){ if(!t||t===DASH) t=menuLastPage(); MENU_WANT=true; setTab(t); save(); };
 
 // =====================================================================
@@ -14689,7 +14692,7 @@ body.v3 .btn:disabled .coin,body.v3 .btn[disabled] .coin{color:#a9b9cc!important
 { const wrap=document.querySelector('.wrap'), st=$('stage'); if(wrap&&st&&CD){ st.after(CD); }
   const hint=$('hint'); const keepHint=()=>{ if(hint&&st&&hint.parentElement!==st) st.appendChild(hint); }; keepHint(); addEventListener('resize',()=>setTimeout(keepHint,120)); setTimeout(keepHint,400);
   // the picture is exactly the water's box (the bar below or beside it is not part of the water)
-  const _sho06=stageHOverride; stageHOverride=function(W,H){ try{ if(document.body.classList.contains('dl-fish')){ const h=Math.round(st.clientHeight); if(h>140) return h; } }catch(e){ oops('bm_ui04:classList.contains',e); } return _sho06(W,H); }; }
+  stepOn('stageH',v=>{ try{ if(document.body.classList.contains('dl-fish')){ const h=Math.round(st.clientHeight); if(h>140) return h; } }catch(e){ oops('bm_ui04:classList.contains',e); } return v; }); }
 document.head.insertAdjacentHTML('beforeend',`<style>
 html body.dl-fish .wrap > #catdock{position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;z-index:2;flex:0 0 auto;margin:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#14223a,#0f1a2e);border:1px solid var(--line,#26385180)}
 /* on the water: Rest bottom left, the tip just above it in the middle */
@@ -15023,7 +15026,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 document.head.insertAdjacentHTML('beforeend',`<style>#fpsbox{position:absolute;right:10px;bottom:10px;z-index:5;padding:3px 8px;border-radius:8px;background:#06101ccc;border:1px solid #ffffff22;color:#9fe8c9;font:700 11px/1.3 ui-monospace,Consolas,monospace;pointer-events:none}#fpsbox[hidden]{display:none}</style>`);
 // A water thumbnail is drawn on the game canvas; afterwards the game's own scenery picture is put back, so the next frame does not
 // have to redraw the whole landscape (that cost a long frame per thumbnail, twice).
-{ const _vt=v3Thumb; v3Thumb=function(id){ if(V3THUMB[id]) return V3THUMB[id]; const c=V3CACHE, p=V3PREV; try{ return _vt(id); } finally{ V3CACHE=c; V3PREV=p; v3palette.k=null; } }; }
+/* v3Thumb keeps the stored scene pictures itself (ar_ember033.js) */
 
 
 // opening or closing the menu changes the layout under the water: measure the water again on the next frame (does not depend on
@@ -15753,8 +15756,7 @@ function riverMillWorks(x,P,hz){ const mx=W*.88, mb=hz-H*.005, mw=rvH()*.13, mh=
    a Map thumbnail for another water reused the live scenery canvases (and the Willow Pond slices), so the real water could show the
    other water's scenery until the light changed. A thumbnail now always gets fresh canvases; the live ones are never painted over.
    Thumbnails are only made while the Map page is open (the only place they show): Settings and other menus no longer pay for them. */
-{ const _vt=v3Thumb; v3Thumb=function(id){ if(V3THUMB[id]) return _vt(id); const c=V3CACHE, p=V3PREV; V3CACHE=null; V3PREV=null; const wl={c:V3WIL.c,t:V3WIL.t,k:V3WIL.k,geo:V3WIL.geo}; V3WIL.c=[]; V3WIL.t=[]; V3WIL.k=""; V3WIL.geo=null;
-    try{ return _vt(id); } finally{ V3CACHE=c; V3PREV=p; V3WIL.c=wl.c; V3WIL.t=wl.t; V3WIL.k=wl.k; V3WIL.geo=wl.geo; try{ v3palette.k=null; }catch(e){ oops('cd_efficiency:v3palette.k',e); } } }; }
+/* v3Thumb sets the stored pictures and the willow's aside itself (ar_ember033.js) */
 { const _tn=thumbNext; thumbNext=function(){ if(S.tab!=='map'){ setTimeout(thumbNext,1500); return; } return _tn.apply(this,arguments); }; }
 
 /* 2) Glows: v3glow (108 uses: lanterns, lamps, Starfall's star whale, blossoms, sun and moon) built a new radial gradient on every
@@ -19980,7 +19982,7 @@ function liveNow(){ try{ if(!(S.chal||(typeof liveScheds==='function'&&liveSched
 /* QUESTS (moved from mobile/quests08.js) */
   try{ PAGE_DESC.quests='Your goals, short lessons, where to find everything, and help'; }catch(e){ oops('cw_pages08:PAGE_DESC.quests',e); }
   try{ SEARCH_IDX.unshift(['Quests: goals','quests','Goals','goal next objective quest what to do journey'],['Quests: learn','quests','Learn','tutorial lesson how to learn guide help basics'],['Quests: find anything','quests','Find','where find directions map menu'],['Quests: help','quests','Help','help faq question problem stuck']); }catch(e){ oops('cw_pages08:SEARCH_IDX.unshift',e); }
-const Q8={ goal:()=>{ try{ return _nextGoal_036(); }catch(e){ try{ return nextGoal(); }catch(e2){ oops('cw_pages08:goal',e2); return {t:'Catch a fish',sub:'',p:null,tab:null}; } } },
+const Q8={ goal:()=>{ try{ return goalNoEvents(); }catch(e){ try{ return nextGoal(); }catch(e2){ oops('cw_pages08:goal',e2); return {t:'Catch a fish',sub:'',p:null,tab:null}; } } },
   read:()=>{ const s=S.settings; if(!Array.isArray(s.q8read)) s.q8read=[]; return s.q8read; } };
 /* the lessons: [id, group, title, one line, body, go] (go = [tab, section] for Take me there) */
 const Q8_LESSONS=[
@@ -20215,7 +20217,7 @@ function pageDoneRun(){ const P=$('panel'), L=PAGE_DONE[S.tab]; if(P&&L) for(con
       acts:P=>[P.querySelector('.cool-up'),P.querySelector('[data-act="sellall"]'),P.querySelector('[data-act="scrapall"]')].filter(Boolean) }, /* Cam's list #7: Scrap all beside Sell all */
     map:{ cells:()=>[['Fishing at',locName()],['Waters open',S.unlocked.length+' / '+LOCS.length]] },
     prestige:{ note:()=>'', cells:()=>[['Wisdom Pearls',String(S.pearls||0)],['Voyage',String((S.tides||0)+1)],['Pearl bonus','+'+Math.round((coinMult()-1)*100)+'% coins & XP']], groups:K=>{ const j=K.filter(c=>c.classList.contains('jsec')); const nm=c=>{ const h=c.querySelector('h2'); return h?h.textContent.trim():''; }; return j.map(c=>({name:nm(c),nodes:[c]})); } }, /* round 8: waters08.js */
-    quests:{ note:()=>'', cells:()=>{ let g=null; try{ g=_nextGoal_036(); }catch(e){ try{ g=nextGoal(); }catch(e2){ oops('cx_pages:nextGoal',e2); } } const pc=g&&g.p!=null?Math.round(Math.max(0,Math.min(1,g.p))*100)+'%':(g&&g.ready?'Ready':'—'); const r=Array.isArray(S.settings.q8read)?S.settings.q8read.filter(id=>Q8_LESSONS.some(l=>l[0]===id)).length:0; return [g&&(g.ready||g.p!=null)?['Next goal',g.ready?'Ready':pc]:null,['Lessons read',r+' / '+Q8_LESSONS.length]]; }, groups:K=>K.filter(c=>c.dataset&&c.dataset.q8sec).map(c=>({name:c.dataset.q8sec,nodes:[c]})) }, /* round 8: quests08.js */
+    quests:{ note:()=>'', cells:()=>{ let g=null; try{ g=goalNoEvents(); }catch(e){ try{ g=nextGoal(); }catch(e2){ oops('cx_pages:nextGoal',e2); } } const pc=g&&g.p!=null?Math.round(Math.max(0,Math.min(1,g.p))*100)+'%':(g&&g.ready?'Ready':'—'); const r=Array.isArray(S.settings.q8read)?S.settings.q8read.filter(id=>Q8_LESSONS.some(l=>l[0]===id)).length:0; return [g&&(g.ready||g.p!=null)?['Next goal',g.ready?'Ready':pc]:null,['Lessons read',r+' / '+Q8_LESSONS.length]]; }, groups:K=>K.filter(c=>c.dataset&&c.dataset.q8sec).map(c=>({name:c.dataset.q8sec,nodes:[c]})) }, /* round 8: quests08.js */
     oddities:{ note:()=>'', cells:()=>{ const od=JUNK.filter(J=>J.t<3), tr=JUNK.filter(J=>J.t>=3), f=a=>a.filter(J=>S.junk[J.id]).length; return [['Oddities',f(od)+' / '+od.length],['Treasures',f(tr)+' / '+tr.length]]; }, groups:K=>K.filter(c=>c.dataset&&c.dataset.od8).map(c=>({name:c.dataset.od8,nodes:[c]})) }, /* round 8: waters08.js */
     bait:{ note:()=>'', cells:()=>{ const B=BAIT[S.baitSel]||BAIT.worm, own=Object.keys(BAIT).filter(k=>k==='worm'||(S.bait[k]||0)>0).length; return [['In use',B.name+(S.baitSel!=='worm'?' · '+(S.bait[S.baitSel]||0):'')],['Kinds you have',String(own)]]; }, groups:K=>K.filter(c=>c.dataset&&c.dataset.bt8).map(c=>({name:c.dataset.bt8,nodes:[c]})) }, /* round 8: waters08.js */
     shop:{ cells:()=>{ let a=0,b=0; try{ for(const k in GEAR){ if(k==='cooler') continue; /* its upgrade is on the Cooler page */ a+=(S.gear[k]|0); b+=GEAR[k].lv.length-1; } }catch(e){ oops('cx_pages:a',e); } return [['Gear upgrades',a+' / '+b],['Fishing at',locName()]]; } },
@@ -22128,7 +22130,7 @@ html body.phone-land #menuov #panel.pg08[data-pg-tab="shop"] .pg08-body > .pg08-
 // Updates twice a second, text only when it changes (no layout work otherwise).
 // =====================================================================
 { const h=(tag,cls,html)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
-  const realGoal=()=>{ try{ return _nextGoal_036(); }catch(e){ oops('mobile/header08:realGoal',e); return nextGoal(); } }; /* the goal without live events in front of it */
+  const realGoal=()=>{ try{ return goalNoEvents(); }catch(e){ oops('mobile/header08:realGoal',e); return nextGoal(); } }; /* the goal without live events in front of it */
   const short=gl=>{ const t=gl.t||'', s=gl.sub||''; let m;
     if(/cooler is full/i.test(t)) return 'Cooler full';
     if(/first fish/i.test(t)) return 'Catch a fish';
@@ -23237,6 +23239,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Circuit Lake: the screen-wide glitch flash every half minute is gone.',
   'Lightning lights up the sky only, instead of washing the whole screen white.',
   '## New in this build · Fixes',
+  'Behind the scenes: tidier code for page switching, the goal line, the water’s height, oddity pictures and map pictures. Nothing looks or plays differently.',
   'Very old or damaged saves load correctly: the right Pearl Legacy, no freeze on a broken voyage count, no Tide Pass reward paid twice. Your own save is not changed.',
   '## Test build 2026.12.01-1209 · Smoother, and storm clouds',
   'In rain and storms the white fair-weather clouds give way to the storm clouds instead of showing through them, and the low storm clouds are thick, not see-through.',
@@ -25156,7 +25159,11 @@ function checkBounties(sp,kg){ const done=[]; for(const b of S.bounties){ if(b.s
 
 // ---------- panels ----------
 let confirmBox = null, encLoc = null, encSel = null;
-function setTab(t){ if(S.tab!==t) confirmBox=null; S.tab=t; for(const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.tab===t?'true':'false'); renderPanel(); }
+/* one function (code tidy, 2026-12-01: the three wrappers from bm_ui04.js and u_tackle.js folded in, in the order they ran): remember the last
+   page, no page means the dashboard, open the menu for a page, fold the bait lists on a new visit, draw, then the menu's heading */
+function setTab(t){ if(t&&t!==DASH){ try{ S.settings.lastPage=t; }catch(e){ oops('e_ui:settings.lastPage',e); } }
+  if(!t) t=DASH; if(t!==DASH) MENU_WANT=true; menuMode(); if(t!==S.tab) baitFold=[true,true,true]; /* every visit opens folded */
+  if(S.tab!==t) confirmBox=null; S.tab=t; for(const b of $('tabs').children) b.setAttribute('aria-selected', b.dataset.tab===t?'true':'false'); renderPanel(); menuHead(); }
 $('tabs').addEventListener('click',e=>{ const b=e.target.closest('[data-tab]'); if(b){ setTab(b.dataset.tab); save(); b.scrollIntoView({block:'nearest',inline:'nearest'}); } });
 $('panel').addEventListener('click',e=>{ const b=e.target.closest('[data-tabgo]'); if(b){ setTab(b.dataset.tabgo); save(); } });
 /* pictures a page redraw threw away are released at once (2026-11-20, #151): iPhone Safari keeps a removed picture's memory until it

@@ -9,7 +9,7 @@ function liveNow(){ try{ if(!(S.chal||(typeof liveScheds==='function'&&liveSched
 /* QUESTS (moved from mobile/quests08.js) */
   try{ PAGE_DESC.quests='Your goals, short lessons, where to find everything, and help'; }catch(e){ oops('cw_pages08:PAGE_DESC.quests',e); }
   try{ SEARCH_IDX.unshift(['Quests: goals','quests','Goals','goal next objective quest what to do journey'],['Quests: learn','quests','Learn','tutorial lesson how to learn guide help basics'],['Quests: find anything','quests','Find','where find directions map menu'],['Quests: help','quests','Help','help faq question problem stuck']); }catch(e){ oops('cw_pages08:SEARCH_IDX.unshift',e); }
-const Q8={ goal:()=>{ try{ return _nextGoal_036(); }catch(e){ try{ return nextGoal(); }catch(e2){ oops('cw_pages08:goal',e2); return {t:'Catch a fish',sub:'',p:null,tab:null}; } } },
+const Q8={ goal:()=>{ try{ return goalNoEvents(); }catch(e){ try{ return nextGoal(); }catch(e2){ oops('cw_pages08:goal',e2); return {t:'Catch a fish',sub:'',p:null,tab:null}; } } },
   read:()=>{ const s=S.settings; if(!Array.isArray(s.q8read)) s.q8read=[]; return s.q8read; } };
 /* the lessons: [id, group, title, one line, body, go] (go = [tab, section] for Take me there) */
 const Q8_LESSONS=[

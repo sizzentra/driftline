@@ -11,7 +11,7 @@
 // Updates twice a second, text only when it changes (no layout work otherwise).
 // =====================================================================
 { const h=(tag,cls,html)=>{ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
-  const realGoal=()=>{ try{ return _nextGoal_036(); }catch(e){ oops('mobile/header08:realGoal',e); return nextGoal(); } }; /* the goal without live events in front of it */
+  const realGoal=()=>{ try{ return goalNoEvents(); }catch(e){ oops('mobile/header08:realGoal',e); return nextGoal(); } }; /* the goal without live events in front of it */
   const short=gl=>{ const t=gl.t||'', s=gl.sub||''; let m;
     if(/cooler is full/i.test(t)) return 'Cooler full';
     if(/first fish/i.test(t)) return 'Catch a fish';

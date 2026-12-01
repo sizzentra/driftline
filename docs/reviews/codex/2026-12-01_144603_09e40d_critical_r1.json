@@ -1,0 +1,37 @@
+{
+  "verdict": "problems_found",
+  "summary": "The supplied setTab and nextGoal paths preserve the intended order. The stage-height refactor may change which rule wins on phones, depending on build order, and adds a redundant HUD measurement on wide PC layouts with the side panel collapsed.",
+  "not_checked": "Static review of the supplied material only. The generated platform scripts, the old bm_ui04.js wrappers, and the v3Thumb owner in ar_ember033.js were not supplied. The reported checks could not be independently verified. Visual fidelity and behavior on physical phones were not checked.",
+  "findings": [
+    {
+      "id": "DL-01",
+      "kind": "suspected_issue",
+      "severity": "important",
+      "category": "mobile",
+      "file": "src/mobile/ay_phone035.js",
+      "line": 48,
+      "title": "Shared height rules can outlive the phone override",
+      "problem": "The phone layer used to replace the entire height function at its insertion point. It now replaces only the base, so shared rules registered before that point can still override the phone height. The actual insertion point for this file is not shown.",
+      "evidence": "src/mobile/ay_phone035.js:48 changes `stageHOverride=function(W,H)` to `stageHBase=function(W,H)`. src/c_logic.js:271 now calls `thenRun('stageH',stageHBase(W,H),W,H)`, and context/src/a3_plat.js applies every registered step. CALLERS.md shows a shared step at src/bm_ui04.js:942 that returns `st.clientHeight` when `dl-fish` is active and that height exceeds 140. If the phone layer follows that code in the generated script, its old assignment would have replaced the wrapper, while its new assignment leaves the step active.",
+      "failure_scenario": "If the phone layer loads after the shared rule, consider resizing a narrow phone window with `phone-app`, `side-off`, and `dl-fish` active. At an inner height of 460 px and a HUD bottom of 60 px, the phone base requests 386 px. If the stage still measures 260 px, the shared step returns 260 px and the canvas can stay shorter than the phone layout requests.",
+      "suggestion": "Check where ay_phone035.js is inserted in both generated phone builds. If it follows either former shared wrapper, preserve the phone override's precedence over that rule. Add a parity case where the existing stage height differs from the phone target.",
+      "regression_risk": "Moving the phone rule ahead of all shared rules could also change behavior if a later rule was meant to win. Compare against the previous build using the actual insertion order.",
+      "confidence": "medium"
+    },
+    {
+      "id": "DL-02",
+      "kind": "recommendation",
+      "severity": "minor",
+      "category": "performance",
+      "file": "src/bj_polish036.js",
+      "line": 71,
+      "title": "Overlapping PC height rules measure the same HUD twice",
+      "problem": "When wide layout and the collapsed side panel are both active, the wide rule reads HUD geometry to calculate a height that the collapsed rule immediately replaces.",
+      "evidence": "src/bj_polish036.js:71 checks `pc-wide` and reads `hud.getBoundingClientRect().bottom`. The step at src/bj_polish036.js:140 checks `pc-app` and `side-off` and makes the same read. The former collapsed wrapper returned directly on a match, skipping the inner wide wrapper. At W=1000, innerHeight=800, UIZ=1, and HUD bottom=80, the new rules calculate 698 px and then 620 px. The old call calculated only 620 px.",
+      "failure_scenario": "Resizing a wide PC window with the side panel collapsed adds an unnecessary DOM query and geometry read to each resize call. The selected height is the same.",
+      "suggestion": "Use one step for the three PC rules. Check the collapsed case first, then wide, then the narrow fallback, and measure the HUD once when the winning case needs it. Keep the step ahead of the later shared rules.",
+      "regression_risk": "Check that collapsed still wins over wide and that the narrow fallback still preserves a height supplied by the base.",
+      "confidence": "high"
+    }
+  ]
+}

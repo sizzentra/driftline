@@ -23,8 +23,7 @@
  ['ancientcoin','Ancient Coin',3,{c:8,scales:6},'A face nobody remembers on a coin everybody wants.'],
  ['megtooth','Megalodon Tooth',3,{c:12,scales:10},'Bigger than your hand. Let us not think about the mouth it came from.'],
 ].forEach(a=>{ const j={id:a[0],name:a[1],t:a[2],e:a[3],q:a[4]}; JUNK.push(j); JUNKI[j.id]=j; });
-const _drawJunkZ_0 = drawJunkZ;
-drawJunkZ = function(c,id,R,Ci,E,P,Ln){ const T=(txt,x,y,sz,col)=>{ c.fillStyle=col; c.font='800 '+sz+'px system-ui'; c.textAlign='center'; c.fillText(txt,x,y); };
+JUNK_ART.push(function(c,id,R,Ci,E,P,Ln){ const T=(txt,x,y,sz,col)=>{ c.fillStyle=col; c.font='800 '+sz+'px system-ui'; c.textAlign='center'; c.fillText(txt,x,y); };
   switch(id){
     case 'sock': P([-20,-60,20,-60,24,20,50,34,48,56,-6,54,-24,30],'#e8e4dc'); R(-20,-60,40,12,'#c8553a'); R(-22,-30,44,6,'#3a6f9a'); break;
     case 'rubberduck': E(0,18,52,32,'#ffd23a'); Ci(28,-22,24,'#ffd23a'); P([48,-22,70,-14,48,-8],'#ff8a2a'); Ci(34,-28,4,'#111'); E(-12,12,22,12,'#f2c018'); break;
@@ -46,4 +45,4 @@ drawJunkZ = function(c,id,R,Ci,E,P,Ln){ const T=(txt,x,y,sz,col)=>{ c.fillStyle=
     case 'goblet': R(-26,44,52,12,'#d8b048'); R(-6,4,12,40,'#d8b048'); P([-40,-50,40,-50,26,6,-26,6],'#e8c058'); Ci(-14,-26,7,'#e8302a'); Ci(14,-26,7,'#3a8ae8'); Ci(0,-12,7,'#4ac860'); break;
     case 'ancientcoin': Ci(0,0,52,'#c8963a'); Ci(0,0,44,'#e8b850'); E(4,-4,16,22,'#b8862a'); E(-6,-18,10,6,'#b8862a'); for(let i=0;i<14;i++){ const a=i/14*Math.PI*2; Ci(Math.cos(a)*48,Math.sin(a)*48,2.5,'#8a6a1a'); } break;
     case 'megtooth': P([-46,40,0,-66,46,40,0,30],'#f0e8d0'); P([-46,40,0,30,46,40,30,54,-30,54],'#8a7a5a'); for(let i=0;i<6;i++){ c.fillStyle='rgba(120,100,70,.35)'; c.fillRect(-40+i*8,30-i*14,4,8); } break;
-    default: _drawJunkZ_0(c,id,R,Ci,E,P,Ln); } };
+    default: return false; } });
