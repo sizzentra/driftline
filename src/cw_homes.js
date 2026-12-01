@@ -5,7 +5,7 @@
 // =====================================================================
 function hfMake(id,d){ d.seatH=HK.seatH(d.seat);
   d.paint=function(o){ o.lights=[]; const col=e=>hfColor(id,e);
-    for(const [e,fn] of d.order){ o.elCol=col(e); /* lights read their part's colour (a stove's body) */ const r=e==='seat'?HK.seat(o,d.seat,col('seat')):fn(o,hfStyle(id,e),col(e),col); if(r&&r.x!=null) o.lights.push(r); } };
+    for(const [e,fn] of d.order){ o.elCol=col(e); /* lights read their part's colour (a stove's body) */ const r=e==='seat'?HK.seat(o,d.seat,col('seat')):fn(o,hfStyle(id,e),col(e),col); if(r&&r.x!=null) o.lights.push(r); } hfFinish(o,id,d); /* the water line: fade under the surface, then the home's reflection (cv_homefmt.js) */ };
   HOMEF[id]=d; }
 /* 1. Willow Pond: the boathouse (overnight, 2026-11-23; its own design, src/cw_pondhouse.js): a gable-end boathouse over the water with its
    boat bay at the waterline, a cupola on the ridge and a lean-to porch along its side; a pine bank behind it, round piles under the deck */
@@ -14,7 +14,7 @@ function hfMake(id,d){ d.seatH=HK.seatH(d.seat);
     look:{walls:[0,'#a8483a'],roof:[1,'#8a6a4a'],cupola:[0,'#f4efe6'],bay:[0,'#f4efe6'],windows:[0,'#f4efe6'],light:[0,'#e8b04a'],seat:[0,'#b98a5a']}, light:'light',
     seat:'deckchair',
     order:[
-      ['base',(o)=>{ PH.ground(o); BH.piles(o,'log','#8a6a4a'); HK.deck(o,'#b98a5a','planks'); }],
+      ['base',(o)=>{ PH.ground(o); { const g=PH.geo(o); HK.supports(o,'#8a6a4a','round',0,[g.xb+W*.006,(g.xb+g.x1)/2+W*.01,g.x1-W*.004,o.pw-W*.006]); } /* posts under the porch posts and the deck's end (building standard) */ HK.deck(o,'#b98a5a','planks'); }],
       ['walls',(o,s,c)=>{ const g=PH.geo(o), K=['batten','shiplap','shingles'][s]; PH.leanTo(o,g,K,c,['shingles','shakes','tin'][hfStyle('pond','roof')],hfColor('pond','roof')); }],
       ['windows',(o,s,c)=>BH.windows(o,LT(),['four','boxes','shutters'][s],c)],
       ['bay',(o,s,c)=>{ const g=PH.geo(o); PH.block(o,g,['batten','shiplap','shingles'][hfStyle('pond','walls')],hfColor('pond','walls'),['shingles','shakes','tin'][hfStyle('pond','roof')],hfColor('pond','roof'),s,c); }],
@@ -69,7 +69,7 @@ hfMake('frost',{ name:'Ice shanty', hname:'ice shanty', ice:true, glow:'255,190,
   order:[
     ['shelf',(o)=>{ const x0=HF.x0(), y=o.dockY, x=o.x, pw=o.pw+W*.012, wl=o.wl, r=v3rng(7); /* the ice shelf the camp stands on: snow on top, blue ice face, ragged foot with icicles, fading into the water */
       const g=x.createLinearGradient(0,y,0,wl+H*.04); g.addColorStop(0,HK.n(o,'#cfe0f4')); g.addColorStop(.6,HK.n(o,'#7a9ac8')); g.addColorStop(1,v3rgba(HK.n(o,'#4a6a9a'),0)); x.fillStyle=g;
-      x.beginPath(); x.moveTo(x0,y); x.lineTo(pw,y); let px=pw; for(let k=0;k<=12;k++){ const u=k/12; px=pw-(pw-x0)*u; x.lineTo(px+(k%2?W*.004:-W*.003),wl+H*(.01+r()*.03)); } x.lineTo(x0,y); x.closePath(); x.fill();
+      x.beginPath(); x.moveTo(x0,y); x.lineTo(pw,y); x.lineTo(pw+W*.007,y+H*.012); x.lineTo(pw-W*.003,y+H*.03); x.lineTo(pw+W*.005,y+H*.05); x.lineTo(pw-W*.002,wl); /* the shelf's edge broken into a lip, a fracture and a step, never one straight face (architecture note, 2026-12-01) */ let px=pw; for(let k=0;k<=12;k++){ const u=k/12; px=pw-(pw-x0)*u; x.lineTo(px+(k%2?W*.004:-W*.003),wl+H*(.01+r()*.03)); } x.lineTo(x0,y); x.closePath(); x.fill();
       { const d=H*.16, ug=x.createLinearGradient(0,wl,0,wl+d); ug.addColorStop(0,v3rgba(HK.n(o,'#9ab8e0'),.5)); ug.addColorStop(1,v3rgba(HK.n(o,'#4a6a9a'),0)); x.fillStyle=ug; x.beginPath(); x.moveTo(x0,wl); x.lineTo(pw,wl); const ri=v3rng(71); for(let k=1;k<=8;k++){ const u=k/8; x.lineTo(pw+W*(.012*Math.sin(u*2.6)-.06*u*u)+(ri()-.5)*W*.008,wl+d*u); } x.lineTo(x0,wl+d); x.closePath(); x.fill(); } /* most of the ice floats under the surface: a pale submerged mass fading into the deep (the shelf seemed to hover; 2026-11-30); its edge broken into steps and bulges, never one straight face (overnight 2026-12-01, ChatGPT) */
       { const fx=pw+W*.012, fw=W*.022, fy=wl-H*.006; x.fillStyle=HK.n(o,'#b8d0ec'); x.beginPath(); x.moveTo(fx,fy+H*.002); x.lineTo(fx+fw*.3,fy-H*.003); x.lineTo(fx+fw,fy); x.lineTo(fx+fw*.92,wl+H*.004); x.lineTo(fx+fw*.1,wl+H*.006); x.closePath(); x.fill(); x.fillStyle=HK.n(o,'#f2f6ff'); x.fillRect(fx+fw*.2,fy-H*.003,fw*.6,H*.003);
         x.fillStyle=v3rgba(HK.n(o,'#8aa8d4'),.35); x.beginPath(); x.moveTo(fx+fw*.1,wl+H*.006); x.lineTo(fx+fw*.92,wl+H*.004); x.lineTo(fx+fw*.6,wl+H*.03); x.closePath(); x.fill(); } /* a slab broken off the shelf's edge, floating beside it */
@@ -253,7 +253,7 @@ hfMake('reef',{ name:'Overwater bungalow', hname:'bungalow', glow:'255,200,140',
   look:{walls:[0,'#c8b088'],thatch:[0,'#d8b46a'],door:[0,'#ff7a6a'],windows:[0,'#18b0c0'],gear:[1,'#ff7a6a'],torch:[0,'#c86ad8'],seat:[0,'#18b0c0']}, light:'torch',
   seat:'beachchair',
   order:[
-    ['base',(o)=>{ RB.ground(o); HK.supports(o,'#9a7a52','palm',5); HK.deck(o,'#c8b088','planks'); }],
+    ['base',(o)=>{ RB.ground(o); { const g=RB.geo(o); HK.supports(o,'#9a7a52','palm',0,[g.x0+W*.006,g.x1-W*.006,(g.x1+o.pw)/2,o.pw-W*.008]); } /* under the bungalow's corners, the open span and the deck's end */ HK.deck(o,'#c8b088','planks'); }],
     ['walls',(o,s,c)=>RB.walls(o,RB.geo(o),['woven','shiplap','bamboo'][s],c)],
     ['door',(o,s,c)=>BH.door(o,RB.geo(o),['noren','plank','arched'][s],c)],
     ['windows',(o,s,c)=>BH.windows(o,WN(),['shutters','round','four'][s],c)],
@@ -352,7 +352,7 @@ hfMake('ember',{ name:'Basalt bathhouse', hname:'bathhouse', glow:'255,150,80', 
 /* 14. Starfall Lake: the star observatory (overnight, 2026-11-23; its own design, src/cw_observatory.js; floats): a round moonstone observatory with a
    crystal, silver or star-blossom dome and a gold star finial, a moon-shaped door, on a floating rock island with crystals hanging beneath. The old
    platform, underglow and arch choices became this one building; telescope and star lantern keep their ids */
-hfMake('starfall',{ name:'Star observatory', hname:'observatory', floats:true, glow:'220,200,255', seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
+hfMake('starfall',{ under:false /* floats in the sky: no water line */, name:'Star observatory', hname:'observatory', floats:true, glow:'220,200,255', seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
   look:{walls:[0,'#e8e0f4'],dome:[0,'#b88aff'],door:[0,'#6a5ab0'],scope:[1,'#f0d080'],light:[0,'#fff8ff'],seat:[0,'#e8e0f4']}, light:'light',
   seat:'crescent',
   order:[
@@ -371,7 +371,7 @@ hfMake('farm',{ name:'Red barn', hname:'barn', glow:'255,205,130', seatX:()=>HF.
   look:{walls:[0,'#b8322a'],gambrel:[0,'#7a2a22'],loft:[0,'#7a2a22'],doors:[0,'#b8322a'],fence:[1,'#f4f0e6'],light:[0,'#f0c83a'],seat:[0,'#e0c060']}, light:'light',
   seat:'haybale',
   order:[
-    ['base',(o)=>{ AB.ground(o); HK.supports(o,'#9a948a','fence',5); HK.deck(o,'#8a6a4a','boards'); }],
+    ['base',(o)=>{ AB.ground(o); { const g=AB.geo(o); HK.supports(o,'#9a948a','fence',0,[g.x0+W*.006,g.x1-W*.006,(g.x1+o.pw)/2,o.pw-W*.008]); } /* under the barn's walls, the open span and the deck's end */ HK.deck(o,'#8a6a4a','boards'); }],
     ['walls',(o,s,c)=>AB.walls(o,AB.geo(o),s,c)],
     ['doors',(o,s,c)=>AB.doors(o,AB.geo(o),s,c)],
     ['loft',(o,s,c)=>AB.loft(o,AB.geo(o),s,c)],
@@ -441,7 +441,7 @@ hfMake('circuit',{ name:'Capsule pod', hname:'capsule pod', glow:'255,120,220', 
 /* 20. Mount Olympus: the temple (overnight, 2026-11-23; its own design, src/cw_temple.js): a small marble temple on a stepped base over the
    cloud-water, four columns (Doric, Ionic, Corinthian), a frieze and pediment with gold acroteria, a god's statue inside, clouds around the
    posts. The old floor, columns and roof ids are retired; balustrade and brazier keep theirs */
-hfMake('olympus',{ name:'Marble temple', hname:'temple', glow:'255,220,140', seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
+hfMake('olympus',{ under:false /* stands on clouds: no water line */, name:'Marble temple', hname:'temple', glow:'255,220,140', seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
   look:{colorder:[0,'#f0ecf4'],pediment:[0,'#d8a830'],statue:[0,'#f0ecf4'],balustrade:[0,'#f0ecf4'],light:[0,'#d8a830'],seat:[0,'#f0ecf4']}, light:'light',
   seat:'marblethrone',
   order:[

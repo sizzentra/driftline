@@ -182,7 +182,7 @@ function riverBridge(x,P,hz,cnv){ const u=rvH(), dp=Math.max(1,cnv.width/W), xa=
   x.drawImage(c,ox,oy,ow,oh);
   { const st=Math.max(2,Math.round(u/360)), ht=(fy-pt)*.85; x.save(); x.beginPath(); x.rect(ox,fy,ow,ht); x.clip();
     for(let yy=0;yy<ht;yy+=st){ const sy0=fy-yy-st, a=.34*Math.pow(1-yy/ht,1.4); if(a<.01) break; x.globalAlpha=a; const off=Math.sin(yy*.21)*(.6+yy*.035);
-      x.drawImage(c,0,Math.max(0,(sy0-oy)*dp),c.width,st*dp,ox+off,fy+yy,ow,st); }
+      x.save(); x.translate(0,fy+yy+st); x.scale(1,-1); x.drawImage(c,0,Math.max(0,(sy0-oy)*dp),c.width,st*dp,ox+off,0,ow,st); x.restore(); } /* each strip flipped too (Codex DL-05 / ARCH-01) */
     x.restore(); }
   /* 8. where the water meets the stone: a bright contact line, the current folding round each pier, shade under each arch */
   const foam=mix(P.wTop,'#ffffff',.7); x.strokeStyle=v3rgba(foam,.6); x.lineWidth=1; x.beginPath(); x.moveTo(xa-W*.016,fy+.5); x.lineTo(xb+W*.016,fy+.5); x.stroke();

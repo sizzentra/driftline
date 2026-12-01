@@ -2,7 +2,13 @@
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Stonebrook River',
+  '## New in this build · Homes and the water',
+  'Every home’s posts, walls and hulls now fade into the water instead of running down to the bottom of the screen: deep in clear water like Coral’s, almost at once in murky water like the Amazon’s.',
+  'Every home has a reflection in the water now, boats too.',
+  'Willow Pond, Coral Shallows, Amazon Rainforest and Animal Farm: the posts stand under the building’s walls, the open span and the deck’s end, on a heavy beam, instead of evenly spaced sticks.',
+  'Animal Farm’s barn and Saltmarsh Coast’s shack are wider; Coral’s bungalow has taller walls under a lower thatch; Willow Pond’s boat bay has a proper timber frame.',
+  'Brine Shelf: your boat has a raked stern, a chine line along the hull and a rub rail. The Nile: the reed boat’s keel curves up out of the water at both ends. Frostbite Lake: the ice shelf has a broken edge.',
+  '## Test build 2026.12.01-0840 · Stonebrook River',
   'A first look at rebuilt buildings, one water first: tell us what you think before the other waters get the same care.',
   'The stone bridge stands in the river now: you can see the water running on upstream through every arch. It has taller arches, pointed piers, a solid parapet, ramps down to grassy banks, and a rippling reflection.',
   'Your mill house is lower and wider, with a door and windows that fit you. It stands on its own stone quay, with steps down to the water and the mill race running out through a stone arch. No more posts in the river.',

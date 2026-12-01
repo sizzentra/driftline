@@ -52,8 +52,12 @@ const HK = {
     HK.rim(o,x0,y,w); },
 
   /* ---------- supports from the deck down into the water ---------- */
-  supports(o,col,kind,n){ const x0=HF.x0(), under=o.dockY+HK.fh(), at=f=>HK.at(o,f), cnt=n||5, w=['stone','boulder','crib','hay','tyres','cabinet','column','cloud','jetty'].includes(kind)?Math.max(8,W*.018):['stilts','pretzel','cane'].includes(kind)?Math.max(3,W*.006):Math.max(5,W*.011);
-    const xs=[]; for(let i=0;i<cnt;i++) xs.push(Math.min(o.pw-w/2-1,at(.08+.89*i/(cnt-1))));
+  /* xsIn (the building standard, 2026-12-01): the posts' places, chosen by the home under what they carry (the building's corners and walls,
+     the deck's end, a long span's middle); with it the deck also gets a heavy beam along its underside that the posts carry. Without it the
+     old even spacing stays (homes not yet redone) */
+  supports(o,col,kind,n,xsIn){ const x0=HF.x0(), under0=o.dockY+HK.fh(), at=f=>HK.at(o,f), cnt=n||5, w=(['stone','boulder','crib','hay','tyres','cabinet','column','cloud','jetty'].includes(kind)?Math.max(8,W*.018):['stilts','pretzel','cane'].includes(kind)?Math.max(3,W*.006):Math.max(5,W*.011))*(xsIn?1.25:1);
+    const xs=xsIn?xsIn.map(v=>Math.min(o.pw-w/2-1,Math.max(x0+w/2,v))):[]; if(!xsIn) for(let i=0;i<cnt;i++) xs.push(Math.min(o.pw-w/2-1,at(.08+.89*i/(cnt-1))));
+    const bh=xsIn?Math.max(4,H*.012):0, under=under0+bh; if(xsIn){ HK.rect(o,x0,under0,o.pw-x0,bh,HK.dk(col,.3)); HK.rect(o,x0,under0,o.pw-x0,1,v3rgba('#ffffff',.18*HK.lit(o))); HK.rect(o,x0,under-1,o.pw-x0,1.5,'rgba(0,0,0,.3)'); } /* the beam the deck rests on */
     const base={square:'square',fence:'square',hex:'square',iron:'round',round:'round',stilts:'round',tarred:'round',palm:'round',bamboo:'round',pretzel:'round',cane:'round',glass:'round',column:'round',wafer:'square',cabinet:'square',crib:'square',hay:'square',tyres:'round',stone:'stone',boulder:'stone',jetty:'stone',mangrove:'round',braced:'round'}[kind]||'round';
     if(kind==='braced'||kind==='crib'){ for(let i=0;i<xs.length-1;i++){ HK.line(o,[xs[i],under,xs[i+1],o.wl-H*.01],HK.dk(col,.2),Math.max(2,W*.004)); HK.line(o,[xs[i+1],under,xs[i],o.wl-H*.01],HK.dk(col,.2),Math.max(2,W*.004)); } }
     if(kind==='cloud'){ for(const px of xs){ for(let k=0;k<6;k++) HK.circ(o,px+(k%2?2:-2),under+k*H*.03,w*.7,v3rgba(HK.lt(col,.1),Math.max(.15,1-k*.15))); o.posts.push({x:px,w}); } return; }

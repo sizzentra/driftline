@@ -765,3 +765,11 @@ Director: "Get to work, excited to see the progress tomorrow" (brief, ChatGPT's 
 | `MH` (mill house) | `cw_millhouse.js`, its entry in `cw_homes.js` | one stone building on a stone quay: 1.45 angler heights to the eaves, door and windows sized to the angler, a race arch with depth, steps inside the home picture's edge, stone fading under the water by `destination-out`; no `BH.piles`, no grass patch; every part takes its frame from the paint context |
 | `hfRings(...,fl)` and a home's `flow` | `cv_homefmt.js` | ripples run with the water; Stonebrook `flow:-1` (every other home unchanged) |
 | Current lines | `w_river.js` `live` | left out of the bridge's area |
+
+## Architecture overhaul, phases 3 and 4, first round (2026-12-01; test builds only)
+| Piece | Defined in | Shows up in |
+|---|---|---|
+| `hfFinish(o,id,sp)`, `HF_CLEAR` | `cv_homefmt.js`, called at the end of `hfMake.paint` | every format home: under the water line everything takes the water colour and fades within the depth that water shows (per water), then the home's reflection (strips, each flipped); floating homes get it in `c.refl`, drawn behind them each frame against the bob; Starfall and Olympus `under:false`. The unused live `hfReflect` is removed |
+| `HK.supports(o,col,kind,n,xsIn)` | `cw_homekit.js` | posts placed by the home under what they carry, on a beam under the deck; used by Willow Pond, Coral, Animal Farm (Amazon's stilts likewise in `cw_palafito.js`) |
+| Building fixes | `cw_pondhouse.js` (boat bay frame), `cw_bungalow.js` (taller walls, thatch capped by wall height and width), `cw_barn.js`, `cw_saltshack.js` (wider), `cw_reedboat.js` (curved keel), `cw_sportfisher.js` (raked transom, chine, sloped rub rail), `cw_homes.js` (Frostbite shelf edge) | those homes |
+| The standard | `docs/reviews/building_standard.md` | every later group |

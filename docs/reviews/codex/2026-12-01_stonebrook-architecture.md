@@ -17,6 +17,15 @@ Waiting for the building standard (phase 3): ARCH-02 (the right edge of the home
 - DL-02, the even-odd arch cut left a 2-pixel strip of stone under each arch: **fixed.** The body now reaches the arches' foot.
 - DL-03, live current lines crossed the bridge piers: **fixed.** The bridge's area is left out of the current lines' clip.
 - DL-04, a trestle leg stood in front of a lit mill window: **fixed.** No leg stands in front of a window.
-- DL-05, the reflection reverses the strip order but each strip stays upright: **left as it is.** Each strip is 2 to 3 pixels tall, so the upright inside of one strip cannot be seen.
+- DL-05, the reflection reverses the strip order but each strip stays upright: left at first (the strips are 2 to 3 pixels tall), then **fixed** with the homes' ARCH-01 below: every strip is flipped.
 
 Checks after the fixes: gate, start-up and maps pass (`sweep_all -Saves new -Only gate,boot,maps`). Before the fixes, the quick check passed everything except C32 hair, a known failure of the uncommitted character work.
+
+## Phase 3 and the first round of phase 4, STANDARD round 1 (`2026-12-01_085405_216bee_standard_r1.json`)
+- ARCH-01 (important), each reflection strip was drawn upright: **fixed.** Every strip is flipped (the homes and the Stonebrook bridge).
+- ARCH-02 (important), a boat's reflection bobbed with the hull: **fixed.** Floating homes keep their reflection in a picture of their own, drawn each frame moving against the bob.
+- ARCH-03, the forward rub rail did not follow the sloping sheer: **fixed.**
+- ARCH-04, my swim platform was drawn on top of an existing one: **fixed.** Mine is removed.
+- ARCH-05, the bay's fill covered the new knee braces: **fixed.** The braces are drawn after the fill.
+
+Checks: the quick check passed except C32 hair (the uncommitted character work, a known failure).

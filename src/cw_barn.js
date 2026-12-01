@@ -6,7 +6,7 @@
 // Parts: walls, roof (gambrel), hayloft, doors, fence, lantern, seat.
 // =====================================================================
 const AB = {
-  geo(o){ const C=BH.cab(o,{h:1.25,ratio:1.4}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.004, w=Math.min(wh*1.35,o.pw*.42), x1=x0+w, k1=C.wallTop-w*.2, pk=C.wallTop-w*.42; return {x0,x1,vx:x0,w,wh,wallTop:C.wallTop,k1,pk,mid:(x0+x1)/2}; },
+  geo(o){ const C=BH.cab(o,{h:1.25,ratio:1.4}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.004, w=Math.min(wh*1.7,o.pw*.5) /* wider: a barn, not a tower (architecture note, 2026-12-01) */, x1=x0+w, k1=C.wallTop-w*.2, pk=C.wallTop-w*.42; return {x0,x1,vx:x0,w,wh,wallTop:C.wallTop,k1,pk,mid:(x0+x1)/2}; },
   pts(g,ov){ const a=g.x0-ov, b=g.x1+ov; return [a,g.wallTop+ov*.6, g.x0+g.w*.1,g.k1, g.mid,g.pk, g.x1-g.w*.1,g.k1, b,g.wallTop+ov*.6]; },
   /* the gable-end wall up to the gambrel line, white trim along it and at the corners */
   walls(o,g,kind,c){ const q=o.x, y=o.dockY, p=AB.pts(g,0); q.save(); q.beginPath(); q.moveTo(g.x0,y); for(let i=0;i<p.length;i+=2) q.lineTo(p[i],p[i+1]); q.lineTo(g.x1,y); q.closePath(); q.clip(); BH.walls(o,{x0:g.x0,x1:g.x1,vx:g.x0,wallTop:g.pk},['batten','batten','clapboard'][kind],kind===1?mix('#8a6a4a',c,.4):c); q.restore();

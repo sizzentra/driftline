@@ -33,7 +33,7 @@ function hfPaintCache(L,P,night,dockY,dIn,slot){ const sp=hfSpec(L.id), d=dIn||M
   if(!c){ c={cv:document.createElement('canvas')}; HF_CACHE[id]=c; } c.key=key; c.x=x0; c.y=y0; c.w=x1-x0; c.h=y1-y0;
   c.cv.width=Math.max(1,Math.ceil(c.w*d)); c.cv.height=Math.max(1,Math.ceil(c.h*d)); const x=c.cv.getContext('2d'); x.setTransform(d,0,0,d,-x0*d,-y0*d); x.clearRect(x0,y0,c.w,c.h);
   const N=col=>mix(col,'#0a1020',night*.55), ctx={x,P,night,dockY,N,id:L.id,pw:HF.pw(),wl:HF.wl(dockY),posts:[]};
-  sp.paint(ctx); c.posts=ctx.posts; c.top=ctx.top==null?dockY-H*.23:ctx.top; c.low=ctx.low; c.lights=ctx.lights||[]; return c; }
+  sp.paint(ctx); c.posts=ctx.posts; c.refl=ctx.refl||null; c.top=ctx.top==null?dockY-H*.23:ctx.top; c.low=ctx.low; c.lights=ctx.lights||[]; return c; }
 /* the water flowing past each support (director, 2026-11-21: subtle, like water going by, not rings that grow and shrink): a faint
    contact line where the support meets the water, and two short ripples drifting away downstream and fading. Drawn BEFORE the home,
    so the support covers the start of each line. */
@@ -52,14 +52,29 @@ function hfLights(x,L,c,t,night,dockY,b,P,scene){ const lit0=clamp(night*1.2+P.d
       if(lit>.05){ x.fillStyle='rgba(255,248,230,'+(.5*lit)+')'; x.beginPath(); x.arc(l.x,l.y+b,(l.small?H*.002:H*.0035),0,7); x.fill(); } } } }
 /* drawn every frame on the water: rings, the stored picture (with the bob), the light */
 function hfDraw(L,t,night,dockY,pb,P){ const sp=hfSpec(L.id); if(sp.draw&&sp.draw(t,night,dockY,P)) return; /* a painted home draws itself (Cherry Blossom, w_blossom_home.js) */ const c=hfPaintCache(L,P,night,dockY), b=sp.floats?(pb||0):0;
-  if(sp.reflect) hfReflect(c,t,night,dockY); hfRings(g,c,t,night,dockY,sp.flow); g.drawImage(c.cv,c.x,c.y+b,c.w,c.h); hfLights(g,L,c,t,night,dockY,b,P,true); }
-/* a home that stands in a painted lake mirrors in it (director, 2026-11-23, Cherry Blossom: the trees, bridge and torii all reflect, so the house
-   must too): the stored picture flipped at the water line in thin strips that sway with the ripples, fading with depth, behind the posts */
-function hfReflect(c,t,night,dockY){ const wl=HF.wl(dockY), k=c.cv.height/c.h, ht=Math.min(wl-c.y,H-wl), st=Math.max(3,Math.round(H/260)); if(ht<=0) return;
-  g.save(); g.beginPath(); g.rect(0,wl,W,H-wl); g.clip(); g.translate(0,2*wl); g.scale(1,-1);
-  for(let yy=0;yy<ht;yy+=st){ const y0=wl-yy-st, a=.28*(1-yy/ht)**1.6*(1-night*.3); if(a<.01) break; g.globalAlpha=a; const off=Math.sin(t*1.6+yy*.09)*(1+yy*.012)*H/700;
-    g.drawImage(c.cv,0,Math.max(0,(y0-c.y)*k),c.cv.width,st*k,c.x+off,y0,c.w,st); }
-  g.restore(); }
+  if(c.refl) g.drawImage(c.refl.cv,c.refl.x,c.refl.y-b,c.refl.w,c.refl.h); /* a floating home's reflection moves against the bob */ hfRings(g,c,t,night,dockY,sp.flow); g.drawImage(c.cv,c.x,c.y+b,c.w,c.h); hfLights(g,L,c,t,night,dockY,b,P,true); }
+/* The building standard's water line (director's architecture note, 2026-12-01, phase 3), run on every format home when its stored picture
+   is painted, so it costs nothing per frame:
+   1. under the surface everything the home drew (posts, walls, hulls, ice) takes on the water's colour and fades away within the depth this
+      water lets you see (HF_CLEAR, a fraction of the screen height: clear tropical water shows supports deep down, murky or dark water hides
+      them almost at once); never drawn on to the bottom of the screen, never a coloured box laid over them;
+   2. then the home's reflection is drawn behind what is left: the home above the water line flipped in thin strips, shifted by the ripples
+      and fading with depth (the scenery reflects, and so must the home: it never did before; the old live hfReflect was never switched on).
+   A home that floats in the sky or on clouds (Starfall, Olympus) sets under:false. */
+const HF_CLEAR={pond:.07,river:.06,coast:.08,frost:.1,rockies:.12,reef:.16,keys:.16,shelf:.06,amazon:.035,deep:.04,trench:.05,ember:.05,farm:.05,buffet:.025,corporate:.06,nile:.04,circuit:.06};
+function hfFinish(o,id,sp){ if(sp.under===false) return; const x=o.x, cvs=x.canvas, T=x.getTransform(), d=T.a, x0=-T.e/d, y0=-T.f/d, w=cvs.width/d, wl=o.wl, P=o.P, depth=H*(HF_CLEAR[id]||.06);
+  if(!(wl>y0+4&&wl<y0+cvs.height/d-4)) return;
+  const wc=mix(mix(P.wTop||'#5a9aa4',P.wMid||'#3a6a7a',.5),'#0a1020',o.night*.3);
+  x.save(); x.beginPath(); x.rect(x0,wl,w,H-wl+4); x.clip(); x.globalCompositeOperation='source-atop'; x.globalAlpha=.4; x.fillStyle=wc; x.fillRect(x0,wl,w,H-wl+4); x.globalAlpha=1;
+  x.globalCompositeOperation='destination-out'; const fg=x.createLinearGradient(0,wl,0,wl+depth); fg.addColorStop(0,'rgba(0,0,0,.08)'); fg.addColorStop(.6,'rgba(0,0,0,.75)'); fg.addColorStop(1,'rgba(0,0,0,1)'); x.fillStyle=fg; x.fillRect(x0,wl,w,depth); x.fillStyle='#000'; x.fillRect(x0,wl+depth-1,w,H-wl-depth+6); x.restore();
+  const ht=Math.min((wl-y0)*.7,H-wl), st=Math.max(2,Math.round(H/300)); if(ht<4) return;
+  const tmp=document.createElement('canvas'); tmp.width=cvs.width; tmp.height=Math.max(1,Math.ceil((wl-y0)*d)); tmp.getContext('2d').drawImage(cvs,0,0);
+  /* a home that floats (a boat that bobs) gets its reflection in a picture of its own, drawn behind it each frame and moved the other way
+     from the bob (Codex ARCH-02: baked into the home's picture, the mirror image bobbed with the hull); a fixed home bakes it in */
+  let r=x, rx=x0, ry=wl; if(sp.floats){ const rc=document.createElement('canvas'); rc.width=cvs.width; rc.height=Math.max(1,Math.ceil(ht*d)); r=rc.getContext('2d'); r.setTransform(d,0,0,d,-x0*d,-wl*d); o.refl={cv:rc,x:x0,y:wl,w,h:ht}; }
+  r.save(); if(r===x) r.globalCompositeOperation='destination-over'; for(let yy=0;yy<ht;yy+=st){ const a=.3*Math.pow(1-yy/ht,1.5)*(1-o.night*.35); if(a<.01) break; r.globalAlpha=a; const off=Math.sin(yy*.17)*(.5+yy*.02);
+    r.save(); r.translate(0,wl+yy+st); r.scale(1,-1); r.drawImage(tmp,0,Math.max(0,(wl-yy-st-y0)*d),tmp.width,st*d,x0+off,0,w,st); r.restore(); } /* each strip flipped as well, so the mirror image runs on across the strips (Codex ARCH-01) */
+  r.restore(); }
 
 /* ---------- shared pieces for format homes (draw into the stored picture) ---------- */
 /* a support standing IN the water, from the deck's underside: full color above the water line, then darker, fading into the water

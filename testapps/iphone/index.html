@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-0840';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-0901';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -7035,7 +7035,7 @@ function riverBridge(x,P,hz,cnv){ const u=rvH(), dp=Math.max(1,cnv.width/W), xa=
   x.drawImage(c,ox,oy,ow,oh);
   { const st=Math.max(2,Math.round(u/360)), ht=(fy-pt)*.85; x.save(); x.beginPath(); x.rect(ox,fy,ow,ht); x.clip();
     for(let yy=0;yy<ht;yy+=st){ const sy0=fy-yy-st, a=.34*Math.pow(1-yy/ht,1.4); if(a<.01) break; x.globalAlpha=a; const off=Math.sin(yy*.21)*(.6+yy*.035);
-      x.drawImage(c,0,Math.max(0,(sy0-oy)*dp),c.width,st*dp,ox+off,fy+yy,ow,st); }
+      x.save(); x.translate(0,fy+yy+st); x.scale(1,-1); x.drawImage(c,0,Math.max(0,(sy0-oy)*dp),c.width,st*dp,ox+off,0,ow,st); x.restore(); } /* each strip flipped too (Codex DL-05 / ARCH-01) */
     x.restore(); }
   /* 8. where the water meets the stone: a bright contact line, the current folding round each pier, shade under each arch */
   const foam=mix(P.wTop,'#ffffff',.7); x.strokeStyle=v3rgba(foam,.6); x.lineWidth=1; x.beginPath(); x.moveTo(xa-W*.016,fy+.5); x.lineTo(xb+W*.016,fy+.5); x.stroke();
@@ -17314,7 +17314,7 @@ function hfPaintCache(L,P,night,dockY,dIn,slot){ const sp=hfSpec(L.id), d=dIn||M
   if(!c){ c={cv:document.createElement('canvas')}; HF_CACHE[id]=c; } c.key=key; c.x=x0; c.y=y0; c.w=x1-x0; c.h=y1-y0;
   c.cv.width=Math.max(1,Math.ceil(c.w*d)); c.cv.height=Math.max(1,Math.ceil(c.h*d)); const x=c.cv.getContext('2d'); x.setTransform(d,0,0,d,-x0*d,-y0*d); x.clearRect(x0,y0,c.w,c.h);
   const N=col=>mix(col,'#0a1020',night*.55), ctx={x,P,night,dockY,N,id:L.id,pw:HF.pw(),wl:HF.wl(dockY),posts:[]};
-  sp.paint(ctx); c.posts=ctx.posts; c.top=ctx.top==null?dockY-H*.23:ctx.top; c.low=ctx.low; c.lights=ctx.lights||[]; return c; }
+  sp.paint(ctx); c.posts=ctx.posts; c.refl=ctx.refl||null; c.top=ctx.top==null?dockY-H*.23:ctx.top; c.low=ctx.low; c.lights=ctx.lights||[]; return c; }
 /* the water flowing past each support (director, 2026-11-21: subtle, like water going by, not rings that grow and shrink): a faint
    contact line where the support meets the water, and two short ripples drifting away downstream and fading. Drawn BEFORE the home,
    so the support covers the start of each line. */
@@ -17333,14 +17333,29 @@ function hfLights(x,L,c,t,night,dockY,b,P,scene){ const lit0=clamp(night*1.2+P.d
       if(lit>.05){ x.fillStyle='rgba(255,248,230,'+(.5*lit)+')'; x.beginPath(); x.arc(l.x,l.y+b,(l.small?H*.002:H*.0035),0,7); x.fill(); } } } }
 /* drawn every frame on the water: rings, the stored picture (with the bob), the light */
 function hfDraw(L,t,night,dockY,pb,P){ const sp=hfSpec(L.id); if(sp.draw&&sp.draw(t,night,dockY,P)) return; /* a painted home draws itself (Cherry Blossom, w_blossom_home.js) */ const c=hfPaintCache(L,P,night,dockY), b=sp.floats?(pb||0):0;
-  if(sp.reflect) hfReflect(c,t,night,dockY); hfRings(g,c,t,night,dockY,sp.flow); g.drawImage(c.cv,c.x,c.y+b,c.w,c.h); hfLights(g,L,c,t,night,dockY,b,P,true); }
-/* a home that stands in a painted lake mirrors in it (director, 2026-11-23, Cherry Blossom: the trees, bridge and torii all reflect, so the house
-   must too): the stored picture flipped at the water line in thin strips that sway with the ripples, fading with depth, behind the posts */
-function hfReflect(c,t,night,dockY){ const wl=HF.wl(dockY), k=c.cv.height/c.h, ht=Math.min(wl-c.y,H-wl), st=Math.max(3,Math.round(H/260)); if(ht<=0) return;
-  g.save(); g.beginPath(); g.rect(0,wl,W,H-wl); g.clip(); g.translate(0,2*wl); g.scale(1,-1);
-  for(let yy=0;yy<ht;yy+=st){ const y0=wl-yy-st, a=.28*(1-yy/ht)**1.6*(1-night*.3); if(a<.01) break; g.globalAlpha=a; const off=Math.sin(t*1.6+yy*.09)*(1+yy*.012)*H/700;
-    g.drawImage(c.cv,0,Math.max(0,(y0-c.y)*k),c.cv.width,st*k,c.x+off,y0,c.w,st); }
-  g.restore(); }
+  if(c.refl) g.drawImage(c.refl.cv,c.refl.x,c.refl.y-b,c.refl.w,c.refl.h); /* a floating home's reflection moves against the bob */ hfRings(g,c,t,night,dockY,sp.flow); g.drawImage(c.cv,c.x,c.y+b,c.w,c.h); hfLights(g,L,c,t,night,dockY,b,P,true); }
+/* The building standard's water line (director's architecture note, 2026-12-01, phase 3), run on every format home when its stored picture
+   is painted, so it costs nothing per frame:
+   1. under the surface everything the home drew (posts, walls, hulls, ice) takes on the water's colour and fades away within the depth this
+      water lets you see (HF_CLEAR, a fraction of the screen height: clear tropical water shows supports deep down, murky or dark water hides
+      them almost at once); never drawn on to the bottom of the screen, never a coloured box laid over them;
+   2. then the home's reflection is drawn behind what is left: the home above the water line flipped in thin strips, shifted by the ripples
+      and fading with depth (the scenery reflects, and so must the home: it never did before; the old live hfReflect was never switched on).
+   A home that floats in the sky or on clouds (Starfall, Olympus) sets under:false. */
+const HF_CLEAR={pond:.07,river:.06,coast:.08,frost:.1,rockies:.12,reef:.16,keys:.16,shelf:.06,amazon:.035,deep:.04,trench:.05,ember:.05,farm:.05,buffet:.025,corporate:.06,nile:.04,circuit:.06};
+function hfFinish(o,id,sp){ if(sp.under===false) return; const x=o.x, cvs=x.canvas, T=x.getTransform(), d=T.a, x0=-T.e/d, y0=-T.f/d, w=cvs.width/d, wl=o.wl, P=o.P, depth=H*(HF_CLEAR[id]||.06);
+  if(!(wl>y0+4&&wl<y0+cvs.height/d-4)) return;
+  const wc=mix(mix(P.wTop||'#5a9aa4',P.wMid||'#3a6a7a',.5),'#0a1020',o.night*.3);
+  x.save(); x.beginPath(); x.rect(x0,wl,w,H-wl+4); x.clip(); x.globalCompositeOperation='source-atop'; x.globalAlpha=.4; x.fillStyle=wc; x.fillRect(x0,wl,w,H-wl+4); x.globalAlpha=1;
+  x.globalCompositeOperation='destination-out'; const fg=x.createLinearGradient(0,wl,0,wl+depth); fg.addColorStop(0,'rgba(0,0,0,.08)'); fg.addColorStop(.6,'rgba(0,0,0,.75)'); fg.addColorStop(1,'rgba(0,0,0,1)'); x.fillStyle=fg; x.fillRect(x0,wl,w,depth); x.fillStyle='#000'; x.fillRect(x0,wl+depth-1,w,H-wl-depth+6); x.restore();
+  const ht=Math.min((wl-y0)*.7,H-wl), st=Math.max(2,Math.round(H/300)); if(ht<4) return;
+  const tmp=document.createElement('canvas'); tmp.width=cvs.width; tmp.height=Math.max(1,Math.ceil((wl-y0)*d)); tmp.getContext('2d').drawImage(cvs,0,0);
+  /* a home that floats (a boat that bobs) gets its reflection in a picture of its own, drawn behind it each frame and moved the other way
+     from the bob (Codex ARCH-02: baked into the home's picture, the mirror image bobbed with the hull); a fixed home bakes it in */
+  let r=x, rx=x0, ry=wl; if(sp.floats){ const rc=document.createElement('canvas'); rc.width=cvs.width; rc.height=Math.max(1,Math.ceil(ht*d)); r=rc.getContext('2d'); r.setTransform(d,0,0,d,-x0*d,-wl*d); o.refl={cv:rc,x:x0,y:wl,w,h:ht}; }
+  r.save(); if(r===x) r.globalCompositeOperation='destination-over'; for(let yy=0;yy<ht;yy+=st){ const a=.3*Math.pow(1-yy/ht,1.5)*(1-o.night*.35); if(a<.01) break; r.globalAlpha=a; const off=Math.sin(yy*.17)*(.5+yy*.02);
+    r.save(); r.translate(0,wl+yy+st); r.scale(1,-1); r.drawImage(tmp,0,Math.max(0,(wl-yy-st-y0)*d),tmp.width,st*d,x0+off,0,w,st); r.restore(); } /* each strip flipped as well, so the mirror image runs on across the strips (Codex ARCH-01) */
+  r.restore(); }
 
 /* ---------- shared pieces for format homes (draw into the stored picture) ---------- */
 /* a support standing IN the water, from the deck's underside: full color above the water line, then darker, fading into the water
@@ -17431,8 +17446,12 @@ const HK = {
     HK.rim(o,x0,y,w); },
 
   /* ---------- supports from the deck down into the water ---------- */
-  supports(o,col,kind,n){ const x0=HF.x0(), under=o.dockY+HK.fh(), at=f=>HK.at(o,f), cnt=n||5, w=['stone','boulder','crib','hay','tyres','cabinet','column','cloud','jetty'].includes(kind)?Math.max(8,W*.018):['stilts','pretzel','cane'].includes(kind)?Math.max(3,W*.006):Math.max(5,W*.011);
-    const xs=[]; for(let i=0;i<cnt;i++) xs.push(Math.min(o.pw-w/2-1,at(.08+.89*i/(cnt-1))));
+  /* xsIn (the building standard, 2026-12-01): the posts' places, chosen by the home under what they carry (the building's corners and walls,
+     the deck's end, a long span's middle); with it the deck also gets a heavy beam along its underside that the posts carry. Without it the
+     old even spacing stays (homes not yet redone) */
+  supports(o,col,kind,n,xsIn){ const x0=HF.x0(), under0=o.dockY+HK.fh(), at=f=>HK.at(o,f), cnt=n||5, w=(['stone','boulder','crib','hay','tyres','cabinet','column','cloud','jetty'].includes(kind)?Math.max(8,W*.018):['stilts','pretzel','cane'].includes(kind)?Math.max(3,W*.006):Math.max(5,W*.011))*(xsIn?1.25:1);
+    const xs=xsIn?xsIn.map(v=>Math.min(o.pw-w/2-1,Math.max(x0+w/2,v))):[]; if(!xsIn) for(let i=0;i<cnt;i++) xs.push(Math.min(o.pw-w/2-1,at(.08+.89*i/(cnt-1))));
+    const bh=xsIn?Math.max(4,H*.012):0, under=under0+bh; if(xsIn){ HK.rect(o,x0,under0,o.pw-x0,bh,HK.dk(col,.3)); HK.rect(o,x0,under0,o.pw-x0,1,v3rgba('#ffffff',.18*HK.lit(o))); HK.rect(o,x0,under-1,o.pw-x0,1.5,'rgba(0,0,0,.3)'); } /* the beam the deck rests on */
     const base={square:'square',fence:'square',hex:'square',iron:'round',round:'round',stilts:'round',tarred:'round',palm:'round',bamboo:'round',pretzel:'round',cane:'round',glass:'round',column:'round',wafer:'square',cabinet:'square',crib:'square',hay:'square',tyres:'round',stone:'stone',boulder:'stone',jetty:'stone',mangrove:'round',braced:'round'}[kind]||'round';
     if(kind==='braced'||kind==='crib'){ for(let i=0;i<xs.length-1;i++){ HK.line(o,[xs[i],under,xs[i+1],o.wl-H*.01],HK.dk(col,.2),Math.max(2,W*.004)); HK.line(o,[xs[i+1],under,xs[i],o.wl-H*.01],HK.dk(col,.2),Math.max(2,W*.004)); } }
     if(kind==='cloud'){ for(const px of xs){ for(let k=0;k<6;k++) HK.circ(o,px+(k%2?2:-2),under+k*H*.03,w*.7,v3rgba(HK.lt(col,.1),Math.max(.15,1-k*.15))); o.posts.push({x:px,w}); } return; }
@@ -17905,11 +17924,16 @@ const PH = {
     const ww=g.gw*.26, wy=g.eave+(g.ridge-g.eave)*.05; HK.rect(o,mid-ww/2-3,wy-ww*.9-3,ww+6,ww*.9+6,HK.dk(wc,.35)); HK.rect(o,mid-ww/2,wy-ww*.9,ww,ww*.9,'#2a3440'); HK.line(o,[mid,wy-ww*.9,mid,wy],HK.dk(wc,.35),1.2); HK.line(o,[mid-ww/2,wy-ww*.45,mid+ww/2,wy-ww*.45],HK.dk(wc,.35),1.2); o.lights.push({x:mid,y:wy-ww*.45,r:.08,a:.45,small:1,win:[ww,ww*.9]}); /* the loft window in the gable */
     /* the boat bay at the waterline: open with a canoe inside, two doors closed, or a sliding door half open */
     const bw=g.gw*.68, bx=mid-bw/2, bt=y+HK.fh()+H*.004, bh=wl-bt+H*.02;
-    HK.rect(o,bx-4,bt-4,bw+8,4,HK.dk(bc,.3)); HK.rect(o,bx-4,bt-4,4,bh+4,HK.dk(bc,.3)); HK.rect(o,bx+bw,bt-4,4,bh+4,HK.dk(bc,.3));
+    /* the bay's timber frame (architecture note, 2026-12-01: the opening looked cut out of the wall): a heavy header beam carried on two
+       corner posts that run down into the water, a knee brace in each top corner; the water runs on inside */
+    { const fw=Math.max(4,W*.0045), hb=Math.max(5,H*.012), fc=HK.dk(bc,.3), lit=HK.lit(o); HK.rect(o,bx-fw,bt-hb,bw+fw*2,hb,fc); HK.rect(o,bx-fw,bt-hb,bw+fw*2,1,v3rgba('#ffffff',.2*lit));
+      for(const px of [bx-fw,bx+bw]){ HK.rect(o,px,bt-hb,fw,bh+hb+H*.04,fc); HK.rect(o,px,bt-hb,1,bh+hb+H*.04,v3rgba('#ffffff',.15*lit)); }
+      o.bayBrace=()=>{ const kb=Math.min(bw*.18,bh*.4); HK.line(o,[bx,bt+kb,bx+kb,bt],fc,Math.max(2,fw*.6)); HK.line(o,[bx+bw,bt+kb,bx+bw-kb,bt],fc,Math.max(2,fw*.6)); }; } /* the knee braces go on after the bay's inside is filled (Codex ARCH-05) */
     if(bay===0||bay===2){ const ig=q.createLinearGradient(0,bt,0,bt+bh); ig.addColorStop(0,HK.n(o,'#1a1410')); ig.addColorStop(1,HK.n(o,'#22323a')); q.fillStyle=ig; q.fillRect(bx,bt,bw,bh); /* the dark boathouse inside, water at the bottom */
       HK.rect(o,bx,wl-1,bw,1.5,v3rgba('#e8f4f0',.25*lit+.05)); const cx=mid, cy=wl-H*.003, L=bw*.42; q.fillStyle=HK.n(o,mix('#3a6a4a',bc,.15)); q.beginPath(); q.moveTo(cx-L,cy-H*.008); q.quadraticCurveTo(cx,cy+H*.01,cx+L,cy-H*.008); q.quadraticCurveTo(cx,cy-H*.002,cx-L,cy-H*.008); q.fill(); HK.rect(o,cx-L*.7,cy-H*.006,L*1.4,1.5,'#c8a070'); /* a canoe at its mooring */
       if(bay===2){ HK.rect(o,bx,bt,bw*.55,bh-H*.02,bc); for(let i=1;i<4;i++) HK.line(o,[bx+bw*.55*i/4,bt,bx+bw*.55*i/4,bt+bh-H*.02],HK.dk(bc,.3),.8); HK.rect(o,bx-2,bt-H*.008,bw+4,H*.004,'#3a3a40'); } } /* a sliding door on its rail */
     else { for(const [x0,w0] of [[bx,bw/2],[bx+bw/2,bw/2]]){ HK.rect(o,x0+.5,bt,w0-1,bh-H*.02,bc); for(let i=1;i<3;i++) HK.line(o,[x0+w0*i/3,bt,x0+w0*i/3,bt+bh-H*.02],HK.dk(bc,.3),.8); HK.line(o,[x0+1,bt+bh-H*.022,x0+w0-1,bt+1],HK.lt(bc,.1),Math.max(2,H*.003)); } }
+    if(o.bayBrace){ o.bayBrace(); o.bayBrace=null; }
     /* the roof seen end-on: two rakes with an overhang, the ridge */
     const ov=W*.008, rt=Math.max(4,H*.012); q.fillStyle=HK.n(o,rc); q.beginPath(); q.moveTo(g.xa-ov,g.eave+H*.006); q.lineTo(mid,g.ridge-rt); q.lineTo(g.xb+ov,g.eave+H*.006); q.lineTo(g.xb+ov-W*.003,g.eave+H*.006+rt*.7); q.lineTo(mid,g.ridge); q.lineTo(g.xa-ov+W*.003,g.eave+H*.006+rt*.7); q.closePath(); q.fill();
     q.strokeStyle=HK.n(o,HK.dk(rc,.35)); q.lineWidth=1; q.beginPath(); q.moveTo(g.xa-ov+W*.003,g.eave+H*.006+rt*.7); q.lineTo(mid,g.ridge); q.lineTo(g.xb+ov-W*.003,g.eave+H*.006+rt*.7); q.stroke(); HK.line(o,[g.xa-ov,g.eave+H*.006,mid,g.ridge-rt,g.xb+ov,g.eave+H*.006],v3rgba(o.P.rim||'#fff0d0',.4*lit),1); /* bargeboards */
@@ -18027,7 +18051,7 @@ const MH = {
 // Parts: siding, roof, door, windows, gear, lamp, seat.
 // =====================================================================
 const SS = {
-  geo(o){ const C=BH.cab(o,{h:1.45,ratio:1.3}), wh=C.wh, x0=Math.max(HF.x0(),0)-W*.004, w=Math.min(wh*1.9,o.pw*.46), x1=x0+w, rx=x0+w*.7, ry=C.wallTop-w*.34, lt=C.wallTop+wh*.3;
+  geo(o){ const C=BH.cab(o,{h:1.45,ratio:1.3}), wh=C.wh, x0=Math.max(HF.x0(),0)-W*.004, w=Math.min(wh*1.9,o.pw*.56) /* wider for its height (architecture note, 2026-12-01) */, x1=x0+w, rx=x0+w*.7, ry=C.wallTop-w*.34, lt=C.wallTop+wh*.3;
     return {x0,x1,vx:Math.max(x0,0),wallTop:C.wallTop,rx,ry,lt,wh,w}; },
   /* the gable-end wall up to the roof line (a saltbox: the shore-side wall is lower) */
   walls(o,g,kind,c){ const q=o.x, y=o.dockY; q.save(); q.beginPath(); q.moveTo(g.x0,y); q.lineTo(g.x0,g.lt); q.lineTo(g.rx,g.ry); q.lineTo(g.x1,g.wallTop); q.lineTo(g.x1,y); q.closePath(); q.clip(); BH.walls(o,{x0:g.x0,x1:g.x1,vx:g.x0,wallTop:g.ry},kind,c); q.restore();
@@ -18101,8 +18125,8 @@ const FS = {
 // Parts: walls, roof (thatch), door, windows, gear, torch, seat.
 // =====================================================================
 const RB = {
-  geo(o){ const C=BH.cab(o,{h:1.05,ratio:1.5}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.006, w=Math.min(wh*1.6,o.pw*.42), x1=x0+w;
-    return {x0,x1,vx:x0,w,wh,wallTop:C.wallTop,roofTop:C.wallTop-wh*1.05,mid:(x0+x1)/2}; },
+  geo(o){ const C=BH.cab(o,{h:1.2,ratio:1.5}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.006, w=Math.min(wh*1.6,o.pw*.46), x1=x0+w;
+    return {x0,x1,vx:x0,w,wh,wallTop:C.wallTop,roofTop:C.wallTop-Math.min(wh*.78,w*.5) /* also capped by the width: a narrow phone house keeps a low thatch; taller walls, a thatch no taller than them (architecture note, 2026-12-01: the roof dominated a small box) */,mid:(x0+x1)/2}; },
   walls(o,g,kind,c){ BH.walls(o,{x0:g.x0,x1:g.x1,vx:g.x0,wallTop:g.wallTop},kind,c); for(const e of [g.x0,g.x1-W*.004]) HK.rect(o,e,g.wallTop,W*.004,o.dockY-g.wallTop,'#7a5a3a'); },
   /* the thatch: a tall hip roof with rounded shoulders, rows of straw, a shaggy fringe hanging past the walls, a gablet vent at the top */
   roof(o,g,kind,c){ const q=o.x, lit=HK.lit(o), ov=W*.02, eb=g.wallTop+H*.014, L=g.x0-ov, R=g.x1+ov, top=g.roofTop, col=c;
@@ -18205,11 +18229,14 @@ const SF = {
   geo(o){ const xs=o.pw+W*.008, x0=Math.min(HF.x0(),0)-W*.02, y=o.dockY, wl=o.wl, ck=xs-(xs-Math.max(HF.x0(),0))*.42, cab0=Math.max(HF.x0(),0)+W*.01; return {x0,xs,y,wl,ck,cab0,len:xs-x0}; },
   /* the hull: high at the bow (off the left edge), stepping down to the cockpit, transom with a swim platform; kind 0 sport-fisher, 1 wooden cruiser, 2 steel workboat */
   hull(o,kind,c){ const q=o.x, g=SF.geo(o), lit=HK.lit(o), y=g.y, wl=g.wl, hb=y-H*(kind===2?.03:.05), bot=wl+H*.02;
-    q.save(); q.beginPath(); q.moveTo(g.x0,hb-H*.02); q.lineTo(g.ck-W*.02,hb); q.quadraticCurveTo(g.ck,hb,g.ck+W*.01,y); q.lineTo(g.xs,y); q.lineTo(g.xs-W*.004,bot); q.lineTo(g.x0,bot+H*.01); q.closePath();
+    q.save(); q.beginPath(); q.moveTo(g.x0,hb-H*.02); q.lineTo(g.ck-W*.02,hb); q.quadraticCurveTo(g.ck,hb,g.ck+W*.01,y); q.lineTo(g.xs,y); q.quadraticCurveTo(g.xs+W*.002,(y+wl)/2,g.xs-W*.008,bot); q.quadraticCurveTo(g.x0+g.len*.5,bot+H*.014,g.x0,bot+H*.03); q.closePath(); /* a raked transom and a bottom that deepens toward the bow, not a box (architecture note, 2026-12-01) */
     const hg=q.createLinearGradient(0,hb,0,bot); hg.addColorStop(0,HK.n(o,HK.lt(c,.06))); hg.addColorStop(1,HK.n(o,HK.dk(c,.22))); q.fillStyle=hg; q.fill(); q.clip();
     if(kind===1){ q.strokeStyle=HK.n(o,HK.dk(c,.25)); q.lineWidth=1; q.beginPath(); for(let Y=hb+H*.012;Y<bot;Y+=H*.012){ q.moveTo(g.x0,Y); q.lineTo(g.xs,Y); } q.stroke(); } /* carvel planking */
     if(kind===2){ q.strokeStyle=HK.n(o,HK.dk(c,.3)); q.lineWidth=1; q.beginPath(); for(let X=g.x0+W*.03;X<g.xs;X+=W*.04){ q.moveTo(X,hb); q.lineTo(X,bot); } q.stroke(); HK.rect(o,g.x0,y+H*.03,g.len,H*.004,'#c8382e'); } /* welded plates and a red band */
-    q.fillStyle=HK.n(o,kind===0?'#1e2e4a':'#f2f2ee'); q.fillRect(g.x0,wl-H*.012,g.len+W*.01,H*.006); q.fillStyle=v3rgba(o.P.wMid||'#2a7a9a',.6); q.fillRect(g.x0-2,wl,g.len+W*.02,H*.04); q.restore(); /* boot stripe; the part under the swell seen through it */
+    q.fillStyle=HK.n(o,kind===0?'#1e2e4a':'#f2f2ee'); q.fillRect(g.x0,wl-H*.012,g.len+W*.01,H*.006); q.fillStyle=v3rgba(o.P.wMid||'#2a7a9a',.6); q.fillRect(g.x0-2,wl,g.len+W*.02,H*.04);
+    q.strokeStyle=HK.n(o,HK.dk(c,.3)); q.lineWidth=Math.max(1.2,H*.0022); q.beginPath(); q.moveTo(g.x0,hb+H*.035); q.quadraticCurveTo(g.x0+g.len*.55,wl-H*.03,g.xs,wl-H*.022); q.stroke(); q.strokeStyle=v3rgba('#ffffff',.25*lit); q.lineWidth=1; q.beginPath(); q.moveTo(g.x0,hb+H*.033); q.quadraticCurveTo(g.x0+g.len*.55,wl-H*.032,g.xs,wl-H*.024); q.stroke(); /* the chine: where the topsides turn under toward the bottom */
+    q.restore(); /* boot stripe; the part under the swell seen through it */
+    { const rw=Math.max(3,H*.005); HK.line(o,[g.x0,hb-H*.02+rw/2,g.ck-W*.02,hb+rw/2],HK.dk(c,.35),rw); HK.rect(o,g.ck+W*.01,y-1,g.xs-g.ck-W*.01,rw,HK.dk(c,.35)); } /* the rub rail along the sheer, following its slope forward (Codex ARCH-03); the swim platform below is the one drawn further down (ARCH-04) */
     HK.line(o,[g.x0,hb-H*.02,g.ck-W*.02,hb],'#c0c8cc',2); HK.line(o,[g.ck+W*.01,y,g.xs,y],'#c0c8cc',2); /* chrome rub rails */
     HK.rect(o,g.xs-W*.004,y,W*.002,(wl-y)*.6,HK.dk(c,.3)); HK.rect(o,g.xs-W*.03,y+H*.004,W*.002,(wl-y)*.55,HK.dk(c,.25)); /* the tuna door in the transom */
     HK.rect(o,g.xs-W*.004,wl-H*.024,W*.022,H*.006,'#a8743a'); HK.rect(o,g.xs+W*.016,wl-H*.024,W*.002,H*.01,'#c0c8cc'); /* swim platform */
@@ -18251,7 +18278,7 @@ const AP = {
     HK.line(o,[L,eb,g.mid,g.peak],v3rgba(o.P.rim||'#fff0d0',.35*lit),1.2);
     o.top=Math.min(o.top==null?o.dockY-H*.23:o.top,g.peak-H*.03); o.low=Math.max(o.low==null?-1e9:o.low,eb+H*.01); },
   /* below and around: tall lashed stilts with cross braces, a notched log ladder, giant lily pads, a dugout tied up, buttress roots on the left */
-  ground(o){ const y=o.dockY, wl=o.wl, q=o.x, N=c0=>HK.n(o,c0), x0=HF.x0(), under=y+HK.fh(), n=5, xs=[...Array(n+1)].map((_,i)=>x0+(o.pw-x0)*(.04+.92*i/n)), pw=Math.max(5,W*.008);
+  ground(o){ const y=o.dockY, wl=o.wl, q=o.x, N=c0=>HK.n(o,c0), x0=HF.x0(), under=y+HK.fh(), g0=AP.geo(o), xs=[g0.x0+W*.008,g0.x1-W*.008,(g0.x1+o.pw)/2,o.pw-W*.008], n=xs.length-1 /* stilts under the hut's walls, the open span and the deck's end (building standard) */, pw=Math.max(5,W*.008);
     const tx=Math.max(x0,0)-W*.02; q.fillStyle=N('#5a4630'); q.beginPath(); q.moveTo(tx-W*.02,wl+H*.02); q.quadraticCurveTo(tx+W*.03,wl-H*.004,tx+W*.05,wl+H*.012); q.quadraticCurveTo(tx+W*.03,y-H*.02,tx+W*.02,y-H*.25); q.lineTo(tx-W*.02,y-H*.25); q.closePath(); q.fill(); q.strokeStyle=N('#3a2a1c'); q.lineWidth=1.5; q.beginPath(); for(let k=0;k<4;k++){ q.moveTo(tx+W*.004*k,y-H*.22); q.quadraticCurveTo(tx+W*.012+k*W*.006,y,tx+W*(.02+k*.008),wl+H*.01); } q.stroke(); q.fillStyle=N('#4a7a2a'); for(let k=0;k<6;k++){ q.beginPath(); q.ellipse(tx+W*(.006+k*.006),y-H*(.05+k*.03),W*.006,H*.004,.6,0,7); q.fill(); } /* buttress roots of a giant tree with moss */
     for(let i=0;i<n;i++){ q.strokeStyle=N('#4a3420'); q.lineWidth=Math.max(2,H*.004); q.beginPath(); q.moveTo(xs[i],under+H*.01); q.lineTo(xs[i+1],wl-H*.01); q.stroke(); const mx=(xs[i]+xs[i+1])/2, my=(under+wl)/2; HK.rect(o,mx-2,my-2,4,4,'#5a6a2a'); }
     for(const px of xs){ q.fillStyle=N('#6a4a30'); q.fillRect(px-pw/2,under,pw,H-under); q.fillStyle=v3rgba('#000000',.25); q.fillRect(px+pw*.2,under,pw*.3,H-under); for(const ly of [under+H*.006,wl-H*.012]){ q.fillStyle=N('#5a6a2a'); q.fillRect(px-pw*.65,ly,pw*1.3,H*.005); } q.fillStyle=N('#3a5a2a'); q.fillRect(px-pw/2,wl-H*.004,pw,H*.006); } /* stilts lashed with vine, a green tide mark */
@@ -18429,7 +18456,7 @@ const SO = {
 // Parts: walls, roof (gambrel), hayloft, doors, fence, lantern, seat.
 // =====================================================================
 const AB = {
-  geo(o){ const C=BH.cab(o,{h:1.25,ratio:1.4}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.004, w=Math.min(wh*1.35,o.pw*.42), x1=x0+w, k1=C.wallTop-w*.2, pk=C.wallTop-w*.42; return {x0,x1,vx:x0,w,wh,wallTop:C.wallTop,k1,pk,mid:(x0+x1)/2}; },
+  geo(o){ const C=BH.cab(o,{h:1.25,ratio:1.4}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.004, w=Math.min(wh*1.7,o.pw*.5) /* wider: a barn, not a tower (architecture note, 2026-12-01) */, x1=x0+w, k1=C.wallTop-w*.2, pk=C.wallTop-w*.42; return {x0,x1,vx:x0,w,wh,wallTop:C.wallTop,k1,pk,mid:(x0+x1)/2}; },
   pts(g,ov){ const a=g.x0-ov, b=g.x1+ov; return [a,g.wallTop+ov*.6, g.x0+g.w*.1,g.k1, g.mid,g.pk, g.x1-g.w*.1,g.k1, b,g.wallTop+ov*.6]; },
   /* the gable-end wall up to the gambrel line, white trim along it and at the corners */
   walls(o,g,kind,c){ const q=o.x, y=o.dockY, p=AB.pts(g,0); q.save(); q.beginPath(); q.moveTo(g.x0,y); for(let i=0;i<p.length;i+=2) q.lineTo(p[i],p[i+1]); q.lineTo(g.x1,y); q.closePath(); q.clip(); BH.walls(o,{x0:g.x0,x1:g.x1,vx:g.x0,wallTop:g.pk},['batten','batten','clapboard'][kind],kind===1?mix('#8a6a4a',c,.4):c); q.restore();
@@ -18538,7 +18565,7 @@ const NB = {
   geo(o){ const x0=Math.max(HF.x0(),0)+W*.03, xb=o.pw+W*.02, y=o.dockY, wl=o.wl; return {x0,xb,y,wl,len:xb-x0}; },
   hull(o,kind,c){ const q=o.x, g=NB.geo(o), y=g.y, wl=g.wl, lit=HK.lit(o), bot=wl+H*.012, up=kind===1?H*.02:H*.018, /* a flatter sheer: the ends curved up so far the hull read as a banana (overnight 2026-12-01, ChatGPT) */ col=kind===2?'#d8a830':c;
     const top=X=>{ const u=(X-g.x0)/g.len, e=Math.min(u,1-u); return y-up*Math.pow(Math.max(0,1-e/.18),2.2)*(u<.5?1.15:1); };
-    q.save(); q.beginPath(); q.moveTo(g.x0-W*.012,top(g.x0)); for(let X=g.x0;X<=g.xb;X+=4) q.lineTo(X,top(X)); q.lineTo(g.xb+W*.012,top(g.xb)); q.quadraticCurveTo(g.xb,bot,g.xb-g.len*.2,bot); q.lineTo(g.x0+g.len*.2,bot); q.quadraticCurveTo(g.x0,bot,g.x0-W*.012,top(g.x0)); q.closePath();
+    q.save(); q.beginPath(); q.moveTo(g.x0-W*.012,top(g.x0)); for(let X=g.x0;X<=g.xb;X+=4) q.lineTo(X,top(X)); q.lineTo(g.xb+W*.012,top(g.xb)); q.quadraticCurveTo(g.xb,wl-H*.012,g.xb-g.len*.1,wl); q.bezierCurveTo(g.xb-g.len*.32,bot+H*.004,g.x0+g.len*.32,bot+H*.004,g.x0+g.len*.1,wl); q.quadraticCurveTo(g.x0,wl-H*.012,g.x0-W*.012,top(g.x0)); q.closePath(); /* a curved keel that rises out of the water toward both ends, like bundled reeds lashed into a canoe shape; not a flat-bottomed bowl (architecture note, 2026-12-01) */
     const hg=q.createLinearGradient(0,y-up,0,bot); hg.addColorStop(0,HK.n(o,HK.lt(col,.12))); hg.addColorStop(1,HK.n(o,HK.dk(col,.25))); q.fillStyle=hg; q.fill(); q.clip();
     if(kind===1){ q.strokeStyle=HK.n(o,HK.dk(col,.3)); q.lineWidth=1; q.beginPath(); for(let Y=y;Y<bot;Y+=H*.01){ q.moveTo(g.x0-W*.02,Y); q.lineTo(g.xb+W*.02,Y); } q.stroke(); } /* felucca planks */
     else { q.strokeStyle=HK.n(o,HK.dk(col,.2)); q.lineWidth=1; for(let k=1;k<6;k++){ q.beginPath(); for(let X=g.x0-W*.012;X<=g.xb+W*.012;X+=4){ const t=top(Math.min(Math.max(X,g.x0),g.xb)); q.lineTo(X,t+(bot-t)*k/6); } q.stroke(); } /* the reed bundles */
@@ -18626,7 +18653,7 @@ const TP = {
 // =====================================================================
 function hfMake(id,d){ d.seatH=HK.seatH(d.seat);
   d.paint=function(o){ o.lights=[]; const col=e=>hfColor(id,e);
-    for(const [e,fn] of d.order){ o.elCol=col(e); /* lights read their part's colour (a stove's body) */ const r=e==='seat'?HK.seat(o,d.seat,col('seat')):fn(o,hfStyle(id,e),col(e),col); if(r&&r.x!=null) o.lights.push(r); } };
+    for(const [e,fn] of d.order){ o.elCol=col(e); /* lights read their part's colour (a stove's body) */ const r=e==='seat'?HK.seat(o,d.seat,col('seat')):fn(o,hfStyle(id,e),col(e),col); if(r&&r.x!=null) o.lights.push(r); } hfFinish(o,id,d); /* the water line: fade under the surface, then the home's reflection (cv_homefmt.js) */ };
   HOMEF[id]=d; }
 /* 1. Willow Pond: the boathouse (overnight, 2026-11-23; its own design, src/cw_pondhouse.js): a gable-end boathouse over the water with its
    boat bay at the waterline, a cupola on the ridge and a lean-to porch along its side; a pine bank behind it, round piles under the deck */
@@ -18635,7 +18662,7 @@ function hfMake(id,d){ d.seatH=HK.seatH(d.seat);
     look:{walls:[0,'#a8483a'],roof:[1,'#8a6a4a'],cupola:[0,'#f4efe6'],bay:[0,'#f4efe6'],windows:[0,'#f4efe6'],light:[0,'#e8b04a'],seat:[0,'#b98a5a']}, light:'light',
     seat:'deckchair',
     order:[
-      ['base',(o)=>{ PH.ground(o); BH.piles(o,'log','#8a6a4a'); HK.deck(o,'#b98a5a','planks'); }],
+      ['base',(o)=>{ PH.ground(o); { const g=PH.geo(o); HK.supports(o,'#8a6a4a','round',0,[g.xb+W*.006,(g.xb+g.x1)/2+W*.01,g.x1-W*.004,o.pw-W*.006]); } /* posts under the porch posts and the deck's end (building standard) */ HK.deck(o,'#b98a5a','planks'); }],
       ['walls',(o,s,c)=>{ const g=PH.geo(o), K=['batten','shiplap','shingles'][s]; PH.leanTo(o,g,K,c,['shingles','shakes','tin'][hfStyle('pond','roof')],hfColor('pond','roof')); }],
       ['windows',(o,s,c)=>BH.windows(o,LT(),['four','boxes','shutters'][s],c)],
       ['bay',(o,s,c)=>{ const g=PH.geo(o); PH.block(o,g,['batten','shiplap','shingles'][hfStyle('pond','walls')],hfColor('pond','walls'),['shingles','shakes','tin'][hfStyle('pond','roof')],hfColor('pond','roof'),s,c); }],
@@ -18690,7 +18717,7 @@ hfMake('frost',{ name:'Ice shanty', hname:'ice shanty', ice:true, glow:'255,190,
   order:[
     ['shelf',(o)=>{ const x0=HF.x0(), y=o.dockY, x=o.x, pw=o.pw+W*.012, wl=o.wl, r=v3rng(7); /* the ice shelf the camp stands on: snow on top, blue ice face, ragged foot with icicles, fading into the water */
       const g=x.createLinearGradient(0,y,0,wl+H*.04); g.addColorStop(0,HK.n(o,'#cfe0f4')); g.addColorStop(.6,HK.n(o,'#7a9ac8')); g.addColorStop(1,v3rgba(HK.n(o,'#4a6a9a'),0)); x.fillStyle=g;
-      x.beginPath(); x.moveTo(x0,y); x.lineTo(pw,y); let px=pw; for(let k=0;k<=12;k++){ const u=k/12; px=pw-(pw-x0)*u; x.lineTo(px+(k%2?W*.004:-W*.003),wl+H*(.01+r()*.03)); } x.lineTo(x0,y); x.closePath(); x.fill();
+      x.beginPath(); x.moveTo(x0,y); x.lineTo(pw,y); x.lineTo(pw+W*.007,y+H*.012); x.lineTo(pw-W*.003,y+H*.03); x.lineTo(pw+W*.005,y+H*.05); x.lineTo(pw-W*.002,wl); /* the shelf's edge broken into a lip, a fracture and a step, never one straight face (architecture note, 2026-12-01) */ let px=pw; for(let k=0;k<=12;k++){ const u=k/12; px=pw-(pw-x0)*u; x.lineTo(px+(k%2?W*.004:-W*.003),wl+H*(.01+r()*.03)); } x.lineTo(x0,y); x.closePath(); x.fill();
       { const d=H*.16, ug=x.createLinearGradient(0,wl,0,wl+d); ug.addColorStop(0,v3rgba(HK.n(o,'#9ab8e0'),.5)); ug.addColorStop(1,v3rgba(HK.n(o,'#4a6a9a'),0)); x.fillStyle=ug; x.beginPath(); x.moveTo(x0,wl); x.lineTo(pw,wl); const ri=v3rng(71); for(let k=1;k<=8;k++){ const u=k/8; x.lineTo(pw+W*(.012*Math.sin(u*2.6)-.06*u*u)+(ri()-.5)*W*.008,wl+d*u); } x.lineTo(x0,wl+d); x.closePath(); x.fill(); } /* most of the ice floats under the surface: a pale submerged mass fading into the deep (the shelf seemed to hover; 2026-11-30); its edge broken into steps and bulges, never one straight face (overnight 2026-12-01, ChatGPT) */
       { const fx=pw+W*.012, fw=W*.022, fy=wl-H*.006; x.fillStyle=HK.n(o,'#b8d0ec'); x.beginPath(); x.moveTo(fx,fy+H*.002); x.lineTo(fx+fw*.3,fy-H*.003); x.lineTo(fx+fw,fy); x.lineTo(fx+fw*.92,wl+H*.004); x.lineTo(fx+fw*.1,wl+H*.006); x.closePath(); x.fill(); x.fillStyle=HK.n(o,'#f2f6ff'); x.fillRect(fx+fw*.2,fy-H*.003,fw*.6,H*.003);
         x.fillStyle=v3rgba(HK.n(o,'#8aa8d4'),.35); x.beginPath(); x.moveTo(fx+fw*.1,wl+H*.006); x.lineTo(fx+fw*.92,wl+H*.004); x.lineTo(fx+fw*.6,wl+H*.03); x.closePath(); x.fill(); } /* a slab broken off the shelf's edge, floating beside it */
@@ -18874,7 +18901,7 @@ hfMake('reef',{ name:'Overwater bungalow', hname:'bungalow', glow:'255,200,140',
   look:{walls:[0,'#c8b088'],thatch:[0,'#d8b46a'],door:[0,'#ff7a6a'],windows:[0,'#18b0c0'],gear:[1,'#ff7a6a'],torch:[0,'#c86ad8'],seat:[0,'#18b0c0']}, light:'torch',
   seat:'beachchair',
   order:[
-    ['base',(o)=>{ RB.ground(o); HK.supports(o,'#9a7a52','palm',5); HK.deck(o,'#c8b088','planks'); }],
+    ['base',(o)=>{ RB.ground(o); { const g=RB.geo(o); HK.supports(o,'#9a7a52','palm',0,[g.x0+W*.006,g.x1-W*.006,(g.x1+o.pw)/2,o.pw-W*.008]); } /* under the bungalow's corners, the open span and the deck's end */ HK.deck(o,'#c8b088','planks'); }],
     ['walls',(o,s,c)=>RB.walls(o,RB.geo(o),['woven','shiplap','bamboo'][s],c)],
     ['door',(o,s,c)=>BH.door(o,RB.geo(o),['noren','plank','arched'][s],c)],
     ['windows',(o,s,c)=>BH.windows(o,WN(),['shutters','round','four'][s],c)],
@@ -18973,7 +19000,7 @@ hfMake('ember',{ name:'Basalt bathhouse', hname:'bathhouse', glow:'255,150,80', 
 /* 14. Starfall Lake: the star observatory (overnight, 2026-11-23; its own design, src/cw_observatory.js; floats): a round moonstone observatory with a
    crystal, silver or star-blossom dome and a gold star finial, a moon-shaped door, on a floating rock island with crystals hanging beneath. The old
    platform, underglow and arch choices became this one building; telescope and star lantern keep their ids */
-hfMake('starfall',{ name:'Star observatory', hname:'observatory', floats:true, glow:'220,200,255', seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
+hfMake('starfall',{ under:false /* floats in the sky: no water line */, name:'Star observatory', hname:'observatory', floats:true, glow:'220,200,255', seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
   look:{walls:[0,'#e8e0f4'],dome:[0,'#b88aff'],door:[0,'#6a5ab0'],scope:[1,'#f0d080'],light:[0,'#fff8ff'],seat:[0,'#e8e0f4']}, light:'light',
   seat:'crescent',
   order:[
@@ -18992,7 +19019,7 @@ hfMake('farm',{ name:'Red barn', hname:'barn', glow:'255,205,130', seatX:()=>HF.
   look:{walls:[0,'#b8322a'],gambrel:[0,'#7a2a22'],loft:[0,'#7a2a22'],doors:[0,'#b8322a'],fence:[1,'#f4f0e6'],light:[0,'#f0c83a'],seat:[0,'#e0c060']}, light:'light',
   seat:'haybale',
   order:[
-    ['base',(o)=>{ AB.ground(o); HK.supports(o,'#9a948a','fence',5); HK.deck(o,'#8a6a4a','boards'); }],
+    ['base',(o)=>{ AB.ground(o); { const g=AB.geo(o); HK.supports(o,'#9a948a','fence',0,[g.x0+W*.006,g.x1-W*.006,(g.x1+o.pw)/2,o.pw-W*.008]); } /* under the barn's walls, the open span and the deck's end */ HK.deck(o,'#8a6a4a','boards'); }],
     ['walls',(o,s,c)=>AB.walls(o,AB.geo(o),s,c)],
     ['doors',(o,s,c)=>AB.doors(o,AB.geo(o),s,c)],
     ['loft',(o,s,c)=>AB.loft(o,AB.geo(o),s,c)],
@@ -19062,7 +19089,7 @@ hfMake('circuit',{ name:'Capsule pod', hname:'capsule pod', glow:'255,120,220', 
 /* 20. Mount Olympus: the temple (overnight, 2026-11-23; its own design, src/cw_temple.js): a small marble temple on a stepped base over the
    cloud-water, four columns (Doric, Ionic, Corinthian), a frieze and pediment with gold acroteria, a god's statue inside, clouds around the
    posts. The old floor, columns and roof ids are retired; balustrade and brazier keep theirs */
-hfMake('olympus',{ name:'Marble temple', hname:'temple', glow:'255,220,140', seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
+hfMake('olympus',{ under:false /* stands on clouds: no water line */, name:'Marble temple', hname:'temple', glow:'255,220,140', seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
   look:{colorder:[0,'#f0ecf4'],pediment:[0,'#d8a830'],statue:[0,'#f0ecf4'],balustrade:[0,'#f0ecf4'],light:[0,'#d8a830'],seat:[0,'#f0ecf4']}, light:'light',
   seat:'marblethrone',
   order:[
@@ -23069,7 +23096,13 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Stonebrook River',
+  '## New in this build · Homes and the water',
+  'Every home’s posts, walls and hulls now fade into the water instead of running down to the bottom of the screen: deep in clear water like Coral’s, almost at once in murky water like the Amazon’s.',
+  'Every home has a reflection in the water now, boats too.',
+  'Willow Pond, Coral Shallows, Amazon Rainforest and Animal Farm: the posts stand under the building’s walls, the open span and the deck’s end, on a heavy beam, instead of evenly spaced sticks.',
+  'Animal Farm’s barn and Saltmarsh Coast’s shack are wider; Coral’s bungalow has taller walls under a lower thatch; Willow Pond’s boat bay has a proper timber frame.',
+  'Brine Shelf: your boat has a raked stern, a chine line along the hull and a rub rail. The Nile: the reed boat’s keel curves up out of the water at both ends. Frostbite Lake: the ice shelf has a broken edge.',
+  '## Test build 2026.12.01-0840 · Stonebrook River',
   'A first look at rebuilt buildings, one water first: tell us what you think before the other waters get the same care.',
   'The stone bridge stands in the river now: you can see the water running on upstream through every arch. It has taller arches, pointed piers, a solid parapet, ramps down to grassy banks, and a rippling reflection.',
   'Your mill house is lower and wider, with a door and windows that fit you. It stands on its own stone quay, with steps down to the water and the mill race running out through a stone arch. No more posts in the river.',

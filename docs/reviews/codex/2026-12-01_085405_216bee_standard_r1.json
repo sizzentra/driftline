@@ -1,0 +1,82 @@
+{
+  "verdict": "problems_found",
+  "summary": "The shared water pass reverses the order of the reflection strips but leaves the pixels inside each strip upright. Floating homes also move the baked waterline when they bob. Willow Pond’s bay fill covers its new braces, and the sport-fisher draws two swim platforms and a forward rub rail that diverges from the hull.",
+  "not_checked": "Static review of the supplied files only. Visual quality, live palette changes, actual bob amplitude, cache repaint frequency, performance, and behavior on PC, Android, and iPhone were unverified. No commands, tests, or renders were run. No regression tests were supplied.",
+  "findings": [
+    {
+      "id": "ARCH-01",
+      "kind": "confirmed_bug",
+      "severity": "important",
+      "category": "calculation",
+      "file": "src/cv_homefmt.js",
+      "line": 73,
+      "title": "Reflection strips are drawn upright",
+      "problem": "The reflection loop reverses strip order, but each strip preserves its original vertical pixel order. The result is discontinuous at every strip boundary.",
+      "evidence": "src/cv_homefmt.js:72–73 draws from `(wl-yy-st-y0)*d` to destination `wl+yy` with positive source and destination heights and no vertical transform. With `st=4`, the first strip maps `wl-4` to `wl` and approaches `wl` in the source as the destination approaches `wl+4`. The next strip starts at source `wl-8`. A mirror would map the first strip from `wl` toward `wl-4` and continue smoothly from there.",
+      "failure_scenario": "A post or hull boundary that crosses the waterline enters the reflection several pixels out of order. Diagonal and curved details jump at the strip boundaries in addition to the intended horizontal ripple offsets.",
+      "suggestion": "Vertically flip the strips with a canvas transform around the waterline, retaining the existing alpha and horizontal offsets. Verify with an asymmetric source shape that crosses several strips.",
+      "regression_risk": "The flip must preserve the waterline anchor, strip fade, and `destination-over` ordering behind submerged geometry.",
+      "confidence": "high"
+    },
+    {
+      "id": "ARCH-02",
+      "kind": "confirmed_bug",
+      "severity": "important",
+      "category": "interaction",
+      "file": "src/cv_homefmt.js",
+      "line": 55,
+      "title": "Boat bob moves the reflection and the baked waterline together",
+      "problem": "The cached reflection and the hull’s tint boundary translate with the boat. The scene waterline stays fixed, and a mirror image should move vertically in the opposite direction from the boat.",
+      "evidence": "src/cv_homefmt.js:65–69 finishes the hull at `wl=o.wl`, and line 73 starts the reflection at `wl`. Lines 54–55 set `b=sp.floats?(pb||0):0` and draw the entire cache at `c.y+b`. Lines 39–40 still put live contact marks at `HF.wl(dockY)`. For `pb=-3`, the first reflection strip starts at `wl-3`. A feature initially 10 units above the surface rises to 13 units above it, while its cached image shifts from 10 units below the surface to 7.",
+      "failure_scenario": "On a nonzero bob frame at Brine Shelf or another floating home, reflected pixels can rise above the water surface or leave a gap below it. The water tint boundary also moves away from the fixed surface.",
+      "suggestion": "Keep the static-home cache path. For floating homes, retain the hull and reflection as separate cached layers, then draw the reflection with the opposite bob offset and a clip at the live waterline. Anchor the hull tint and fade to that same waterline.",
+      "regression_risk": "Preserve the existing boat and light bob, the layer order behind the hull, and the `under:false` behavior for Starfall and Olympus. Check the frame cost on phones.",
+      "confidence": "high"
+    },
+    {
+      "id": "ARCH-03",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "logic",
+      "file": "src/cw_sportfisher.js",
+      "line": 18,
+      "title": "The forward rub rail diverges from the hull’s sheer",
+      "problem": "The new forward rub rail is a horizontal rectangle, while the hull edge it is meant to follow slopes down toward the cockpit.",
+      "evidence": "src/cw_sportfisher.js:11 draws the edge from `(g.x0,hb-H*.02)` to `(g.ck-W*.02,hb)`. Line 18 draws a rectangle over the same horizontal span starting at `hb-H*.022`. At `H=1080`, the rectangle ends at `hb-18.36`, while the hull edge at the right end is `hb`, leaving an 18.36-unit gap before accounting for the 2-unit chrome stroke on line 20.",
+      "failure_scenario": "At the documented 1920×1080 desktop size, the dark forward rail separates from the hull toward the cockpit and extends into the area above the sheer.",
+      "suggestion": "Draw the forward rail as a stroke or narrow polygon using the same endpoints as the hull edge. Reuse those endpoints for the chrome accent.",
+      "regression_risk": "Keep the raised bow and cockpit step intact, and preserve the chrome highlight when changing the dark rail geometry.",
+      "confidence": "high"
+    },
+    {
+      "id": "ARCH-04",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "complexity",
+      "file": "src/cw_sportfisher.js",
+      "line": 22,
+      "title": "The old swim platform still draws above the new one",
+      "problem": "Two drawing blocks independently render the same swim platform at different heights and widths.",
+      "evidence": "src/cw_sportfisher.js:19 draws the new teak platform at `wl-H*.016` and adds brackets. Line 22 still draws the original `W*.022` platform at `wl-H*.024`. Both are unconditional and start at `g.xs-W*.004`. At `H=1080`, their top edges are 8.64 units apart, and the old platform is 6.48 units tall.",
+      "failure_scenario": "The default sport-fisher draws two distinct platform boards off the stern even though the design calls for one swim platform.",
+      "suggestion": "Keep a single platform drawing and incorporate the old metal end trim there if it is still needed.",
+      "regression_risk": "Verify that the remaining brackets meet the raked transom and the platform fits inside the cache.",
+      "confidence": "high"
+    },
+    {
+      "id": "ARCH-05",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "logic",
+      "file": "src/cw_pondhouse.js",
+      "line": 34,
+      "title": "The bay fill covers the new knee braces",
+      "problem": "The brace centerlines lie inside the opening, and its opaque fill is drawn on top of them.",
+      "evidence": "src/cw_homes.js:14 sets `bay:[0,'#f4efe6']`. In src/cw_pondhouse.js:34 the braces run from `(bx,bt+kb)` to `(bx+kb,bt)` and from `(bx+bw,bt+kb)` to `(bx+bw-kb,bt)`. Line 35 then fills the full opening with `q.fillRect(bx,bt,bw,bh)` using an opaque gradient. With `kb` at most `.4*bh`, the brace diagonals lie inside that fill, leaving at most stroke fragments along the opening edges.",
+      "failure_scenario": "Willow Pond’s default open bay shows the header and posts, but the diagonals meant to connect them disappear behind the interior.",
+      "suggestion": "Draw the brace strokes after the bay interior and doors, so the timber frame sits in front of the opening.",
+      "regression_risk": "Check that the braces do not cover the sliding-door rail or encroach too far into the opening in alternate bay configurations.",
+      "confidence": "high"
+    }
+  ]
+}

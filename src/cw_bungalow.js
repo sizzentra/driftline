@@ -6,8 +6,8 @@
 // Parts: walls, roof (thatch), door, windows, gear, torch, seat.
 // =====================================================================
 const RB = {
-  geo(o){ const C=BH.cab(o,{h:1.05,ratio:1.5}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.006, w=Math.min(wh*1.6,o.pw*.42), x1=x0+w;
-    return {x0,x1,vx:x0,w,wh,wallTop:C.wallTop,roofTop:C.wallTop-wh*1.05,mid:(x0+x1)/2}; },
+  geo(o){ const C=BH.cab(o,{h:1.2,ratio:1.5}), wh=C.wh, x0=Math.max(HF.x0(),0)+W*.006, w=Math.min(wh*1.6,o.pw*.46), x1=x0+w;
+    return {x0,x1,vx:x0,w,wh,wallTop:C.wallTop,roofTop:C.wallTop-Math.min(wh*.78,w*.5) /* also capped by the width: a narrow phone house keeps a low thatch; taller walls, a thatch no taller than them (architecture note, 2026-12-01: the roof dominated a small box) */,mid:(x0+x1)/2}; },
   walls(o,g,kind,c){ BH.walls(o,{x0:g.x0,x1:g.x1,vx:g.x0,wallTop:g.wallTop},kind,c); for(const e of [g.x0,g.x1-W*.004]) HK.rect(o,e,g.wallTop,W*.004,o.dockY-g.wallTop,'#7a5a3a'); },
   /* the thatch: a tall hip roof with rounded shoulders, rows of straw, a shaggy fringe hanging past the walls, a gablet vent at the top */
   roof(o,g,kind,c){ const q=o.x, lit=HK.lit(o), ov=W*.02, eb=g.wallTop+H*.014, L=g.x0-ov, R=g.x1+ov, top=g.roofTop, col=c;
