@@ -1125,6 +1125,40 @@ if(/[?&]test\b/.test(location.search)){ window.__cropShot=async(name,id,rx,ry,rw
 if(/[?&]test\b/.test(location.search)) window.__fingerprint=(root=document.getElementById('panel'))=>{ const out=[]; const walk=(el,path)=>{ for(const c of el.children){ const r=c.getBoundingClientRect(); if(!r.width&&!r.height) continue; const cs=getComputedStyle(c); if(cs.display==='none'||cs.visibility==='hidden') continue; const p=path+'>'+c.tagName.toLowerCase()+(c.className&&typeof c.className==='string'?'.'+c.className.trim().split(/\s+/).sort().join('.'):''); const own=[...c.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent.trim()).join(' ').slice(0,40);
   out.push([p,own,Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),cs.color,cs.backgroundColor,cs.backgroundImage.slice(0,40),cs.fontSize,cs.fontWeight].join('|')); walk(c,p); } }; walk(root,''); return out; };
 // test builds: __homeSheet(name, phaseList) every water's home area, fishing and resting, on one sheet (homes fixed, 2026-11-25: one look per water)
+/* test builds: __envPerf(o) the environment performance test (director, 2026-12-01: every water, time of day and weather, idle and fishing,
+   frame time and spikes, draw work, memory). For each water: Clear at dawn, day, dusk and night, and every other weather the water allows
+   (at the time of day it belongs to), idle and during a fight; a few warm-up frames, then o.n real frames timed one by one (update + draw,
+   the same work as the game's frame), and one frame's canvas calls counted. o.ids picks waters, o.dpr forces a device pixel ratio (phones
+   draw at up to 2), o.name posts the result to the local server (/report/<name>). Nothing is saved. */
+if(/[?&]test\b/.test(location.search)) window.__envPerf=async(o={})=>{ const N=o.n||60, ids=o.ids||LOCS.map(l=>l.id), PH={dawn:.99,day:.3,dusk:.5,night:.75}, TIMEOF={Rainbow:'day',Gilded:'day',Aurora:'night','Blood Moon':'night'};
+  /* measured live (2026-12-01): the game runs its own frames at the screen's rate while each one is timed. js = the game's own work in a frame
+     (update and draw: what limits 120 FPS, about 8.3 ms); gap = the time between two screen frames (a long gap is a dropped frame, the graphics
+     card's share included). Timing frames back to back instead hid the graphics card's work, and forcing a readback each frame cost more than the frame. */
+  const keep={off:window.__off, loc:S.loc, sv:save, ts:toast, dpr:Object.getOwnPropertyDescriptor(window,'devicePixelRatio'), F0:frame}; save=()=>{}; toast=()=>{};
+  if(o.dpr){ Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:()=>o.dpr}); try{ resize(); }catch(e){ oops('qa:envPerf resize',e); } }
+  const at=(ph,k)=>{ const cur=(window.__realNow()/1000%CYCLE)/CYCLE, base=((ph-cur+1)%1)*CYCLE*1000; for(let i=0;i<4000;i++){ window.__off=base+i*CYCLE*1000; if(weather().k===k) return true; } return false; };
+  const CALLS=['fill','stroke','fillRect','drawImage','arc','beginPath','fillText','createLinearGradient','createRadialGradient'], P=CanvasRenderingContext2D.prototype;
+  const count=fn=>{ const n={}, orig={}; for(const m of CALLS){ orig[m]=P[m]; n[m]=0; P[m]=function(){ n[m]++; return orig[m].apply(this,arguments); }; } try{ fn(); } finally{ for(const m of CALLS) P[m]=orig[m]; } return n; };
+  const stats=a=>{ if(!a.length) return {mean:null,p95:null,max:null}; const s=a.slice().sort((x,y)=>x-y), q=p=>s[Math.min(s.length-1,Math.floor(p*s.length))]; return {mean:+(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2), p95:+q(.95).toFixed(2), max:+s[s.length-1].toFixed(2)}; };
+  let rec=null; const fight=()=>{ const sp=SP.find(s=>s.loc===S.loc&&s.r>=3)||SP.find(s=>s.loc===S.loc); G.fish=rollFish(sp,{noHybrid:true,noPrey:true}); G.st='reeling'; G.lastCast=.7; G.ten=20; G.temper=1; G.sta=1; G.fightT=0; G.hold=true; if(fishNew()) ffInit(); };
+  frame=function(now){ if(rec&&rec.mode==='fight'&&G.st!=='reeling') fight(); const a=performance.now(); let calls=null; if(rec&&rec.countNext){ rec.countNext=false; calls=count(()=>keep.F0(now)); } else keep.F0(now); const js=performance.now()-a; if(rec) rec.tick(now,js,calls); };
+  const sample=(mode)=>new Promise(res=>{ let last=0, phase='warm', wN=0; const R={mode,countNext:false,js:[],gap:[],rb:0,rbN:0,calls:null};
+    const finish=()=>{ clearTimeout(R.to); rec=null; res(R); }; R.to=setTimeout(finish,(o.limitS||6)*1000); /* never hangs if the screen stops drawing */
+    R.tick=(now,js,calls)=>{ const gap=last?now-last:0; last=now; if(calls) R.calls=calls;
+      if(phase==='warm'){ wN++; if(wN>2){ R.rb=Math.max(R.rb,js); R.rbN++; } if(wN>=6&&!(v3land&&v3land.job)&&!(V3PREV&&V3PREV.t0>0)){ phase='run'; R.countNext=true; } else if(wN>180) phase='run'; return; }
+      R.js.push(js); if(gap) R.gap.push(gap); if(R.js.length>=N) finish(); };
+    rec=R; });
+  const rows=[], heap0=performance.memory?performance.memory.usedJSHeapSize:0;
+  try{ for(const id of ids){ __go(id); const kinds=WEATHERS.map(w=>w.k).filter(k=>wxFits(id,k));
+      const plan=[]; for(const p in PH) plan.push([p,'Clear']); for(const k of kinds) if(k!=='Clear') plan.push([TIMEOF[k]||'day',k]);
+      for(const [p,k] of plan){ if(!at(PH[p],k)){ rows.push({id,time:p,wx:k,skip:'no such slot'}); continue; }
+        for(const mode of ['idle','fight']){ V3CACHE=null; G.st='idle'; G.fish=null; if(mode==='fight') fight();
+          const R=await sample(mode), js=stats(R.js), gap=stats(R.gap), sum=R.calls?Object.values(R.calls).reduce((x,y)=>x+y,0):null;
+          rows.push({id,time:p,wx:k,mode,frames:R.js.length,js,gap,dropped:R.gap.filter(x=>x>1.5*(gap.mean||16.7)).length,rebuildMax:+R.rb.toFixed(1),rebuildFrames:R.rbN,calls:sum,images:R.calls?R.calls.drawImage:null,gradients:R.calls?R.calls.createLinearGradient+R.calls.createRadialGradient:null}); } } } }
+  finally{ frame=keep.F0; rec=null; G.st='idle'; G.fish=null; window.__off=keep.off; S.loc=keep.loc; save=keep.sv; toast=keep.ts; if(o.dpr){ if(keep.dpr) Object.defineProperty(window,'devicePixelRatio',keep.dpr); else delete window.devicePixelRatio; try{ resize(); }catch(e){ oops('qa:envPerf resize#2',e); } } V3CACHE=null; }
+  const out={build:window.DL_BUILD, size:innerWidth+'x'+innerHeight, dpr:DPR, canvas:cv.width+'x'+cv.height, frames:N, heapMB:performance.memory?+((performance.memory.usedJSHeapSize-heap0)/1048576).toFixed(1):null, cvMB:window.__cvBytes?+(window.__cvBytes/1048576).toFixed(1):null, rows};
+  if(o.name) try{ await fetch('/report/'+o.name,{method:'POST',body:JSON.stringify(out)}); }catch(e){ oops('qa:envPerf post',e); }
+  return out; };
 if(/[?&]test\b/.test(location.search)) window.__homeSheet=async(name,idsIn,cwIn,colsIn)=>{ const d=cv.width/W, sy=H*.12*d, sw=W*.4*d, sh=H*.66*d, cw=cwIn||300, ch=Math.round(cw*sh/sw), ids=idsIn||LOCS.map(l=>l.id), cols=colsIn||4, o=document.createElement('canvas');
   o.width=cols*2*cw; o.height=Math.ceil(ids.length/cols)*(ch+18); const x=o.getContext('2d'); x.fillStyle='#0b1622'; x.fillRect(0,0,o.width,o.height); x.font='13px sans-serif';
   ids.forEach((id,i)=>{ [0,1].forEach(rest=>{ __go(id); V3CACHE=null; G.st=rest?'rest':'idle'; if(rest) restCast(); draw(performance.now()); draw(performance.now()+16); const cx=((i%cols)*2+rest)*cw, cy=Math.floor(i/cols)*(ch+18); x.drawImage(cv,0,sy,sw,sh,cx,cy+18,cw,ch); x.fillStyle='#fff'; x.fillText(id+(rest?' (rest)':''),cx+4,cy+14); }); });

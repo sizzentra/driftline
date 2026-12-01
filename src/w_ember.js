@@ -12,16 +12,23 @@ V3SCENES.ember = {
     for(const [cx,cw,ch] of [[.06,.07,.06],[.17,.05,.045],[.29,.08,.07],[.88,.07,.055],[.97,.05,.04]]){ const X=W*cx, w=W*cw, h=H*ch, c0=mix(P.far,P.farHaze,.4), c1=mix(P.far,'#000000',.15);
       x.fillStyle=c0; x.beginPath(); x.moveTo(X-w,hz+1); x.lineTo(X-w*.22,hz-h); x.lineTo(X-w*.08,hz-h*.9); x.lineTo(X+w*.08,hz-h*.93); x.lineTo(X+w*.22,hz-h); x.lineTo(X+w,hz+1); x.closePath(); x.fill();
       x.fillStyle=c1; x.beginPath(); x.moveTo(X+w*.22,hz-h); x.lineTo(X+w,hz+1); x.lineTo(X+w*.3,hz+1); x.closePath(); x.fill(); }
-    // the volcano: broad cone, glowing crater lip and veins of lava running down
-    { const vx=W*.62, vb=hz+1, vw=W*.26, vh=H*.22, cw=vw*.16, ty=vb-vh;
-      const cone=()=>{ x.beginPath(); x.moveTo(vx-vw,vb); x.quadraticCurveTo(vx-vw*.4,vb-vh*.35,vx-cw,ty); x.lineTo(vx-cw*.4,ty+vh*.03); x.lineTo(vx+cw*.3,ty+vh*.015); x.lineTo(vx+cw,ty); x.quadraticCurveTo(vx+vw*.45,vb-vh*.4,vx+vw,vb); x.closePath(); };
+    /* the volcano (overnight batch 2026-12-01, ChatGPT: "too smooth and symmetrical ... lava as narrow lines ... should follow natural channels
+       ... nearby rocks should respond"): an uneven silhouette with a broken shoulder on the right, darker ridges and gullies down its flanks,
+       lava winding down the gullies, wider where it pools, with a glow on the rock around it; the crater lip glows as before */
+    { const vx=W*.62, vb=hz+1, vw=W*.26, vh=H*.22, cw=vw*.16, ty=vb-vh, rv=v3rng(613), sil=[];
+      sil.push([vx-vw,vb]); for(let k=1;k<10;k++){ const u=k/10, yy=vb-vh*(1-Math.pow(1-u,1.7))*.96; sil.push([vx-vw+(vw-cw)*u+(rv()-.5)*vw*.025,yy+(rv()-.5)*vh*.03]); }
+      sil.push([vx-cw,ty]); sil.push([vx-cw*.4,ty+vh*.03]); sil.push([vx+cw*.3,ty+vh*.015]); sil.push([vx+cw,ty]);
+      for(let k=1;k<10;k++){ const u=k/10, sh=(u>.35&&u<.5)?vh*.06:0, yy=ty+vh*Math.pow(u,1.5)*.98+sh; sil.push([vx+cw+(vw-cw)*u+(rv()-.5)*vw*.025,yy+(rv()-.5)*vh*.03]); } sil.push([vx+vw,vb]);
+      const cone=()=>{ x.beginPath(); x.moveTo(sil[0][0],sil[0][1]); for(const p of sil) x.lineTo(p[0],p[1]); x.closePath(); };
       x.fillStyle=P.rock; cone(); x.fill(); x.save(); cone(); x.clip();
       const sg=x.createLinearGradient(vx-vw,0,vx+vw,0); sg.addColorStop(0,v3rgba(P.rim,.12)); sg.addColorStop(.45,'rgba(0,0,0,0)'); sg.addColorStop(1,v3rgba(P.rockD,.8)); x.fillStyle=sg; x.fillRect(vx-vw,ty,vw*2,vh);
-      x.strokeStyle=v3rgba(P.rockD,.6); x.lineWidth=1; for(let k=0;k<9;k++){ const a=-1+k*.25; x.beginPath(); x.moveTo(vx+a*cw*.8,ty+vh*.03); x.quadraticCurveTo(vx+a*vw*.3,vb-vh*.5,vx+a*vw*.9,vb); x.stroke(); }
-      // lava veins with a hot core
-      for(const [a,len,sd] of [[-.35,.75,1],[.1,.55,2],[.42,.85,3]]){ const r=v3rng(sd); let X=vx+a*cw, Y=ty+vh*.02; const pts=[[X,Y]]; for(let k=0;k<8;k++){ Y+=vh*len/8; X+=a*vw*.07+(r()-.5)*vw*.04; pts.push([X,Y]); }
-        for(const [lw,col] of [[4,v3rgba(P.lava,.35)],[2,P.lava],[.9,P.lava2]]){ x.strokeStyle=col; x.lineWidth=lw; x.beginPath(); x.moveTo(pts[0][0],pts[0][1]); for(const p of pts) x.lineTo(p[0],p[1]); x.stroke(); } }
-      x.restore();
+      x.fillStyle=v3rgba(P.rockD,.45); for(const [a,w0] of [[-.7,.05],[-.32,.04],[.25,.05],[.62,.06]]){ const bx=vx+a*vw, tx2=vx+a*cw*.9; x.beginPath(); x.moveTo(tx2,ty+vh*.04); x.lineTo(bx-vw*w0,vb); x.lineTo(bx+vw*w0*.3,vb); x.lineTo(tx2+cw*.08,ty+vh*.05); x.closePath(); x.fill(); } /* ridges and gullies */
+      x.strokeStyle=v3rgba(P.rockD,.5); x.lineWidth=1; for(let k=0;k<9;k++){ const a=-1+k*.25; x.beginPath(); x.moveTo(vx+a*cw*.8,ty+vh*.03); x.quadraticCurveTo(vx+a*vw*.3+(rv()-.5)*vw*.05,vb-vh*.5,vx+a*vw*.9,vb); x.stroke(); }
+      for(const [a,len,sd] of [[-.35,.75,1],[.1,.55,2],[.42,.85,3]]){ const r=v3rng(sd); let X=vx+a*cw, Y=ty+vh*.02; const pts=[[X,Y]]; for(let k=0;k<10;k++){ Y+=vh*len/10; X+=a*vw*.055+Math.sin(k*1.3+sd)*vw*.018+(r()-.5)*vw*.012; pts.push([X,Y]); }
+        const path=()=>{ x.beginPath(); x.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length-1;i++){ const mx=(pts[i][0]+pts[i+1][0])/2, my=(pts[i][1]+pts[i+1][1])/2; x.quadraticCurveTo(pts[i][0],pts[i][1],mx,my); } x.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]); };
+        x.lineCap='round'; x.lineJoin='round'; for(const [lw,col] of [[H*.02,v3rgba(P.lava,.1)],[H*.009,v3rgba(P.lava,.3)],[2.4,P.lava],[1,P.lava2]]){ x.strokeStyle=col; x.lineWidth=lw; path(); x.stroke(); }
+        const e=pts[pts.length-1]; x.fillStyle=v3rgba(P.lava,.5); x.beginPath(); x.ellipse(e[0],e[1],vw*.03,vh*.02,0,0,7); x.fill(); x.fillStyle=P.lava2; x.beginPath(); x.ellipse(e[0],e[1],vw*.012,vh*.008,0,0,7); x.fill(); } /* each flow pools where it slows */
+      x.lineCap='butt'; x.lineJoin='miter'; x.restore();
       x.fillStyle=P.lava2; x.beginPath(); x.moveTo(vx-cw*.85,ty+1); x.lineTo(vx-cw*.4,ty+vh*.03); x.lineTo(vx+cw*.3,ty+vh*.015); x.lineTo(vx+cw*.85,ty+1); x.quadraticCurveTo(vx,ty-vh*.02,vx-cw*.85,ty+1); x.fill(); }
     // a hillside of travertine on the left bank: the slope itself, then terraces cut into it, each holding
     // a steaming turquoise pool, with pale mineral curtains dripping over every lip

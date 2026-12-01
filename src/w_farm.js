@@ -28,8 +28,13 @@ V3SCENES.farm={
     for(let i=0;i<4;i++){ const an=a+i*Math.PI/2; g.beginPath(); g.moveTo(cx,cy); g.lineTo(cx+Math.cos(an)*L,cy+Math.sin(an)*L); g.stroke(); }
     if(S.settings.effects&&P.night<.6) for(let i=0;i<3;i++){ const q=((t*.05+i*.33)%1), x=W*(-.05+q*1.1), y=hz*(.25+i*.1), f=Math.sin(t*6+i)*.6, s=H*.006; g.strokeStyle='rgba(40,40,50,.7)'; g.lineWidth=1.2; g.beginPath(); g.moveTo(x-s*2,y-s*f); g.quadraticCurveTo(x-s,y-s,x,y); g.quadraticCurveTo(x+s,y-s,x+s*2,y-s*f); g.stroke(); } },
   fore(P,t){ g.save(); /* the sunflowers grow from a grassy bank in the corner, not out of the water (Claude's review) */ g.fillStyle=mix('#4a8a3a',P.top,P.night*.5); g.beginPath(); g.moveTo(W*.84,H+2); g.quadraticCurveTo(W*.88,H*.86,W*1.01,H*.83); g.lineTo(W*1.01,H+2); g.closePath(); g.fill(); g.fillStyle=mix('#6aaa4a',P.top,P.night*.5); for(let i=0;i<14;i++){ const gx=W*(.86+i*.011), gy=H*(.9-((i*7)%5)*.012)-(i>6?H*.02:0); g.fillRect(gx,gy,1.5,H*.025); }
-    for(let i=0;i<3;i++){ const x=W*(.9+i*.04), y=H*(.62+i*.06), sw=Math.sin(t*.9+i)*3; g.strokeStyle=mix('#3a7a2a',P.top,P.night*.5); g.lineWidth=H*.006; g.beginPath(); g.moveTo(x,H); g.lineTo(x+sw,y); g.stroke();
-    g.fillStyle=mix('#f8c820',P.top,P.night*.6); for(let k=0;k<10;k++){ const an=k/10*Math.PI*2; g.beginPath(); g.ellipse(x+sw+Math.cos(an)*H*.022,y+Math.sin(an)*H*.022,H*.014,H*.006,an,0,7); g.fill(); } g.fillStyle=mix('#5a3a1a',P.top,P.night*.5); g.beginPath(); g.arc(x+sw,y,H*.016,0,7); g.fill(); } g.restore(); }
+    /* overnight batch 2026-12-01 (ChatGPT: the sunflowers "could use varying heights and head directions ... not identical vertical decorations"):
+       each has its own height, size and lean, its head turned a little (seen partly side-on), and a pair of leaves on its stem */
+    for(const [fx,fy,fs,turn,lean] of [[.895,.6,1,.8,-.04],[.94,.7,.82,1,.02],[.975,.56,.92,.62,.06],[.865,.74,.7,.9,-.08]]){ const x=W*fx, y=H*fy, sw=Math.sin(t*.9+fx*40)*3+lean*H*.4, s=fs, sc=mix('#3a7a2a',P.top,P.night*.5);
+      g.strokeStyle=sc; g.lineWidth=H*.006*s; g.beginPath(); g.moveTo(x,H); g.quadraticCurveTo(x+sw*.3,(H+y)/2,x+sw,y); g.stroke();
+      g.fillStyle=sc; for(const [u,d] of [[.55,1],[.75,-1]]){ const lx=x+sw*u*.9, ly=y+(H-y)*(1-u); g.beginPath(); g.ellipse(lx+d*H*.012*s,ly,H*.014*s,H*.005*s,d*.5,0,7); g.fill(); }
+      g.save(); g.translate(x+sw,y); g.rotate(lean*2); g.scale(turn,1); g.fillStyle=mix('#f8c820',P.top,P.night*.6); for(let k=0;k<12;k++){ const an=k/12*Math.PI*2; g.beginPath(); g.ellipse(Math.cos(an)*H*.022*s,Math.sin(an)*H*.022*s,H*.014*s,H*.006*s,an,0,7); g.fill(); }
+      g.fillStyle=mix('#5a3a1a',P.top,P.night*.5); g.beginPath(); g.arc(0,0,H*.016*s,0,7); g.fill(); g.fillStyle=v3rgba('#2a1a0a',.4); g.beginPath(); g.arc(H*.003*s,H*.003*s,H*.01*s,0,7); g.fill(); g.restore(); } g.restore(); }
 };
 WA_MORE.farm={
     shore(x,P,hz){ const road=mix('#d8c090',P.hill,.3+P.night*.5); x.strokeStyle=road; x.lineWidth=H*.006; x.beginPath(); x.moveTo(0,hz-H*.034); x.bezierCurveTo(W*.3,hz-H*.044,W*.6,hz-H*.03,W,hz-H*.04); x.stroke();

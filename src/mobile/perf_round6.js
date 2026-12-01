@@ -59,7 +59,6 @@ body.phone-app.dl-fish .hud > #goalchip{overflow:hidden}
 
 
 // 5) Phone values for the shared platform settings (PLAT in a3_plat.js). Each one only applies while the phone layout is on.
-PLAT.willowRepaintS=()=>MOB()?.25:.03;      /* Willow curtain repaints 4x a second (its sway is slow) */
 PLAT.rippleBands=MOB;                       /* storms: rain rings in 3 brightness bands, 3 strokes instead of ~46 */
 PLAT.anglerReuseMs=()=>MOB()?33:0;          /* the lit angler picture is redrawn ~30x a second, at once on any state change */
 PLAT.glowPx=()=>MOB()?128:256;              /* smaller glow dots */

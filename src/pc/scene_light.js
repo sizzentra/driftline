@@ -10,7 +10,7 @@
   const lightAt=ms=>{ const real=Date.now, off=ms-real(); Date.now=()=>real()+off;
     try{ const L=curLoc(), p=phase(), wx=weather(), night=nightness(p);
       const dusk=Math.max(0,1-Math.abs(p-.5)/.06)+Math.max(0,1-Math.min(Math.abs(p-1),p)/.06)*.7, wa=wxAmt();
-      const gloom=(wx.k==='Storm'?.7:wx.k==='Rain'?.38:wx.k==='Fog'?.3:0)*wa+(L.id==='deep'?.1:0); return {night,dusk,gloom}; }
+      const gloom=(wx.k==='Storm'?.7:wx.k==='Rain'?.55:wx.k==='Fog'?.3:0)*wa+(L.id==='deep'?.1:0); return {night,dusk,gloom}; } /* the same as draw() (d_draw.js): rain was .38 here and .55 there, so in rain the smooth light never matched and fell back to the stepped fade (overnight 2026-12-01) */
     finally{ Date.now=real; } };
   const buildAt=(L,ms,hz,rec)=>{ const lt=lightAt(ms), keep=[V3CACHE,V3PREV,v3palette.k,v3palette.v];
     const tgt=POOL.find(c=>(!A||c!==A.c)&&(!B||c!==B.c)&&(!J||c!==J.c));

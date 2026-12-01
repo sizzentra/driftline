@@ -15,7 +15,17 @@ const FK = {
     const hg=q.createLinearGradient(0,y,0,bot); hg.addColorStop(0,HK.n(o,HK.lt(c,.08))); hg.addColorStop(1,HK.n(o,HK.dk(c,.18))); q.fillStyle=hg; q.fill(); q.clip();
     q.fillStyle=HK.n(o,kind===2?HK.dk(c,.25):'#0a7090'); q.fillRect(g.x0,wl-H*.009,g.len+W*.01,H*.005); /* the boot stripe */
     if(kind===2){ q.strokeStyle=HK.n(o,HK.dk(c,.2)); q.lineWidth=1; q.beginPath(); for(let X=g.x0+W*.01;X<g.xb;X+=W*.012){ q.moveTo(X,y); q.lineTo(X,bot); } q.stroke(); } /* jon boat ribs */
+    /* overnight batch 2026-12-01 (ChatGPT: the hull "looks somewhat flat ... needs a more convincing bow, stern, waterline, and subtle shading"):
+       a hard chine catching the light from the transom up into the bow, the flare under the sheer in shade, the bow's forefoot darker */
+    if(kind!==2){ const cy=X=>y+(wl-y)*.62-(rise*.55)*Math.pow(Math.max(0,(X-g.x0)/g.len),2.4);
+      q.fillStyle=v3rgba('#0a1420',.12+.06*(1-lit)); q.beginPath(); q.moveTo(g.x0,y+H*.004); for(let X=g.x0;X<=g.xb;X+=6) q.lineTo(X,sheer(X)+H*.004); for(let X=g.xb;X>=g.x0;X-=6) q.lineTo(X,sheer(X)+H*.004+(wl-y)*.16); q.closePath(); q.fill();
+      q.strokeStyle=v3rgba('#ffffff',.18+.3*lit); q.lineWidth=Math.max(1,H*.0018); q.beginPath(); for(let X=g.x0;X<=fx;X+=6){ X===g.x0?q.moveTo(X,cy(X)):q.lineTo(X,cy(X)); } q.stroke();
+      const fg=q.createLinearGradient(fx-g.len*.18,0,g.xb,0); fg.addColorStop(0,'rgba(10,20,32,0)'); fg.addColorStop(1,'rgba(10,20,32,.22)'); q.fillStyle=fg; q.fillRect(fx-g.len*.18,y-rise,g.xb-fx+g.len*.2,bot-y+rise); }
     q.fillStyle=v3rgba(o.P.wMid||'#28c0c8',.55); q.fillRect(g.x0-2,wl,g.len+W*.02,H*.03); q.restore(); /* the sliver under the water, seen through it */
+    /* where the hull sits in the water: its shadow on the flats, a darker line at the waterline, and a small bow wave curling off the stem */
+    q.fillStyle=v3rgba('#04303a',.18); q.beginPath(); q.ellipse(g.x0+g.len*.5,wl+H*.022,g.len*.55,H*.012,0,0,7); q.fill();
+    q.fillStyle=v3rgba('#062a34',.35); q.fillRect(g.x0,wl-1,g.len*.86,2);
+    q.strokeStyle=v3rgba('#ffffff',.6*(.5+.5*lit)); q.lineWidth=1.2; q.beginPath(); const bw=fx+W*.004; q.moveTo(bw-W*.012,wl+1); q.quadraticCurveTo(bw,wl-H*.004,bw+W*.008,wl+H*.001); q.moveTo(bw-W*.03,wl+H*.003); q.quadraticCurveTo(bw-W*.015,wl+H*.001,bw-W*.004,wl+H*.004); q.stroke();
     q.strokeStyle=HK.n(o,'#3a3a40'); q.lineWidth=Math.max(2.5,H*.005); q.beginPath(); q.moveTo(g.x0,y); for(let X=g.x0;X<=g.xb;X+=4) q.lineTo(X,sheer(X)); q.stroke(); HK.line(o,[g.x0,y+H*.004,g.xb-W*.01,sheer(g.xb-W*.01)+H*.004],v3rgba('#ffffff',.25*lit),1); /* rub rail and its highlight */
     q.fillStyle=HK.n(o,HK.dk(c,.45)); q.font=Math.round(H*.011)+'px sans-serif'; q.fillText('FL 7212 KY',g.x0+g.len*.68,y+(wl-y)*.55); /* registration */
     /* the outboard on the transom, seen from the side (director, 2026-11-30: the flat box on a post read as a mailbox): a rounded cowling with
@@ -45,5 +55,17 @@ const FK = {
     if(s===1){ HK.block(o,x,y-H*.024,W*.026,H*.024,c); HK.rect(o,x,y-H*.024,W*.026,H*.004,HK.dk(c,.15)); HK.rect(o,x+W*.004,y-H*.024,W*.002,H*.024,'#2a2a30'); HK.rect(o,x+W*.02,y-H*.024,W*.002,H*.024,'#2a2a30'); } /* a cooler with its straps */
     if(s===2){ const fx=g.x0+W*.04, fy=y+H*.006; HK.ell(o,fx,fy-H*.004,W*.014,H*.008,c); o.x.strokeStyle=HK.n(o,c); o.x.lineWidth=Math.max(3,H*.007); o.x.beginPath(); o.x.moveTo(fx+W*.008,fy-H*.006); o.x.quadraticCurveTo(fx+W*.014,fy-H*.03,fx+W*.006,fy-H*.036); o.x.stroke(); HK.poly(o,[fx+W*.006,fy-H*.038,fx,fy-H*.034,fx+W*.006,fy-H*.032],'#f4e07a'); } /* an inflatable flamingo riding on the deck */ },
   /* the stake-out: a push pole planted in the sand off the stern, tied to a cleat */
-  ground(o){ const g=FK.geo(o), y=g.y; HK.line(o,[g.x0-W*.041,g.wl+H*.3,g.x0-W*.036,y-H*.16],'#e8e0c8',Math.max(2,H*.0035)); { const wc=o.P.wMid||o.P.wTop||'#2a8a90', ug=o.x.createLinearGradient(0,g.wl,0,g.wl+H*.28); ug.addColorStop(0,v3rgba(wc,.35)); ug.addColorStop(1,v3rgba(wc,.97)); o.x.fillStyle=ug; o.x.fillRect(g.x0-W*.0425,g.wl,W*.0045,H*.31); } /* the stake-out pole runs down into the flats and sinks into the water with depth (it used to stop just under the surface on a dark block; 2026-11-30) */ HK.line(o,[g.x0-W*.038,y-H*.02,g.x0+W*.004,y-H*.002],'#c8a878',1); }
+  ground(o){ const g=FK.geo(o), y=g.y, x=o.x, pw=Math.max(3,H*.0062), bx=g.x0-W*.04, topX=bx+W*.004, topY=y-H*.13, footY=g.wl+H*.07, wl=g.wl, lean=(topX-bx)/(wl-topY);
+    /* overnight batch 2026-12-01 (ChatGPT: "the strange yellow object ... appears disconnected"; it was a 2-pixel push pole reaching a third of the
+       screen down): a real push pole staked into the flats: thick fibreglass with a cap and a lit side, leaning a little, a dark wet band and a
+       ring where it meets the water, only a short stretch fading under the shallow water, and a rope that sags to the cleat */
+    const pole=HK.n(o,'#e2d6b4'), poleD=HK.n(o,'#a8987a'), wc=o.P.wMid||o.P.wTop||'#2a8a90', xAt=yy=>bx-(yy-wl)*lean;
+    { const ug=x.createLinearGradient(0,wl,0,footY); ug.addColorStop(0,v3rgba(poleD,.55)); ug.addColorStop(1,v3rgba(wc,0)); x.fillStyle=ug; x.beginPath(); x.moveTo(xAt(wl)-pw/2,wl); x.lineTo(xAt(footY)-pw/2,footY); x.lineTo(xAt(footY)+pw/2,footY); x.lineTo(xAt(wl)+pw/2,wl); x.closePath(); x.fill(); }
+    x.fillStyle=pole; x.beginPath(); x.moveTo(xAt(wl)-pw/2,wl); x.lineTo(topX-pw*.42,topY); x.lineTo(topX+pw*.42,topY); x.lineTo(xAt(wl)+pw/2,wl); x.closePath(); x.fill();
+    x.fillStyle=poleD; x.beginPath(); x.moveTo(xAt(wl)+pw*.1,wl); x.lineTo(topX+pw*.08,topY); x.lineTo(topX+pw*.42,topY); x.lineTo(xAt(wl)+pw/2,wl); x.closePath(); x.fill();
+    x.fillStyle=v3rgba(o.P.rim||'#ffffff',.35+(o.P.d||0)*.3); { const hw=Math.max(1,pw*.18), yb=topY+(wl-topY)*.92; x.beginPath(); x.moveTo(topX-pw*.42,topY); x.lineTo(topX-pw*.42+hw,topY); x.lineTo(xAt(yb)-pw*.5+hw,yb); x.lineTo(xAt(yb)-pw*.5,yb); x.closePath(); x.fill(); } /* the lit edge follows the pole's lean (Codex DL-R2-04) */
+    x.fillStyle=HK.n(o,'#3a3a36'); x.fillRect(topX-pw*.55,topY-pw*.9,pw*1.1,pw*.9);
+    x.fillStyle=v3rgba(HK.n(o,'#4a5a3a'),.7); x.fillRect(xAt(wl)-pw/2,wl-H*.008,pw,H*.008);
+    x.strokeStyle=v3rgba(mix(o.P.wTop||'#7ad8d0','#ffffff',.6),.55); x.lineWidth=1; x.beginPath(); x.ellipse(xAt(wl),wl+1,pw*2.4,pw*.45,0,0,7); x.stroke();
+    x.strokeStyle=HK.n(o,'#c8a878'); x.lineWidth=1.1; x.beginPath(); const ry=topY+(wl-topY)*.18; x.moveTo(xAt(ry)+pw*.4,ry); x.quadraticCurveTo((xAt(ry)+g.x0)/2,y+H*.004,g.x0+W*.004,y-H*.002); x.stroke(); }
 };

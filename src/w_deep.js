@@ -2,6 +2,7 @@
 // Midnight Deep: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene itself, then every piece drawn on top, in the
 // order they draw (each hook: land = the cached still scenery, sky, live = moving things, fore = the bottom edge). Shared layers
 // (weather, the float's wake, wind gusts, depth haze and motes) are added here by name, at their place in that order. Its colours stay
+const DEEP_LOBES=[[-.32,.05,.3,.6],[0,-.12,.36,.85],[.3,0,.28,.62],[-.1,.15,.42,.45]]; /* the shape of every storm cloud mass, made once (Codex DL-07) */
 // in V3PAL (f_v3scene.js / f2_areas.js) and shared drawing helpers stay in their files.
 // =====================================================================
 V3SCENES.deep = {
@@ -10,9 +11,14 @@ V3SCENES.deep = {
   // lightning: every few seconds, a flash (with a bolt now and then); everything else reads it from here
   flash(t){ const per=7.3, k=t%per, n=Math.floor(t/per), strike=v3rng(n*31+7)()<.7; if(!strike) return 0; return k<.08?1:k<.16?.25:k<.24?.8:Math.max(0,1-(k-.24)/.5)*.35; },
   sky(P,t,hz){ const fl=this.flash(t);
-    // low clouds in heavy bands racing overhead
-    for(let b=0;b<4;b++){ const y=hz*(.08+b*.2), sp=W*.02*(1+b*.6), off=(t*sp)%(W*.5); g.fillStyle=v3rgba(b%2?P.cl1:P.cl2,.75);
-      g.beginPath(); g.moveTo(-W*.5+off,y-hz*.06); for(let i=0;i<=12;i++){ const X=-W*.5+off+i*W*.17; g.quadraticCurveTo(X-W*.05,y-hz*(.11+.04*Math.sin(i*1.9+b)),X+W*.04,y-hz*.05); } g.lineTo(W*1.5,y+hz*.06); for(let i=12;i>=0;i--){ const X=-W*.5+off+i*W*.17; g.quadraticCurveTo(X,y+hz*(.08+.03*Math.sin(i*2.3+b)),X-W*.08,y+hz*.04); } g.closePath(); g.fill(); }
+    /* storm clouds (overnight batch 2026-12-01, ChatGPT: "stacked strips of gray ... irregular cloud masses with different shapes and depths"):
+       four layers of separate lumpy masses, each of its own width and height, darker underneath, the far layers slower and paler; their tops
+       light up when the lightning flashes */
+    for(let b=0;b<4;b++){ const yb=hz*(.07+b*.19), sp=W*.018*(1+b*.6), col=b%2?P.cl1:P.cl2, under=mix(col,'#000000',.35), lobes=[];
+      for(let i=0;i<8;i++){ const mw=W*(.2+((i*37+b*11)%10)/10*.22), mh=hz*(.08+((i*53+b*7)%10)/10*.08), cx=((i*W*.21+b*W*.13+t*sp)%(W*1.7))-W*.35, cy=yb+hz*(((i*29+b*5)%10)/10-.5)*.06; lobes.push([cx,cy,mw,mh]); }
+      g.fillStyle=v3rgba(under,.7); g.beginPath(); for(const [cx,cy,mw,mh] of lobes){ g.moveTo(cx+mw*.6,cy+mh*.25); g.ellipse(cx,cy+mh*.25,mw*.6,mh*.55,0,0,7); } g.fill();
+      g.fillStyle=v3rgba(col,.78); g.beginPath(); for(const [cx,cy,mw,mh] of lobes){ for(const [fx,fy,rw,rh] of DEEP_LOBES){ g.moveTo(cx+mw*fx+mw*rw,cy+mh*fy); g.ellipse(cx+mw*fx,cy+mh*fy,mw*rw,mh*rh,0,0,7); } } g.fill();
+      if(fl>.05){ g.fillStyle=v3rgba('#dfe8ff',fl*.35*(1-b*.15)); g.beginPath(); for(const [cx,cy,mw,mh] of lobes){ g.moveTo(cx+mw*.3,cy-mh*.55); g.ellipse(cx,cy-mh*.55,mw*.3,mh*.25,0,0,7); } g.fill(); } }
     if(fl>0){ g.fillStyle=v3rgba('#dfe8ff',fl*.35); g.fillRect(0,0,W,hz+2);
       const n=Math.floor(t/7.3), r=v3rng(n*13+3), bx=W*(.35+r()*.55); if((t%7.3)<.26 && (t%7.3)>.0){ g.strokeStyle=v3rgba('#ffffff',.9); g.lineWidth=2; g.beginPath(); let X=bx, Y=hz*.15; g.moveTo(X,Y); while(Y<hz){ X+=(r()-.5)*W*.03; Y+=hz*(.05+r()*.06); g.lineTo(X,Math.min(Y,hz)); if(r()<.25){ g.moveTo(X,Y); g.lineTo(X+(r()-.5)*W*.05,Y+hz*.07); g.moveTo(X,Math.min(Y,hz)); } } g.stroke(); v3glow(g,bx,hz*.5,hz*.6,'rgba(220,230,255,.7)',.5); } } },
   land(x,P,hz,cnv){
@@ -25,10 +31,10 @@ V3SCENES.deep = {
     // a huge swell: tall dark rollers with streaked faces and wind-torn crests
     const foam=mix(P.wTop,'#ffffff',.6), N=6;
     for(let r0=0;r0<N;r0++){ const u=((t*.03+r0/N)%1), y=hz+H*.02+Math.pow(u,1.5)*(H-hz)*1.05, amp=2+u*H*.045, a=Math.sin(u*Math.PI), sp=W*(.38-u*.12), off=r0*173;
-      if(a<.05) continue; const wy=X=>y-amp*(.5+.5*Math.sin((X+off)/sp*Math.PI*2+t*.5));
-      g.fillStyle=v3rgba(P.wBot,.3*a); g.beginPath(); g.moveTo(0,y+amp*3); for(let X=0;X<=W+10;X+=10) g.lineTo(X,wy(X)+amp*1.6); g.lineTo(W,y+amp*4); g.closePath(); g.fill();
-      g.fillStyle=v3rgba(mix(P.wTop,'#dfe8ff',fl*.6),(.2+fl*.25)*a); g.beginPath(); g.moveTo(0,y+amp); for(let X=0;X<=W+10;X+=10) g.lineTo(X,wy(X)); for(let X=W+10;X>=0;X-=10) g.lineTo(X,wy(X)+amp*.8); g.closePath(); g.fill();
-      g.strokeStyle=v3rgba(foam,.4*a); g.lineWidth=Math.max(1,u*3); g.beginPath(); for(let X=0;X<=W;X+=7){ if(V3CN((X+off)*.011+r0*1.7+t*.08)>.45){ g.moveTo(X,wy(X)); g.lineTo(X+7,wy(X+7)); } } g.stroke();
+      if(a<.05) continue; const wy=X=>y-amp*(.5+.5*Math.sin((X+off)/sp*Math.PI*2+t*.5)), B=v3crestFill(wy,16,W+16), nB=V3CREST.n; /* the crest once, for both fills (Codex audit P02) */
+      g.fillStyle=v3rgba(P.wBot,.3*a); g.beginPath(); g.moveTo(0,y+amp*3); for(let i=0;i<nB;i++) g.lineTo(i*16,B[i]+amp*1.6); g.lineTo(W,y+amp*4); g.closePath(); g.fill();
+      g.fillStyle=v3rgba(mix(P.wTop,'#dfe8ff',fl*.6),(.2+fl*.25)*a); g.beginPath(); g.moveTo(0,y+amp); for(let i=0;i<nB;i++) g.lineTo(i*16,B[i]); for(let i=nB-1;i>=0;i--) g.lineTo(i*16,B[i]+amp*.8); g.closePath(); g.fill();
+      g.strokeStyle=v3rgba(foam,.4*a); g.lineWidth=Math.max(1,u*3); g.beginPath(); for(let X=0;X<=W;X+=12){ if(V3CN((X+off)*.011+r0*1.7+t*.08)>.45){ g.moveTo(X,wy(X)); g.lineTo(X+12,wy(X+12)); } } g.stroke();
       if(FX&&u>.4){ g.fillStyle=v3rgba(foam,.45*a); for(let i=0;i<10;i++){ const X=((i*151+off+t*W*.03)%W), k=((t*1.6+i*.31)%1); g.globalAlpha=(1-k)*a*.8; g.beginPath(); g.arc(X-k*W*.02,wy(X)-k*amp*1.6+k*k*amp,1+u*1.4,0,7); g.fill(); } g.globalAlpha=1; } }
     // a whale's tail lifts out of the swell, pours water, and slides back under
     { const per=23, k=(t%per)/per; if(k<.22){ const e=k/.22, up=Math.sin(e*Math.PI), wx=W*.7, wy=hz+H*.16, s=H*.024, wc=mix('#26303a',P.wMid,.12+P.night*.3);
@@ -39,8 +45,8 @@ V3SCENES.deep = {
         if(FX){ g.fillStyle=v3rgba(foam,.7*up); for(let i=0;i<9;i++){ const kk=((t*2+i*.27)%1); g.fillRect(wx+(i-4)*s*.9,wy-s*3*up+kk*s*3,1.3,2.4); } }
         g.strokeStyle=v3rgba(foam,.5*up); g.lineWidth=1.4; g.beginPath(); g.ellipse(wx,wy,s*3*(1+e),s*.5,0,0,7); g.stroke(); } }
     // rain sheets slanting in the wind, in two depths
-    if(FX){ for(let L=0;L<2;L++){ const n=L?70:50, len=H*(L?.05:.03), sl=len*(W*.25)/(H*1.4), al=L?.32:.2; g.strokeStyle=v3rgba(mix('#c8d4e8',P.rim,.3),al+fl*.3); g.lineWidth=L?1.1:.8; g.beginPath();
-      for(let i=0;i<n;i++){ const sp=(L?1.6:1.1)*(.8+((i*37)%10)/25), X=((i*83.7+t*W*.25*sp)%(W+sl*4))-sl*2, Y=((i*61.3+t*H*1.4*sp)%(H+len))-len; g.moveTo(X,Y); g.lineTo(X+sl,Y+len); } g.stroke(); } } /* each streak lies along its own fall, down and with the wind (2026-11-30) */
+    if(FX){ const rc=mix('#c8d4e8',P.rim,.3); for(let L=0;L<2;L++){ const n=L?70:50, len=H*(L?.05:.03), sl=len*(W*.25)/(H*1.4), al=L?.32:.2, sp2=v3streak(len,sl,L?1.1:.8,rc); g.globalAlpha=Math.min(1,al+fl*.3);
+      for(let i=0;i<n;i++){ const sp=(L?1.6:1.1)*(.8+((i*37)%10)/25), X=((i*83.7+t*W*.25*sp)%(W+sl*4))-sl*2, Y=((i*61.3+t*H*1.4*sp)%(H+len))-len; g.drawImage(sp2.c,X-sp2.ox,Y-sp2.oy,sp2.cw,sp2.ch); } } g.globalAlpha=1; } /* each streak lies along its own fall, down and with the wind (2026-11-30); stamped from one picture per depth (overnight 2026-12-01: the screen-wide paths cost the graphics card) */
     // the flash lights the whole sea for a moment
     if(fl>0){ g.fillStyle=v3rgba('#dfe8ff',fl*.14); g.fillRect(0,hz,W,H-hz); }
     v3fishRing(P,t,hz,8.3,.45,.88);

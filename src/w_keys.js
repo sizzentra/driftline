@@ -10,14 +10,15 @@ V3SCENES.keys={
     for(const [ix,iw] of [[.12,.12],[.46,.08],[.86,.14]]){ x.fillStyle=mix(P.sand,P.farHaze,.2+P.night*.45); x.beginPath(); x.ellipse(W*ix,hz,W*iw*1.04,H*.0045,0,Math.PI,0); x.fill(); }
     // Cam's list #3: the long road bridge between the keys, bigger: a flat concrete deck on piers with a hump in the middle for boats,
     // a guard rail along it; traffic drives along it (live layer below). Side view: deck, rail and piers, no top-down road
-    { const N=c0=>mix(c0,P.farHaze,.28+P.night*.35), dk=H*.011, x0=W*.04, x1=W*.96;
-      x.fillStyle=N('#8a8e94'); for(let i=0;i<=46;i++){ const px=x0+(x1-x0)*i/46, top=keysDeck(px,hz)+dk; x.fillRect(px-H*.0025,top,H*.005,hz-top); } /* piers down to the water */
+    { const N=c0=>mix(c0,P.farHaze,.28+P.night*.35), dk=H*.011, x0=-W*.02, x1=W*1.02; /* the road runs on past both edges of the screen, never ending in the air (overnight 2026-12-01, ChatGPT: "It should not abruptly stop in open sky or water") */
+      x.fillStyle=N('#8a8e94'); for(let i=0;i<=50;i++){ const px=x0+(x1-x0)*i/50, top=keysDeck(px,hz)+dk; x.fillRect(px-H*.0025,top,H*.005,hz-top); } /* piers down to the water */
       x.fillStyle=N('#dcdad4'); x.beginPath(); x.moveTo(x0,keysDeck(x0,hz)); for(let i=1;i<=60;i++){ const px=x0+(x1-x0)*i/60; x.lineTo(px,keysDeck(px,hz)); } for(let i=60;i>=0;i--){ const px=x0+(x1-x0)*i/60; x.lineTo(px,keysDeck(px,hz)+dk); } x.closePath(); x.fill();
       x.strokeStyle=N('#f4f2ee'); x.lineWidth=Math.max(1,H*.0016); x.beginPath(); for(let i=0;i<=60;i++){ const px=x0+(x1-x0)*i/60, py=keysDeck(px,hz)-H*.0035; i?x.lineTo(px,py):x.moveTo(px,py); } x.stroke(); /* the guard rail */
-      x.fillStyle=N('#6a6e74'); x.fillRect(x0,keysDeck(x0,hz)+dk-H*.0015,x1-x0,H*.0015); }
+      x.fillStyle=N("#6a6e74"); x.beginPath(); for(let i=0;i<=60;i++){ const px=x0+(x1-x0)*i/60; x.lineTo(px,keysDeck(px,hz)+dk-H*.0015); } for(let i=60;i>=0;i--){ const px=x0+(x1-x0)*i/60; x.lineTo(px,keysDeck(px,hz)+dk+H*.0022); } x.closePath(); x.fill(); } /* the beam under the deck follows the hump too */
     waMore('keys','shore',x,P,hz); v3water(x,P,hz,cnv,.3); waMore('keys','water',x,P,hz);
     // seagrass beds and sand patches seen through the shallow water
-    { const r=v3rng(17); for(let i=0;i<14;i++){ const px=W*r(), py=hz+H*(.12+r()*.8), s=H*(.03+r()*.05); x.fillStyle=v3rgba(i%3?mix(P.sand,P.wMid,.5):mix('#3a7a4a',P.wMid,.5),.35); x.beginPath(); x.ellipse(px,py,s*2.2,s*.5,0,0,7); x.fill(); } } },
+    { const cg=x.createLinearGradient(0,hz,0,H); cg.addColorStop(0,v3rgba(P.wBot,0)); cg.addColorStop(.3,v3rgba(P.wBot,.08)); cg.addColorStop(1,v3rgba(P.wBot,.12)); x.fillStyle=cg; for(const sh of [0,W*.03]){ x.beginPath(); x.moveTo(W*.42+sh,hz+H*.02); x.bezierCurveTo(W*.5,hz+H*.15,W*.4,hz+H*.35,W*.52,H); x.lineTo(W*.86-sh*2,H); x.bezierCurveTo(W*.7-sh,hz+H*.35,W*.66-sh,hz+H*.12,W*.55-sh,hz+H*.02); x.closePath(); x.fill(); } } /* a deeper channel, two soft layers so its edges blur winding through the flats (overnight 2026-12-01, ChatGPT: depth variation, slightly darker channels) */
+    { const r=v3rng(17); for(let i=0;i<14;i++){ const px=W*r(), py=hz+H*(.12+r()*.8), s=H*(.03+r()*.05); x.fillStyle=v3rgba(i%3?mix(P.sand,P.wMid,.5):mix('#3a7a4a',P.wMid,.5),.35); x.beginPath(); for(let k=0;k<5;k++){ const ox=(r()-.5)*s*2.6, oy=(r()-.5)*s*.35, rw=s*(.7+r()*.9), rh=s*(.22+r()*.22); x.moveTo(px+ox+rw,py+oy); x.ellipse(px+ox,py+oy,rw,rh,(r()-.5)*.2,0,7); } x.fill(); } } }, /* ragged beds from overlapping lobes, never one smooth oval (overnight 2026-12-01) */
   /* a green channel marker on its piling with a pelican resting on top (overnight 2026-11-23): drawn whether or not effects are on, so it never vanishes */
   marker(P,t,hz){
     { const mx=W*.33, base=hz+H*.1, top=base-H*.07, N=c0=>mix(c0,P.wMid,P.night*.55), pw=Math.max(3,W*.004); g.fillStyle=N('#6a5a4a'); g.fillRect(mx-pw/2,top,pw,base-top+H*.01); g.fillStyle=v3rgba('#ffffff',.25*(1-P.night*.5)); g.fillRect(mx-pw*1.5,base+H*.008,pw*3,1.2);
@@ -43,7 +44,7 @@ WA_MORE.keys={
     live(x,P,hz,t){ const FX=S.settings.effects;
       /* Cam's list #3: traffic on the bridge, both ways (cars and minivans, now and then a box truck or a semi); each fades in and out at the
          bridge's ends behind the keys' trees, never popping up in the open */
-      { const x0=W*.04, x1=W*.96, span=x1-x0, KINDS=['car','van','car','box','car','semi','car','van'], COLS=['#c8302a','#2a5a9a','#f0f0ec','#1f6a4a','#d8a020','#3a3a42','#8a2a6a','#e86a2a'];
+      { const x0=-W*.06, x1=W*1.06, span=x1-x0, /* cars drive on off the screen now the road does (overnight 2026-12-01) */ KINDS=['car','van','car','box','car','semi','car','van'], COLS=['#c8302a','#2a5a9a','#f0f0ec','#1f6a4a','#d8a020','#3a3a42','#8a2a6a','#e86a2a'];
         for(let i=0;i<8;i++){ const dir=i%2?-1:1, v=W*(.018+((i*37)%11)*.0016)*(KINDS[i]==='semi'||KINDS[i]==='box'?.8:1), per=span/v+4+(i%3)*3, q=((t+i*9.3)%per)*v/span;
           if(q>1) continue; const px=dir>0?x0+q*span:x1-q*span, a=Math.min(1,Math.min(px-x0,x1-px)/(W*.05)); if(a<=0) continue; keysVehicle(px,keysDeck(px,hz)-(dir>0?H*.0012:0),dir,KINDS[i],COLS[i],P,a); } }
       /* Cam's list #3: a speedboat now and then, and sport-fishing boats ripping by on the far water */

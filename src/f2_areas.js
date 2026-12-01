@@ -41,8 +41,14 @@ function v3water(x,P,hz,cnv,reflA=.38){ const wg=x.createLinearGradient(0,hz,0,H
   x.fillStyle=v3rgba(P.wTop,.35); for(let i=0;i<9;i++){ const y=hz+3+i*i*1.6; x.fillRect(0,y,W,1); }
   x.fillStyle=v3rgba(P.rim,.28+P.d*.2); x.fillRect(0,hz,W,1.2); }
 // sun or moon glitter column on the water
-function v3glitter(P,t,hz,sun){ if(sun.vis<=.05) return; const gx=clamp(sun.x,W*.05,W*.95); g.fillStyle=v3rgba(sun.up?P.glow:'#dfe6ff',.9*sun.vis);
-  for(let i=0;i<10;i++){ const y=hz+3+i*i*2.1; if(y>H*.8) break; const w2=(W*.07-i*W*.005)*(.7+.3*Math.sin(t*2.3+i*1.7)); const off=Math.sin(t*1.3+i*2.1)*W*.006; g.globalAlpha=(.85-i*.07)*sun.vis*(.6+.4*Math.sin(t*3+i)); g.fillRect(gx-w2/2+off,y,w2,1.6+i*.15); } g.globalAlpha=1; }
+/* the sun's or moon's reflection (overnight batch 2026-12-01, ChatGPT: "the lack of convincing sunlight, moonlight and water effects"; it was ten
+   faint dashes): a soft column of light under the disc, longer and warmer when it is low, shorter when it is high, broken into shimmering
+   dashes that spread wider toward the viewer; silver for the moon. One function for every water, so each keeps its own light colour (P.glow) */
+function v3glitter(P,t,hz,sun){ if(sun.vis<=.05) return; const gx=clamp(sun.x,W*.05,W*.95), el=clamp((hz-sun.y)/(hz*.8),0,1), low=1-el, col=sun.up?mix(P.glow,'#fff4d8',.35):'#e4ecff';
+  const L=(H-hz)*(.38+.5*low), cw=W*(.035+.03*low), v=sun.vis*(sun.up?1:.85);
+  const a0=g.globalAlpha, cg=g.createLinearGradient(0,hz,0,hz+L); cg.addColorStop(0,v3rgba(col,1)); cg.addColorStop(1,v3rgba(col,0)); g.fillStyle=cg; for(let k=0;k<3;k++){ const w2=cw*(1-k*.32); g.globalAlpha=a0*v*(.07+k*.03); g.fillRect(gx-w2/2,hz,w2,L); } g.globalAlpha=a0; /* one gradient for the three bands (Codex DL-R2-07) */
+  g.fillStyle=v3rgba(col,1); for(let i=0;i<24;i++){ const u=i/24, y=hz+2+L*u*u*1.02; if(y>H) break; const spread=cw*(.35+u*1.1), w2=spread*(.25+.45*(.5+.5*Math.sin(t*2.1+i*2.7))), off=Math.sin(t*1.1+i*1.9)*spread*.35;
+    g.globalAlpha=v*(.8-u*.6)*(.55+.45*Math.sin(t*2.9+i*1.3)); if(g.globalAlpha<=.01) continue; g.fillRect(gx-w2/2+off,y,w2,1.2+u*2.2); } g.globalAlpha=a0; }
 function v3mist(P,t,hz,a){ if(!S.settings.effects||a<=.02) return; for(let i=0;i<2;i++){ const mx=((t*(6+i*3)+i*W*.4)%(W*1.6))-W*.3, my=hz+H*(.02+i*.05), mw=W*.7; const mg=g.createLinearGradient(mx,0,mx+mw,0); const mc=mix(P.farHaze,'#ffffff',.4); mg.addColorStop(0,v3rgba(mc,0)); mg.addColorStop(.5,v3rgba(mc,a)); mg.addColorStop(1,v3rgba(mc,0)); g.fillStyle=mg; g.fillRect(mx,my,mw,H*.025); } }
 function v3fishRing(P,t,hz,per,x0,x1){ const k=(t%per)/per, i=Math.floor(t/per), rr=v3rng(i*97+5)(), fx=W*(x0+rr*(x1-x0)), fy=hz+H*(.08+((i*37)%10)/10*.25);
   if(k<.55){ const e=k/.55; g.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.7),.6*(1-e)); g.lineWidth=1.2; g.beginPath(); g.ellipse(fx,fy,4+e*W*.03,1.5+e*H*.012,0,0,7); g.stroke(); g.beginPath(); g.ellipse(fx,fy,2+e*W*.018,1+e*H*.007,0,0,7); g.stroke(); } }

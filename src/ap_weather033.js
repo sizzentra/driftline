@@ -31,11 +31,14 @@ function wx3Sky(P,t,hz){ const k=wx3k(), a=wx3A(); if(a<.01) return; const night
     /* director, 2026-11-22 ("choppy, as if drawn in steps"): high graphics repaint the curtains every frame in strips half as wide; phones keep ~20 a second */
     const HI=typeof gfxHigh==='function'&&gfxHigh(); if(AU.w!==cw||AU.h!==chh||Math.abs(t-AU.t)>(HI?0:.05)){ if(AU.w!==cw||AU.h!==chh){ AU.c.width=cw; AU.c.height=chh; AU.w=cw; AU.h=chh; }
       AU.t=t; const o=AU.c.getContext('2d'); o.setTransform(1,0,0,1,0,0); o.clearRect(0,0,cw,chh); o.setTransform(q,0,0,q,0,0); o.globalCompositeOperation='lighter';
-      const cs=['90,255,170','150,110,255','90,220,255'], sw=Math.max(3,W/(HI?160:80));
-      for(let b=0;b<3;b++){ const y0=hz*(.18+b*.11);
-        // one shared gradient per ribbon (light at the curtain's foot, fading up); each strip just moves and dims it
-        const gr=o.createLinearGradient(0,y0+hz*.08,0,y0-hz*.24); gr.addColorStop(0,'rgba('+cs[b]+',0)'); gr.addColorStop(.25,'rgba('+cs[b]+',1)'); gr.addColorStop(1,'rgba('+cs[b]+',0)'); o.fillStyle=gr;
-        for(let X=0;X<=W;X+=sw){ const dy=Math.sin(X*.006+t*.25+b*1.7)*hz*.06+Math.sin(X*.017+t*.5)*hz*.02; o.globalAlpha=.16+.12*Math.sin(X*.03+t*1.3+b*2); o.save(); o.translate(0,dy); o.fillRect(X,y0-hz*.24,sw+1,hz*.32); o.restore(); } } }
+      /* overnight batch 2026-12-01 (ChatGPT: the aurora "should feel like soft moving curtains", not stripes): each ribbon is one folded curtain,
+         brightest along its lower hem and fading up, its height breathing along its length, with a few faint rays inside it; one shape per
+         ribbon instead of ~240 strips (also Codex audit P05). Colours as before: green, violet, cyan */
+      const cs=['90,255,170','150,110,255','90,220,255'], step=Math.max(6,W/(HI?140:70));
+      for(let b=0;b<3;b++){ const y0=hz*(.2+b*.11), hem=X=>y0+Math.sin(X*.0045+t*.22+b*1.7)*hz*.06+Math.sin(X*.013-t*.31+b)*hz*.025, ht=X=>hz*(.12+.1*(.5+.5*Math.sin(X*.007+t*.17+b*2.3)))*(.6+.4*Math.sin(X*.0021+b*1.1+t*.05));
+        const gr=o.createLinearGradient(0,y0+hz*.06,0,y0-hz*.3); gr.addColorStop(0,'rgba('+cs[b]+',0)'); gr.addColorStop(.18,'rgba('+cs[b]+',.9)'); gr.addColorStop(.45,'rgba('+cs[b]+',.35)'); gr.addColorStop(1,'rgba('+cs[b]+',0)'); o.fillStyle=gr;
+        o.globalAlpha=b===0?.42:.3; o.beginPath(); o.moveTo(-step,hem(-step)+hz*.02); for(let X=-step;X<=W+step;X+=step) o.lineTo(X,hem(X)+hz*.02); for(let X=W+step;X>=-step;X-=step) o.lineTo(X,hem(X)-ht(X)); o.closePath(); o.fill(); o.save(); o.clip(); /* the rays are clipped to this curtain (Codex DL-R2-01) */
+        for(let i=0;i<34;i++){ const X=((i*W/34*1.37+b*97+t*W*.004*(1+i%3))%(W+40))-20, w=W*(.004+((i*7)%5)*.002), y1=hem(X); o.globalAlpha=(.1+.08*Math.sin(t*.9+i*2.1+b))*(b===0?1:.7); if(o.globalAlpha<=0) continue; o.fillRect(X,y1-ht(X)*1.1,w,ht(X)*1.1+hz*.04); } o.restore(); } } /* rays stay inside the curtain (Codex DL-06, DL-R2-01) */
     g.save(); g.globalCompositeOperation='lighter'; g.globalAlpha=A; g.drawImage(AU.c,0,0,cw/q,chh/q); g.restore(); }
   if(k==='Blood Moon'){ const tint=g.createLinearGradient(0,0,0,hz); tint.addColorStop(0,'rgba(60,0,12,'+(.35*a)+')'); tint.addColorStop(1,'rgba(150,20,30,'+(.25*a)+')'); g.fillStyle=tint; g.fillRect(0,0,W,hz+1);
     // by day the blood moon hangs in its own spot here; at night it is drawn in the moon's place by the scene (wx3BloodMoonDisc),

@@ -16,18 +16,29 @@ V3SCENES.frost = {
       g.strokeStyle=v3rgba(mix(col,"#ffffff",.4),al*.35); g.lineWidth=3; g.beginPath(); g.moveTo(pts[0][0],pts[0][1]); for(const [X,Y] of pts) g.lineTo(X,Y); g.stroke(); }
     g.restore(); },
   land(x,P,hz,cnv){
-    /* map redo (director, 2026-11-22: "this is where mountains belong, but they have no real shape… bigger"): its own jagged alpine range,
-       not the shared one: sharp summits with ridges running down, every face split into a sunlit side and a shadow side, snow on the
-       upper faces, a glacier tongue in each big gully, and a lower dark-rock spur in front */
-    { const pk=[[.04,.2],[.16,.34],[.27,.24],[.38,.4],[.5,.27],[.6,.36],[.72,.22],[.83,.38],[.95,.26],[1.05,.2]], lit=mix(P.far,'#ffffff',.22), sh=mix(P.far,'#141a3a',.32), sn=P.snow||'#f4f8ff', snS=mix(sn,'#8a9ac8',.4);
-      const pts=[[-W*.02,hz+1]]; for(let i=0;i<pk.length;i++){ const [f,h]=pk[i]; pts.push([W*f,hz-H*h]); if(i<pk.length-1){ const g2=pk[i+1]; pts.push([W*(f+g2[0])/2+W*.012*((i%2)?1:-1),hz-H*Math.min(h,g2[1])*(.55+((i*7)%3)*.06)]); } } pts.push([W*1.06,hz+1]);
-      x.fillStyle=sh; x.beginPath(); x.moveTo(pts[0][0],pts[0][1]); for(const p of pts) x.lineTo(p[0],p[1]); x.closePath(); x.fill();
-      for(let i=1;i<pts.length-1;i+=2){ const [px,py]=pts[i], L0=pts[i-1], R0=pts[i+1]; /* the sunlit face of each summit: from the summit down to the left saddle and the foot */
-        x.fillStyle=lit; x.beginPath(); x.moveTo(px,py); x.lineTo(L0[0],L0[1]); x.lineTo(L0[0]+(px-L0[0])*.6,hz+1); x.lineTo(px+(R0[0]-px)*.04,hz+1); /* the faces slope to the foot: no upright slabs */ x.closePath(); x.fill();
-        const sl=hz-(hz-py)*.55; x.fillStyle=sn; x.beginPath(); x.moveTo(px,py); x.lineTo(px+(L0[0]-px)*.62,py+(L0[1]-py)*.62); x.lineTo(px-(px-L0[0])*.18,sl); x.lineTo(px+(R0[0]-px)*.06,sl+H*.012); x.lineTo(px+(R0[0]-px)*.3,py+(R0[1]-py)*.4); x.closePath(); x.fill();
-        x.fillStyle=snS; x.beginPath(); x.moveTo(px,py); x.lineTo(px+(R0[0]-px)*.3,py+(R0[1]-py)*.4); x.lineTo(px+(R0[0]-px)*.06,sl+H*.012); x.closePath(); x.fill();
+    /* overnight batch 2026-12-01 (ChatGPT: "too geometric ... more like folded paper"; wanted asymmetric peaks, different ridge slopes,
+       secondary ridges, irregular snow, varied sizes, stronger separation between distant peaks): a pale far range behind; the main range's
+       ridgelines broken into shoulders and notches (every summit different); snow ending in a ragged line of its own per peak; the gully
+       glaciers taper and fade instead of standing as white slabs */
+    { const r=v3rng(4242), pk=[[.04,.2],[.15,.34],[.27,.23],[.385,.41],[.5,.26],[.6,.35],[.72,.21],[.835,.39],[.95,.25],[1.05,.19]], lit=mix(P.far,'#ffffff',.22), sh=mix(P.far,'#141a3a',.32), sn=P.snow||'#f4f8ff', snS=mix(sn,'#8a9ac8',.4);
+      { const fc=mix(P.far,P.farHaze,.55), fs=mix(fc,sn,.35); x.fillStyle=fc; x.beginPath(); x.moveTo(-2,hz+1); const fp=[]; for(let i=0;i<=16;i++){ const fx=W*(-.02+i*.068), fy=hz-H*(.13+.09*Math.abs(Math.sin(i*1.9+.4))+(i%3===1?.03:0)); fp.push([fx,fy]); x.lineTo(fx,fy); if(i<16) x.lineTo(fx+W*.034*(.6+r()*.8),hz-H*(.09+r()*.04)); } x.lineTo(W+2,hz+1); x.closePath(); x.fill();
+        x.fillStyle=v3rgba(fs,.7); for(const [fx,fy] of fp){ const d=(hz-fy)*.3; x.beginPath(); x.moveTo(fx,fy); x.lineTo(fx-d*.9,fy+d); x.lineTo(fx-d*.3,fy+d*.8); x.lineTo(fx+d*.1,fy+d*1.05); x.lineTo(fx+d*.7,fy+d*.85); x.closePath(); x.fill(); }
+        const fg=x.createLinearGradient(0,hz-H*.24,0,hz); fg.addColorStop(0,v3rgba(P.farHaze,0)); fg.addColorStop(1,v3rgba(P.farHaze,.55)); x.fillStyle=fg; x.fillRect(0,hz-H*.24,W,H*.24); }
+      const pts=[[-W*.02,hz+1]]; for(let i=0;i<pk.length;i++){ const [f,h]=pk[i]; pts.push([W*(f+(r()-.5)*.012),hz-H*h]); if(i<pk.length-1){ const g2=pk[i+1]; pts.push([W*(f+g2[0])/2+W*.014*((i%2)?1:-1),hz-H*Math.min(h,g2[1])*(.5+r()*.18)]); } } pts.push([W*1.06,hz+1]);
+      const sil=[]; for(let i=0;i<pts.length-1;i++){ const a=pts[i], b=pts[i+1]; sil.push(a); if(i===0||i===pts.length-2) continue; const n=2+(r()*2|0); for(let k=1;k<=n;k++){ const u=k/(n+1)+(r()-.5)*.08, jx=(r()-.5)*W*.006, jy=(r()-.35)*H*.022*(1+(i%3===0?1:0)); sil.push([a[0]+(b[0]-a[0])*u+jx,a[1]+(b[1]-a[1])*u+jy]); } } sil.push(pts[pts.length-1]);
+      const silPath=()=>{ x.beginPath(); x.moveTo(sil[0][0],sil[0][1]); for(const p of sil) x.lineTo(p[0],p[1]); x.closePath(); };
+      x.fillStyle=sh; silPath(); x.fill(); x.save(); silPath(); x.clip();
+      for(let i=1;i<pts.length-1;i+=2){ const [px,py]=pts[i], L0=pts[i-1], R0=pts[i+1], lean=(r()-.5)*.25;
+        x.fillStyle=lit; x.beginPath(); x.moveTo(px,py); x.lineTo(L0[0],L0[1]); x.lineTo(L0[0]+(px-L0[0])*(.55+lean*.4),hz+1); x.lineTo(px+(R0[0]-px)*(.04+lean*.2),hz+1); x.closePath(); x.fill();
+        /* a secondary ridge on the lit face: a darker spur running down from a shoulder */
+        x.fillStyle=v3rgba(sh,.35); x.beginPath(); const s0=[px+(L0[0]-px)*.35,py+(L0[1]-py)*.35]; x.moveTo(s0[0],s0[1]); x.lineTo(s0[0]-W*.004,hz-(hz-py)*.25); x.lineTo(s0[0]+W*.01,hz-(hz-py)*.2); x.closePath(); x.fill();
+        const depth=.27+r()*.16, sl=hz-(hz-py)*(1-depth); x.fillStyle=sn; x.beginPath(); x.moveTo(px,py); x.lineTo(px+(L0[0]-px)*.66,py+(L0[1]-py)*.66);
+        const n=7; for(let k=0;k<=n;k++){ const u=k/n, ex=px+(L0[0]-px)*.66*(1-u)+(R0[0]-px)*.3*u, ey=sl+(r()-.3)*(hz-py)*.16-(u>.85?(hz-py)*.12:0); x.lineTo(ex,ey); } x.lineTo(px+(R0[0]-px)*.3,py+(R0[1]-py)*.4); x.closePath(); x.fill();
+        x.fillStyle=snS; x.beginPath(); x.moveTo(px,py); x.lineTo(px+(R0[0]-px)*.3,py+(R0[1]-py)*.4); x.lineTo(px+(R0[0]-px)*.08,sl+(hz-py)*.05); x.closePath(); x.fill();
         x.strokeStyle=v3rgba(mix(sh,'#000000',.2),.5); x.lineWidth=1; x.beginPath(); x.moveTo(px,py); x.lineTo(px+(R0[0]-px)*.1,hz-(hz-py)*.25); x.stroke(); }
-      for(let i=2;i<pts.length-2;i+=2){ const [gx,gy]=pts[i]; x.fillStyle=v3rgba(mix(sn,'#a8c8e8',.35),.85); x.beginPath(); x.moveTo(gx-W*.006,gy+H*.004); x.quadraticCurveTo(gx,gy+(hz-gy)*.5,gx-W*.004,hz-H*.02); x.lineTo(gx+W*.012,hz-H*.02); x.quadraticCurveTo(gx+W*.006,gy+(hz-gy)*.4,gx+W*.006,gy+H*.004); x.closePath(); x.fill(); }
+      for(let i=2;i<pts.length-2;i+=2){ const [gx,gy]=pts[i], L=(hz-gy)*(.18+r()*.12), gw=W*(.003+r()*.002); const gg=x.createLinearGradient(0,gy,0,gy+L); gg.addColorStop(0,v3rgba(mix(sn,'#a8c8e8',.35),.55)); gg.addColorStop(1,v3rgba(mix(sn,'#a8c8e8',.35),0)); x.fillStyle=gg;
+        x.beginPath(); x.moveTo(gx-gw,gy+H*.004); x.quadraticCurveTo(gx-gw*.4,gy+L*.5,gx+gw*.2,gy+L); x.quadraticCurveTo(gx+gw*.9,gy+L*.45,gx+gw,gy+H*.004); x.closePath(); x.fill(); }
+      x.restore();
       const hzg=x.createLinearGradient(0,hz-H*.16,0,hz); hzg.addColorStop(0,v3rgba(P.farHaze,0)); hzg.addColorStop(1,v3rgba(P.farHaze,.5)); x.fillStyle=hzg; x.fillRect(0,hz-H*.16,W,H*.16);
       x.fillStyle=mix(sh,'#0a0e20',.25); x.beginPath(); x.moveTo(-2,hz+1); x.lineTo(-2,hz-H*.06); x.lineTo(W*.08,hz-H*.1); x.lineTo(W*.14,hz-H*.07); x.lineTo(W*.2,hz-H*.085); x.lineTo(W*.27,hz-H*.03); x.lineTo(W*.3,hz+1); x.closePath(); x.fill(); }
     // snowy rolling hills

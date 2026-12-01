@@ -741,3 +741,17 @@ From the Claude + Codex fishing audit (`docs/reviews/codex/2026-11-30_fishing_au
 | One per-fish fight reset (`ffFishReset`): a swallowing predator starts its own fight (no old move, cue, pull window, opening surge or used Second winds) and its stats count from its first update | `c2_fightfeel.js`, `n_play.js` |
 | Another water's odds (hunts) read from that water with a middle cast and no Second Bite boost from here | `c_logic.js` `catchOdds` |
 | Measured, unchanged: full-aquarium bonus cost about 0.1 ms of a 2.85 ms fight frame | (audit B10) |
+
+## Overnight environment batch (2026-12-01, test builds)
+Director: "Get to work, excited to see the progress tomorrow" (brief, ChatGPT's review and the performance requirement: `docs/reviews/overnight_*`; night log: `docs/reviews/overnight_maps_2026-12-01.md`).
+| Piece | Defined in | Rule |
+|---|---|---|
+| Willow from cached layers: a still layer + 12 curtain canvases, one repainted per frame on a light change; sway by skewing each curtain from its top; reflection flipped, half height | `f3_foliage.js` (`V3WIL`, `v3willowGeo`, `v3willowPaint`, `v3willow`) | the thumbnail swap in `cd_efficiency.js` saves and restores `V3WIL.geo`; `willowRepaintS` removed |
+| Shared crest buffer and streak sprites | `f_v3scene.js` (`V3CREST`, `v3crestFill`, `v3streak`) | Deep, Shelf and Reef reuse one Float32Array instead of new arrays each frame; streaks cached by size and colour, cleared above 24 |
+| Rain stamped from one cached sprite per band | `d_draw.js` (`RAIN_SPR`) | screen-wide thin-stroke paths were the graphics card's main cost in rain |
+| Sun and moon reflection column | `f2_areas.js` `v3glitter` | one function for the 17 waters that call it; colour from `P.glow`, silver for the moon |
+| Storm and rain sky | `f_v3scene.js` `v3Scene` | sun/moon visibility `clamp(1-gloom*1.25)`; drifting clouds mix toward grey with gloom |
+| Aurora curtains | `ap_weather033.js` `wx3Sky` | one filled curtain per ribbon + 34 faint rays into the same half-resolution canvas (was ~240 strips with save/restore each) |
+| `hfSink(x,P,wl,x0,x1,y1)` | `cv_homefmt.js` | covers supports under a home with the water's own colour at each depth; supports stop at `y1` (wl+H*.15) so the water carries on below them; used by Saltmarsh, Ember, Corporate and the Maplewoods trunk |
+| Per-water art | `w_river.js` (bridge approaches, vaults, cutwaters), `cw_skiff.js` (push pole, hull), `w_keys.js` (highway past the edges, ragged seagrass), `w_amazon.js` (`AMZ_FALL` waterfall), `w_frost.js` (mountains), `cw_homes.js` (Frostbite ice edge, Starfall flagstones, Buffet cracker deck), `w_starfall.js` (`ISL` islands), `w_olympus.js` (mountain, cloud banks, sunbeams), `cw_temple.js` (cloud base), `w_ember.js` (volcano), `w_deep.js` (cloud masses), `cw_castaway.js` (barrel raft), `w_buffet.js` (potato and gravy), `w_farm.js` (sunflowers), `w_nile.js` (pyramids), `cn_waterart.js` (Nile water colour, a Feel call), `w_circuit.js` (rippling grid, neon reflections), `w_maple.js` (beam collar, braces), `cw_bungalow.js` (sandbar inside the home picture) | the home picture is cut at `HF.pw()*1.14`: anything a home draws must stay inside it |
+| Performance | `w_deep.js`, `w_shelf.js` | Deep's rain sheets stamped; roller outlines at 16 px steps (Deep clear 8.6 -> 7.7 ms, rain 18 -> 11 ms on the 1.5x pane canvas) |

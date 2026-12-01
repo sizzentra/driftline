@@ -6,7 +6,15 @@ V3SCENES.nile={
   land(x,P,hz,cnv){
     wa.hills(x,hz,mix(P.sand,P.farHaze,.35),[[0,.03],[.25,.05],[.5,.03],[.75,.045],[1,.03]]);
     // pyramids and the sphinx
-    for(const [px,s] of [[.24,.16],[.34,.11],[.42,.07]]){ const b=hz-H*.01, h=H*s; x.fillStyle=mix(P.sand,P.farHaze,.15); x.beginPath(); x.moveTo(W*px-h,b); x.lineTo(W*px,b-h); x.lineTo(W*px+h,b); x.closePath(); x.fill(); x.fillStyle=mix(P.sandD,P.farHaze,.15); x.beginPath(); x.moveTo(W*px,b-h); x.lineTo(W*px+h,b); x.lineTo(W*px+h*.25,b); x.closePath(); x.fill(); }
+    /* overnight batch 2026-12-01 (ChatGPT: the pyramids "too close in shape and size ... one could be dominant, while others sit farther away ...
+       a subtle stone-block pattern"): the great pyramid in front with its courses and a pale capstone, a second one further back in the haze,
+       and a small stepped pyramid far off */
+    for(const [px,s,hv,kind,asp] of [[.44,.055,.55,'step',1.25],[.355,.1,.32,'plain',1.06],[.25,.17,.1,'great',1]]){ const b=hz-H*.01, h=H*s, hw=h*asp, cx=W*px, lit=mix(P.sand,P.farHaze,.15+hv*.5), shd=mix(P.sandD,P.farHaze,.15+hv*.5);
+      if(kind==='step'){ const n=5; for(let k=0;k<n;k++){ const y1=b-h*k/n, y2=b-h*(k+1)/n, w1=hw*(1-k/n*.85); x.fillStyle=lit; x.fillRect(cx-w1,y2,w1*2,y1-y2+.5); x.fillStyle=shd; x.fillRect(cx+w1*.25,y2,w1*.75,y1-y2+.5); } continue; }
+      x.fillStyle=lit; x.beginPath(); x.moveTo(cx-hw,b); x.lineTo(cx,b-h); x.lineTo(cx+hw,b); x.closePath(); x.fill(); x.fillStyle=shd; x.beginPath(); x.moveTo(cx,b-h); x.lineTo(cx+hw,b); x.lineTo(cx+hw*.25,b); x.closePath(); x.fill();
+      if(kind==='great'){ x.strokeStyle=v3rgba(shd,.45); x.lineWidth=1; x.beginPath(); for(let k=1;k<12;k++){ const yy=b-h*k/12, ww=hw*(1-k/12); x.moveTo(cx-ww,yy); x.lineTo(cx+ww,yy); } x.stroke();
+        x.fillStyle=mix('#fbf4e4',P.farHaze,.2+P.night*.5); x.beginPath(); x.moveTo(cx,b-h); x.lineTo(cx-hw*.09,b-h*.91); x.lineTo(cx+hw*.09,b-h*.91); x.closePath(); x.fill();
+        x.fillStyle=v3rgba(shd,.35); x.beginPath(); x.moveTo(cx-hw*.5,b-h*.5); x.lineTo(cx-hw*.42,b-h*.46); x.lineTo(cx-hw*.55,b-h*.4); x.closePath(); x.fill(); } } /* a weathered notch in its face */
     { const sx=W*.6, sb=hz-H*.008, s=H*.02; x.fillStyle=mix(P.sandD,P.farHaze,.2); x.fillRect(sx-s*3,sb-s*1.1,s*4.4,s*1.1); x.beginPath(); x.moveTo(sx+s*.6,sb-s*1.1); x.lineTo(sx+s*.9,sb-s*2.6); x.lineTo(sx+s*1.9,sb-s*2.4); x.lineTo(sx+s*1.9,sb-s*1.1); x.closePath(); x.fill(); x.fillRect(sx+s*1.4,sb-s*.6,s*1.6,s*.6); }
     for(const [px,hh,l] of [[.07,.1,.12],[.12,.08,-.1],[.78,.09,.1],[.9,.11,-.12]]) v3palm(x,W*px,hz-H*.006,H*hh,l,P,Math.round(px*100)+7);
     v3reeds(x,W*.68,W*.76,hz+H*.005,H*.035,mix('#6a8a3a',P.front,P.night*.5),73);

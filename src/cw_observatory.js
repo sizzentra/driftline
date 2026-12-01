@@ -26,9 +26,33 @@ const SO = {
     if(s===1) for(let k=0;k<3;k++) HK.circ(o,dx+dw/2,top+dw*.6+k*dh*.25,1.5,'#f0d080'); /* studded with stars */
     if(s===2) for(let k=0;k<5;k++) HK.line(o,[dx+dw*(k+.5)/5,top+dw*.3,dx+dw*(k+.5)/5,y],v3rgba('#b88aff',.8),1); /* a curtain of crystal beads */ },
   /* the floating island under the deck: a rock cone tapering to a point, crystals hanging, glowing roots, star-blossoms along its rim */
-  ground(o){ const y=o.dockY, q=o.x, N=c0=>HK.n(o,c0), x0=HF.x0(), xe=o.pw+W*.01, top=y+HK.fh(), tip=y+H*.2, mx=(x0+xe)/2+W*.01;
-    q.fillStyle=N('#4a3a5a'); q.beginPath(); q.moveTo(x0-W*.01,top); q.lineTo(xe,top); q.quadraticCurveTo(xe-W*.01,top+H*.06,mx+W*.04,tip-H*.03); q.lineTo(mx,tip); q.lineTo(mx-W*.05,tip-H*.05); q.quadraticCurveTo(x0,top+H*.07,x0-W*.01,top+H*.02); q.closePath(); q.fill();
-    q.fillStyle=N('#5a4a6e'); q.beginPath(); q.moveTo(x0-W*.01,top); q.lineTo(xe,top); q.quadraticCurveTo(xe-W*.02,top+H*.03,mx,top+H*.05); q.quadraticCurveTo(x0+W*.02,top+H*.04,x0-W*.01,top+H*.01); q.closePath(); q.fill(); /* the lit upper rock */
-    for(const [f,l] of [[.25,.05],[.45,.08],[.62,.06],[.8,.04]]){ const cx=x0+(xe-x0)*f, cy=top+H*.04; HK.poly(o,[cx-W*.005,cy,cx,cy+H*l,cx+W*.005,cy],v3rgba(f>.5?'#7ae0ff':'#b88aff',.85)); HK.line(o,[cx-W*.002,cy,cx,cy+H*l*.8],v3rgba('#ffffff',.5),1); } /* crystals hanging */
-    q.strokeStyle=v3rgba('#7ae0ff',.5); q.lineWidth=1; q.beginPath(); for(let k=0;k<5;k++){ const rx=mx-W*.04+k*W*.02; q.moveTo(rx,tip-H*.05+Math.abs(k-2)*H*.01); q.quadraticCurveTo(rx+W*.006,tip+H*.01,rx-W*.004,tip+H*.04); } q.stroke(); /* glowing roots trailing below */ }
+  /* the island (overnight batch 2026-12-01, director and ChatGPT: "a floating island that looks like an actual fragment of land suspended in the
+     sky"; it read as a dark wedge with a white slab on top and big identical spikes): an uneven top edge, layered rock that tapers unevenly to a
+     rounded tip off centre, cracks and glowing mineral seams, small crystal clusters growing out of it, broken chunks drifting under it and hanging roots */
+  ground(o){ const y=o.dockY, q=o.x, N=c0=>HK.n(o,c0), x0=HF.x0()-W*.012, xe=o.pw+W*.014, top=y+HK.fh()-H*.002, wd=xe-x0, mx=x0+wd*.6, tip=top+H*.21, r=v3rng(1414);
+    const body=p=>{ p.moveTo(x0,top); p.bezierCurveTo(x0-W*.008,top+H*.028,x0+wd*.05,top+H*.07,x0+wd*.18,top+H*.095); p.bezierCurveTo(x0+wd*.3,top+H*.12,x0+wd*.44,top+H*.16,mx-W*.014,tip-H*.012);
+      p.quadraticCurveTo(mx-W*.004,tip+H*.006,mx+W*.008,tip-H*.01); p.bezierCurveTo(x0+wd*.74,top+H*.16,x0+wd*.86,top+H*.1,xe-W*.004,top+H*.05); p.quadraticCurveTo(xe+W*.006,top+H*.024,xe,top); p.closePath(); };
+    // drifting broken chunks first (behind the island)
+    for(const [fx,dy,s] of [[.42,.235,.012],[.66,.255,.008],[.52,.29,.006]]){ const cx=x0+wd*fx, cy=top+H*dy, sz=H*s; HK.poly(o,[cx-sz,cy-sz*.3,cx-sz*.2,cy-sz,cx+sz*.9,cy-sz*.5,cx+sz*.6,cy+sz*.8,cx-sz*.5,cy+sz*.6],N('#3a2e4c')); HK.line(o,[cx-sz*.2,cy-sz,cx+sz*.9,cy-sz*.5],v3rgba('#b8a8e0',.45),1); }
+    q.fillStyle=N('#3a2d4c'); q.beginPath(); body(q); q.fill();
+    q.save(); q.beginPath(); body(q); q.clip();
+      // layered strata, curving down with the island, lighter toward the lit top
+      const bands=['#5e4f76','#544468','#4a3c5e','#433655','#3c304d','#352a45'];
+      for(let k=0;k<bands.length;k++){ const by=top+H*(.012+k*.03); q.fillStyle=N(bands[k]); q.beginPath(); q.moveTo(x0-W*.02,by); for(let i=0;i<=10;i++){ const xx=x0-W*.02+(wd+W*.04)*i/10; q.lineTo(xx,by+Math.sin(i*1.3+k*2.1)*H*.004+H*.012*Math.sin(i/10*Math.PI)); } q.lineTo(xe+W*.02,tip+H*.05); q.lineTo(x0-W*.02,tip+H*.05); q.closePath(); q.fill(); }
+      // cracks and glowing mineral seams
+      q.strokeStyle=N('#261d34'); q.lineWidth=Math.max(1,H*.0016); q.beginPath(); for(let i=0;i<5;i++){ let cx=x0+wd*(.15+i*.17), cy=top+H*(.03+r()*.02); q.moveTo(cx,cy); for(let s=0;s<4;s++){ cx+=(r()-.5)*W*.01; cy+=H*(.012+r()*.012); q.lineTo(cx,cy); } } q.stroke();
+      q.strokeStyle=v3rgba('#9ae8ff',.55); q.lineWidth=Math.max(.8,H*.0012); q.beginPath(); for(let i=0;i<3;i++){ const sx=x0+wd*(.28+i*.2), sy=top+H*(.06+i*.025); q.moveTo(sx,sy); q.quadraticCurveTo(sx+W*.012,sy+H*.006,sx+W*.022,sy-H*.002); } q.stroke();
+      // rim light on the upper edge and the sunward side
+      q.strokeStyle=v3rgba('#c8b8f0',.35); q.lineWidth=Math.max(1,H*.002); q.beginPath(); q.moveTo(xe-W*.002,top+H*.004); q.quadraticCurveTo(xe+W*.004,top+H*.026,xe-W*.006,top+H*.05); q.stroke();
+    q.restore();
+    // small crystal clusters growing out of the underside (different sizes and angles, never a row of identical spikes)
+    for(const [fx,fy,l,a,col] of [[.3,.105,.028,-.25,'#b88aff'],[.47,.15,.04,.12,'#7ae0ff'],[.55,.18,.022,-.1,'#b88aff'],[.72,.12,.03,.3,'#7ae0ff'],[.62,.2,.016,.0,'#d0b0ff']]){ const cx=x0+wd*fx, cy=top+H*fy, L2=H*l;
+      for(let j=0;j<3;j++){ const aj=a+(j-1)*.35, len=L2*(j===1?1:.6), wb=W*(j===1?.0045:.003); const ex=cx+Math.sin(aj)*len, ey=cy+Math.cos(aj)*len; HK.poly(o,[cx-wb,cy,ex,ey,cx+wb,cy],v3rgba(col,.88)); HK.line(o,[cx-wb*.3,cy,ex,ey],v3rgba('#ffffff',.45),1); } }
+    // roots hanging from the top edge, a little glow at their ends
+    q.strokeStyle=N('#4a3a30'); q.lineWidth=Math.max(1,H*.0015); q.beginPath(); for(const [fx,len] of [[.06,.06],[.12,.09],[.9,.05],[.96,.07]]){ const rx=x0+wd*fx; q.moveTo(rx,top+H*.008); q.quadraticCurveTo(rx+W*.006,top+H*len*.6,rx-W*.002,top+H*len); } q.stroke();
+    q.fillStyle=v3rgba('#9ae8ff',.6); for(const [fx,len] of [[.12,.09],[.96,.07]]){ q.beginPath(); q.arc(x0+wd*fx-W*.002,top+H*len,Math.max(1,H*.002),0,7); q.fill(); } },
+  /* a grassy lip along the island's top, over the edge of the moonstone floor, so the floor sits in the island instead of on it */
+  lip(o){ const q=o.x, x0=HF.x0()-W*.012, xe=o.pw+W*.014, top=o.dockY+HK.fh()-H*.002, r=v3rng(1415); q.fillStyle=HK.n(o,'#5a7a5a'); q.beginPath(); q.moveTo(x0,top+H*.004);
+    for(let i=0;i<=26;i++){ const xx=x0+(xe-x0)*i/26; q.lineTo(xx,top-H*(.003+r()*.006)); q.lineTo(xx+(xe-x0)/52,top+H*.002); } q.lineTo(xe,top+H*.006); q.closePath(); q.fill();
+    q.fillStyle=HK.n(o,'#7a9a6e'); q.beginPath(); for(let i=0;i<14;i++){ const xx=x0+(xe-x0)*(i+.5)/14; q.moveTo(xx,top); q.lineTo(xx+W*.002,top-H*(.006+r()*.005)); q.lineTo(xx+W*.004,top); } q.fill(); }
 };

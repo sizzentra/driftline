@@ -314,6 +314,7 @@ function drawHotspot(t){ const hs=G.hot; if(!hs) return; const fade=Math.min(1,h
   g.fillStyle='rgba('+rgb+','+(fade*.85)+')'; for(let i=0;i<5;i++){ const a=t*1.5+i*1.26; g.fillRect(x+Math.cos(a)*R*.6,y+Math.sin(a)*R*.18-3-Math.abs(Math.sin(t*3+i))*5,2,2); }
   if(hs.shiny){ for(let i=0;i<7;i++){ const k=(t*.45+i/7)%1, sx=x+Math.sin(i*2.3+t*.8)*R*.55, sy=y-4-k*R*1.4, s=1.2+2.2*Math.sin(k*Math.PI); g.globalAlpha=fade*Math.sin(k*Math.PI); g.fillStyle=i%2?'#ffffff':'#fff2a8'; g.beginPath(); g.moveTo(sx,sy-s); g.lineTo(sx+s*.3,sy-s*.3); g.lineTo(sx+s,sy); g.lineTo(sx+s*.3,sy+s*.3); g.lineTo(sx,sy+s); g.lineTo(sx-s*.3,sy+s*.3); g.lineTo(sx-s,sy); g.lineTo(sx-s*.3,sy-s*.3); g.fill(); } g.globalAlpha=1; } }
 
+const RAIN_SPR={k:'',c:[]}; /* the rain streak pictures, one per depth band (draw) */
 function draw(now){
   const L=curLoc(), p=phase(), t=now/1000, hz=HZ(), wx=weather(); const night=nightness(p);
   const dusk = Math.max(0, 1-Math.abs(p-.5)/.06) + Math.max(0,1-Math.min(Math.abs(p-1),p)/.06)*.7;
@@ -407,9 +408,14 @@ function draw(now){
     else { /* rain in three depths (director, 2026-11-30: "Rain is facing the wrong way"): every streak lies along the way its drop moves
          (down and with the wind, like the clouds), far drops fine, faint and slow, near ones longer, brighter and faster; dimmer at night */
       const wind=wx.k==='Storm'?.34:.14, hs=H/700, lw=Math.max(1,hs), nt=v3palette.v?(v3palette.v.night||0):0, rgb=nt>.5?'170,190,215':'210,225,238';
-      for(let band=0;band<3;band++){ g.strokeStyle='rgba('+rgb+','+((.1+band*.09)*(.45+.55*wa)*(1-nt*.25))+')'; g.lineWidth=lw*(.8+band*.45); g.beginPath();
+      /* each band's streak is drawn once into a small picture and stamped per drop (overnight 2026-12-01, measured: three screen-wide paths of
+         thin strokes cost the graphics card about 5 ms a frame at 2829x1431, the whole difference between rain and clear weather) */
+      const sk=W+'|'+H+'|'+DPR+'|'+wind+'|'+rgb; if(RAIN_SPR.k!==sk){ RAIN_SPR.k=sk; RAIN_SPR.c=[0,1,2].map(band=>{ const L=H*(.018+band*.014+.005), w2=lw*(.8+band*.45), pad=w2*1.5, cw=L*wind+pad*2, ch=L+pad*2, c=document.createElement('canvas'), dp=Math.min(2,DPR||1);
+          c.width=Math.max(1,Math.ceil(cw*dp)); c.height=Math.max(1,Math.ceil(ch*dp)); const x=c.getContext('2d'); x.scale(dp,dp); x.strokeStyle='rgb('+rgb+')'; x.lineWidth=w2; x.lineCap='round'; x.beginPath(); x.moveTo(pad,pad); x.lineTo(pad+L*wind,pad+L); x.stroke(); return {c,L,pad,cw:c.width/dp,ch:c.height/dp}; }); } /* the backing size over dp: rounding never bends the lean (Codex DL-05) */
+      for(let band=0;band<3;band++){ const sp=RAIN_SPR.c[band]; g.globalAlpha=(.1+band*.09)*(.45+.55*wa)*(1-nt*.25);
         for(let i=band;i<n;i+=3){ const d=drops[i], k=(d[2]-.6)/.6, v=H*(1.05+band*.45+k*.3), len=H*(.018+band*.014+k*.01), x=(((d[0]*1.2-.1)*W + t*v*wind)%(W*1.2)+W*1.2)%(W*1.2)-W*.1, y=((d[1]*H + t*v)%(H*1.1))-H*.05;
-          g.moveTo(x,y); g.lineTo(x+len*wind,y+len); } g.stroke(); }
+          if(y>H+lw*3||y+len<-lw*3||x>W+lw*3||x+len*wind<-lw*3) continue; /* wholly off screen: skipped (Codex audit P14) */ const s=len/sp.L; g.drawImage(sp.c,x-sp.pad*s,y-sp.pad*s,sp.cw*s,sp.ch*s); } }
+      g.globalAlpha=1;
       /* the rain lands: tiny splashes jump off the dock or deck, each a short-lived pair of droplets */
       { const pw=HF.pw(), sy=H*.6, m=Math.round((wx.k==='Storm'?14:8)*wa); g.strokeStyle='rgba('+rgb+','+(.45*(1-nt*.3))+')'; g.lineWidth=lw; g.beginPath();
         for(let i=0;i<m;i++){ const per=.32+(i%4)*.05, ph=(t/per+i*.37)%1, cyc=Math.floor(t/per+i*.37), r=((Math.sin((cyc*7+i)*12.9898)*43758.5)%1+1)%1, x=W*.01+r*(pw-W*.02), u=H*.006*Math.sin(ph*Math.PI), s=H*.004*(.6+ph);

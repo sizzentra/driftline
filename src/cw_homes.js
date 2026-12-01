@@ -70,7 +70,9 @@ hfMake('frost',{ name:'Ice shanty', hname:'ice shanty', ice:true, glow:'255,190,
     ['shelf',(o)=>{ const x0=HF.x0(), y=o.dockY, x=o.x, pw=o.pw+W*.012, wl=o.wl, r=v3rng(7); /* the ice shelf the camp stands on: snow on top, blue ice face, ragged foot with icicles, fading into the water */
       const g=x.createLinearGradient(0,y,0,wl+H*.04); g.addColorStop(0,HK.n(o,'#cfe0f4')); g.addColorStop(.6,HK.n(o,'#7a9ac8')); g.addColorStop(1,v3rgba(HK.n(o,'#4a6a9a'),0)); x.fillStyle=g;
       x.beginPath(); x.moveTo(x0,y); x.lineTo(pw,y); let px=pw; for(let k=0;k<=12;k++){ const u=k/12; px=pw-(pw-x0)*u; x.lineTo(px+(k%2?W*.004:-W*.003),wl+H*(.01+r()*.03)); } x.lineTo(x0,y); x.closePath(); x.fill();
-      { const d=H*.3, ug=x.createLinearGradient(0,wl,0,wl+d); ug.addColorStop(0,v3rgba(HK.n(o,'#9ab8e0'),.5)); ug.addColorStop(1,v3rgba(HK.n(o,'#4a6a9a'),0)); x.fillStyle=ug; x.beginPath(); x.moveTo(x0,wl); x.lineTo(pw,wl); x.lineTo(pw+W*.02,wl+d*.55); x.lineTo(pw-W*.01,wl+d); x.lineTo(x0,wl+d); x.closePath(); x.fill(); } /* most of the ice floats under the surface: a pale submerged mass fading into the deep (the shelf seemed to hover; 2026-11-30) */
+      { const d=H*.16, ug=x.createLinearGradient(0,wl,0,wl+d); ug.addColorStop(0,v3rgba(HK.n(o,'#9ab8e0'),.5)); ug.addColorStop(1,v3rgba(HK.n(o,'#4a6a9a'),0)); x.fillStyle=ug; x.beginPath(); x.moveTo(x0,wl); x.lineTo(pw,wl); const ri=v3rng(71); for(let k=1;k<=8;k++){ const u=k/8; x.lineTo(pw+W*(.012*Math.sin(u*2.6)-.06*u*u)+(ri()-.5)*W*.008,wl+d*u); } x.lineTo(x0,wl+d); x.closePath(); x.fill(); } /* most of the ice floats under the surface: a pale submerged mass fading into the deep (the shelf seemed to hover; 2026-11-30); its edge broken into steps and bulges, never one straight face (overnight 2026-12-01, ChatGPT) */
+      { const fx=pw+W*.012, fw=W*.022, fy=wl-H*.006; x.fillStyle=HK.n(o,'#b8d0ec'); x.beginPath(); x.moveTo(fx,fy+H*.002); x.lineTo(fx+fw*.3,fy-H*.003); x.lineTo(fx+fw,fy); x.lineTo(fx+fw*.92,wl+H*.004); x.lineTo(fx+fw*.1,wl+H*.006); x.closePath(); x.fill(); x.fillStyle=HK.n(o,'#f2f6ff'); x.fillRect(fx+fw*.2,fy-H*.003,fw*.6,H*.003);
+        x.fillStyle=v3rgba(HK.n(o,'#8aa8d4'),.35); x.beginPath(); x.moveTo(fx+fw*.1,wl+H*.006); x.lineTo(fx+fw*.92,wl+H*.004); x.lineTo(fx+fw*.6,wl+H*.03); x.closePath(); x.fill(); } /* a slab broken off the shelf's edge, floating beside it */
       x.strokeStyle=v3rgba('#ffffff',.35); x.lineWidth=1; for(let i=0;i<5;i++){ const cx=x0+(pw-x0)*(.1+i*.2); x.beginPath(); x.moveTo(cx,y+H*.01); x.lineTo(cx+W*.006,y+H*.03); x.lineTo(cx+W*.002,wl); x.stroke(); }
       x.fillStyle=HK.n(o,'#f6f8ff'); x.beginPath(); x.moveTo(x0,y+H*.004); for(let k=0;k<=16;k++){ const u=k/16; x.lineTo(x0+(pw-x0)*u,y-H*(.003+.004*Math.abs(Math.sin(u*9)))); } x.lineTo(pw+W*.004,y+H*.006); for(let k=16;k>=0;k--) x.lineTo(x0+(pw-x0)*k/16,y+H*(.006+.003*((k%3)/2))); x.closePath(); x.fill();
       x.fillStyle=v3rgba('#e8f4ff',.8); for(let i=0;i<9;i++){ const ix=x0+(pw-x0)*(.05+i*.11), ih=H*(.006+r()*.012); x.beginPath(); x.moveTo(ix-W*.002,y+H*.008); x.lineTo(ix+W*.002,y+H*.008); x.lineTo(ix,y+H*.008+ih); x.closePath(); x.fill(); }
@@ -354,7 +356,7 @@ hfMake('starfall',{ name:'Star observatory', hname:'observatory', floats:true, g
   look:{walls:[0,'#e8e0f4'],dome:[0,'#b88aff'],door:[0,'#6a5ab0'],scope:[1,'#f0d080'],light:[0,'#fff8ff'],seat:[0,'#e8e0f4']}, light:'light',
   seat:'crescent',
   order:[
-    ['base',(o)=>{ SO.ground(o); HK.deck(o,'#e8e0f4','moonstone'); }],
+    ['base',(o)=>{ SO.ground(o); HK.deck(o,'#9a8cb4','stone'); /* flagstones of the island's own rock, not a white slab laid on top (overnight 2026-12-01, ChatGPT) */ SO.lip(o); }],
     ['walls',(o,s,c)=>SO.walls(o,SO.geo(o),s,c)],
     ['door',(o,s,c)=>SO.door(o,SO.geo(o),s,c)],
     ['dome',(o,s,c)=>SO.dome(o,SO.geo(o),s,c)],
@@ -385,7 +387,7 @@ hfMake('buffet',{ name:'Gingerbread house', hname:'gingerbread house', glow:'255
   look:{walls:[0,'#b8743a'],iroof:[0,'#7a4a22'],door:[0,'#5a3420'],windows:[0,'#7a8ad8'],trim:[1,'#fff6ee'],light:[0,'#ffd060'],seat:[0,'#f4a0b0']}, light:'light',
   seat:'cupcake',
   order:[
-    ['base',(o)=>{ GB.ground(o); HK.supports(o,'#e8c890','wafer',5); HK.deck(o,'#c8c8d0','platter'); }],
+    ['base',(o)=>{ GB.ground(o); HK.supports(o,'#e8c890','wafer',5); HK.deck(o,'#d8a860','cracker'); }], /* a thick cracker deck on wafer posts, edible and built, not a white platter (overnight 2026-12-01, ChatGPT) */
     ['walls',(o,s,c)=>GB.walls(o,GB.geo(o),s,c)],
     ['door',(o,s,c)=>GB.door(o,GB.geo(o),s,c)],
     ['windows',(o,s,c)=>GB.windows(o,GB.geo(o),s,c)],

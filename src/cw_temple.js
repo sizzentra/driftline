@@ -28,6 +28,11 @@ const TP = {
     if(s===2) for(let k=0;k<5;k++){ const fx=L+(R-L)*(.25+k*.125), fh=(g.et-g.pk)*(.55-Math.abs(k-2)*.15); HK.rect(o,fx-1,g.et-fh,2.5,fh,'#f4d060'); HK.circ(o,fx,g.et-fh,2,'#f4d060'); } /* painted figures in gold on blue */
     for(const [ax,ay] of [[L,g.et],[g.mid,g.pk],[R,g.et]]) HK.poly(o,[ax-W*.004,ay,ax,ay-H*.016,ax+W*.004,ay],'#d8a830'); /* gold acroteria */
     o.top=Math.min(o.top==null?o.dockY-H*.23:o.top,g.pk-H*.04); o.low=Math.max(o.low==null?-1e9:o.low,g.ct); },
-  /* clouds drifting around the base and over the water at the posts */
-  clouds(o){ const q=o.x, y=o.dockY, N=c0=>HK.n(o,c0), x0=HF.x0(); for(let i=0;i<9;i++){ const cx=x0+(o.pw-x0)*(i/8), cy=y+HK.fh()+H*.03+(i%3)*H*.012; q.fillStyle=v3rgba(N('#fbf8ff'),.85); q.beginPath(); for(let k=0;k<4;k++) q.arc(cx+(k-1.5)*W*.008,cy-(k%2)*H*.008,H*.016,0,7); q.fill(); } }
+  /* the cloud the temple rests on (overnight batch 2026-12-01, ChatGPT: "a thin horizontal board above round white blobs ... supported by a
+     coherent cloud formation ... depth and overlapping shapes"): one bank of billows under the whole terrace, shaded underneath, lit on top,
+     the columns sinking into it; three layers of puffs of very different sizes, never a row of equal circles */
+  clouds(o){ const q=o.x, y=o.dockY+HK.fh(), N=c0=>HK.n(o,c0), x0=HF.x0()-W*.01, x1=o.pw+W*.012, wl=o.wl||y+H*.08, r=v3rng(444), wd=x1-x0;
+    const layer=(col,a,n,yy,rmin,rmax,lift)=>{ q.fillStyle=v3rgba(N(col),a); q.beginPath(); for(let i=0;i<n;i++){ const cx=x0+wd*(i+.5)/n+(r()-.5)*wd/n*.8, rr=H*(rmin+r()*(rmax-rmin))*(1-.35*Math.abs(i/(n-1)-.5)), cy=yy+(r()-.5)*H*.01-lift*rr; q.moveTo(cx+rr*1.3,cy); q.ellipse(cx,cy,rr*1.3,rr,0,0,7); } q.fill(); };
+    layer('#b8b4d4',.95,9,Math.min(wl,y+H*.05),.018,.03,0); layer('#e4e2f2',.95,8,y+H*.03,.016,.028,.25); layer('#fbfaff',.9,7,y+H*.016,.012,.02,.45);
+    q.fillStyle=v3rgba(N('#ffffff'),.6); for(let i=0;i<6;i++){ const cx=x0+wd*(.1+i*.16), cy=y+H*.006; q.beginPath(); q.ellipse(cx,cy,W*.012,H*.004,0,0,7); q.fill(); } }
 };

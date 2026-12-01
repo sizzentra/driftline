@@ -35,7 +35,7 @@ const WA_PAL={
  corporate:{day:{top:'#6a9ac8',mid:'#b8cce0',bot:'#eef2f6',far:'#8a9ab0',farHaze:'#d0dae4',hill:'#7a8a98',back:'#5a6a78',front:'#3a4652',bank:'#8a9a8a',wTop:'#9ab8cc',wMid:'#4a6a88',wBot:'#18283a'},
    dusk:{top:'#2a2a5a',mid:'#b06a8a',bot:'#ffb890',far:'#6a5a7a',farHaze:'#d8909a',wTop:'#e0989a',wMid:'#5a4a7a'},
    night:{top:'#060a18',mid:'#101830',bot:'#202c50',far:'#1a2236',farHaze:'#2a3450',wTop:'#1e2c50',wMid:'#0e1830'}},
- nile:{day:{top:'#4a9ad8',mid:'#a8d0e8',bot:'#fff0d4',far:'#d8b880',farHaze:'#f4e4c4',sand:'#e8c890',sandD:'#c8a060',isl:'#6a9a4a',wTop:'#5ab0b0',wMid:'#2a7a80',wBot:'#0a3a40',trunk:'#7a5a3a',frond:'#4a8a3a',frondD:'#2a5a2a'},
+ nile:{day:{top:'#4a9ad8',mid:'#a8d0e8',bot:'#fff0d4',far:'#d8b880',farHaze:'#f4e4c4',sand:'#e8c890',sandD:'#c8a060',isl:'#6a9a4a',wTop:'#6aa898',wMid:'#3a7068',wBot:'#163a36' /* a silty river green, not a lagoon (overnight 2026-12-01, ChatGPT; a Feel call) */,trunk:'#7a5a3a',frond:'#4a8a3a',frondD:'#2a5a2a'},
    dusk:{top:'#2a2050',mid:'#d0607a',bot:'#ffc070',far:'#b07a6a',farHaze:'#f0a080',sand:'#e0a070',wTop:'#e09a7a',wMid:'#7a4a6a'},
    night:{top:'#040818',mid:'#0e1838',bot:'#22306a',far:'#2a2a48',farHaze:'#3a3a5a',sand:'#4a4a60',sandD:'#2e2e42',wTop:'#1e3a5a',wMid:'#0a1e38',frond:'#0e1a18',frondD:'#0a100e',trunk:'#1a1a20'}},
  circuit:{day:{top:'#2a1050',mid:'#8a3a9a',bot:'#ff7ab8',far:'#2a1a4a',farHaze:'#6a3a8a',hill:'#1a1030',wTop:'#5a3a9a',wMid:'#1a1a4a',wBot:'#05051a',glow:'#ffd0f0'},

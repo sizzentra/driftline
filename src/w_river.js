@@ -55,7 +55,27 @@ V3SCENES.river = {
         x.strokeStyle='rgba(10,8,20,.3)'; x.lineWidth=ar*.08; x.beginPath(); x.arc(ax,cyA+ar*.15,ar*.94,Math.PI,0); x.stroke(); x.restore(); }
       // the deck with its lit edge, then a parapet with posts
       x.fillStyle=P.stoneD; x.fillRect(x0-W*.006,top-dh,(x1-x0)+W*.012,dh); x.fillStyle=v3rgba(P.rim,.4+P.d*.3); x.fillRect(x0-W*.006,top-dh,(x1-x0)+W*.012,1.2);
-      x.fillStyle=P.stoneD; for(let i=0;i<=8;i++) x.fillRect(x0+i*(x1-x0)/8-1,top-dh*2,2.2,dh); x.fillRect(x0-W*.006,top-dh*2.2,(x1-x0)+W*.012,1.4); }
+      x.fillStyle=P.stoneD; for(let i=0;i<=8;i++) x.fillRect(x0+i*(x1-x0)/8-1,top-dh*2,2.2,dh); x.fillRect(x0-W*.006,top-dh*2.2,(x1-x0)+W*.012,1.4);
+      /* overnight batch 2026-12-01 (ChatGPT's review: the bridge "ends abruptly", the arches "lack depth", no shadow or current at the piers):
+         1. the vault of each opening falls into shade toward its crown, so the arches read as tunnels through thick stone */
+      for(let i=0;i<n;i++){ const ax=x0+span*(i+.5); x.save(); x.beginPath(); x.arc(ax,cyA,ar*.97,Math.PI,0); x.closePath(); x.clip();
+        const vg=x.createLinearGradient(0,cyA-ar,0,hz); vg.addColorStop(0,'rgba(12,14,24,.55)'); vg.addColorStop(.55,'rgba(12,14,24,.18)'); vg.addColorStop(1,'rgba(12,14,24,0)'); x.fillStyle=vg; x.fillRect(ax-ar,cyA-ar,ar*2,hz-cyA+ar+1); x.restore(); }
+      // 2. the bridge comes down to each bank on a sloping stone approach with its parapet, set into the bank, never ending in the air
+      const ramp=(side)=>{ const e=side<0?x0-W*.006:x1+W*.006, far=e+side*W*.07, foot=hz+H*.004; x.fillStyle=mix(P.stone,P.stoneD,.25);
+        const e0=side<0?x0+1:x1-1; x.beginPath(); x.moveTo(e0,top-dh); x.lineTo(e,top-dh); x.quadraticCurveTo(e+side*W*.03,top-dh+(foot-top)*.15,far,foot-H*.006); x.lineTo(far,foot); x.lineTo(e0,foot); x.closePath(); x.fill();
+        x.strokeStyle=v3rgba(P.stoneD,.5); x.lineWidth=.8; x.beginPath(); for(let yy=top+rowH;yy<foot;yy+=rowH){ const k=(yy-top)/(foot-top), xe=e+side*W*.07*Math.min(1,Math.sqrt(Math.max(0,k))*1.05); x.moveTo(e,yy); x.lineTo(xe,yy); } x.stroke();
+        x.strokeStyle=P.stoneD; x.lineWidth=1.6; x.beginPath(); x.moveTo(e,top-dh*2.1); x.quadraticCurveTo(e+side*W*.03,top-dh*2.1+(foot-top)*.15,far,foot-H*.012); x.stroke();
+        x.strokeStyle=v3rgba(P.rim,.3+P.d*.3); x.lineWidth=1; x.beginPath(); x.moveTo(e,top-dh); x.quadraticCurveTo(e+side*W*.03,top-dh+(foot-top)*.15,far,foot-H*.006); x.stroke();
+        x.fillStyle=mix(P.leaf,P.front,.25); x.beginPath(); x.moveTo(far+side*W*.02,foot-H*.002); x.quadraticCurveTo(far,foot-H*.016,far-side*W*.015,foot-H*.008); x.lineTo(far-side*W*.015,foot+1); x.lineTo(far+side*W*.02,foot+1); x.closePath(); x.fill(); };
+      ramp(-1); ramp(1);
+      // 3. pointed cutwaters at the foot of every pier, splitting the current
+      for(let i=0;i<=n;i++){ const px=x0+span*i, pw=Math.max(4,span*(i===0||i===n?.07:.11)), ph=ar*.42; x.fillStyle=mix(P.stone,P.stoneD,.35);
+        x.beginPath(); x.moveTo(px-pw/2,hz+1); x.lineTo(px-pw/2,hz-ph); x.lineTo(px,hz-ph-pw*.75); x.lineTo(px+pw/2,hz-ph); x.lineTo(px+pw/2,hz+1); x.closePath(); x.fill();
+        x.fillStyle=v3rgba(P.rim,.25+P.d*.25); x.beginPath(); x.moveTo(px,hz-ph-pw*.75); x.lineTo(px+pw/2,hz-ph); x.lineTo(px+pw/2-1.2,hz-ph); x.lineTo(px,hz-ph-pw*.75+1.5); x.closePath(); x.fill();
+        x.fillStyle='rgba(10,12,20,.25)'; x.fillRect(px-pw/2,hz-ph,pw*.3,ph+1); }
+      // 4. shade on the water under each arch, and the current breaking white around the piers
+      for(let i=0;i<n;i++){ const ax=x0+span*(i+.5); x.fillStyle='rgba(8,14,24,.2)'; x.beginPath(); x.ellipse(ax,hz+H*.007,ar*.85,H*.008,0,0,7); x.fill(); }
+      x.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.7),.55); x.lineWidth=1; x.beginPath(); for(let i=0;i<=n;i++){ const px=x0+span*i; for(let k=0;k<3;k++){ const yy=hz+H*(.003+k*.004), hw=span*(.07+k*.035); x.moveTo(px-hw,yy); x.quadraticCurveTo(px,yy-H*.002,px+hw,yy); } } x.stroke(); }
     // the mill on the right bank: stone base, timber upper floor, roof
     { const mx=W*.88, mb=hz-H*.005, mw=rvH()*.13, mh=rvH()*.08;
       x.fillStyle=P.stone; x.fillRect(mx-mw/2,mb-mh*.45,mw,mh*.45); x.fillStyle=v3rgba(P.stoneD,.6); for(let i=0;i<4;i++) x.fillRect(mx-mw/2,mb-mh*.45+i*mh*.11,mw,1);

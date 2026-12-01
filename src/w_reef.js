@@ -60,10 +60,12 @@ V3SCENES.reef = {
     v3glitter(P,t,hz,sun);
     // caustics: a wobbling web of light on the sandy bottom, finer far away and bolder close up
     const ca=(1-night*.85)*(1-P.gloom)*(.13+.06*(1-d))*.4; /* much fainter: at full strength the web read as a net laid over the water (Claude's review) */ if(FX&&ca>.02){ g.save(); g.globalCompositeOperation='lighter'; g.lineJoin='round';
-      const nR=15, nC=30, y0=hz+H*.035, pt=(r,c)=>{ const k=Math.pow(r/nR,1.35), y=y0+k*(H-y0+H*.05), ch=(H-y0)/nR*(.5+k*1.2), cw=W*1.1/nC; return [-W*.05+c*cw+Math.sin(t*1.05+c*1.7+r*2.3)*cw*.34+Math.sin(c*3.1+r*1.9)*cw*.2, y+Math.cos(t*.85+c*2.1+r*1.3)*ch*.3]; };
-      const line=(get,n)=>{ let p0=get(0); g.moveTo(p0[0],p0[1]); for(let i=1;i<n;i++){ const p1=get(i), p2=get(Math.min(n-1,i+1)); g.quadraticCurveTo(p1[0],p1[1],(p1[0]+p2[0])/2,(p1[1]+p2[1])/2); } };
-      for(let r=0;r<=nR;r++){ const k=r/nR, fade=Math.min(1,k*3.2); /* rows fade in with distance: no hard top edge */ g.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.7),ca*(.35+k*.65)*fade*fade); g.lineWidth=.6+k*1.8; g.beginPath(); line(c=>pt(r,c),nC+1); g.stroke(); }
-      const vg=g.createLinearGradient(0,y0,0,y0+(H-y0)*.4); vg.addColorStop(0,v3rgba(mix(P.wTop,'#ffffff',.7),0)); vg.addColorStop(1,v3rgba(mix(P.wTop,'#ffffff',.7),ca*.75)); for(let c=0;c<=nC;c++){ g.strokeStyle=vg; g.lineWidth=1.1; g.beginPath(); line(r=>pt(r,c),nR+1); g.stroke(); }
+      const nR=15, nC=30, y0=hz+H*.035, cw=W*1.1/nC, NC=nC+1; /* every grid point once into reused buffers, read by both passes (Codex audit P03: about 1,900 point arrays a frame for 496 points) */
+      const GX=V3CREST.gx||(V3CREST.gx=new Float32Array((nR+1)*NC)), GY=V3CREST.gy||(V3CREST.gy=new Float32Array((nR+1)*NC));
+      for(let r=0;r<=nR;r++){ const k=Math.pow(r/nR,1.35), y=y0+k*(H-y0+H*.05), ch=(H-y0)/nR*(.5+k*1.2); for(let c=0;c<NC;c++){ const j=r*NC+c; GX[j]=-W*.05+c*cw+Math.sin(t*1.05+c*1.7+r*2.3)*cw*.34+Math.sin(c*3.1+r*1.9)*cw*.2; GY[j]=y+Math.cos(t*.85+c*2.1+r*1.3)*ch*.3; } }
+      const line=(at,n)=>{ let j=at(0); g.moveTo(GX[j],GY[j]); for(let i=1;i<n;i++){ const j1=at(i), j2=at(Math.min(n-1,i+1)); g.quadraticCurveTo(GX[j1],GY[j1],(GX[j1]+GX[j2])/2,(GY[j1]+GY[j2])/2); } };
+      for(let r=1;r<=nR;r++){ const k=r/nR, fade=Math.min(1,k*3.2); /* rows fade in with distance: no hard top edge (row 0 is fully faded, so it is skipped) */ g.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.7),ca*(.35+k*.65)*fade*fade); g.lineWidth=.6+k*1.8; g.beginPath(); line(c=>r*NC+c,NC); g.stroke(); }
+      const vg=g.createLinearGradient(0,y0,0,y0+(H-y0)*.4); vg.addColorStop(0,v3rgba(mix(P.wTop,'#ffffff',.7),0)); vg.addColorStop(1,v3rgba(mix(P.wTop,'#ffffff',.7),ca*.75)); for(let c=0;c<=nC;c++){ g.strokeStyle=vg; g.lineWidth=1.1; g.beginPath(); line(r=>r*NC+c,nR+1); g.stroke(); }
       g.restore(); }
     // the sea turtle surfaces now and then for a breath, then glides back down
     { const per=19, k=(t%per)/per; if(k<.32){ const e=k/.32, up=Math.sin(e*Math.PI), tx=W*(.62-e*.12), ty=hz+H*.2+(1-up)*H*.03, s=H*.007, tc=mix('#6a8a4a',P.wMid,Math.min(1,(1-up)*.6+night*.55));

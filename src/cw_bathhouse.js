@@ -25,8 +25,8 @@ const EB = {
     HK.ell(o,x+w/2,y-H*.024,w*.42,H*.004,s===2?'#ffc04a':c); for(let i=0;i<4;i++) HK.circ(o,x+w*(.2+i*.2),y-H*.04-(i%2)*H*.012,H*.008,v3rgba('#f0e8e4',.2)); },
   /* under it: hexagonal basalt columns rising from the hot water, stepped tops, a mineral crust at the waterline */
   ground(o){ const y=o.dockY, wl=o.wl, q=o.x, N=c0=>HK.n(o,c0), x0=HF.x0(), xe=o.pw+W*.02, cw=W*.014, r=v3rng(29);
-    for(let X=x0,i=0;X<xe;X+=cw,i++){ const top=y+HK.fh()-(i%3)*H*.004; q.fillStyle=N(i%2?'#3a2e30':'#2a2024'); q.fillRect(X,top,cw-1,H-top); q.fillStyle=N('#4a3a3a'); q.fillRect(X,top,cw-1,H*.004); q.fillStyle=v3rgba('#000000',.25); q.fillRect(X+cw*.6,top,cw*.3,H-top); } /* the columns */
+    for(let X=x0,i=0;X<xe;X+=cw,i++){ const top=y+HK.fh()-(i%3)*H*.004; q.fillStyle=N(i%2?'#3a2e30':'#2a2024'); q.fillRect(X,top,cw-1,wl+H*.15-top); q.fillStyle=N("#4a3a3a"); q.fillRect(X,top,cw-1,H*.004); q.fillStyle=v3rgba("#000000",.25); q.fillRect(X+cw*.6,top,cw*.3,wl+H*.15-top); } /* the columns */
     q.fillStyle=N('#c8b890'); for(let X=x0;X<xe;X+=W*.006) q.fillRect(X,wl-H*.004+r()*H*.003,W*.004,H*.003); /* mineral crust */
-    q.fillStyle=v3rgba(o.P.wMid||'#8a5a5a',.55); q.fillRect(x0,wl,xe-x0+W*.03,H-wl); /* the columns below the waterline seen through the water */
-    for(let k=0;k<3;k++){ const sx=xe-W*.01+k*W*.006; q.fillStyle=N('#2a2024'); q.fillRect(sx,y+HK.fh()+k*H*.02,W*.006,H-y); } /* columns stepping down past the deck's end */ }
+    hfSink(q,o.P,wl,x0,xe,wl+H*.15); /* the columns stand shoulder to shoulder, so one cover up to the last of them (Codex DL-01) */ /* fading out with depth like the water (overnight 2026-12-01) */ /* the columns below the waterline seen through the water */
+    for(let k=0;k<3;k++){ const sx=xe-W*.01+k*W*.006; q.fillStyle=N('#2a2024'); q.fillRect(sx,y+HK.fh()+k*H*.02,W*.006,Math.max(0,wl-y-HK.fh()-k*H*.02)); } /* columns stepping down past the deck's end */ }
 };

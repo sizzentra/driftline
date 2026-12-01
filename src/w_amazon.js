@@ -2,6 +2,7 @@
 // Amazon River: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene, then its extra life and its own moment
 // (WA_MORE). Its colours (WA_PAL) and the newer waters' shared drawing helpers stay in cn_waterart.js.
 // =====================================================================
+const AMZ_FALL=[[0,.3,.004],[.38,.34,0],[.82,.22,.012]]; /* the waterfall's streams: where each starts across the fall (of its width), how wide, how far below the lip (overnight 2026-12-01) */
 V3SCENES.amazon={
   land(x,P,hz,cnv){ const N=(c0,k)=>mix(c0,P.farHaze,k+P.night*.3);
     // the deep rainforest: three layers of canopy, hazier with distance, with tall emergent trees standing above it
@@ -14,10 +15,23 @@ V3SCENES.amazon={
     x.fillStyle=mix(P.back,'#2a6a2a',.5); for(const [y0,w0] of [[.05,.3],[.1,.26],[.145,.31]]){ const r=v3rng(Math.round(y0*1000)); for(let i=0;i<10;i++){ const px=W*r()*w0; x.beginPath(); x.ellipse(px,top+H*y0,W*.01,H*.006,0,Math.PI,0); x.fill(); } } /* moss on the ledges */
     x.fillStyle=mix(P.back,'#000000',.3); for(const [bx,bs] of [[.2,.022],[.3,.03],[.33,.02],[.04,.025]]){ x.beginPath(); x.ellipse(W*bx,hz,H*bs*1.4,H*bs,0,Math.PI,0); x.fill(); } /* boulders at the water */
     v3bushes(x,0,cx1+W*.04,top+H*.02,H*.05,P,61,{leaf:P.back});
-    // the waterfall: a curtain that ends at the water line in a foaming pool (it no longer runs past the water)
-    { const fx=W*.24, fw=W*.05, wh=mix("#ffffff",P.farHaze||"#3a4478",P.night*.6); /* white water takes the night light (2026-11-30) */ const gr=x.createLinearGradient(0,top,0,hz); gr.addColorStop(0,v3rgba(mix(wh,P.wTop,.25),.9)); gr.addColorStop(1,v3rgba(mix(wh,P.wTop,.4),.7)); x.fillStyle=gr; x.beginPath(); x.moveTo(fx,top+H*.015); x.lineTo(fx+fw,top+H*.015); x.quadraticCurveTo(fx+fw*1.08,(top+hz)/2,fx+fw*1.12,hz); x.lineTo(fx-fw*.12,hz); x.quadraticCurveTo(fx-fw*.08,(top+hz)/2,fx,top+H*.015); x.fill();
-      { const rr=v3rng(17); for(let i=0;i<16;i++){ const sx=fx+fw*(.05+rr()*.9), sy=top+H*(.02+rr()*.05); x.strokeStyle=v3rgba(i%3?wh:mix(P.wTop,wh,.3),.35+rr()*.4); x.lineWidth=Math.max(1,fw*(.03+rr()*.05)); x.beginPath(); x.moveTo(sx,sy); x.lineTo(sx+fw*.04,hz-H*.006); x.stroke(); } } /* falling streaks, so the fall is water and not a white block */
-      x.fillStyle=v3rgba('#ffffff',.85); for(let i=0;i<9;i++){ x.beginPath(); x.ellipse(fx-fw*.2+i*fw*.18,hz,fw*.16,H*.008,0,Math.PI,0); x.fill(); } }
+    /* the waterfall (overnight batch 2026-12-01, ChatGPT: "a rectangular sheet of white vertical stripes"; wanted an irregular lip, several
+       streams of different widths with breaks, bright centres and soft see-through edges, dark rock behind, a plunge pool and white water
+       where it lands): a wet dark rock face; three streams pouring from a ragged lip, each brightest down its middle; a dark pool at the foot
+       ringed with uneven foam. The falling streaks and the mist move in the live layer (AMZ_FALL is shared with it) */
+    { const fx=W*.24, fw=W*.05, wh=mix("#ffffff",P.farHaze||"#3a4478",P.night*.6), lip=top+H*.015, rk=mix(P.back,'#000000',.5);
+      x.fillStyle=rk; x.beginPath(); x.moveTo(fx-fw*.35,lip-H*.006); x.lineTo(fx+fw*1.35,lip-H*.004); x.lineTo(fx+fw*1.5,hz); x.lineTo(fx-fw*.5,hz); x.closePath(); x.fill();
+      x.fillStyle=v3rgba(P.rim||'#ffffff',.12); x.fillRect(fx-fw*.35,lip-H*.007,fw*1.7,H*.003);
+      for(const [o0,w0,dl] of AMZ_FALL){ const sx=fx+fw*o0, sw=fw*w0, ly=lip+H*dl, spread=sw*.5, re=v3rng(Math.round(o0*100)+9), N2=9, ed=[];
+        for(let k=0;k<=N2;k++){ const u=k/N2; ed.push([u,(re()-.5)*sw*.14*u,(re()-.5)*sw*.14*u]); } /* wavy sides that get rougher as the water falls */
+        const hg=x.createLinearGradient(sx-spread,0,sx+sw+spread,0); hg.addColorStop(0,v3rgba(wh,0)); hg.addColorStop(.14,v3rgba(wh,.72)); hg.addColorStop(.5,v3rgba(wh,.9)); hg.addColorStop(.86,v3rgba(wh,.72)); hg.addColorStop(1,v3rgba(wh,0));
+        x.fillStyle=hg; x.beginPath(); x.moveTo(sx-sw*.04,ly+H*.004); x.quadraticCurveTo(sx+sw*.5,ly-H*.01,sx+sw*1.04,ly+H*.004); /* the water curves out over the lip */
+        for(const [u,,r2] of ed) x.lineTo(sx+sw*1.04+spread*Math.pow(u,1.4)+r2,ly+H*.004+(hz-ly-H*.004)*u); for(let k=N2;k>=0;k--){ const [u,l2]=ed[k]; x.lineTo(sx-sw*.04-spread*Math.pow(u,1.4)+l2,ly+H*.004+(hz-ly-H*.004)*u); } x.closePath(); x.fill();
+        x.strokeStyle=v3rgba(rk,.4); x.lineWidth=Math.max(1,sw*.05); x.beginPath(); const rs=v3rng(Math.round(o0*100)+5); for(let k=0;k<3;k++){ const u=.2+rs()*.6, y0=ly+(hz-ly)*(.1+rs()*.4); x.moveTo(sx+sw*u,y0); x.lineTo(sx+sw*u+spread*(u-.5),y0+(hz-ly)*(.15+rs()*.3)); } x.stroke(); x.strokeStyle=v3rgba('#ffffff',.5); x.lineWidth=Math.max(1,sw*.06); x.beginPath(); for(let k=0;k<2;k++){ const u=.3+k*.35+rs()*.1; x.moveTo(sx+sw*u,ly+H*.004); x.lineTo(sx+sw*u+spread*(u-.5),hz-H*.008); } x.stroke(); }
+      { const vy=lip+(hz-lip)*.45, vg=x.createLinearGradient(0,vy,0,hz); vg.addColorStop(0,v3rgba(wh,0)); vg.addColorStop(1,v3rgba(wh,.5)); x.fillStyle=vg; x.beginPath(); x.moveTo(fx-fw*.1,vy); x.lineTo(fx+fw*1.1,vy); x.lineTo(fx+fw*1.45,hz); x.lineTo(fx-fw*.45,hz); x.closePath(); x.fill(); } /* spray thickening toward the foot, joining the streams */
+      x.fillStyle=mix(P.wBot||'#0a3a3a',rk,.4); x.beginPath(); x.ellipse(fx+fw*.5,hz+H*.004,fw*1.15,H*.011,0,0,7); x.fill();
+      const rf=v3rng(171); x.fillStyle=v3rgba(wh,.9); for(let i=0;i<14;i++){ const ex=fx-fw*.25+rf()*fw*1.5, er=fw*(.08+rf()*.14); x.beginPath(); x.ellipse(ex,hz,er,H*(.005+rf()*.006),0,Math.PI,0); x.fill(); }
+      x.fillStyle=v3rgba(wh,.45); for(let i=0;i<8;i++){ const ex=fx-fw*.4+rf()*fw*1.8; x.beginPath(); x.ellipse(ex,hz+H*(.006+rf()*.01),fw*(.06+rf()*.1),H*.002,0,0,7); x.fill(); } }
     // the island that keeps the channel narrow (Cam: "keep the channels thinner"): sand, dense brush and two tall trees, its roots in the water
     { const ix0=W*.56, ix1=W*.98, ib=hz+H*.024; x.fillStyle=N('#8a7a52',.2); x.beginPath(); x.ellipse((ix0+ix1)/2,ib,(ix1-ix0)/2,H*.006,0,Math.PI,0); x.fill();
       v3bushes(x,ix0+W*.01,ix1-W*.01,ib-H*.004,H*.045,P,64,{leaf:mix(P.front,P.farHaze,.1)});
@@ -31,7 +45,7 @@ V3SCENES.amazon={
         x.fillStyle=mix(i%3?'#3f8a3a':'#5aa040',P.wMid,.25+P.night*.4); x.beginPath(); x.ellipse(px,py,s*2,s*.45,0,.25,Math.PI*2-.25); x.lineTo(px,py); x.fill(); if(i%5===0){ x.fillStyle=mix('#f4a8c8',P.wMid,.2+P.night*.5); x.beginPath(); x.ellipse(px+s*.4,py-s*.4,s*.45,s*.35,0,0,7); x.fill(); } } } },
   live(P,t,hz,sun){ waMore('amazon','live',null,P,hz,t); const FX=S.settings.effects, top=hz-H*.2+H*.015;
     // falling water streaks and mist at the foot of the falls
-    if(FX){ g.save(); g.globalAlpha=.6*(1-P.night*.5); g.strokeStyle='rgba(255,255,255,.7)'; g.lineWidth=1.2; for(let i=0;i<10;i++){ const x=W*(.243+i*.0045), q=((t*1.2+i*.37)%1), y=top+q*(hz-top-H*.03); g.beginPath(); g.moveTo(x,y); g.lineTo(x,y+H*.03); g.stroke(); } g.restore();
+    if(FX){ g.save(); g.globalAlpha=.6*(1-P.night*.5); g.strokeStyle='rgba(255,255,255,.7)'; g.lineWidth=1.2; for(let i=0;i<12;i++){ const sf=AMZ_FALL[i%3], x=W*.24+W*.05*(sf[0]+sf[1]*(.2+((i*.37)%1)*.6)), q=((t*1.2+i*.37)%1), y=top+q*(hz-top-H*.03); /* streaks fall inside the streams */ g.beginPath(); g.moveTo(x,y); g.lineTo(x,y+H*.03); g.stroke(); } g.restore();
       for(let i=0;i<7;i++){ const q=((t*.3+i*.14)%1), x=W*.265+(i-3)*W*.012+q*W*.02, y=hz-q*H*.05; g.fillStyle='rgba(240,248,255,'+(.25*(1-q))+')'; g.beginPath(); g.arc(x,y,H*(.012+q*.02),0,7); g.fill(); } }
     v3glitter(P,t,hz,sun);
     const day=P.night<.5, s=H;

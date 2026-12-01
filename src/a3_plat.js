@@ -40,7 +40,6 @@ function oopsList(){ const L=oops.seen?[...oops.seen.values()].map(r=>({where:r.
 // (the phone-layout test) in shared files, so platform behaviour always lives in its platform folder.
 // =====================================================================
 const PLAT={
-  willowRepaintS:()=>.03,      // seconds between Willow Pond curtain repaints (f3_foliage)
   rippleBands:()=>false,       // rain rings drawn as 3 brightness bands instead of one stroke each (ap_weather033)
   anglerReuseMs:()=>0,         // reuse the lit angler picture for this long (g_angler)
   glowPx:()=>256,              // size of the ready-made soft glow dot (cd_efficiency)

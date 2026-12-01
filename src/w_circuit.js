@@ -15,8 +15,15 @@ V3SCENES.circuit={
     { const lx=W*.44, lw=W*.05, lh=H*.3, top=hz-lh; x.fillStyle=mix('#1a0e30',P.far,.25); for(const dx of [0,lw*.62]){ x.fillRect(lx+dx,top,lw*.38,lh); x.beginPath(); x.moveTo(lx+dx,top); x.lineTo(lx+dx+lw*.19,top-H*.07); x.lineTo(lx+dx+lw*.38,top); x.closePath(); x.fill(); }
       x.fillRect(lx,top+lh*.35,lw,H*.01); x.strokeStyle=v3rgba('#3af0ff',.8); x.lineWidth=1.4; for(const dx of [0,lw*.62]){ x.beginPath(); x.moveTo(lx+dx,hz); x.lineTo(lx+dx,top); x.lineTo(lx+dx+lw*.19,top-H*.07); x.lineTo(lx+dx+lw*.38,top); x.lineTo(lx+dx+lw*.38,hz); x.stroke(); } }
     v3water(x,P,hz,cnv,.5);
-    x.strokeStyle='rgba(58,240,255,.18)'; x.lineWidth=1; for(let i=0;i<12;i++){ const y=hz+(H-hz)*Math.pow(i/12,1.6); x.beginPath(); x.moveTo(0,y); x.lineTo(W,y); x.stroke(); } for(let i=-10;i<=10;i++){ x.beginPath(); x.moveTo(W/2+i*W*.02,hz); x.lineTo(W/2+i*W*.12,H); x.stroke(); } },
+    /* overnight batch 2026-12-01 (ChatGPT: "the water resembles a solid grid floor ... grid lines could bend slightly with ripples; some could
+       become faint or disappear beneath surface disturbances"): still the lake's grid, but each cross line ripples and breaks into pieces,
+       fainter far away; the lines running out to the horizon bend gently */
+    { const rg=v3rng(318); x.lineWidth=1; for(let i=1;i<14;i++){ const u=i/14, y=hz+(H-hz)*Math.pow(u,1.6), amp=H*.0015*(1+u*4), ph=rg()*6; x.strokeStyle='rgba(58,240,255,'+(.08+u*.14)+')'; x.beginPath(); let on=true, X=0;
+        while(X<W){ const seg=W*(.05+rg()*.18); if(on){ x.moveTo(X,y+Math.sin(X*.012+ph)*amp); for(let xx=X;xx<=Math.min(W,X+seg);xx+=W*.01) x.lineTo(xx,y+Math.sin(xx*.012+ph)*amp); } X+=on?seg:W*(.01+rg()*.04); on=!on; } x.stroke(); }
+      x.strokeStyle='rgba(58,240,255,.16)'; for(let i=-10;i<=10;i++){ x.beginPath(); for(let k=0;k<=12;k++){ const v=k/12, y=hz+(H-hz)*v, xx=W/2+i*W*(.02+.1*v)+Math.sin(v*7+i)*W*.004*v; k?x.lineTo(xx,y):x.moveTo(xx,y); } x.stroke(); } } },
   live(P,t,hz,sun){ waMore('circuit','live',null,P,hz,t); if(!S.settings.effects) return; const neon=['#3af0ff','#ff3ab8','#b8ff3a'];
+    /* neon reflections: short shimmering dashes of each sign's colour on the water under it, only close to the towers (overnight 2026-12-01, ChatGPT: pink and cyan lights should influence nearby water, no screen-wide glow) */
+    { const cols=['#3af0ff','#ff3ab8','#b8ff3a','#ffd03a']; for(let j=0;j<7;j++){ const rx=W*(.12+j*.13), c=cols[j%4]; g.fillStyle=v3rgba(c,1); for(let i=0;i<7;i++){ const y=hz+H*(.006+i*i*.0035), w2=W*(.008+.006*Math.sin(t*2.3+i*1.7+j)), a=(.35-i*.045)*(.6+.4*Math.sin(t*3.1+i*2+j*1.3)); if(a<=.01) continue; g.globalAlpha=a; g.fillRect(rx-w2/2+Math.sin(t*1.4+i+j)*W*.004,y,w2,1.4); } } g.globalAlpha=1; }
     for(let i=0;i<4;i++){ const q=((t*(.08+i*.02)+i*.25)%1), x=W*(-.05+q*1.1)*(i%2?1:-1)+(i%2?0:W), y=hz*(.45+i*.1); g.fillStyle=neon[i%3]; g.fillRect(x,y,6,2); v3glow(g,x+3,y+1,10,'rgba(255,255,255,.8)',.25); }
     for(let i=0;i<3;i++){ const on=Math.sin(t*(3+i)+i*2)>-.3; if(!on) continue; const x=W*(.15+i*.3), y=hz-H*(.12+i*.03); g.fillStyle=neon[i]; g.globalAlpha=.85; g.fillRect(x,y,W*.04,H*.008); g.globalAlpha=1; v3glow(g,x+W*.02,y,H*.04,'rgba(255,120,220,.6)',.25); } },
   fore(){ /* the two neon arcs cut off at the right edge are gone (Claude's review) */ },

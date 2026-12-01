@@ -25,7 +25,7 @@ musicTick=function(){ _musicTick_034(); if(!AC||!MUS.n) return; const n=MUS.n, n
   if(S.settings.ambient&&S.loc==='shelf'&&Math.random()<.0055) m34bell(); };
 
 // ---------- Brine Shelf: a container ship slips out from behind the island and steams off to the right ----------
-function m34cargo(P,t,hz){ const per=150, k=(t%per)/per; if(k>.62) return; const q=k/.62, night=P.night||0;
+function m34cargo(P,t,hz){ const per=150, k=(t%per)/per; if(k>.62) return; const q=k/.62, night=P.night||0; if(W*(.395+q*.75)-H*.15>W*1.02) return; /* the hull has left the screen (Codex audit P11; the horn and wake start earlier) */
   const cyc=Math.floor(t/per), s=H*.0036, x=W*(.395+q*.75), y=hz+s*.6, haze=.45+night*.25, fogA=wx3k()==='Fog'?1-.75*wx3A():1;
   if(cyc!==m34cargo.c&&k>.2&&k<.25){ m34cargo.c=cyc; if(S.loc==='shelf') m34horn(); }
   const N=c=>mix(mix(c,P.farHaze||P.far,haze),'#0a1020',night*.5);

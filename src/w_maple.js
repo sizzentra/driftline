@@ -161,8 +161,8 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   const tw=H*.05; x.fillStyle=bark; x.beginPath(); x.moveTo(tx-tw*.75,wl+H*.01); x.quadraticCurveTo(tx-tw*.45,dockY-H*.05,tx-tw*.4,py-H*.08); x.lineTo(tx-tw*.3,0); x.lineTo(tx+tw*.35,0); x.lineTo(tx+tw*.45,py-H*.08); x.quadraticCurveTo(tx+tw*.5,dockY-H*.05,tx+tw*.8,wl+H*.01); x.closePath(); x.fill();
   x.strokeStyle=barkD; x.lineWidth=1; for(let k=0;k<6;k++){ const X=tx-tw*.3+k*tw*.12; x.beginPath(); x.moveTo(X,wl); x.bezierCurveTo(X+2,dockY-H*.1,X-2,py,X+1,0); x.stroke(); }
   /* under the surface the trunk goes on down, flaring into roots, and sinks into the murk (it stopped flat at the waterline; 2026-11-30) */
-  { const d=H*.24; x.fillStyle=bark; x.beginPath(); x.moveTo(tx-tw*.75,wl); x.quadraticCurveTo(tx-tw*.85,wl+d*.6,tx-tw*1.15,wl+d); x.lineTo(tx+tw*1.2,wl+d); x.quadraticCurveTo(tx+tw*.9,wl+d*.6,tx+tw*.8,wl); x.closePath(); x.fill();
-    const wc=P.wMid||P.wTop||'#3e5a5e', gr=x.createLinearGradient(0,wl,0,wl+d); gr.addColorStop(0,v3rgba(wc,.4)); gr.addColorStop(1,v3rgba(wc,.95)); x.fillStyle=gr; x.fillRect(tx-tw*1.3,wl,tw*2.6,d+1); }
+  { const d=H*.14; x.save(); x.fillStyle=bark; x.beginPath(); x.moveTo(tx-tw*.75,wl); x.quadraticCurveTo(tx-tw*.85,wl+d*.6,tx-tw*1.15,wl+d); x.lineTo(tx+tw*1.2,wl+d); x.quadraticCurveTo(tx+tw*.9,wl+d*.6,tx+tw*.8,wl); x.closePath(); x.fill(); x.clip(); /* the murk stays inside the trunk: it showed as a pale box around it (overnight 2026-12-01) */
+    hfSink(x,P,wl,tx-tw*1.3,tx+tw*1.3,wl+d+1); x.restore(); } /* the water's own colours at each depth (overnight 2026-12-01) */
   x.fillStyle=v3rgba(P.rim,.15+P.d*.3); x.fillRect(tx+tw*.25,0,1.5,wl-H*.01);
   /* two big limbs holding the platform, and branches up into the crown */
   x.strokeStyle=bark; x.lineCap='round'; x.lineWidth=H*.016; x.beginPath(); x.moveTo(tx,py+H*.01); x.quadraticCurveTo(tx+W*.04,py+H*.02,c1+W*.012,py-H*.002); x.stroke();
@@ -173,7 +173,7 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   /* the platform: beams on the limbs, plank floor, a short rail */
   x.fillStyle=woodD; x.fillRect(c0-W*.012,py,cw+W*.03,H*.012); x.fillStyle=wood; x.fillRect(c0-W*.014,py-H*.004,cw+W*.034,H*.006);
   x.strokeStyle=woodD; x.lineWidth=Math.max(1,H*.003); x.beginPath(); x.moveTo(c1+W*.016,py); x.lineTo(c1+W*.016,py-H*.026); x.lineTo(c1-W*.002,py-H*.026); x.stroke();
-  x.beginPath(); x.moveTo(c1+W*.004,py+H*.012); x.lineTo(tx+tw*.2,py+H*.06); x.stroke(); /* a brace back to the trunk */
+  x.beginPath(); x.moveTo(c1+W*.004,py+H*.012); x.lineTo(tx+tw*.2,py+H*.06); x.moveTo(c0-W*.01,py+H*.012); x.lineTo(tx-tw*.3,py+H*.055); x.stroke(); /* braces back to the trunk from both ends */ x.fillStyle=woodD; x.fillRect(tx-tw*.55,py+H*.01,tw*1.1,H*.014); x.fillStyle=N('#2a2a2a'); for(const dx of [-.3,0,.3]) x.fillRect(tx+tw*dx-1,py+H*.015,2.2,2.2); /* a beam collar bolted round the trunk under the platform (overnight 2026-12-01, ChatGPT: the attachment was not explained) */
   /* the cabin: board walls in faded barn red, a steep shingle roof in burgundy, a round window and a square one, a little door */
   const wy=py-ch, red=N('#9a4a32'); x.fillStyle=red; x.fillRect(c0,wy,cw,ch); x.fillStyle=N('#7a3624'); for(let k=1;k<10;k++) x.fillRect(c0+cw*k/10,wy,1,ch);
   x.fillStyle=v3rgba('#000000',.2); x.fillRect(c0+cw*.62,wy,cw*.38,ch);

@@ -25,48 +25,69 @@ function v3reeds(c,x0,x1,base,h,col,seed,o={}){ const r=v3rng(seed); c.strokeSty
 // little flowers dotted through grass
 function v3flowers(c,x0,x1,y0,y1,cols,seed,n){ const r=v3rng(seed); for(let i=0;i<n;i++){ const x=x0+r()*(x1-x0), y=y0+r()*(y1-y0), s=.9+r()*1.1; c.fillStyle=cols[i%cols.length]; c.beginPath(); c.arc(x,y,s,0,7); c.fill(); c.fillStyle='rgba(255,250,220,.8)'; c.fillRect(x-.4,y-.4,.8,.8); } }
 
-// ---------- the weeping willow (pond): a forked trunk, arching limbs, long leafy curtains that sway ----------
-const V3WIL={c:[],t:[-9,-9,-9],k:'',turn:0}; const V3WIL_N=3; /* three equal slices of the drawing, in drawing order (tree + first dark strands; ... ; last mid + light strands) */
-// 2026-11-18 (director: "Willow Pond still stuttering"): the willow used to be redrawn whole (about 2,500 leaf strokes) every 0.05 s,
-// so every third frame was a heavy one: an uneven rhythm phones show as a regular stutter. It is now three cached layers, three equal slices
-// of the drawing in its own order, and exactly one is refreshed per frame (each every third frame, the old rhythm), so every frame
-// carries the same third of the work. The leaf colors are solid, so slicing changes nothing in the picture.
-function v3willow(P,t,hz){ const DP=Math.min(DPR||1,2), bxw=W*.905, x0=bxw-H*.17, y0=hz-H*.25, w=Math.ceil((Math.min(W,bxw+H*.15)-x0)*DP), h=Math.ceil(H*.35*DP), key=W+'|'+H+'|'+P.key; /* the layers cover only where the tree is (measured: .157H left, .135H right, .236H up, .089H down) */
-  for(let i=0;i<V3WIL_N;i++){ if(!V3WIL.c[i]) V3WIL.c[i]=document.createElement('canvas'); const C=V3WIL.c[i]; if(C.width!==w||C.height!==h){ C.width=w; C.height=h; V3WIL.k=''; } }
-  const paint=i=>{ const c=V3WIL.c[i].getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,w,h); c.setTransform(DP,0,0,DP,-x0*DP,-y0*DP); v3willowDraw(c,P,t,hz,i); V3WIL.t[i]=t; };
-  if(V3WIL.k!==key){ const fresh=V3WIL.k===""; V3WIL.k=key; if(fresh){ for(let i=0;i<V3WIL_N;i++) paint(i); } else V3WIL.t=V3WIL.t.map(()=>-9); } /* first time or a new size: all at once; a new light level: each slice catches up on its turn (3 frames) */
-  else { const i=V3WIL.turn; V3WIL.turn=(i+1)%V3WIL_N; if(Math.abs(t-V3WIL.t[i])>PLAT.willowRepaintS()) paint(i); } /* phones (director, 2026-11-19: Willow Pond was the one water that dragged Android down): each slice repaints at most every 0.25 s; the strands sway about 1 px a second, so they move under 0.3 px between repaints (invisible), and the tree costs about an eighth of the work per frame. (A bend of a finished picture instead was tried and rejected: it also slides the trunk.) */
-  for(let i=0;i<V3WIL_N;i++) g.drawImage(V3WIL.c[i],x0,y0,w/DP,h/DP); }
-function v3willowDraw(c,P,t,hz,part){ /* part: undefined = the whole tree; 0, 1, 2 = a third of it in drawing order (0 includes the trunk, limbs and crown) */
-  const ALL=part===undefined, BASE=ALL||part===0;
-  const bx=W*.905, by=hz+H*.012, th=H*.1, wood=mix(P.cabin,'#000000',.25), woodL=mix(P.cabin,P.rim,.25), u=H/500;
-  const nk=(P.night||0)*.7, leafD=mix(mix(P.leaf,'#1a2a14',.3),P.front,nk), leafM=mix(mix(P.leaf,'#000000',.06),P.front,nk) /* lighter inner leaves: by day it read almost black (overnight batch 4, 2026-11-23) */, leafL=mix(mix(P.leaf,P.leafHi,.3+P.d*.15),P.front,nk*.9); /* map redo 2026-11-22: the willow glowed lime green at night; it darkens with the trees around it */
-  const wind=Math.sin(t*.6)*H*.006+Math.sin(t*1.3)*H*.002;
-  // reflection first (under everything)
-  if(BASE){ c.save(); c.globalAlpha=.14; c.fillStyle=leafM; c.beginPath(); c.ellipse(bx-H*.005,hz+H*.05,H*.12,H*.04,0,0,7); c.fill(); c.restore();
-  // trunk: wide flared base, slight lean, bark lines, lit edge
-  c.fillStyle=wood; c.beginPath(); c.moveTo(bx-H*.026,by); c.bezierCurveTo(bx-H*.012,by-H*.012,bx-H*.016,by-th*.55,bx-H*.012,by-th); c.lineTo(bx+H*.01,by-th); c.bezierCurveTo(bx+H*.012,by-th*.55,bx+H*.01,by-H*.014,bx+H*.028,by); c.closePath(); c.fill();
-  c.strokeStyle=mix(wood,'#000000',.3); c.lineWidth=Math.max(.7,u*.8); c.beginPath(); for(const dx of [-.006,.002]){ c.moveTo(bx+H*dx,by-H*.01); c.quadraticCurveTo(bx+H*(dx-.003),by-th*.5,bx+H*dx,by-th*.95); } c.stroke();
-  c.strokeStyle=v3rgba(P.rim,.25+P.d*.45); c.lineWidth=1; c.beginPath(); c.moveTo(bx+H*.026,by); c.bezierCurveTo(bx+H*.01,by-H*.014,bx+H*.011,by-th*.55,bx+H*.009,by-th); c.stroke();
-  }
-  // limbs arching out from the fork
-  const limbs=[[-.11,-.07],[-.06,-.11],[.0,-.125],[.06,-.105],[.1,-.06]], fork={x:bx,y:by-th}, tips=[];
-  c.strokeStyle=wood; c.lineCap='round';
-  limbs.forEach(([dx,dy],i)=>{ const tx=bx+H*dx+wind*.4, ty=by-th+H*dy, mx=bx+H*dx*.35, my=by-th+H*dy*1.05; if(BASE){ c.lineWidth=Math.max(1.2,H*(.009-Math.abs(dx)*.03)); c.beginPath(); c.moveTo(fork.x,fork.y); c.quadraticCurveTo(mx,my,tx,ty); c.stroke(); } tips.push([fork.x,fork.y,mx,my,tx,ty]); });
-  // crown tufts along the limbs (irregular top, not a dome)
-  const r=v3rng(53), tuft=(col,k,lift)=>{ c.fillStyle=col; c.beginPath(); for(const [x0,y0,mx,my,x1,y1] of tips){ for(let s=.25;s<=1;s+=.15){ const m=1-s, px=m*m*x0+2*m*s*mx+s*s*x1, py=m*m*y0+2*m*s*my+s*s*y1, rr=H*(.014+r()*.012)*k; c.moveTo(px+rr*.8,py-lift); c.ellipse(px+(r()-.5)*H*.01,py-lift+rr*.4,rr*.8,rr*1.25,0,0,7); } } c.fill(); };
-  if(BASE){ tuft(leafD,.75,0); tuft(leafM,.6,H*.004); tuft(leafL,.38,H*.008); }
-  // curtains: strands hanging from points along every limb, falling almost to the water, leaves as short slanted dabs
-  const fr=v3rng(61), strands=[];
-  tips.forEach(([x0,y0,mx,my,x1,y1],li)=>{ for(let s=.12;s<=1.04;s+=.032){ const m=1-s, px=m*m*x0+2*m*s*mx+s*s*x1, py=m*m*y0+2*m*s*my+s*s*y1, outer=Math.abs(px-bx)/(H*.12);
-      const len=(by+H*.008-py)*(.7+outer*.22+fr()*.12), ph=fr()*6.28, dir=limbs[li][0]<0?-1:limbs[li][0]>0?1:(((s*100)|0)%2?1:-1); strands.push({px,py,len,ph,dir,out:.4+outer*.8,layer:fr()<.4?0:fr()<.66?1:2,sw:(.5+outer)}); } });
-  // strands in drawing order (all dark, then mid, then light), cut into three equal slices; slice 0 starts a little later because it also has the tree
-  const nL=[0,0,0]; for(const S2 of strands) nL[S2.layer]++; const off=[0,nL[0],nL[0]+nL[1]], NS=strands.length, cut=[0,Math.round(NS*.3),Math.round(NS*.65),NS];
-  const leafPass=(layer,col,lw)=>{ c.strokeStyle=col; c.lineWidth=lw; c.beginPath(); let si=-1; const lo=ALL?0:cut[part], hi=ALL?NS:cut[part+1]; if(off[layer]+nL[layer]<=lo||off[layer]>=hi) return;
-    for(const S2 of strands){ if(S2.layer!==layer) continue; si++; const gi=off[layer]+si; if(gi<lo||gi>=hi) continue; const sw=(wind+Math.sin(t*1.1+S2.ph)*H*.003)*S2.sw;
-      for(let k=0;k<=1;k+=.06){ const arc=Math.sin(Math.min(1,k*2.6)*Math.PI/2), y=S2.py-Math.sin(Math.min(1,k*3)*Math.PI)*H*.008+S2.len*Math.pow(k,1.25), x=S2.px+S2.dir*S2.out*arc*H*.02+sw*k*k+Math.sin(k*3+S2.ph)*H*.0022, ll=u*(3.8-k*1.5), side=((k*100|0)%2)?1:-1; c.moveTo(x,y); c.lineTo(x+side*ll*.45,y+ll); } }
-    c.stroke(); };
-  c.lineCap='round'; leafPass(0,leafD,Math.max(1.3,u*2.1)); leafPass(1,leafM,Math.max(1.2,u*1.9)); leafPass(2,leafL,Math.max(1,u*1.6)); c.lineCap='butt';
-  // rim light on the sunward tufts at dusk
-  if(BASE&&P.d>.05){ c.fillStyle=v3rgba(P.rim,.25*P.d); c.beginPath(); for(const [,, ,,x1,y1] of tips){ if(x1<bx) continue; c.moveTo(x1+H*.012,y1-H*.01); c.arc(x1,y1-H*.01,H*.012,0,7); } c.fill(); }
-}
+// ---------- the weeping willow (pond): an old, heavy tree; thick flared trunk, limbs that reach out before they bend down, long curtains ----------
+// Overnight batch 2026-12-01 (director and ChatGPT: "a willow tree that looks enormous and graceful even when it's completely still"; the old
+// one redrew about 2,500 leaf strokes in thirds, a third every frame). Now the tree is drawn ONCE per light level: a still layer (trunk, limbs,
+// crown and the dark inner strands) and V3WIL_K curtain layers. Each frame only places them: every curtain sways by being bent from its top
+// (a skew anchored where it hangs from its limb), the outer curtains a little after the inner ones, more in rain and storms. A new light level
+// repaints one layer per frame (the old picture stays until its new one is ready), so no frame carries the whole tree.
+const V3WIL_K=12; const V3WIL={c:[],t:[],k:'',geo:null};
+function v3willowGeo(hz){ /* the shape, in scene units, the same at every light level (rebuilt only for a new size) */
+  const bx=W*.902, by=hz+H*.012, th=H*.15, fork={x:bx-H*.012,y:by-th};
+  // limbs: [end dx, end dy, control dx, control dy] from the fork; the left side reaches further (most of the curtain hangs on the right)
+  const L=[[-.25,-.03,-.13,-.17],[-.18,-.12,-.09,-.21],[-.09,-.19,-.04,-.25],[.01,-.21,-.01,-.26],[.08,-.17,.05,-.23],[.13,-.09,.09,-.18],[-.31,.03,-.19,-.09]];
+  const limbs=L.map(([ex,ey,cx,cy])=>({x0:fork.x,y0:fork.y,mx:fork.x+H*cx,my:fork.y+H*cy,x1:fork.x+H*ex,y1:fork.y+H*ey,w:H*(.016-Math.abs(ex)*.025)}));
+  const r=v3rng(611), curt=[]; for(let i=0;i<V3WIL_K;i++) curt.push({strands:[],x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,ax:0,ay:0,ph:r()*6.28,outer:0});
+  const inner=[];
+  limbs.forEach((lb,li)=>{ for(let s=.18;s<=1.02;s+=.027){ if(r()<.16) continue; /* gaps between the groups of strands */
+      const m=1-s, px=m*m*lb.x0+2*m*s*lb.mx+s*s*lb.x1, py=m*m*lb.y0+2*m*s*lb.my+s*s*lb.y1, outer=Math.min(1.4,Math.abs(px-bx)/(H*.16)+(s>.75?.25:0));
+      const len=Math.max(H*.04,(hz+H*(.004+r()*.02))-py)*(.62+outer*.25+r()*.18), st={px,py,len,ph:r()*6.28,lean:(px<bx?-1:1)*(.3+outer*.5),tone:outer>.75?2:outer>.35?1:0};
+      if(st.tone===0&&r()<.55){ inner.push(st); continue; } /* the dark inner strands never move: they live in the still layer */
+      const ci=Math.min(V3WIL_K-1,Math.floor((li*V3WIL_K/limbs.length)+(s>.6?1:0))); const C=curt[ci]; C.strands.push(st); C.outer=Math.max(C.outer,outer); } });
+  for(const C of curt){ for(const st of C.strands){ C.x0=Math.min(C.x0,st.px-H*.03); C.x1=Math.max(C.x1,st.px+H*.035); C.y0=Math.min(C.y0,st.py-H*.012); C.y1=Math.max(C.y1,st.py+st.len+H*.01); } C.ax=(C.x0+C.x1)/2; C.ay=C.y0; }
+  const live=curt.filter(C=>C.strands.length);
+  return {bx,by,th,fork,limbs,curt:live,inner,still:{x0:fork.x-H*.36,x1:Math.min(W,bx+H*.2),y0:fork.y-H*.3,y1:hz+H*.06}}; }
+function v3willowPaint(c,P,hz,G2,part){ /* part -1: the still layer; 0..: that curtain */
+  const nk=(P.night||0)*.7, u=H/500, wood=mix(P.cabin,'#000000',.32), woodD=mix(wood,'#000000',.35), woodL=mix(P.cabin,P.rim,.28);
+  const leafD=mix(mix(P.leaf,'#132212',.42),P.front,nk), leafM=mix(mix(P.leaf,'#000000',.08),P.front,nk), leafL=mix(mix(P.leaf,P.leafHi,.34+P.d*.15),P.front,nk*.9), edge=mix(mix(P.leaf,'#d8e6b0',.28),P.front,nk);
+  const strand=(st,col,lw)=>{ c.strokeStyle=col; c.lineWidth=lw; c.beginPath(); for(let k=0;k<=1.001;k+=.055){ const y=st.py+st.len*Math.pow(k,1.18), x=st.px+st.lean*Math.sin(Math.min(1,k*2.4)*Math.PI/2)*H*.016+Math.sin(k*3.2+st.ph)*H*.0026, ll=u*(4.2-k*1.7), sd=((k*100|0)%2)?1:-1; c.moveTo(x,y); c.lineTo(x+sd*ll*.42,y+ll); } c.stroke(); };
+  c.lineCap='round';
+  if(part<0){ const {bx,by,th,fork,limbs,inner}=G2;
+    // reflection of the trunk and crown on the pond (soft, short, broken by the surface)
+    c.save(); c.globalAlpha=.16; c.fillStyle=mix(leafM,P.water||'#2a4a5a',.4); for(let i=0;i<5;i++){ c.fillRect(bx-H*(.2-i*.02),hz+H*(.008+i*.012),H*(.3-i*.045),H*.006); } c.restore();
+    // roots: the trunk flares into the bank
+    c.fillStyle=woodD; c.beginPath(); c.moveTo(bx-H*.06,by+H*.004); c.quadraticCurveTo(bx-H*.03,by-H*.02,bx-H*.022,by-H*.05); c.lineTo(bx+H*.02,by-H*.05); c.quadraticCurveTo(bx+H*.03,by-H*.018,bx+H*.062,by+H*.004); c.closePath(); c.fill();
+    // trunk: thick, leaning a little, wider toward the roots
+    c.fillStyle=wood; c.beginPath(); c.moveTo(bx-H*.034,by); c.bezierCurveTo(bx-H*.02,by-th*.35,bx-H*.03,by-th*.75,fork.x-H*.022,fork.y+H*.004); c.lineTo(fork.x+H*.018,fork.y+H*.004); c.bezierCurveTo(bx+H*.016,by-th*.7,bx+H*.012,by-th*.3,bx+H*.036,by); c.closePath(); c.fill();
+    c.strokeStyle=woodD; c.lineWidth=Math.max(.8,u*.9); c.beginPath(); for(const dx of [-.014,-.002,.01]){ c.moveTo(bx+H*dx,by-H*.012); c.bezierCurveTo(bx+H*(dx-.004),by-th*.4,bx+H*(dx-.008),by-th*.7,fork.x+H*dx*.6,fork.y+H*.01); } c.stroke();
+    c.strokeStyle=v3rgba(P.rim,.22+P.d*.45); c.lineWidth=Math.max(1,u*1.1); c.beginPath(); c.moveTo(bx+H*.034,by); c.bezierCurveTo(bx+H*.012,by-th*.3,bx+H*.016,by-th*.7,fork.x+H*.017,fork.y+H*.006); c.stroke();
+    // limbs reaching out before they bend down
+    for(const lb of limbs){ c.strokeStyle=wood; c.lineWidth=Math.max(1.4,lb.w); c.beginPath(); c.moveTo(lb.x0,lb.y0); c.quadraticCurveTo(lb.mx,lb.my,lb.x1,lb.y1); c.stroke(); c.strokeStyle=v3rgba(P.rim,.12+P.d*.3); c.lineWidth=Math.max(.7,lb.w*.3); c.beginPath(); c.moveTo(lb.x0,lb.y0-lb.w*.3); c.quadraticCurveTo(lb.mx,lb.my-lb.w*.3,lb.x1,lb.y1-lb.w*.3); c.stroke(); }
+    // the dark inner curtain (still): depth inside the tree
+    for(const st of inner) strand(st,leafD,Math.max(1.4,u*2.2));
+    // crown: uneven tufts along the limbs, dark under, lit on top, never a dome
+    const r=v3rng(617), tuft=(col,k,lift,keep)=>{ c.fillStyle=col; c.beginPath(); for(const lb of limbs){ for(let s=.2;s<=1;s+=.11){ if(keep&&!keep(s)) continue; const m=1-s, px=m*m*lb.x0+2*m*s*lb.mx+s*s*lb.x1, py=m*m*lb.y0+2*m*s*lb.my+s*s*lb.y1, rr=H*(.016+r()*.014)*k; c.moveTo(px+rr,py-lift); c.ellipse(px+(r()-.5)*H*.012,py-lift+rr*.35,rr*.95,rr*1.2,0,0,7); } } c.fill(); };
+    tuft(leafD,.9,0); tuft(leafM,.7,H*.005); tuft(leafL,.42,H*.011,s=>s>.35); tuft(edge,.22,H*.016,s=>s>.55);
+    if(P.d>.05){ c.fillStyle=v3rgba(P.rim,.22*P.d); c.beginPath(); for(const lb of limbs){ if(lb.x1<bx-H*.05) continue; c.moveTo(lb.x1+H*.014,lb.y1-H*.012); c.arc(lb.x1,lb.y1-H*.012,H*.014,0,7); } c.fill(); }
+  } else { const C=G2.curt[part]; if(!C) return;
+    // a curtain: mid strands first, then the lit ones on the outside; the longest reach the water and break its line
+    for(const st of C.strands) if(st.tone<2) strand(st,st.tone===0?leafD:leafM,Math.max(1.3,u*2));
+    for(const st of C.strands) if(st.tone===2) strand(st,leafL,Math.max(1.1,u*1.7));
+    c.strokeStyle=v3rgba(edge,.55); c.lineWidth=Math.max(.8,u*1.1); c.beginPath(); for(const st of C.strands){ if(st.tone<2) continue; c.moveTo(st.px+st.lean*H*.012,st.py+st.len*.15); c.lineTo(st.px+st.lean*H*.016,st.py+st.len*.6); } c.stroke(); }
+  c.lineCap='butt'; }
+function v3willow(P,t,hz){ if(!(W>8&&H>8&&hz>0)) return; /* never on a zero-size scene (Codex DL-02) */ const DP=Math.min(DPR||1,2), key=W+'|'+H+'|'+DP+'|'+P.key, /* the density is in the key, so a new one repaints (Codex DL-04) */ gkey=W+'|'+H+'|'+Math.round(hz);
+  if(!V3WIL.geo||V3WIL.geo.key!==gkey){ V3WIL.geo=v3willowGeo(hz); V3WIL.geo.key=gkey; V3WIL.k=''; V3WIL.c=[]; V3WIL.t=[]; }
+  const G2=V3WIL.geo, n=G2.curt.length+1, box=i=>i===0?G2.still:G2.curt[i-1];
+  const paint=i=>{ const b=box(i), w=Math.max(1,Math.ceil((b.x1-b.x0)*DP)), h=Math.max(1,Math.ceil((b.y1-b.y0)*DP)); let C=V3WIL.c[i]; if(!C){ C=V3WIL.c[i]=document.createElement('canvas'); } if(C.width!==w||C.height!==h){ C.width=w; C.height=h; }
+    const c=C.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,w,h); c.setTransform(DP,0,0,DP,-b.x0*DP,-b.y0*DP); v3willowPaint(c,P,hz,G2,i-1); V3WIL.t[i]=key; };
+  if(V3WIL.k!==key){ const first=!V3WIL.c.length; V3WIL.k=key; if(first){ for(let i=0;i<n;i++) paint(i); } } /* first picture: all at once; a new light level: one layer a frame */
+  for(let j=0;j<n;j++){ if(V3WIL.t[j]!==key){ paint(j); break; } }
+  // wind: barely there when calm, more in rain, much more in a storm; gusts now and then move the whole tree together
+  let wk='Clear'; try{ wk=weather().k; }catch(e){ oops('f3_foliage:weather',e); } const wa=typeof wx3A==='function'?wx3A():1, storm=wk==='Storm'?wa:0, rain=wk==='Rain'?wa:0;
+  const gust=Math.pow(Math.max(0,Math.sin(t*.11)),6), amp=.012+.018*gust+.03*rain+.07*storm;
+  const S0=V3WIL.c[0], sks=[]; for(let i=0;i<G2.curt.length;i++){ const C=G2.curt[i], lag=C.outer*.7; sks.push(amp*(Math.sin(t*.55-lag+C.ph)*.8+Math.sin(t*1.25-lag*1.4+C.ph*1.7)*.2)); }
+  const all=()=>{ if(S0) g.drawImage(S0,G2.still.x0,G2.still.y0,G2.still.x1-G2.still.x0,G2.still.y1-G2.still.y0);
+    for(let i=0;i<G2.curt.length;i++){ const C=G2.curt[i], cv2=V3WIL.c[i+1]; if(!cv2) continue; g.save(); g.translate(C.ax,C.ay); g.transform(1,0,sks[i],1,0,0); g.drawImage(cv2,C.x0-C.ax,0,C.x1-C.x0,C.y1-C.y0); g.restore(); } };
+  // its reflection first: the whole tree upside down about the bank, faint and clipped to the water (overnight 2026-12-01: the pond reflected everything but the willow)
+  { const ry=G2.by; g.save(); g.beginPath(); g.rect(G2.still.x0-H*.05,hz,G2.still.x1-G2.still.x0+H*.1,H-hz); g.clip(); g.globalAlpha=.17; g.translate(0,ry); g.scale(1,-.5); g.translate(0,-ry); all(); g.restore(); }
+  all(); }
