@@ -1,0 +1,52 @@
+{
+  "verdict": "minor_issues",
+  "summary": "For nonnegative animation time, the two strip positions cover the viewport and reproduce the old wrap period. The strip height contains the cloud shapes, and cache painting leaves the main canvas transform untouched. The blit slightly compresses the cached geometry when the backing dimensions round up. The cache retains four canvases, about 16 MiB of RGBA pixels at W=1920, hz=540 and density 1.25, before browser overhead.",
+  "not_checked": "Visual parity, seam rendering, browser canvas memory overhead and frame-time gains on PC, Android and iPhone. The render caller and palette update code were absent, so I could not verify fractional horizon inputs, incoming canvas state or cache rebuild frequency during play.",
+  "findings": [
+    {
+      "id": "DL-DEEP-01",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "calculation",
+      "file": "src/w_deep.js",
+      "line": 26,
+      "title": "Blitting the rounded backing canvas compresses the clouds",
+      "problem": "The cache paints at the requested density, then scales the entire rounded backing canvas into the logical strip dimensions. This also scales the unused fractional edge area, shifting the cached cloud geometry while the live lightning tops keep their original coordinates.",
+      "evidence": "src/w_deep.js:20 allocates `chh=Math.ceil(sh*dpS)`, line 21 paints with `q.setTransform(dpS,0,0,dpS,0,-y0*dpS)`, and line 26 blits the entire canvas with `g.drawImage(c,o,DEEP_SKY.y[b],PER,DEEP_SKY.h[b])`. At hz=539 and dpS=1.25, the logical strip occupies 256.025 source pixels but the backing canvas is 257 pixels tall. A point painted 150 logical pixels below the strip origin lands at 150 × 256.025 / 257 = 149.43 pixels below it. The width has the same mismatch whenever `PER*dpS` is fractional.",
+      "failure_scenario": "At sizes that require rounding, cached cloud edges shift slightly relative to the original vector draw and the lightning tops. The worked example shifts the cloud point by about 0.57 CSS pixels.",
+      "suggestion": "Use the drawImage overload with an explicit source rectangle of `PER*dpS` by `sh*dpS` for both copies so the source and destination use the same scale as the cache paint.",
+      "regression_risk": "Fractional source bounds can change edge filtering at the join. Check a cloud crossing the join at a size that requires rounding.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-DEEP-02",
+      "kind": "suspected_issue",
+      "severity": "minor",
+      "category": "state_sync",
+      "file": "src/w_deep.js",
+      "line": 19,
+      "title": "Fractional horizon changes can reuse stale cloud geometry",
+      "problem": "The cache key rounds the horizon, while the cache paint and the live lightning tops use the unrounded horizon.",
+      "evidence": "src/w_deep.js:19 keys on `Math.round(hz)`. Lines 20–25 paint and store the band using raw `hz`, while line 27 recomputes the lightning tops from the current raw `hz`. With other key fields held fixed, hz=539.6 and hz=540.4 both key as 540. The fourth band's base height should move by `(0.07 + 3 × 0.19) × 0.8 = 0.512` CSS pixels, but it stays at the cached height while the flash geometry updates.",
+      "failure_scenario": "If the caller passes changing fractional horizons, the cloud bodies hold their previous positions and sizes within a rounding bucket, then update when the key crosses the next threshold. Their flash highlights can shift in the meantime.",
+      "suggestion": "If fractional horizons reach this hook, use a consistent horizon value for the key, cached clouds and live highlights. Use the exact value if the horizon is stable between layout changes.",
+      "regression_risk": "Keying on the exact horizon could trigger frequent rebuilds if it moves continuously. Check the caller before choosing the cache precision.",
+      "confidence": "medium"
+    },
+    {
+      "id": "DL-DEEP-03",
+      "kind": "recommendation",
+      "severity": "minor",
+      "category": "complexity",
+      "file": "src/w_deep.js",
+      "line": 27,
+      "title": "Share the mass geometry between the cache and lightning",
+      "problem": "The two drawing paths independently calculate each mass's dimensions and position. A future edit to either copy could move the clouds away from their lightning highlights.",
+      "evidence": "src/w_deep.js:22 and :27 repeat `mw=W*(.2+((i*37+b*11)%10)/10*.22)`, `mh=hz*(.08+((i*53+b*7)%10)/10*.08)` and the same vertical jitter formula. The horizontal formulas differ by the scroll phase and viewport offset.",
+      "failure_scenario": "Changing a mass's width, height or vertical jitter in only one branch would make its highlight drift when lightning flashes.",
+      "suggestion": "Keep one set of unscrolled mass coordinates per band when building the cache. Reuse it for the live highlights by adding the scroll phase before wrapping.",
+      "regression_risk": "Preserve the existing modulo order and have both paths use the same horizon precision.",
+      "confidence": "high"
+    }
+  ]
+}

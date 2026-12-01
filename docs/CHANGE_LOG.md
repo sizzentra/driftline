@@ -779,3 +779,8 @@ Director: "Get to work, excited to see the progress tomorrow" (brief, ChatGPT's 
 | Willow Pond | `f_v3scene.js` (`V3CACHE.P`, the light a scenery picture was painted in; `V3NEWSCENE` steps), `f3_foliage.js` (the willow paints with the scenery's light and fades with it; greens from the scene's own foliage; root buttresses, a grassy bank, a solid fork) | Willow Pond |
 | Willow Pond boathouse | `cw_pondhouse.js` `PH.block` (the siding stops at the floor; corner piles and a sill beam below) | Willow Pond |
 | The last buildings | `cv_homefmt.js` (`HF.wl(dockY,id)` with a home's own freeboard `fb`; `c.wl`), `cw_homes.js` (the Nile `fb:.042`), `d_draw.js` (the fight gauge keeps the shared height), `w_maple.js` (`MLH.ch()`: a cabin sized to the angler, capped by the screen height; a door the angler's height) | the Nile, Maplewoods |
+
+## Speed pass (2026-12-01, after the building work; test builds only)
+| Piece | Defined in | Shows up in |
+|---|---|---|
+| `DEEP_SKY`, `deepMass` | `w_deep.js` `sky` | the four storm-cloud bands are painted once per light into wide strips and slid into place each frame; the lightning tops stay live. Measured on the PC pane at 2835x1270: Midnight Deep mean frame gap 12.4 -> 10.0 ms; combinations slower than 120 FPS 77 -> 69 of 440 (mean gap 6.62 -> 6.39 ms) |

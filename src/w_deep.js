@@ -2,7 +2,7 @@
 // Midnight Deep: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene itself, then every piece drawn on top, in the
 // order they draw (each hook: land = the cached still scenery, sky, live = moving things, fore = the bottom edge). Shared layers
 // (weather, the float's wake, wind gusts, depth haze and motes) are added here by name, at their place in that order. Its colours stay
-const DEEP_LOBES=[[-.32,.05,.3,.6],[0,-.12,.36,.85],[.3,0,.28,.62],[-.1,.15,.42,.45]]; /* the shape of every storm cloud mass, made once (Codex DL-07) */
+const DEEP_LOBES=[[-.32,.05,.3,.6],[0,-.12,.36,.85],[.3,0,.28,.62],[-.1,.15,.42,.45]]; const DEEP_SKY={k:'',c:[],y:[],h:[]}; function deepMass(b,i,hz){ const PER=W*1.7; return [(i*W*.21+b*W*.13)%PER,hz*(.07+b*.19)+hz*(((i*29+b*5)%10)/10-.5)*.06,W*(.2+((i*37+b*11)%10)/10*.22),hz*(.08+((i*53+b*7)%10)/10*.08)]; } /* one storm-cloud mass: its place in the wrap period, height, width and depth; shared by the stored strip and the live lightning tops (Codex DL-DEEP-03) */ /* the storm-cloud bands' stored strips */ /* the shape of every storm cloud mass, made once (Codex DL-07) */
 // in V3PAL (f_v3scene.js / f2_areas.js) and shared drawing helpers stay in their files.
 // =====================================================================
 V3SCENES.deep = {
@@ -14,11 +14,19 @@ V3SCENES.deep = {
     /* storm clouds (overnight batch 2026-12-01, ChatGPT: "stacked strips of gray ... irregular cloud masses with different shapes and depths"):
        four layers of separate lumpy masses, each of its own width and height, darker underneath, the far layers slower and paler; their tops
        light up when the lightning flashes */
-    for(let b=0;b<4;b++){ const yb=hz*(.07+b*.19), sp=W*.018*(1+b*.6), col=b%2?P.cl1:P.cl2, under=mix(col,'#000000',.35), lobes=[];
-      for(let i=0;i<8;i++){ const mw=W*(.2+((i*37+b*11)%10)/10*.22), mh=hz*(.08+((i*53+b*7)%10)/10*.08), cx=((i*W*.21+b*W*.13+t*sp)%(W*1.7))-W*.35, cy=yb+hz*(((i*29+b*5)%10)/10-.5)*.06; lobes.push([cx,cy,mw,mh]); }
-      g.fillStyle=v3rgba(under,.7); g.beginPath(); for(const [cx,cy,mw,mh] of lobes){ g.moveTo(cx+mw*.6,cy+mh*.25); g.ellipse(cx,cy+mh*.25,mw*.6,mh*.55,0,0,7); } g.fill();
-      g.fillStyle=v3rgba(col,.78); g.beginPath(); for(const [cx,cy,mw,mh] of lobes){ for(const [fx,fy,rw,rh] of DEEP_LOBES){ g.moveTo(cx+mw*fx+mw*rw,cy+mh*fy); g.ellipse(cx+mw*fx,cy+mh*fy,mw*rw,mh*rh,0,0,7); } } g.fill();
-      if(fl>.05){ g.fillStyle=v3rgba('#dfe8ff',fl*.35*(1-b*.15)); g.beginPath(); for(const [cx,cy,mw,mh] of lobes){ g.moveTo(cx+mw*.3,cy-mh*.55); g.ellipse(cx,cy-mh*.55,mw*.3,mh*.25,0,0,7); } g.fill(); } }
+    /* each band's masses never change shape, they only slide and wrap every W*1.7: painted once into a wide strip (one per band, kept until
+       the light, size or horizon changes) and slid into place with two copies a frame, instead of rasterizing dozens of overlapping
+       ellipses per band every frame (speed pass, 2026-12-01: about 2 ms of a Midnight Deep frame in rain on the PC). The lightning tops
+       stay live */
+    const PER=W*1.7, dpS=Math.min(DPR||1,1.25), skey=W+'|'+H+'|'+hz.toFixed(2)+'|'+dpS+'|'+P.cl1+'|'+P.cl2; /* the exact horizon, as the paint and the lightning use (Codex DL-DEEP-02) */
+    if(DEEP_SKY.k!==skey){ DEEP_SKY.k=skey; for(let b=0;b<4;b++){ const yb=hz*(.07+b*.19), y0=yb-hz*.2, sh=hz*.38, col=b%2?P.cl1:P.cl2, under=mix(col,'#000000',.35), c=DEEP_SKY.c[b]||(DEEP_SKY.c[b]=document.createElement('canvas')), cw=Math.ceil(PER*dpS), chh=Math.ceil(sh*dpS);
+        if(c.width!==cw||c.height!==chh){ c.width=cw; c.height=chh; } const q=c.getContext('2d'); q.setTransform(1,0,0,1,0,0); q.clearRect(0,0,cw,chh); q.setTransform(dpS,0,0,dpS,0,-y0*dpS);
+        const lobes=[]; for(let i=0;i<8;i++){ const [px,cy,mw,mh]=deepMass(b,i,hz); for(const o of [-PER,0,PER]) lobes.push([px+o,cy,mw,mh]); } /* each mass also one period to each side, so the strip's seam is whole */
+        q.fillStyle=v3rgba(under,.7); q.beginPath(); for(const [cx,cy,mw,mh] of lobes){ q.moveTo(cx+mw*.6,cy+mh*.25); q.ellipse(cx,cy+mh*.25,mw*.6,mh*.55,0,0,7); } q.fill();
+        q.fillStyle=v3rgba(col,.78); q.beginPath(); for(const [cx,cy,mw,mh] of lobes){ for(const [fx,fy,rw,rh] of DEEP_LOBES){ q.moveTo(cx+mw*fx+mw*rw,cy+mh*fy); q.ellipse(cx+mw*fx,cy+mh*fy,mw*rw,mh*rh,0,0,7); } } q.fill();
+        DEEP_SKY.y[b]=y0; DEEP_SKY.h[b]=sh; } }
+    for(let b=0;b<4;b++){ const yb=hz*(.07+b*.19), sp=W*.018*(1+b*.6), o=((t*sp)%PER)-W*.35, c=DEEP_SKY.c[b]; if(c&&c.width){ const dw=c.width/dpS, dh=c.height/dpS; /* the backing canvas at its own logical size, never squeezed into the strip (Codex DL-DEEP-01) */ g.drawImage(c,o,DEEP_SKY.y[b],dw,dh); g.drawImage(c,o-PER,DEEP_SKY.y[b],dw,dh); }
+      if(fl>.05){ const lobes=[]; for(let i=0;i<8;i++){ const [px,cy,mw,mh]=deepMass(b,i,hz); lobes.push([((px+t*sp)%PER)-W*.35,cy,mw,mh]); } g.fillStyle=v3rgba('#dfe8ff',fl*.35*(1-b*.15)); g.beginPath(); for(const [cx,cy,mw,mh] of lobes){ g.moveTo(cx+mw*.3,cy-mh*.55); g.ellipse(cx,cy-mh*.55,mw*.3,mh*.25,0,0,7); } g.fill(); } }
     if(fl>0){ g.fillStyle=v3rgba('#dfe8ff',fl*.35); g.fillRect(0,0,W,hz+2);
       const n=Math.floor(t/7.3), r=v3rng(n*13+3), bx=W*(.35+r()*.55); if((t%7.3)<.26 && (t%7.3)>.0){ g.strokeStyle=v3rgba('#ffffff',.9); g.lineWidth=2; g.beginPath(); let X=bx, Y=hz*.15; g.moveTo(X,Y); while(Y<hz){ X+=(r()-.5)*W*.03; Y+=hz*(.05+r()*.06); g.lineTo(X,Math.min(Y,hz)); if(r()<.25){ g.moveTo(X,Y); g.lineTo(X+(r()-.5)*W*.05,Y+hz*.07); g.moveTo(X,Math.min(Y,hz)); } } g.stroke(); v3glow(g,bx,hz*.5,hz*.6,'rgba(220,230,255,.7)',.5); } } },
   land(x,P,hz,cnv){

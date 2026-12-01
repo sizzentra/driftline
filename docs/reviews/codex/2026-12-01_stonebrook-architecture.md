@@ -63,3 +63,8 @@ Checks: the quick check passed except C32 hair (the character work).
 - MAPLE-02, the door came out shorter than the angler on short screens: **fixed.** It is 0.9 of the wall, up to the angler's height.
 - MAPLE-03, the height cap does not guarantee the roof clears the canopy: **checked in pictures** on PC and at iPhone size, where the roof shows.
 - HOME-01, a home preview could take the current water's waterline: **fixed.** `HF.wl(dockY,id)`; the stored picture keeps its own `c.wl`.
+
+## Speed: Midnight Deep's cloud strips, STANDARD round 1 (`2026-12-01_110557_ecdebd_standard_r1.json`)
+- DL-DEEP-01, the stored strip was drawn squeezed to the strip size instead of its own: **fixed.**
+- DL-DEEP-02, the key rounded the horizon while the paint used it exactly: **fixed.**
+- DL-DEEP-03, the strip and the lightning tops each worked out the masses: **fixed.** `deepMass` serves both.
