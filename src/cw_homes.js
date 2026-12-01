@@ -25,19 +25,19 @@ function hfMake(id,d){ d.seatH=HK.seatH(d.seat);
 /* 2. Stonebrook River: the mill house (overnight, 2026-11-23; its own design, src/cw_millhouse.js): a two-storey stone mill house over the
    mill race with the river running through its arch, a dormer with a hoist, a steep roof and a chimney; a stone retaining wall with steps,
    ferns and foxgloves around it; the deck runs along its front as a walkway */
-{ const G2=()=>MH.geo({pw:HF.pw(),dockY:HF.dockY()}), LW=()=>{ const g=G2(), fl=g.wallTop+(HF.dockY()-g.wallTop)*.48; return {x0:g.x0,x1:g.x1,vx:g.vx,wallTop:fl,winA:g.x0+(g.x1-g.x0)*.5,winB:g.x1-W*.026}; };
-  hfMake('river',{ name:'Mill house', hname:'mill house', glow:'255,205,140', seatX:()=>HF.pw()-W*.026,
+{ const G2=()=>MH.geo({pw:HF.pw(),dockY:HF.dockY()}); /* only the live smoke pass uses it; every painted part takes its frame from the paint context (Codex ARCH-13) */
+  hfMake('river',{ name:'Mill house', hname:'mill house', glow:'255,205,140', seatX:()=>HF.pw()-W*.026, flow:-1 /* the river runs right to left */,
     front:null, smoke:(n,t)=>BH.smoke(n,t,MH.chimTop(G2(),['stone','brick','pipe'][hfStyle('river','chimney')]),hfStyle('river','chimney')===2?.7:1),
     look:{walls:[0,'#bab2a2'],roof:[0,'#5a6470'],dormer:[0,'#7a5a3e'],chimney:[0,'#8a8478'],door:[2,'#7a5a3e'],windows:[1,'#4a3626'],seat:[0,'#7a5a3e']}, light:'windows',
     seat:'gardenbench',
     order:[
-      ['base',(o)=>{ MH.ground(o); BH.piles(o,'stone','#8a8478'); }],
-      ['chimney',(o,s,c)=>MH.chimney(o,G2(),['stone','brick','pipe'][s],c)],
+      ['base',(o)=>MH.ground(o)],
+      ['chimney',(o,s,c)=>MH.chimney(o,MH.geo(o),['stone','brick','pipe'][s],c)],
       ['walls',(o,s,c)=>{ const K=['stone','stone','plaster'][s]; MH.walls(o,MH.geo(o),K,s===1?mix('#f6f2ea',c,.1):c); }],
-      ['door',(o,s,c)=>BH.door(o,LW(),['plank','dutch','arched'][s],c)],
-      ['windows',(o,s,c)=>BH.windows(o,LW(),['four','arched','shutters'][s],c)],
+      ['door',(o,s,c)=>MH.door(o,MH.geo(o),c)],
+      ['windows',(o,s,c)=>MH.windows(o,MH.geo(o),c)],
       ['roof',(o,s,c)=>MH.roof(o,MH.geo(o),['tiles','shakes','thatch'][s],c)],
-      ['dormer',(o,s,c)=>{ const g=MH.geo(o), ws=hfStyle('river','walls'); MH.dormer(o,g,s,c,['stone','stone','plaster'][ws],ws===1?mix('#f6f2ea',hfColor('river','walls'),.1):hfColor('river','walls'),null,hfColor('river','roof')); HK.deck(o,'#7a5a3e','boards'); }],
+      ['dormer',(o,s,c)=>{ const g=MH.geo(o), ws=hfStyle('river','walls'); MH.dormer(o,g,s,c,['stone','stone','plaster'][ws],ws===1?mix('#f6f2ea',hfColor('river','walls'),.1):hfColor('river','walls'),null,hfColor('river','roof')); MH.coping(o); }],
       ['seat']] }); }
 /* 3. Maplewoods (was Cherry Blossom Lake until 2026-11-25): the treehouse draws itself, src/w_maple.js (its tea house, cw_teahouse.js, is gone) */
 /* 4. Saltmarsh Coast: the lobster shack (overnight, 2026-11-23; its own design, src/cw_saltshack.js): a tall saltbox shack at the end of a long

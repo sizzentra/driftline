@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-0304';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-0840';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -6881,54 +6881,6 @@ V3SCENES.river = {
     v3bushes(x,-W*.01,W*.36,hz+3,H*.022,P,71,{leaf:mix(P.leaf,P.front,.3)}); v3bushes(x,W*.77,W*1.01,hz+3,H*.02,P,73,{leaf:mix(P.leaf,P.front,.3)});
     v3reeds(x,-W*.01,W*.3,hz+4,H*.03,mix(P.leaf,P.front,.45),75,{heads:mix(P.cabin,"#5a3a1a",.4)}); v3reeds(x,W*.8,W*1.01,hz+4,H*.028,mix(P.leaf,P.front,.45),77);
     v3flowers(x,W*.0,W*.34,hz+H*.004,hz+H*.016,["#f4e06a","#ffffff","#f49ac0"],79,30);
-    // the stone arch bridge across the river (arches cut out so the far hills show through; reflections come from the mirror pass)
-    { const x0=W*.42, x1=W*.76, top=hz-rvH()*.085, dh=rvH()*.018, n=3, span=(x1-x0)/n, ar=Math.min(span*.42,(hz-top-dh*.6)/1.15), cyA=hz+1-ar*.15;
-      const arches=(p)=>{ for(let i=0;i<n;i++){ const ax=x0+span*(i+.5); p.moveTo(ax+ar,hz+1); p.arc(ax,cyA,ar,0,Math.PI,true); p.closePath(); } };
-      x.save(); x.beginPath(); arches(x); x.clip();
-      /* map redo (director, 2026-11-22: "the wrong background" and "a strange green" in the openings): no painted sky any more; the real hill
-         and village behind show through, with the river running on upstream along the bottom of each opening */
-      { const wy=hz-ar*.22, wg=x.createLinearGradient(0,wy,0,hz+1); wg.addColorStop(0,mix(P.wTop,P.farHaze,.45)); wg.addColorStop(1,P.wTop); x.fillStyle=wg; x.fillRect(x0,wy,x1-x0,hz-wy+2);
-        x.strokeStyle=v3rgba(P.rim,.35+P.d*.2); x.lineWidth=.8; x.beginPath(); for(let k=0;k<5;k++){ const yy=wy+(hz-wy)*(.2+k*.18); for(let xx=x0+((k*37)%23);xx<x1;xx+=W*.03){ x.moveTo(xx,yy); x.lineTo(xx+W*(.006+k*.002),yy); } } x.stroke(); }
-      x.restore();
-      x.save(); x.beginPath(); x.rect(x0,top,x1-x0,hz-top+1); arches(x); x.fillStyle=P.stone; x.fill('evenodd'); x.clip('evenodd');
-      x.strokeStyle=v3rgba(P.stoneD,.55); x.lineWidth=.8; const rowH=H*.011;
-      for(let yy=top+rowH,row=0;yy<hz;yy+=rowH,row++){ x.beginPath(); x.moveTo(x0,yy); x.lineTo(x1,yy); for(let xx=x0+(row%2)*W*.011;xx<x1;xx+=W*.022){ x.moveTo(xx,yy); x.lineTo(xx,yy+rowH); } x.stroke(); }
-      // light falls from the sun's side: a soft shadow across the far end, never a hard edge
-      const sh=x.createLinearGradient(x0,0,x1,0); sh.addColorStop(0,'rgba(10,8,25,.22)'); sh.addColorStop(.5,'rgba(10,8,25,.05)'); sh.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=sh; x.fillRect(x0,top,x1-x0,hz-top+1);
-      // wet, mossy stone at the waterline on every pier
-      const wl=x.createLinearGradient(0,hz-H*.016,0,hz); wl.addColorStop(0,v3rgba(P.leaf,0)); wl.addColorStop(.5,v3rgba(mix(P.leaf,'#000000',.3),.55)); wl.addColorStop(1,'rgba(10,15,25,.6)'); x.fillStyle=wl; x.fillRect(x0,hz-H*.016,x1-x0,H*.017);
-      // a ring of wedge stones around each arch, with a keystone at the crown
-      for(let i=0;i<n;i++){ const ax=x0+span*(i+.5), ro=ar*1.16; x.fillStyle=mix(P.stone,P.rim,.12); x.beginPath(); x.arc(ax,cyA,ro,Math.PI,0); x.arc(ax,cyA,ar,0,Math.PI,true); x.closePath(); x.fill();
-        x.strokeStyle=v3rgba(P.stoneD,.7); x.lineWidth=.9; x.beginPath(); for(let k=1;k<11;k++){ const a=Math.PI+k/11*Math.PI; x.moveTo(ax+Math.cos(a)*ar,cyA+Math.sin(a)*ar); x.lineTo(ax+Math.cos(a)*ro,cyA+Math.sin(a)*ro); } x.stroke();
-        x.fillStyle=mix(P.stone,P.rim,.25); x.beginPath(); x.moveTo(ax-ar*.09,cyA-ar); x.lineTo(ax-ar*.12,cyA-ro-ar*.05); x.lineTo(ax+ar*.12,cyA-ro-ar*.05); x.lineTo(ax+ar*.09,cyA-ar); x.closePath(); x.fill(); }
-      x.restore();
-      // the underside of each arch: the stone's thickness in shadow, deepest at the crown
-      for(let i=0;i<n;i++){ const ax=x0+span*(i+.5); x.save(); x.beginPath(); x.arc(ax,cyA,ar,Math.PI,0); x.closePath(); x.clip();
-        x.strokeStyle=v3rgba(P.stoneD,1); x.lineWidth=ar*.24; x.beginPath(); x.arc(ax,cyA+ar*.09,ar,Math.PI,0); x.stroke();
-        x.strokeStyle='rgba(10,8,20,.3)'; x.lineWidth=ar*.08; x.beginPath(); x.arc(ax,cyA+ar*.15,ar*.94,Math.PI,0); x.stroke(); x.restore(); }
-      // the deck with its lit edge, then a parapet with posts
-      x.fillStyle=P.stoneD; x.fillRect(x0-W*.006,top-dh,(x1-x0)+W*.012,dh); x.fillStyle=v3rgba(P.rim,.4+P.d*.3); x.fillRect(x0-W*.006,top-dh,(x1-x0)+W*.012,1.2);
-      x.fillStyle=P.stoneD; for(let i=0;i<=8;i++) x.fillRect(x0+i*(x1-x0)/8-1,top-dh*2,2.2,dh); x.fillRect(x0-W*.006,top-dh*2.2,(x1-x0)+W*.012,1.4);
-      /* overnight batch 2026-12-01 (ChatGPT's review: the bridge "ends abruptly", the arches "lack depth", no shadow or current at the piers):
-         1. the vault of each opening falls into shade toward its crown, so the arches read as tunnels through thick stone */
-      for(let i=0;i<n;i++){ const ax=x0+span*(i+.5); x.save(); x.beginPath(); x.arc(ax,cyA,ar*.97,Math.PI,0); x.closePath(); x.clip();
-        const vg=x.createLinearGradient(0,cyA-ar,0,hz); vg.addColorStop(0,'rgba(12,14,24,.55)'); vg.addColorStop(.55,'rgba(12,14,24,.18)'); vg.addColorStop(1,'rgba(12,14,24,0)'); x.fillStyle=vg; x.fillRect(ax-ar,cyA-ar,ar*2,hz-cyA+ar+1); x.restore(); }
-      // 2. the bridge comes down to each bank on a sloping stone approach with its parapet, set into the bank, never ending in the air
-      const ramp=(side)=>{ const e=side<0?x0-W*.006:x1+W*.006, far=e+side*W*.07, foot=hz+H*.004; x.fillStyle=mix(P.stone,P.stoneD,.25);
-        const e0=side<0?x0+1:x1-1; x.beginPath(); x.moveTo(e0,top-dh); x.lineTo(e,top-dh); x.quadraticCurveTo(e+side*W*.03,top-dh+(foot-top)*.15,far,foot-H*.006); x.lineTo(far,foot); x.lineTo(e0,foot); x.closePath(); x.fill();
-        x.strokeStyle=v3rgba(P.stoneD,.5); x.lineWidth=.8; x.beginPath(); for(let yy=top+rowH;yy<foot;yy+=rowH){ const k=(yy-top)/(foot-top), xe=e+side*W*.07*Math.min(1,Math.sqrt(Math.max(0,k))*1.05); x.moveTo(e,yy); x.lineTo(xe,yy); } x.stroke();
-        x.strokeStyle=P.stoneD; x.lineWidth=1.6; x.beginPath(); x.moveTo(e,top-dh*2.1); x.quadraticCurveTo(e+side*W*.03,top-dh*2.1+(foot-top)*.15,far,foot-H*.012); x.stroke();
-        x.strokeStyle=v3rgba(P.rim,.3+P.d*.3); x.lineWidth=1; x.beginPath(); x.moveTo(e,top-dh); x.quadraticCurveTo(e+side*W*.03,top-dh+(foot-top)*.15,far,foot-H*.006); x.stroke();
-        x.fillStyle=mix(P.leaf,P.front,.25); x.beginPath(); x.moveTo(far+side*W*.02,foot-H*.002); x.quadraticCurveTo(far,foot-H*.016,far-side*W*.015,foot-H*.008); x.lineTo(far-side*W*.015,foot+1); x.lineTo(far+side*W*.02,foot+1); x.closePath(); x.fill(); };
-      ramp(-1); ramp(1);
-      // 3. pointed cutwaters at the foot of every pier, splitting the current
-      for(let i=0;i<=n;i++){ const px=x0+span*i, pw=Math.max(4,span*(i===0||i===n?.07:.11)), ph=ar*.42; x.fillStyle=mix(P.stone,P.stoneD,.35);
-        x.beginPath(); x.moveTo(px-pw/2,hz+1); x.lineTo(px-pw/2,hz-ph); x.lineTo(px,hz-ph-pw*.75); x.lineTo(px+pw/2,hz-ph); x.lineTo(px+pw/2,hz+1); x.closePath(); x.fill();
-        x.fillStyle=v3rgba(P.rim,.25+P.d*.25); x.beginPath(); x.moveTo(px,hz-ph-pw*.75); x.lineTo(px+pw/2,hz-ph); x.lineTo(px+pw/2-1.2,hz-ph); x.lineTo(px,hz-ph-pw*.75+1.5); x.closePath(); x.fill();
-        x.fillStyle='rgba(10,12,20,.25)'; x.fillRect(px-pw/2,hz-ph,pw*.3,ph+1); }
-      // 4. shade on the water under each arch, and the current breaking white around the piers
-      for(let i=0;i<n;i++){ const ax=x0+span*(i+.5); x.fillStyle='rgba(8,14,24,.2)'; x.beginPath(); x.ellipse(ax,hz+H*.007,ar*.85,H*.008,0,0,7); x.fill(); }
-      x.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.7),.55); x.lineWidth=1; x.beginPath(); for(let i=0;i<=n;i++){ const px=x0+span*i; for(let k=0;k<3;k++){ const yy=hz+H*(.003+k*.004), hw=span*(.07+k*.035); x.moveTo(px-hw,yy); x.quadraticCurveTo(px,yy-H*.002,px+hw,yy); } } x.stroke(); }
     // the mill on the right bank: stone base, timber upper floor, roof
     { const mx=W*.88, mb=hz-H*.005, mw=rvH()*.13, mh=rvH()*.08;
       x.fillStyle=P.stone; x.fillRect(mx-mw/2,mb-mh*.45,mw,mh*.45); x.fillStyle=v3rgba(P.stoneD,.6); for(let i=0;i<4;i++) x.fillRect(mx-mw/2,mb-mh*.45+i*mh*.11,mw,1);
@@ -6937,8 +6889,10 @@ V3SCENES.river = {
       x.strokeStyle=v3rgba(P.rim,.35+P.d*.4); x.lineWidth=1; x.beginPath(); x.moveTo(mx+1,mb-mh*1.53); x.lineTo(mx+mw*.6,mb-mh); x.stroke();
       x.fillStyle=mix(P.cabin,'#000000',.5); x.fillRect(mx+mw*.12,mb-mh*.85,mw*.14,mh*.22); x.fillRect(mx-mw*.3,mb-mh*.85,mw*.14,mh*.22);
       x.fillStyle=mix(P.leaf,'#000000',.1); for(let i=0;i<6;i++){ x.beginPath(); x.arc(mx-mw/2+i*mw*.2,mb-mh*.45,H*.006,0,7); x.fill(); } }
+    riverMillWorks(x,P,hz); /* the wheel pit, its bearing post and the flume on its trestle (cc_river06.js) */
     v3water(x,P,hz,cnv);
     riverJetty(x,P,hz);
+    riverBridge(x,P,hz,cnv); /* drawn after the water and its shallows: its feet stand in the river in front of the far bank, with its own reflection */
   },
   live(P,t,hz,sun){ const FX=S.settings.effects, d=P.d, night=P.night;
     /* a fly fisher wading mid-river in chest waders (overnight, 2026-11-23: Stonebrook's own expansion, its fly-fishing culture): he false-casts,
@@ -6959,7 +6913,7 @@ V3SCENES.river = {
     // fast current lines flowing right to left at many depths
     g.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.55),.28); g.lineWidth=1;
     /* never across the jetty or the moored rowboat (director, 2026-11-22: "water running through them") */
-    const jx=W*.79, jl=rvH()*.034; g.save(); g.beginPath(); g.rect(0,hz,W,H); g.rect(jx-W*.026/2-rvH()*.0038*22,hz-2,W*.026+rvH()*.0038*22+4,jl+rvH()*.03); g.clip('evenodd');
+    const jx=W*.79, jl=rvH()*.034; g.save(); g.beginPath(); g.rect(0,hz,W,H); g.rect(jx-W*.026/2-rvH()*.0038*22,hz-2,W*.026+rvH()*.0038*22+4,jl+rvH()*.03); g.rect(W*.354,hz-2,W*.352,rvH()*.028+3) /* nor across the bridge's piers (riverBridge: W*.37 to W*.69 plus its abutments, feet at hz+rvH*.028; Codex DL-03) */; g.clip('evenodd');
     for(let r0=0;r0<12;r0++){ const y=hz+H*.025+Math.pow(r0/12,1.4)*(H-hz)*.95, sp=W*(.06+r0*.012), len=W*(.02+r0*.006), spd=W*(.05+r0*.01);
       g.beginPath(); for(let X=W+sp-((t*spd+r0*71)%sp);X>-len;X-=sp){ const yy=y+Math.sin(X*.03+r0)*1.2; g.moveTo(X,yy); g.lineTo(X+len,yy+.4); } g.stroke(); }
     g.restore();
@@ -7021,6 +6975,72 @@ m33wrap('river','live',function(P,t,hz){ const night=P.night, d=P.d, lit=clamp(n
       for(let k=0;k<4;k++){ const q=((t*.12+k/4+fx*7)%1); g.fillStyle=v3rgba(mix('#e8e8ee',P.farHaze,.3),.28*(1-q)*(1-night)); g.beginPath(); g.arc(sx-q*rvH()*.03,sy-q*rvH()*.035,rvH()*(.003+q*.006),0,7); g.fill(); } } }
 });
 depthMotesLayer('river');
+/* Stonebrook's stone road bridge (director's architecture note, 2026-12-01, phase 2). Designed around its three arches: the openings come
+   first, then the piers with their cutwaters, the spandrel wall, a cornice and a solid parapet; the road runs down to each bank on an
+   embankment with a stone wing wall and a grassy bank. Its feet stand in the river a little in front of the far bank (below the horizon),
+   so the river is seen running on upstream through every arch with the far bank above it. Drawn once into the stored scenery after the
+   water, with its own short reflection broken by the ripples (never the mirror pass's perfect circles). Nothing here runs per frame. */
+const RV_BR={cv:null};
+function riverBridge(x,P,hz,cnv){ const u=rvH(), dp=Math.max(1,cnv.width/W), xa=W*.37, xb=W*.69, pierW=Math.max(8,W*.024), n=3, o=(xb-xa-pierW*(n-1))/n, r=o/2,
+    fy=hz+u*.028, sy=fy-u*.008, crown=sy-r, road=crown-u*.018, pt=road-u*.02, appr=W*.06, bank=W*.085, haze=.1,
+    nt=P.night||0, St=c0=>mix(mix(c0,P.farHaze,haze),P.far,nt*.35) /* distant stone sinks into the night */, stone=St(P.stone), stoneD=St(P.stoneD), lite=mix(stone,P.rim,.18*(1-nt*.7)), wet=mix(stoneD,'#10201a',.35), grass=St(mix(P.leaf,P.front,.25)), grassD=St(mix(P.leaf,P.front,.55));
+  const ox=xa-bank-W*.03, oy=pt-u*.012, ow=(xb+bank+W*.03)-ox, oh=fy+u*.004-oy;
+  const c=RV_BR.cv||(RV_BR.cv=document.createElement('canvas')); c.width=Math.ceil(ow*dp); c.height=Math.ceil(oh*dp); const q=c.getContext('2d'); q.setTransform(dp,0,0,dp,-ox*dp,-oy*dp); q.clearRect(ox,oy,ow,oh);
+  const ax=i=>xa+r+i*(o+pierW), R=v3rng(4207), bankX=side=>side<0?xa-bank:xb+bank;
+  /* the road: level over the arches and abutments, then easing down to the top of each bank */
+  const rampY=(X,side)=>{ const e=side<0?xa-W*.022:xb+W*.022, t=clamp((X-e)*side/appr,0,1); return road+(hz-u*.012-road)*(t*t*(3-2*t)); };
+  const roadY=X=>X<xa?rampY(X,-1):X>xb?rampY(X,1):road, X0=bankX(-1)+W*.012, X1=bankX(1)-W*.012;
+  const arch=(p,i,dd,k)=>{ const cx=ax(i); p.moveTo(cx+r*k,fy+2); p.lineTo(cx+r*k,sy+dd); p.arc(cx,sy+dd,r*k,0,Math.PI,true); p.lineTo(cx-r*k,fy+2); p.closePath(); };
+  /* 1. the whole stone body: wing walls, abutments, piers and spandrels in one outline, the arches cut through it */
+  q.save(); q.beginPath(); q.moveTo(X0,hz-u*.004); for(let X=X0;X<=X1;X+=3) q.lineTo(X,roadY(X)); q.lineTo(X1,hz-u*.004); q.lineTo(xb+W*.016,fy+2); q.lineTo(xa-W*.016,fy+2); q.closePath(); /* down to the arches' own foot, so the even-odd cut leaves no strip of stone under them (Codex DL-02) */
+  for(let i=0;i<n;i++) arch(q,i,0,1); q.fillStyle=stone; q.fill('evenodd'); q.clip('evenodd');
+  { const rh=Math.max(3,u*.0105); for(let yy=pt,row=0;yy<fy+rh;yy+=rh,row++){ const low=clamp((yy-(fy-u*.03))/(u*.03),0,1); let X=ox+(row%2)*W*.006;
+      while(X<ox+ow){ const sw=W*(.01+R()*.016)*(row%3===1?1.25:1), k=R(); q.fillStyle=mix(k<.5?stone:k<.8?mix(stone,stoneD,.35):lite,wet,low*.8); q.fillRect(X+.6,yy+.6,sw-1.2,rh-1.2); X+=sw; } } } /* coursed stone, lengths and tones varied, darker toward the water */
+  const moss=q.createLinearGradient(0,fy-u*.016,0,fy); moss.addColorStop(0,v3rgba(mix(P.leaf,'#000000',.3),0)); moss.addColorStop(.6,v3rgba(mix(P.leaf,'#000000',.35),.45)); moss.addColorStop(1,v3rgba(wet,.85)); q.fillStyle=moss; q.fillRect(ox,fy-u*.016,ow,u*.017);
+  const sh=q.createLinearGradient(xa,0,xb,0); sh.addColorStop(0,'rgba(0,0,0,0)'); sh.addColorStop(1,'rgba(10,8,25,.14)'); q.fillStyle=sh; q.fillRect(ox,oy,ow,oh); /* the far end a touch darker, away from the sun */
+  q.restore();
+  /* 2. inside each arch: the underside of the vault as a shaded band (the stone is thick), and shade on the river under it */
+  for(let i=0;i<n;i++){ const cx=ax(i), dd=Math.max(3,u*.011); q.save(); q.beginPath(); arch(q,i,0,1); q.clip();
+    q.beginPath(); q.rect(cx-r-2,sy-r-2,r*2+4,fy-sy+r+4); arch(q,i,dd,.96); q.fillStyle=mix(stoneD,'#141420',.35); q.fill('evenodd');
+    const sg=q.createLinearGradient(0,sy-r*.3,0,fy+1); sg.addColorStop(0,'rgba(12,16,26,0)'); sg.addColorStop(1,'rgba(12,16,26,.22)'); q.fillStyle=sg; q.fillRect(cx-r,sy-r*.3,r*2,fy-sy+r*.3+2); q.restore(); }
+  /* 3. the ring of wedge stones round each arch, a keystone standing proud at the crown */
+  for(let i=0;i<n;i++){ const cx=ax(i), rt=Math.max(4,u*.017), ro=r+rt, m=Math.max(9,Math.round(r/6)|1);
+    for(let k=0;k<m;k++){ const a0=Math.PI+k/m*Math.PI, a1=Math.PI+(k+1)/m*Math.PI, key=k===(m-1)/2, ext=key?rt*.35:0; q.fillStyle=key?mix(lite,P.rim,.15):k%2?lite:mix(stone,lite,.5);
+      q.beginPath(); q.moveTo(cx+Math.cos(a0)*r,sy+Math.sin(a0)*r); q.lineTo(cx+Math.cos(a0)*(ro+ext),sy+Math.sin(a0)*(ro+ext)); q.lineTo(cx+Math.cos(a1)*(ro+ext),sy+Math.sin(a1)*(ro+ext)); q.lineTo(cx+Math.cos(a1)*r,sy+Math.sin(a1)*r); q.closePath(); q.fill();
+      q.strokeStyle=v3rgba(stoneD,.8); q.lineWidth=.8; q.stroke(); } }
+  /* 4. a cutwater on each pier, its pointed cap catching the light on the sun's side */
+  for(let i=0;i<n-1;i++){ const px=xa+o*(i+1)+pierW*(i+.5), cw=pierW*.78, top=sy-r*.18;
+    q.fillStyle=mix(stone,stoneD,.2); q.fillRect(px-cw/2,top,cw,fy-top+1); q.fillStyle=v3rgba(lite,.8); q.fillRect(px-cw/2,top,cw*.42,fy-top+1); q.fillStyle='rgba(10,10,20,.16)'; q.fillRect(px+cw*.18,top,cw*.32,fy-top+1);
+    q.fillStyle=mix(stone,stoneD,.3); q.beginPath(); q.moveTo(px-cw/2-1,top); q.lineTo(px,top-cw*.8); q.lineTo(px+cw/2+1,top); q.closePath(); q.fill(); q.fillStyle=v3rgba(P.rim,(.35+P.d*.2)*(1-nt*.75)); q.beginPath(); q.moveTo(px-cw/2-1,top); q.lineTo(px,top-cw*.8); q.lineTo(px-cw*.1,top); q.closePath(); q.fill();
+    q.strokeStyle=v3rgba(stoneD,.6); q.lineWidth=.7; q.beginPath(); for(let yy=top+u*.0105;yy<fy;yy+=u*.0105){ q.moveTo(px-cw/2,yy); q.lineTo(px+cw/2,yy); } q.stroke();
+    const wg=q.createLinearGradient(0,fy-u*.014,0,fy); wg.addColorStop(0,v3rgba(wet,0)); wg.addColorStop(1,v3rgba(wet,.8)); q.fillStyle=wg; q.fillRect(px-cw/2,fy-u*.014,cw,u*.014); }
+  /* 5. the cornice and its shadow, then the solid parapet with its coping, all following the road down the approaches */
+  const band=(dy0,dy1,col)=>{ q.fillStyle=col; q.beginPath(); for(let X=X0;X<=X1;X+=3) q.lineTo(X,roadY(X)+dy0); for(let X=X1;X>=X0;X-=3) q.lineTo(X,roadY(X)+dy1); q.closePath(); q.fill(); };
+  band(u*.003,u*.009,lite); band(u*.009,u*.012,v3rgba('#0a0a18',.22));
+  band(-u*.016,0,mix(stone,stoneD,.12)); band(-u*.019,-u*.014,lite); band(-u*.019,-u*.0175,v3rgba(P.rim,(.5+P.d*.3)*(1-nt*.6)));
+  q.strokeStyle=v3rgba(stoneD,.55); q.lineWidth=.7; q.beginPath(); for(let X=X0+W*.002;X<X1;X+=W*(.014+R()*.01)){ q.moveTo(X,roadY(X)-u*.014); q.lineTo(X,roadY(X)); } q.stroke();
+  for(const side of [-1,1]){ const X=side<0?X0+W*.002:X1-W*.002, Y=roadY(X), pw=Math.max(4,u*.008); q.fillStyle=mix(stone,stoneD,.15); q.fillRect(X-pw/2,Y-u*.03,pw,u*.03); q.fillStyle=lite; q.fillRect(X-pw*.7,Y-u*.033,pw*1.4,u*.004); } /* a stone post where each parapet ends */
+  /* 6. the banks: the far shore comes forward to meet each abutment as a grassy bank with stones at the water */
+  for(const side of [-1,1]){ const e=side<0?xa-W*.016:xb+W*.016, far=bankX(side)-side*W*.03, mid=e-side*W*.04;
+    q.fillStyle=St(mix(P.bank||P.leaf,'#4a3a2a',.3)); q.beginPath(); q.moveTo(far-side*W*.02,hz+1); q.quadraticCurveTo(mid-side*W*.01,hz+u*.004,e+side*W*.004,fy+1); q.lineTo(e+side*W*.004,fy-u*.01); q.quadraticCurveTo(mid,fy-u*.016,far,hz-u*.008); q.lineTo(far-side*W*.02,hz-u*.004); q.closePath(); q.fill();
+    q.fillStyle=grass; q.beginPath(); q.moveTo(far-side*W*.03,hz-u*.003); q.lineTo(far,hz-u*.01); q.quadraticCurveTo(mid,fy-u*.022,e+side*W*.004,fy-u*.014); q.lineTo(e+side*W*.004,fy-u*.008); q.quadraticCurveTo(mid,fy-u*.012,far,hz-u*.003); q.lineTo(far-side*W*.03,hz+1); q.closePath(); q.fill();
+    q.strokeStyle=grassD; q.lineWidth=1; q.beginPath(); for(let k=0;k<16;k++){ const t=k/15, X=far+(e-far)*t, Y=(hz-u*.01)+(fy-u*.014-(hz-u*.01))*t*t; q.moveTo(X,Y); q.lineTo(X+(R()-.5)*3,Y-u*(.006+R()*.008)); } q.stroke();
+    for(let k=0;k<4;k++){ const t=.3+k*.18, X=far+(e-far)*t, Y=hz+(fy-hz)*t*t+u*.003, rw=u*(.006+R()*.005); q.fillStyle=mix(stoneD,'#000000',.1); q.beginPath(); q.ellipse(X,Y,rw*1.3,rw*.7,0,Math.PI,0); q.fill(); q.fillStyle=v3rgba(lite,.5); q.beginPath(); q.ellipse(X-rw*.3,Y-rw*.35,rw*.6,rw*.2,0,0,7); q.fill(); } }
+  /* 7. behind it, seen through the arches: the river's far bank upstream, a low hazy bank of grass and reeds with a glint of water at its
+     foot, so the farmland ends at a bank and the river runs on beneath; then the bridge, then its reflection under its feet: flipped, in thin
+     strips shifted by the ripples, fading with depth */
+  { const fb=St(mix(P.bank||P.leaf,P.farHaze,.3)), y0=hz+u*.004; x.fillStyle=fb; x.beginPath(); x.moveTo(xa-W*.01,y0); for(let X=xa-W*.01;X<=xb+W*.01;X+=6) x.lineTo(X,hz-u*(.004+.003*Math.sin(X*.021)+.002*Math.sin(X*.07))); x.lineTo(xb+W*.01,y0); x.closePath(); x.fill();
+    x.strokeStyle=St(mix(P.leaf,P.front,.4)); x.lineWidth=1; x.beginPath(); for(let X=xa;X<xb;X+=W*.004){ const yb=hz-u*.002; x.moveTo(X,yb); x.lineTo(X+(R()-.5)*2,yb-u*(.006+R()*.008)); } x.stroke();
+    x.fillStyle=v3rgba(mix(P.wTop,'#ffffff',.5),.5); x.fillRect(xa,y0,xb-xa,1); }
+  x.drawImage(c,ox,oy,ow,oh);
+  { const st=Math.max(2,Math.round(u/360)), ht=(fy-pt)*.85; x.save(); x.beginPath(); x.rect(ox,fy,ow,ht); x.clip();
+    for(let yy=0;yy<ht;yy+=st){ const sy0=fy-yy-st, a=.34*Math.pow(1-yy/ht,1.4); if(a<.01) break; x.globalAlpha=a; const off=Math.sin(yy*.21)*(.6+yy*.035);
+      x.drawImage(c,0,Math.max(0,(sy0-oy)*dp),c.width,st*dp,ox+off,fy+yy,ow,st); }
+    x.restore(); }
+  /* 8. where the water meets the stone: a bright contact line, the current folding round each pier, shade under each arch */
+  const foam=mix(P.wTop,'#ffffff',.7); x.strokeStyle=v3rgba(foam,.6); x.lineWidth=1; x.beginPath(); x.moveTo(xa-W*.016,fy+.5); x.lineTo(xb+W*.016,fy+.5); x.stroke();
+  x.strokeStyle=v3rgba(foam,.45); x.beginPath(); for(let i=0;i<n-1;i++){ const px=xa+o*(i+1)+pierW*(i+.5); for(let k=0;k<3;k++){ const yy=fy+u*(.002+k*.0035), hw=pierW*(.55+k*.45); x.moveTo(px-hw,yy+u*.002); x.quadraticCurveTo(px,yy-u*.002,px+hw,yy+u*.002); } } x.stroke();
+  for(let i=0;i<n;i++){ x.fillStyle='rgba(10,16,26,.12)'; x.beginPath(); x.ellipse(ax(i),fy+u*.006,r*.8,u*.005,0,0,7); x.fill(); } }
 // =====================================================================
 // Saltmarsh Coast: its whole scene in one file (Clean Scenes 5, 2026-11-22): the scene itself, then every piece drawn on top, in the
 // order they draw (each hook: land = the cached still scenery, sky, live = moving things, fore = the bottom edge). Shared layers
@@ -15613,8 +15633,6 @@ function riverJetty(x,P,hz){ riverWater(x,P,hz);
   x.strokeStyle=mix('#d8c49a',P.wMid,.25+P.night*.4); x.lineWidth=1; x.beginPath(); x.moveTo(bx+s*9.6,by-s*1.6); x.quadraticCurveTo(bx+s*11.5,by+s*.6,jx-fw/2+2,front-rvH()*.004); x.stroke(); } // the rope
 // the waterwheel: overshot, fed by a wooden flume, turning clockwise; the part under the water is hidden
 function riverWheel(P,t,hz,mx,mb,mw,mh,FX){ const R=mh*.62, xL=mx-mw/2, cx=xL-R*.5, cy=mb-R*.42, a=t*.75, wood=P.wood, woodD=mix(wood,'#000000',.38), woodL=mix(wood,P.rim,.22), iron=mix('#3a3a40',P.front,.3+P.night*.4);
-  // the axle running into the mill wall
-  g.fillStyle=woodD; g.fillRect(cx,cy-R*.06,xL-cx+R*.2,R*.12);
   g.save(); g.beginPath(); g.rect(cx-R*1.4,cy-R*1.6,R*2.9,(hz+1)-(cy-R*1.6)); g.clip();
   const rim=(ox,oy,col,lw)=>{ g.strokeStyle=col; g.lineWidth=lw; g.beginPath(); g.arc(cx+ox,cy+oy,R,0,7); g.stroke(); g.beginPath(); g.arc(cx+ox,cy+oy,R*.78,0,7); g.stroke(); };
   rim(R*.1,-R*.05,woodD,Math.max(1.2,R*.07));
@@ -15625,15 +15643,31 @@ function riverWheel(P,t,hz,mx,mb,mw,mh,FX){ const R=mh*.62, xL=mx-mw/2, cx=xL-R*
   g.strokeStyle=wood; g.lineWidth=Math.max(1.1,R*.06); g.beginPath(); for(let i=0;i<6;i++){ const aa=a+i*Math.PI/3; g.moveTo(cx+Math.cos(aa)*R*.12,cy+Math.sin(aa)*R*.12); g.lineTo(cx+Math.cos(aa)*R*.78,cy+Math.sin(aa)*R*.78); } g.stroke();
   g.fillStyle=woodD; g.beginPath(); g.arc(cx,cy,R*.18,0,7); g.fill(); g.fillStyle=iron; g.beginPath(); g.arc(cx,cy,R*.09,0,7); g.fill();
   g.restore();
-  // the flume on its trestle, coming in from upstream (the right, past the mill) over the top of the wheel
-  const fy=cy-R*1.18, fx0=cx-R*.05, fx1=xL+mw*.1;
-  g.fillStyle=woodD; g.fillRect(fx0+R*.15,fy,R*.08,cy-R*.95-fy); g.fillStyle=wood; g.fillRect(fx0,fy-R*.12,fx1-fx0,R*.14); g.fillStyle=woodL; g.fillRect(fx0,fy-R*.12,fx1-fx0,R*.035);
-  g.fillStyle=v3rgba(mix(P.wTop,'#ffffff',.5),.8); g.fillRect(fx0+1,fy-R*.1,fx1-fx0-2,R*.03);
+  // the flume, its trestle, the bearing post and the wheel pit are still parts, drawn once with the land (riverMillWorks); the water moves here
+  const fy=cy-R*1.18, fx0=cx-R*.05;
   // water pouring off the flume onto the buckets, then churning white where the wheel meets the river
   const wc=mix(P.wTop,'#ffffff',.6); g.fillStyle=v3rgba(wc,.55); g.beginPath(); g.moveTo(fx0,fy-R*.08); g.quadraticCurveTo(fx0-R*.12,fy+R*.05,fx0-R*.05,cy-R*.86); g.lineTo(fx0+R*.07,cy-R*.86); g.quadraticCurveTo(fx0+R*.02,fy+R*.05,fx0+R*.05,fy-R*.06); g.closePath(); g.fill();
   if(FX){ for(let i=0;i<6;i++){ const k=((t*1.6+i/6)%1); g.fillStyle=v3rgba(wc,.7*(1-k)); g.fillRect(fx0-R*.06+((i*7)%3)*R*.05,fy+k*(cy-R*.86-fy),1.3,2.4); }
     for(let i=0;i<9;i++){ const u=i/8, al=.3+.3*Math.sin(t*4.5+i*2.1); g.fillStyle=v3rgba(wc,al); g.beginPath(); g.ellipse(cx-R*.95+u*R*1.9,hz+1.5+Math.sin(u*Math.PI)*R*.07,R*.14,R*.05,0,0,7); g.fill(); }
     for(let i=0;i<4;i++){ const k=((t*.9+i/4)%1); g.strokeStyle=v3rgba(wc,.35*(1-k)); g.lineWidth=1; g.beginPath(); g.ellipse(cx-R*.2-k*R*1.4,hz+3+k*R*.12,R*(.25+k*.4),R*(.05+k*.06),0,0,7); g.stroke(); } } }
+/* the still parts of the waterwheel, drawn once with the land (director's architecture note, 2026-12-01: the wheel must look mechanically
+   tied to the mill, with a visible axle support and a visible way for the water to reach it): a stone wheel pit beside the mill wall,
+   a timber bearing post carrying the hub, and the flume coming in from upstream (the right) on trestle legs past the mill to a sluice gate,
+   its water showing in the trough. The wheel itself and the falling water move per frame (riverWheel). */
+function riverMillWorks(x,P,hz){ const mx=W*.88, mb=hz-H*.005, mw=rvH()*.13, mh=rvH()*.08, R=mh*.62, xL=mx-mw/2, cx=xL-R*.5, cy=mb-R*.42, wood=P.wood, woodD=mix(wood,'#000000',.38), woodL=mix(wood,P.rim,.22), st=P.stone, stD=P.stoneD;
+  /* the wheel pit: a low stone wall behind the wheel's lower half, dark inside, its coping lit */
+  const px0=cx-R*1.12, pt=cy+R*.12; x.fillStyle=mix(stD,'#101418',.35); x.fillRect(px0,pt,xL-px0+1,hz+2-pt); x.strokeStyle=v3rgba(mix(stD,'#000000',.3),.7); x.lineWidth=.7; x.beginPath(); for(let yy=pt+H*.008;yy<hz;yy+=H*.008){ x.moveTo(px0,yy); x.lineTo(xL,yy); } x.stroke();
+  x.fillStyle=st; x.fillRect(px0-W*.002,pt-H*.004,xL-px0+W*.002,H*.005); x.fillStyle=v3rgba(P.rim,.35+P.d*.3); x.fillRect(px0-W*.002,pt-H*.004,xL-px0+W*.002,1);
+  x.fillStyle=st; x.fillRect(px0-W*.006,pt-H*.004,W*.006,hz+2-pt+H*.004); x.fillStyle=v3rgba('#000000',.15); x.fillRect(px0-W*.002,pt,W*.002,hz+2-pt); /* the pit's end pier */
+  /* the bearing post under the hub, with its block */
+  const bw=Math.max(3,R*.16); x.fillStyle=woodD; x.fillRect(cx-bw/2,cy,bw,hz+1-cy); x.fillStyle=v3rgba(woodL,.6); x.fillRect(cx-bw/2,cy,bw*.3,hz+1-cy); x.fillStyle=mix(woodD,'#000000',.2); x.fillRect(cx-R*.16,cy-R*.02,R*.32,R*.2);
+  /* the flume: a trough from the sluice past the mill to the top of the wheel, on legs with cross braces */
+  const fy=cy-R*1.18, fx0=cx-R*.05, fx1=mx+mw*.72, th=R*.16, gy=mb;
+  const inWin=lx=>[mx+mw*.12,mx-mw*.3].some(wx=>lx>wx-3&&lx<wx+mw*.14+3); /* a leg never stands in front of a mill window: the lit pane is drawn over it each frame (Codex DL-04) */
+  for(let lx=fx0+R*.45,i=0;lx<fx1;lx+=R*.85,i++){ x.fillStyle=woodD; if(!inWin(lx)) x.fillRect(lx-1.2,fy,2.4,gy-fy); if(i%2===0&&lx+R*.85<fx1){ x.strokeStyle=woodD; x.lineWidth=1.2; x.beginPath(); x.moveTo(lx,fy+th); x.lineTo(lx+R*.85,gy-(gy-fy)*.35); x.moveTo(lx+R*.85,fy+th); x.lineTo(lx,gy-(gy-fy)*.35); x.stroke(); } }
+  x.fillStyle=wood; x.fillRect(fx0,fy-th*.75,fx1-fx0,th); x.fillStyle=woodL; x.fillRect(fx0,fy-th*.75,fx1-fx0,Math.max(1,th*.22)); x.fillStyle=woodD; for(let bx=fx0+R*.3;bx<fx1;bx+=R*.5) x.fillRect(bx,fy-th*.75,1,th);
+  x.fillStyle=v3rgba(mix(P.wTop,'#ffffff',.45),.85); x.fillRect(fx0+1,fy-th*.62,fx1-fx0-2,Math.max(1,th*.22)); /* the water in the trough */
+  x.fillStyle=woodD; x.fillRect(fx1-R*.05,fy-th*2.4,R*.1,th*1.9+(gy-fy)); x.fillStyle=wood; x.fillRect(fx1-R*.16,fy-th*1.9,R*.32,th*1.2); x.strokeStyle=mix('#3a3a40',P.front,.3+P.night*.4); x.lineWidth=1.2; x.beginPath(); x.arc(fx1,fy-th*2.7,R*.13,0,7); x.stroke(); /* the sluice gate with its lifting wheel */ }
 // =====================================================================
 // Shared efficiency fixes, every platform (director, 2026-11-19: "Why would we want to just fix this for phones, if it doesn't
 // effect quality negatively?"). Each fix here draws the same picture with less work, so PC, Android and iPhone all get it.
@@ -17258,10 +17292,10 @@ function hfPaintCache(L,P,night,dockY,dIn,slot){ const sp=hfSpec(L.id), d=dIn||M
 /* the water flowing past each support (director, 2026-11-21: subtle, like water going by, not rings that grow and shrink): a faint
    contact line where the support meets the water, and two short ripples drifting away downstream and fading. Drawn BEFORE the home,
    so the support covers the start of each line. */
-function hfRings(x,c,t,night,dockY){ const wl=HF.wl(dockY), a0=.26-night*.1; x.lineWidth=1;
+function hfRings(x,c,t,night,dockY,fl){ fl=fl||1; /* fl: the way the water runs past (1 to the right; -1 where the river runs left, Codex ARCH-07) */ const wl=HF.wl(dockY), a0=.26-night*.1; x.lineWidth=1;
   for(const p of c.posts){ x.strokeStyle='rgba(255,255,255,'+a0+')'; x.beginPath(); x.moveTo(p.x-p.w*.62,wl); x.lineTo(p.x+p.w*.62,wl); x.stroke();
     for(let k=0;k<2;k++){ const u=((t*.32+k*.5+p.x*.0137)%1+1)%1, dx=p.w*.55+u*H*.045, len=H*(.012+.01*u), y=wl+H*(.002+.003*u);
-      x.strokeStyle='rgba(255,255,255,'+(a0*(1-u)*.9)+')'; x.beginPath(); x.moveTo(p.x+dx,y); x.quadraticCurveTo(p.x+dx+len*.5,y+H*.0015,p.x+dx+len,y); x.stroke(); } } }
+      x.strokeStyle='rgba(255,255,255,'+(a0*(1-u)*.9)+')'; x.beginPath(); x.moveTo(p.x+dx*fl,y); x.quadraticCurveTo(p.x+(dx+len*.5)*fl,y+H*.0015,p.x+(dx+len)*fl,y); x.stroke(); } } }
 /* the light: glow and hot centre on any canvas; on the scene also its pool on the deck and its reflection; a firefly jar has its fireflies */
 function hfLights(x,L,c,t,night,dockY,b,P,scene){ const lit0=clamp(night*1.2+P.d*.9,0,1), rgb=hfGlow(L.id);
   for(const l of c.lights){ const lag=((Math.sin(l.x*12.9898+l.y*78.233)*43758.5453)%1+1)%1*.3, lit=clamp((lit0-lag)/(1-lag),0,1); /* each light comes on at its own moment at dusk and goes out at its own at dawn (overnight 2026-12-01, ChatGPT: day and night change piece by piece) */ const fl=.93+.07*Math.sin(t*7.1+l.x)*Math.sin(t*3.3+l.y);
@@ -17273,7 +17307,7 @@ function hfLights(x,L,c,t,night,dockY,b,P,scene){ const lit0=clamp(night*1.2+P.d
       if(lit>.05){ x.fillStyle='rgba(255,248,230,'+(.5*lit)+')'; x.beginPath(); x.arc(l.x,l.y+b,(l.small?H*.002:H*.0035),0,7); x.fill(); } } } }
 /* drawn every frame on the water: rings, the stored picture (with the bob), the light */
 function hfDraw(L,t,night,dockY,pb,P){ const sp=hfSpec(L.id); if(sp.draw&&sp.draw(t,night,dockY,P)) return; /* a painted home draws itself (Cherry Blossom, w_blossom_home.js) */ const c=hfPaintCache(L,P,night,dockY), b=sp.floats?(pb||0):0;
-  if(sp.reflect) hfReflect(c,t,night,dockY); hfRings(g,c,t,night,dockY); g.drawImage(c.cv,c.x,c.y+b,c.w,c.h); hfLights(g,L,c,t,night,dockY,b,P,true); }
+  if(sp.reflect) hfReflect(c,t,night,dockY); hfRings(g,c,t,night,dockY,sp.flow); g.drawImage(c.cv,c.x,c.y+b,c.w,c.h); hfLights(g,L,c,t,night,dockY,b,P,true); }
 /* a home that stands in a painted lake mirrors in it (director, 2026-11-23, Cherry Blossom: the trees, bridge and torii all reflect, so the house
    must too): the stored picture flipped at the water line in thin strips that sway with the ripples, fading with depth, behind the posts */
 function hfReflect(c,t,night,dockY){ const wl=HF.wl(dockY), k=c.cv.height/c.h, ht=Math.min(wl-c.y,H-wl), st=Math.max(3,Math.round(H/260)); if(ht<=0) return;
@@ -17882,43 +17916,81 @@ PH.ground = function(o){ const x=o.x, y=o.dockY, wl=o.wl, x0=HF.x0(), xe=o.pw+W*
   for(let i=0;i<14;i++){ const X=o.pw-W*.02+i*W*.0035+(r()-.5)*W*.002, hh=H*(.03+r()*.025), sw=0; x.strokeStyle=N(i%3?'#4a6e34':'#5e7e3c'); x.lineWidth=Math.max(1.2,H*.0024); x.beginPath(); x.moveTo(X,wl+H*.002); x.quadraticCurveTo(X+sw,wl-hh*.5,X+(i%2?1:-1)*H*.002,wl-hh); x.stroke(); if(i%4===1){ x.fillStyle=N('#6a4028'); x.beginPath(); x.ellipse(X,wl-hh-H*.004,H*.0028,H*.008,0,0,7); x.fill(); } }
   x.strokeStyle=v3rgba('#e8f4f0',.3*lit+.05); x.lineWidth=1; x.beginPath(); x.ellipse(o.pw+W*.005,wl+H*.002,W*.03,H*.003,0,0,Math.PI); x.stroke(); }; /* cattails and reeds in the shallows, a ring where they stand in the water */
 // =====================================================================
-// STONEBROOK RIVER: THE MILL HOUSE (overnight, 2026-11-23; its own design, not the Rockies box). A two-storey stone mill house standing
-// over the mill race: a stone arch at its foot with the river running through, a big dormer on the roof with a hoist beam and a sack on
-// its rope, a steep roof, a chimney with smoke, a loading door upstairs and windows below; around it a stone retaining wall with steps
-// down to the water, ferns and foxgloves, a mossy boulder. Parts: walls, roof, dormer, chimney, door, windows, seat.
+// STONEBROOK RIVER: THE MILL HOUSE. Redrawn 2026-12-01 from the director's architecture note (phase 2): one stone building that stands on
+// its own river wall. The house is a storey and a half (a full ground floor, the loft in the roof with the hoist dormer), wider than it is
+// tall, its door and windows sized to the angler. It stands on a quay of dressed stone that runs in from the bank off the left edge and
+// carries the walkway; the mill race runs out under the house through a real arch in that wall (voussoirs, a shaded vault, water inside).
+// Steps go down the quay's end to the river. No piles, no patch of grass: the masonry meets the water and sinks into it.
+// Parts: walls, roof, dormer, chimney, door, windows, seat.
 // =====================================================================
 const MH = {
-  geo(o){ const C=BH.cab(o,{h:1.75,ratio:1.75}), wh=C.wh, x0=Math.max(C.x0,Math.max(HF.x0(),0)-W*.004), x1=Math.min(C.x1-W*.035,x0+wh*1.6), roofTop=C.wallTop-(x1-x0)*.32;
-    return {x0,x1,vx:Math.max(x0,0),wallTop:C.wallTop,roofTop,wh,mid:(x0+x1)/2}; },
-  /* the walls down to the water with the race arch at the foot; a string course between the floors */
-  walls(o,g,kind,c){ const q=o.x, y=o.dockY, wl=o.wl, lit=HK.lit(o); q.save(); q.beginPath(); q.rect(g.x0,g.wallTop,g.x1-g.x0,wl-g.wallTop); q.clip(); BH.walls(o,{x0:g.x0,x1:g.x1,wallTop:g.wallTop,vx:g.x0},kind,c); q.restore();
-    const fl=g.wallTop+(y-g.wallTop)*.48; HK.rect(o,g.x0,fl,g.x1-g.x0,H*.006,HK.dk(mix('#8a8478',c,.3),.15)); HK.rect(o,g.x0,fl,g.x1-g.x0,1,v3rgba('#ffffff',.18*lit)); /* string course between the floors */
-    for(const e of [g.x0,g.x1-W*.006]) for(let yy=g.wallTop;yy<wl;yy+=H*.02) HK.rect(o,e,yy,W*.006,H*.018,HK.lt(mix('#bab2a2',c,.3),.05)); /* quoins at the corners */
-    const ax=g.mid, aw=(g.x1-g.x0)*.34, at=y+HK.fh()+H*.006, ab=wl; q.fillStyle=HK.n(o,'#1a1a1e'); q.beginPath(); q.moveTo(ax-aw,ab); q.lineTo(ax-aw,at+aw*.6); q.quadraticCurveTo(ax,at-aw*.4,ax+aw,at+aw*.6); q.lineTo(ax+aw,ab); q.closePath(); q.fill(); /* the race arch */
-    q.strokeStyle=HK.n(o,mix('#bab2a2',c,.3)); q.lineWidth=Math.max(3,H*.006); q.beginPath(); q.moveTo(ax-aw,at+aw*.6); q.quadraticCurveTo(ax,at-aw*.4,ax+aw,at+aw*.6); q.stroke(); for(let k=0;k<7;k++){ const t=k/6, px=ax-aw+aw*2*t, py=at+aw*.6-(aw*1.0)*4*t*(1-t)*.95; HK.line(o,[px,py-H*.004,px+(t-.5)*W*.004,py+H*.008],HK.dk(mix('#8a8478',c,.3),.2),1); } /* voussoirs */
-    const rg=q.createLinearGradient(0,wl-H*.01,0,ab); rg.addColorStop(0,HK.n(o,'#3a5a62')); rg.addColorStop(1,HK.n(o,'#1a2a30')); q.fillStyle=rg; q.fillRect(ax-aw+2,wl-H*.004,aw*2-4,ab-wl+H*.004); HK.rect(o,ax-aw+2,wl-H*.004,aw*2-4,1.5,v3rgba('#e8f4f0',.4*lit+.08)); }, /* the river running through */
+  geo(o){ const sc=HF.sc(), C=BH.cab(o,{h:1.45,ratio:1.7}), wh=C.wh, x0=Math.max(C.x0,Math.max(HF.x0(),0)-W*.004), x1=Math.min(C.x1-W*.03,x0+wh*2), roofTop=C.wallTop-(x1-x0)*.36;
+    return {x0,x1,vx:Math.max(x0,0),wallTop:C.wallTop,roofTop,wh,mid:(x0+x1)/2,a:84*sc}; },
+  /* the end of the quay and of its steps */
+  qx(o){ return o.pw+W*.004; },
+  /* the walls: stone with long-and-short quoins at the corners and the eaves' shadow under the roof */
+  walls(o,g,kind,c){ const y=o.dockY, q=o.x; BH.walls(o,{x0:g.x0,x1:g.x1,wallTop:g.wallTop,vx:g.x0},kind,c);
+    const qc=HK.lt(mix('#c8c0ae',c,.3),.04); for(const [e,side] of [[g.x0,1],[g.x1,-1]]) for(let yy=g.wallTop,k=0;yy<y;yy+=H*.017,k++){ const w=W*(k%2?.009:.014); HK.rect(o,side>0?e:e-w,yy,w,H*.016,qc); HK.rect(o,side>0?e:e-w,yy+H*.016-1,w,1,HK.dk(qc,.3)); }
+    const es=q.createLinearGradient(0,g.wallTop,0,g.wallTop+H*.03); es.addColorStop(0,'rgba(10,10,20,.35)'); es.addColorStop(1,'rgba(10,10,20,0)'); q.fillStyle=es; q.fillRect(g.x0,g.wallTop,g.x1-g.x0,H*.03); },
+  /* a plank door under a round stone head, sized to the angler (about 1.06 of his height, 0.44 wide), strap hinges and a ring */
+  door(o,g,c){ const y=o.dockY, dw=g.a*.44, dh=g.a*1.06, dx=g.vx+W*.014, sw=Math.max(3,W*.004), st=HK.lt(mix('#c8c0ae',HK.dk(c,0),.0),.02), dk=HK.dk(c,.32);
+    HK.rect(o,dx-sw,y-dh+dw/2,dw+sw*2,dh-dw/2,st); HK.ell(o,dx+dw/2,y-dh+dw/2,dw/2+sw,dw/2+sw,st); for(let k=0;k<7;k++){ const a=Math.PI+k/6*Math.PI; HK.line(o,[dx+dw/2+Math.cos(a)*dw/2,y-dh+dw/2+Math.sin(a)*dw/2,dx+dw/2+Math.cos(a)*(dw/2+sw),y-dh+dw/2+Math.sin(a)*(dw/2+sw)],HK.dk(st,.3),.8); }
+    HK.rect(o,dx,y-dh+dw/2,dw,dh-dw/2,c); HK.ell(o,dx+dw/2,y-dh+dw/2,dw/2,dw/2,c); const q=o.x; q.save(); q.beginPath(); q.rect(dx,y-dh,dw,dh); q.clip(); for(let i=1;i<4;i++) HK.line(o,[dx+dw*i/4,y-dh,dx+dw*i/4,y],dk,.9); q.restore();
+    for(const f of [.32,.78]) HK.rect(o,dx+1,y-dh*(1-f),dw*.62,Math.max(2,H*.004),'#2e2a28'); HK.circ(o,dx+dw*.8,y-dh*.45,Math.max(1.6,H*.003),'#c8a050'); HK.rect(o,dx-sw,y-H*.004,dw+sw*2,H*.004,HK.dk(st,.2)); },
+  /* two casement windows sized to the angler, each under a flat arch of wedge stones on a stone sill; the glass is one rectangle so the
+     whole pane lights up at night (Codex ARCH-08: a round head stayed dark); the first is returned as the home's light */
+  windows(o,g,c){ const w=g.x1-g.x0, ww=Math.min(g.a*.34,w*.15) /* a narrow phone wall keeps a pier of stone between them */, wh=ww*1.35, y=o.dockY, wy=y-g.a*.98, xs=[g.x0+w*.4,g.x0+w*.64], st=mix('#d0c8b6','#bab2a2',.3), out=[], lh=Math.max(4,g.a*.08);
+    for(const wx of xs){ HK.rect(o,wx-3,wy-3,ww+6,wh+3,HK.dk(st,.1)); HK.rect(o,wx,wy,ww,wh,'#2a3440'); HK.rect(o,wx+ww/2-.7,wy,1.4,wh,c); HK.rect(o,wx,wy+wh*.5,ww,1.4,c); HK.rect(o,wx+1,wy+1,ww*.3,wh*.45,'rgba(255,255,255,.07)');
+      for(let k=0;k<5;k++){ const a=wx-4+(ww+8)*k/5, b=wx-4+(ww+8)*(k+1)/5, sp=(k-2)*1.2; HK.poly(o,[a+sp-.6,wy-3-lh,b+sp+.6,wy-3-lh,b,wy-3,a,wy-3],k===2?HK.lt(st,.08):k%2?st:HK.dk(st,.06)); HK.line(o,[a,wy-3,a+sp-.6,wy-3-lh],HK.dk(st,.35),.8); }
+      HK.rect(o,wx-5,wy+wh,ww+10,Math.max(3,H*.005),HK.lt(st,.06)); HK.rect(o,wx-5,wy+wh+Math.max(3,H*.005),ww+10,1,'rgba(0,0,0,.25)');
+      out.push({x:wx+ww/2,y:wy+wh/2,r:.1,a:.5,small:1,win:[ww,wh]}); }
+    o.lights.push(out[1]); return out[0]; },
   /* the steep roof's near slope above the wall, eaves overhanging */
   roof(o,g,kind,c){ BH.roof(o,{x0:g.x0,x1:g.x1,vx:g.vx,wallTop:g.wallTop,roofTop:g.roofTop},kind,c); },
-  /* the big dormer rising from the roof: a hoist beam with a pulley and a sack on its rope, a dormer window, or a pigeon loft */
-  dormer(o,g,s,c,wallK,wallC,roofK,roofC){ const q=o.x, dw=(g.x1-g.x0)*.32, dx=g.mid-dw/2+(g.x1-g.x0)*.12, top=g.roofTop+(g.wallTop-g.roofTop)*.05, bot=g.wallTop+H*.004, ov=W*.006;
+  /* the loft dormer rising from the roof: a hoist beam with a pulley and a sack on its rope, a dormer window, or a pigeon loft */
+  dormer(o,g,s,c,wallK,wallC,roofK,roofC){ const q=o.x, dw=(g.x1-g.x0)*.26, dx=g.mid-dw/2+(g.x1-g.x0)*.12, top=g.roofTop+(g.wallTop-g.roofTop)*.18, bot=g.wallTop+H*.004, ov=W*.006;
     q.save(); q.beginPath(); q.rect(dx,top,dw,bot-top); q.clip(); BH.walls(o,{x0:dx,x1:dx+dw,wallTop:top,vx:dx},wallK,wallC); q.restore();
-    HK.poly(o,[dx-ov,top+H*.004,dx+dw/2,top-dw*.45,dx+dw+ov,top+H*.004,dx+dw+ov,top+H*.012,dx+dw/2,top-dw*.45+H*.008,dx-ov,top+H*.012],roofC); /* its gable roof */
-    const ow=dw*.5, ox=dx+dw/2-ow/2, oy=top+(bot-top)*.25, oh=(bot-top)*.6;
-    if(s===0){ HK.rect(o,ox,oy,ow,oh,'#1a1410'); for(let i=1;i<3;i++) HK.line(o,[ox+ow*i/3,oy,ox+ow*i/3,oy+oh],c,1); const by=top-dw*.12; HK.rect(o,dx+dw/2-2,by,dw*.9,Math.max(3,H*.005),c); HK.circ(o,dx+dw*1.32,by+H*.006,Math.max(2,H*.004),'#3a3a40'); const ry=g.wallTop+(o.dockY-g.wallTop)*.2, sx=dx+dw*1.32, sk='#a8845a'; HK.line(o,[sx,by+H*.008,sx,ry],'#c8a878',1.2); { const q=o.x; q.fillStyle=HK.n(o,sk); q.beginPath(); q.moveTo(sx-W*.002,ry+H*.004); q.bezierCurveTo(sx-W*.009,ry+H*.012,sx-W*.008,ry+H*.03,sx-W*.005,ry+H*.032); q.lineTo(sx+W*.005,ry+H*.032); q.bezierCurveTo(sx+W*.008,ry+H*.03,sx+W*.009,ry+H*.012,sx+W*.002,ry+H*.004); q.closePath(); q.fill(); HK.line(o,[sx-W*.004,ry+H*.016,sx+W*.004,ry+H*.015],HK.dk(sk,.25),1); HK.line(o,[sx-W*.005,ry+H*.024,sx+W*.005,ry+H*.023],HK.dk(sk,.25),1); HK.rect(o,sx-W*.0028,ry+H*.002,W*.0056,H*.003,'#6a4a2e'); } /* a burlap sack, tied at the neck, hung above the doorway (director, 2026-11-30: the pale oval at head height read as a dangling lantern) */ } /* a loading door, the hoist beam, its pulley, a flour sack on the rope */
+    HK.poly(o,[dx-ov,top+H*.004,dx+dw/2,top-dw*.42,dx+dw+ov,top+H*.004,dx+dw+ov,top+H*.012,dx+dw/2,top-dw*.42+H*.008,dx-ov,top+H*.012],roofC); /* its gable roof */
+    const ow=dw*.5, ox=dx+dw/2-ow/2, oy=top+(bot-top)*.2, oh=(bot-top)*.66;
+    if(s===0){ HK.rect(o,ox,oy,ow,oh,'#1a1410'); for(let i=1;i<3;i++) HK.line(o,[ox+ow*i/3,oy,ox+ow*i/3,oy+oh],c,1); const by=top-dw*.1; HK.rect(o,dx+dw/2-2,by,dw*.95,Math.max(3,H*.005),c); HK.circ(o,dx+dw*1.38,by+H*.006,Math.max(2,H*.004),'#3a3a40'); const ry=g.wallTop+(o.dockY-g.wallTop)*.12, sx=dx+dw*1.38, sk='#a8845a'; HK.line(o,[sx,by+H*.008,sx,ry],'#c8a878',1.2); { q.fillStyle=HK.n(o,sk); q.beginPath(); q.moveTo(sx-W*.002,ry+H*.004); q.bezierCurveTo(sx-W*.009,ry+H*.012,sx-W*.008,ry+H*.03,sx-W*.005,ry+H*.032); q.lineTo(sx+W*.005,ry+H*.032); q.bezierCurveTo(sx+W*.008,ry+H*.03,sx+W*.009,ry+H*.012,sx+W*.002,ry+H*.004); q.closePath(); q.fill(); HK.line(o,[sx-W*.004,ry+H*.016,sx+W*.004,ry+H*.015],HK.dk(sk,.25),1); HK.line(o,[sx-W*.005,ry+H*.024,sx+W*.005,ry+H*.023],HK.dk(sk,.25),1); HK.rect(o,sx-W*.0028,ry+H*.002,W*.0056,H*.003,'#6a4a2e'); } } /* the loft's loading door, the hoist beam, its pulley, a flour sack on the rope */
     if(s===1){ HK.rect(o,ox-2,oy-2,ow+4,oh+4,c); HK.rect(o,ox,oy,ow,oh,'#2a3440'); HK.line(o,[ox+ow/2,oy,ox+ow/2,oy+oh],c,1.2); HK.line(o,[ox,oy+oh/2,ox+ow,oy+oh/2],c,1.2); o.lights.push({x:ox+ow/2,y:oy+oh/2,r:.08,a:.45,small:1,win:[ow,oh]}); }
     if(s===2){ for(let k=0;k<3;k++){ const hx=dx+dw*(.18+k*.3); HK.rect(o,hx-W*.003,oy+oh*.4,W*.006,oh*.4,'#1a1410'); HK.rect(o,hx-W*.005,oy+oh*.8,W*.01,2,c); } HK.circ(o,dx+dw*.7,top-H*.004,H*.004,'#d8d8dc'); HK.circ(o,dx+dw*.76,top-H*.006,H*.003,'#d8d8dc'); } /* pigeon holes with two doves on the ridge */
     o.top=Math.min(o.top==null?o.dockY-H*.23:o.top,top-dw*.5); },
   chimney(o,g,kind,c){ BH.chimney(o,{x1:g.x0+W*.055,roofTop:g.roofTop+H*.01,wallTop:g.wallTop},kind,c); },
   chimTop(g,kind){ return BH.chimTop({x1:g.x0+W*.055,roofTop:g.roofTop+H*.01},kind); },
-  /* the ground: a stone retaining wall along the bank with steps down to the water, ferns and foxgloves, a mossy boulder */
-  ground(o){ const x=o.x, y=o.dockY, wl=o.wl, x0=HF.x0(), N=c0=>HK.n(o,c0), lit=HK.lit(o), r=v3rng(41), xe=o.pw+W*.03, wt=y+HK.fh();
-    { const bt=X=>y-H*.05+(X-x0)/(xe-x0)*H*.05+H*.004*Math.sin(X*.05); x.fillStyle=N('#4a6a3e'); x.beginPath(); x.moveTo(x0,wt); for(let X=x0;X<=xe;X+=4) x.lineTo(X,bt(X)); x.lineTo(xe,wt); x.closePath(); x.fill(); x.strokeStyle=N('#6a9a5e'); x.lineWidth=1; x.beginPath(); for(let X=x0;X<xe;X+=W*.003){ x.moveTo(X,bt(X)+1); x.lineTo(X+(r()-.5)*2,bt(X)-H*(.003+r()*.006)); } x.stroke(); x.fillStyle=N('#3e6034'); for(let i=0;i<8;i++){ const X=x0+(xe-x0)*r(); x.beginPath(); x.ellipse(X,bt(X),W*.008,H*.01,0,Math.PI,0); x.fill(); } } /* a low grassy bank with shrubs behind the wall top */
-    x.save(); x.beginPath(); x.rect(x0,wt,xe-x0,wl-wt); x.clip(); for(let yy=wt,row=0;yy<wl;yy+=H*.012,row++){ for(let X=x0-(row%2)*W*.006;X<xe;){ const sw=W*(.008+r()*.008); x.fillStyle=N(['#a8a090','#8e887c','#b4ab98','#7e786e'][Math.floor(r()*4)]); x.fillRect(X+1,yy+1,sw-2,H*.012-2); X+=sw; } } x.restore(); /* the retaining wall of dressed stone */
-    const sx=o.pw-W*.02; for(let k=0;k<5;k++){ const sy=wt+(wl-wt)*k/5; HK.rect(o,sx-W*.01+k*W*.006,sy,W*.02,(wl-wt)/5,'#c8c0ae'); HK.rect(o,sx-W*.01+k*W*.006,sy,W*.02,1.2,v3rgba('#ffffff',.3*lit)); } /* steps down to the water */
-    x.fillStyle=N('#5a7a3a'); for(let i=0;i<10;i++){ const X=x0+(xe-x0)*r(); x.beginPath(); x.ellipse(X,wt+(wl-wt)*r()*.4,W*.005,H*.003,0,0,7); x.fill(); } /* moss in the joints */
-    for(let i=0;i<9;i++){ const X=x0+(o.pw-x0)*(.1+i*.1)+(r()-.5)*W*.01, b=wt; x.strokeStyle=N('#4a7a3a'); x.lineWidth=1.2; x.beginPath(); for(let k=-3;k<=3;k++){ x.moveTo(X,b); x.quadraticCurveTo(X+k*H*.004,b-H*.012,X+k*H*.007,b-H*.006); } x.stroke(); if(i%3===1){ x.beginPath(); x.moveTo(X+H*.004,b); x.lineTo(X+H*.004,b-H*.03); x.stroke(); for(let k=0;k<6;k++) HK.ell(o,X+H*.006,b-H*(.012+k*.003),H*.002,H*.0025,['#c86aa8','#d88ac0'][k%2]); } } /* ferns and foxgloves along the top */
-    HK.ell(o,xe-W*.008,wl-H*.006,W*.014,H*.012,'#8a8478'); HK.ell(o,xe-W*.01,wl-H*.014,W*.01,H*.004,'#5a7a3a'); /* a mossy boulder at the water */
-    HK.rect(o,x0,wl-1,xe-x0,1.5,v3rgba('#e8f4f0',.3*lit+.05)); }
+  /* the quay: dressed stone from the bank (off the left edge) to the steps, down to the water and sinking into it; the race arch under the
+     house; steps down the quay's end; ferns in the joints */
+  ground(o){ const x=o.x, y=o.dockY, wl=o.wl, x0=HF.x0(), N=c0=>HK.n(o,c0), lit=HK.lit(o), r=v3rng(41), g=MH.geo(o), xq=MH.qx(o), top=y+HK.th(), sink=wl+H*.07, rh=H*.013;
+    const sx0=xq, sx1=Math.min(xq+W*.034,HF.pw()*1.14-2) /* inside the stored picture's right edge (Codex DL-01) */, ns=5, stepY=k=>top+(wl-top)*k/ns; /* the steps: a stone flight down the quay's end to the water */
+    const ax=g.mid-(g.x1-g.x0)*.04, hw=(g.x1-g.x0)*.24, spr=wl-H*.006, rt=Math.max(4,H*.016), rise=Math.max(H*.02,Math.min(hw,spr-(top+HK.fh()-HK.th())-rt-2)), R=(hw*hw+rise*rise)/(2*rise), cy=spr-rise+R, aL=Math.atan2(spr-cy,-hw), aR=Math.atan2(spr-cy,hw);
+    const archP=(p,dd,k)=>{ p.moveTo(ax-hw*k,sink+2); p.lineTo(ax-hw*k,spr+dd); p.arc(ax,cy+dd,R*k,aL,aR,false); p.lineTo(ax+hw*k,sink+2); p.closePath(); };
+    /* 1. the masonry body, quay and steps in one outline with the arch cut through */
+    x.save(); x.beginPath(); x.moveTo(x0,top); x.lineTo(sx0,top); for(let k=0;k<ns;k++){ const xx=sx0+(sx1-sx0)*(k+1)/ns; x.lineTo(sx0+(sx1-sx0)*k/ns+(k?0:0),stepY(k)); x.lineTo(xx,stepY(k)); } x.lineTo(sx1,sink); x.lineTo(x0,sink); x.closePath(); archP(x,0,1); x.fillStyle=N('#8e887c'); x.fill('evenodd'); x.clip('evenodd');
+    for(let yy=top,row=0;yy<sink;yy+=rh,row++){ const low=clamp((yy-(wl-H*.03))/(H*.03),0,1); for(let X=x0-(row%2)*W*.007;X<sx1;){ const sw=W*(.01+r()*.012), k=r(); x.fillStyle=N(mix(['#b4ab98','#a8a090','#9a9284','#c0b8a6'][Math.floor(k*4)],'#3a4438',low*.7)); x.fillRect(X+.7,yy+.7,sw-1.4,rh-1.4); X+=sw; } }
+    const mg=x.createLinearGradient(0,wl-H*.022,0,wl); mg.addColorStop(0,'rgba(60,90,50,0)'); mg.addColorStop(.6,v3rgba(N('#3e5a30'),.5)); mg.addColorStop(1,v3rgba(N('#1e2a22'),.85)); x.fillStyle=mg; x.fillRect(x0,wl-H*.022,sx1-x0,H*.022); /* wet stone and weed at the waterline */
+    for(let k=0;k<ns;k++){ const a=sx0+(sx1-sx0)*k/ns; HK.rect(o,a,stepY(k),sx1-a,1.4,v3rgba('#ffffff',.3*lit)); HK.rect(o,a,stepY(k)+1.4,sx1-a,1,'rgba(0,0,0,.2)'); } /* the treads catch the light */
+    x.restore();
+    /* 2. the race arch: a shaded vault (the wall is thick), the race running out with a bright lip, a ring of wedge stones */
+    x.save(); x.beginPath(); archP(x,0,1); x.clip(); const ig=x.createLinearGradient(0,spr-rise,0,wl); ig.addColorStop(0,N('#141618')); ig.addColorStop(1,N('#1e2a2c')); x.fillStyle=ig; x.fillRect(ax-hw,spr-rise-2,hw*2,sink-spr+rise+4);
+      const wg=x.createLinearGradient(0,wl-H*.004,0,sink); wg.addColorStop(0,N('#3a6064')); wg.addColorStop(1,N('#1a2e32')); x.fillStyle=wg; x.fillRect(ax-hw,wl-H*.004,hw*2,sink-wl+H*.004); HK.rect(o,ax-hw,wl-H*.004,hw*2,1.5,v3rgba('#e8f4f0',.35*lit+.1));
+      x.strokeStyle=v3rgba('#e8f4f0',.25*lit+.08); x.lineWidth=1; x.beginPath(); for(let k=0;k<3;k++){ const yy=wl+H*(.004+k*.006); x.moveTo(ax-hw*.8,yy); x.quadraticCurveTo(ax,yy+H*.003,ax+hw*.8,yy); } x.stroke();
+      x.beginPath(); x.rect(ax-hw-2,spr-rise-2,hw*2+4,sink-spr+rise+4); archP(x,H*.014,.94); x.fillStyle=N('#5e5a54'); x.fill('evenodd'); x.restore();
+    { const m=11; for(let k=0;k<m;k++){ const a0=aL+(aR-aL)*k/m, a1=aL+(aR-aL)*(k+1)/m, key=k===(m-1)/2, ext=key?rt*.3:0; x.fillStyle=N(key?'#d0c8b6':k%2?'#c4bca8':'#b2aa98'); x.beginPath(); x.moveTo(ax+Math.cos(a0)*R,cy+Math.sin(a0)*R); x.lineTo(ax+Math.cos(a0)*(R+rt+ext),cy+Math.sin(a0)*(R+rt+ext)); x.lineTo(ax+Math.cos(a1)*(R+rt+ext),cy+Math.sin(a1)*(R+rt+ext)); x.lineTo(ax+Math.cos(a1)*R,cy+Math.sin(a1)*R); x.closePath(); x.fill(); x.strokeStyle=N('#6a6458'); x.lineWidth=.8; x.stroke(); } }
+    /* 3. a mooring ring, ferns and moss growing from the joints, the water's contact line, and the stone sinking into the river */
+    HK.circ(o,xq-W*.012,top+(wl-top)*.45,Math.max(2.5,H*.005),'#3a3632'); HK.circ(o,xq-W*.012,top+(wl-top)*.45,Math.max(1.4,H*.003),N('#8e887c'));
+    for(const [fx,fy] of [[.06,.55],[.78,.35],[.93,.7]]){ const X=x0+(xq-x0)*fx, Y=top+(wl-top)*fy; x.strokeStyle=N('#4a7a3a'); x.lineWidth=1.1; x.beginPath(); for(let k=-3;k<=3;k++){ x.moveTo(X,Y); x.quadraticCurveTo(X+k*H*.004,Y-H*.012,X+k*H*.007,Y-H*.004); } x.stroke(); }
+    /* under the surface the stone itself fades away (the river is green and not very clear: gone within a short depth), then what is
+       left takes the water's colour; never a coloured box laid over it (Codex ARCH-09) */
+    { const P=o.P, wc=v3rgba(mix(P.wTop||'#5a9aa4',P.wMid||'#3a6a7a',.5),1); x.save(); x.beginPath(); x.rect(x0-2,wl,sx1-x0+4,sink-wl+6); x.clip();
+      x.globalCompositeOperation='source-atop'; x.fillStyle=wc; x.globalAlpha=.55; x.fillRect(x0-2,wl,sx1-x0+4,sink-wl+6); x.globalAlpha=1;
+      x.globalCompositeOperation='destination-out'; const fg=x.createLinearGradient(0,wl,0,sink); fg.addColorStop(0,'rgba(0,0,0,.15)'); fg.addColorStop(.55,'rgba(0,0,0,.8)'); fg.addColorStop(1,'rgba(0,0,0,1)'); x.fillStyle=fg; x.fillRect(x0-2,wl,sx1-x0+4,sink-wl+6); x.restore(); }
+    HK.rect(o,x0,wl-1,sx1-x0,1.5,v3rgba('#e8f4f0',.3*lit+.05));
+    o.posts.push({x:sx1-W*.012,w:W*.024}); /* the live contact line and wake where the river runs past the foot of the steps */ },
+  /* the walkway: a coping of flagstones along the quay, its front edge rounded and lit, a shadow under its lip; moss on it here and there */
+  coping(o){ const x0=HF.x0(), x1=MH.qx(o), y=o.dockY, th=HK.th(), fh=HK.fh(), lit=HK.lit(o), r=v3rng(53);
+    HK.rect(o,x0,y,x1-x0,th,'#c8c0ae'); HK.rect(o,x0,y,x1-x0,1.4,v3rgba('#ffffff',.35*lit)); for(let X=x0+W*.02;X<x1;X+=W*(.024+r()*.014)) HK.line(o,[X,y+1,X,y+th],'#8a8478',.9);
+    HK.rect(o,x0,y+th,x1-x0+W*.003,fh-th,'#a8a090'); HK.rect(o,x0,y+th,x1-x0+W*.003,1,v3rgba('#ffffff',.25*lit)); HK.rect(o,x0,y+fh,x1-x0+W*.003,Math.max(2,H*.004),'rgba(10,10,20,.3)');
+    for(let i=0;i<5;i++){ const X=x0+(x1-x0)*(.15+r()*.8); HK.ell(o,X,y+th+(fh-th)*.5,W*.006,H*.0025,'#5a7a3a'); } }
 };
 // =====================================================================
 // SALTMARSH COAST: THE LOBSTER SHACK (overnight, 2026-11-23; its own design, MAP_THEMES › Saltmarsh: Maine and Cornwall lobster shacks).
@@ -18548,19 +18620,19 @@ function hfMake(id,d){ d.seatH=HK.seatH(d.seat);
 /* 2. Stonebrook River: the mill house (overnight, 2026-11-23; its own design, src/cw_millhouse.js): a two-storey stone mill house over the
    mill race with the river running through its arch, a dormer with a hoist, a steep roof and a chimney; a stone retaining wall with steps,
    ferns and foxgloves around it; the deck runs along its front as a walkway */
-{ const G2=()=>MH.geo({pw:HF.pw(),dockY:HF.dockY()}), LW=()=>{ const g=G2(), fl=g.wallTop+(HF.dockY()-g.wallTop)*.48; return {x0:g.x0,x1:g.x1,vx:g.vx,wallTop:fl,winA:g.x0+(g.x1-g.x0)*.5,winB:g.x1-W*.026}; };
-  hfMake('river',{ name:'Mill house', hname:'mill house', glow:'255,205,140', seatX:()=>HF.pw()-W*.026,
+{ const G2=()=>MH.geo({pw:HF.pw(),dockY:HF.dockY()}); /* only the live smoke pass uses it; every painted part takes its frame from the paint context (Codex ARCH-13) */
+  hfMake('river',{ name:'Mill house', hname:'mill house', glow:'255,205,140', seatX:()=>HF.pw()-W*.026, flow:-1 /* the river runs right to left */,
     front:null, smoke:(n,t)=>BH.smoke(n,t,MH.chimTop(G2(),['stone','brick','pipe'][hfStyle('river','chimney')]),hfStyle('river','chimney')===2?.7:1),
     look:{walls:[0,'#bab2a2'],roof:[0,'#5a6470'],dormer:[0,'#7a5a3e'],chimney:[0,'#8a8478'],door:[2,'#7a5a3e'],windows:[1,'#4a3626'],seat:[0,'#7a5a3e']}, light:'windows',
     seat:'gardenbench',
     order:[
-      ['base',(o)=>{ MH.ground(o); BH.piles(o,'stone','#8a8478'); }],
-      ['chimney',(o,s,c)=>MH.chimney(o,G2(),['stone','brick','pipe'][s],c)],
+      ['base',(o)=>MH.ground(o)],
+      ['chimney',(o,s,c)=>MH.chimney(o,MH.geo(o),['stone','brick','pipe'][s],c)],
       ['walls',(o,s,c)=>{ const K=['stone','stone','plaster'][s]; MH.walls(o,MH.geo(o),K,s===1?mix('#f6f2ea',c,.1):c); }],
-      ['door',(o,s,c)=>BH.door(o,LW(),['plank','dutch','arched'][s],c)],
-      ['windows',(o,s,c)=>BH.windows(o,LW(),['four','arched','shutters'][s],c)],
+      ['door',(o,s,c)=>MH.door(o,MH.geo(o),c)],
+      ['windows',(o,s,c)=>MH.windows(o,MH.geo(o),c)],
       ['roof',(o,s,c)=>MH.roof(o,MH.geo(o),['tiles','shakes','thatch'][s],c)],
-      ['dormer',(o,s,c)=>{ const g=MH.geo(o), ws=hfStyle('river','walls'); MH.dormer(o,g,s,c,['stone','stone','plaster'][ws],ws===1?mix('#f6f2ea',hfColor('river','walls'),.1):hfColor('river','walls'),null,hfColor('river','roof')); HK.deck(o,'#7a5a3e','boards'); }],
+      ['dormer',(o,s,c)=>{ const g=MH.geo(o), ws=hfStyle('river','walls'); MH.dormer(o,g,s,c,['stone','stone','plaster'][ws],ws===1?mix('#f6f2ea',hfColor('river','walls'),.1):hfColor('river','walls'),null,hfColor('river','roof')); MH.coping(o); }],
       ['seat']] }); }
 /* 3. Maplewoods (was Cherry Blossom Lake until 2026-11-25): the treehouse draws itself, src/w_maple.js (its tea house, cw_teahouse.js, is gone) */
 /* 4. Saltmarsh Coast: the lobster shack (overnight, 2026-11-23; its own design, src/cw_saltshack.js): a tall saltbox shack at the end of a long
@@ -22971,7 +23043,12 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Waters',
+  '## New in this build · Stonebrook River',
+  'A first look at rebuilt buildings, one water first: tell us what you think before the other waters get the same care.',
+  'The stone bridge stands in the river now: you can see the water running on upstream through every arch. It has taller arches, pointed piers, a solid parapet, ramps down to grassy banks, and a rippling reflection.',
+  'Your mill house is lower and wider, with a door and windows that fit you. It stands on its own stone quay, with steps down to the water and the mill race running out through a stone arch. No more posts in the river.',
+  'The waterwheel turns in a stone pit on a post, fed by a wooden trough on legs from a sluice gate.',
+  '## Test build 2026.12.01-0304 · Waters',
   'Willow Pond: the willow is a heavy old tree now, with long curtains that sway in the wind (more in rain and storms), and it shows in the pond’s reflection. The deer that comes to drink looks like a deer.',
   'Stonebrook River: the bridge comes down to both banks on stone ramps, its arches have depth, and pointed piers split the current.',
   'Maplewoods: the treehouse is bolted round the trunk on a beam collar, with braces at both ends.',
@@ -22991,12 +23068,12 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Circuit Lake: the grid on the water ripples and breaks up, and the neon signs reflect on the water.',
   'Mount Olympus: a craggy mountain with snow, billowing cloud banks, sunbeams, and your temple stands on a proper cloud.',
   'Coral Shallows, Saltmarsh Coast, Ember Springs and Corporate Pond: what stands under the buildings fades into the water instead of running to the bottom of the screen.',
-  '## New in this build · Weather and light',
+  '## Test build 2026.12.01-0304 · Weather and light',
   'The sun and the moon shine on every water as a shimmering path of light, longer and warmer when they are low.',
   'In rain the sun is nearly hidden, in a storm completely, and the clouds turn grey.',
   'The aurora is soft curtains of light instead of stripes.',
   'At dusk the lights of your home come on one after another, and go out one by one at dawn.',
-  '## New in this build · Smoother',
+  '## Test build 2026.12.01-0304 · Smoother',
   'Rain, and Midnight Deep’s and Brine Shelf’s waves, take less work to draw.',
   '## Test build 2026.11.30-2335 · Fishing fixes',
   'Rods: clearing an attachment slot no longer shifts the others; each one stays in its own slot.',

@@ -37,10 +37,10 @@ function hfPaintCache(L,P,night,dockY,dIn,slot){ const sp=hfSpec(L.id), d=dIn||M
 /* the water flowing past each support (director, 2026-11-21: subtle, like water going by, not rings that grow and shrink): a faint
    contact line where the support meets the water, and two short ripples drifting away downstream and fading. Drawn BEFORE the home,
    so the support covers the start of each line. */
-function hfRings(x,c,t,night,dockY){ const wl=HF.wl(dockY), a0=.26-night*.1; x.lineWidth=1;
+function hfRings(x,c,t,night,dockY,fl){ fl=fl||1; /* fl: the way the water runs past (1 to the right; -1 where the river runs left, Codex ARCH-07) */ const wl=HF.wl(dockY), a0=.26-night*.1; x.lineWidth=1;
   for(const p of c.posts){ x.strokeStyle='rgba(255,255,255,'+a0+')'; x.beginPath(); x.moveTo(p.x-p.w*.62,wl); x.lineTo(p.x+p.w*.62,wl); x.stroke();
     for(let k=0;k<2;k++){ const u=((t*.32+k*.5+p.x*.0137)%1+1)%1, dx=p.w*.55+u*H*.045, len=H*(.012+.01*u), y=wl+H*(.002+.003*u);
-      x.strokeStyle='rgba(255,255,255,'+(a0*(1-u)*.9)+')'; x.beginPath(); x.moveTo(p.x+dx,y); x.quadraticCurveTo(p.x+dx+len*.5,y+H*.0015,p.x+dx+len,y); x.stroke(); } } }
+      x.strokeStyle='rgba(255,255,255,'+(a0*(1-u)*.9)+')'; x.beginPath(); x.moveTo(p.x+dx*fl,y); x.quadraticCurveTo(p.x+(dx+len*.5)*fl,y+H*.0015,p.x+(dx+len)*fl,y); x.stroke(); } } }
 /* the light: glow and hot centre on any canvas; on the scene also its pool on the deck and its reflection; a firefly jar has its fireflies */
 function hfLights(x,L,c,t,night,dockY,b,P,scene){ const lit0=clamp(night*1.2+P.d*.9,0,1), rgb=hfGlow(L.id);
   for(const l of c.lights){ const lag=((Math.sin(l.x*12.9898+l.y*78.233)*43758.5453)%1+1)%1*.3, lit=clamp((lit0-lag)/(1-lag),0,1); /* each light comes on at its own moment at dusk and goes out at its own at dawn (overnight 2026-12-01, ChatGPT: day and night change piece by piece) */ const fl=.93+.07*Math.sin(t*7.1+l.x)*Math.sin(t*3.3+l.y);
@@ -52,7 +52,7 @@ function hfLights(x,L,c,t,night,dockY,b,P,scene){ const lit0=clamp(night*1.2+P.d
       if(lit>.05){ x.fillStyle='rgba(255,248,230,'+(.5*lit)+')'; x.beginPath(); x.arc(l.x,l.y+b,(l.small?H*.002:H*.0035),0,7); x.fill(); } } } }
 /* drawn every frame on the water: rings, the stored picture (with the bob), the light */
 function hfDraw(L,t,night,dockY,pb,P){ const sp=hfSpec(L.id); if(sp.draw&&sp.draw(t,night,dockY,P)) return; /* a painted home draws itself (Cherry Blossom, w_blossom_home.js) */ const c=hfPaintCache(L,P,night,dockY), b=sp.floats?(pb||0):0;
-  if(sp.reflect) hfReflect(c,t,night,dockY); hfRings(g,c,t,night,dockY); g.drawImage(c.cv,c.x,c.y+b,c.w,c.h); hfLights(g,L,c,t,night,dockY,b,P,true); }
+  if(sp.reflect) hfReflect(c,t,night,dockY); hfRings(g,c,t,night,dockY,sp.flow); g.drawImage(c.cv,c.x,c.y+b,c.w,c.h); hfLights(g,L,c,t,night,dockY,b,P,true); }
 /* a home that stands in a painted lake mirrors in it (director, 2026-11-23, Cherry Blossom: the trees, bridge and torii all reflect, so the house
    must too): the stored picture flipped at the water line in thin strips that sway with the ripples, fading with depth, behind the posts */
 function hfReflect(c,t,night,dockY){ const wl=HF.wl(dockY), k=c.cv.height/c.h, ht=Math.min(wl-c.y,H-wl), st=Math.max(3,Math.round(H/260)); if(ht<=0) return;

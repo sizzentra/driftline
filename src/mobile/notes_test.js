@@ -2,7 +2,12 @@
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Waters',
+  '## New in this build · Stonebrook River',
+  'A first look at rebuilt buildings, one water first: tell us what you think before the other waters get the same care.',
+  'The stone bridge stands in the river now: you can see the water running on upstream through every arch. It has taller arches, pointed piers, a solid parapet, ramps down to grassy banks, and a rippling reflection.',
+  'Your mill house is lower and wider, with a door and windows that fit you. It stands on its own stone quay, with steps down to the water and the mill race running out through a stone arch. No more posts in the river.',
+  'The waterwheel turns in a stone pit on a post, fed by a wooden trough on legs from a sluice gate.',
+  '## Test build 2026.12.01-0304 · Waters',
   'Willow Pond: the willow is a heavy old tree now, with long curtains that sway in the wind (more in rain and storms), and it shows in the pond’s reflection. The deer that comes to drink looks like a deer.',
   'Stonebrook River: the bridge comes down to both banks on stone ramps, its arches have depth, and pointed piers split the current.',
   'Maplewoods: the treehouse is bolted round the trunk on a beam collar, with braces at both ends.',
@@ -22,12 +27,12 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Circuit Lake: the grid on the water ripples and breaks up, and the neon signs reflect on the water.',
   'Mount Olympus: a craggy mountain with snow, billowing cloud banks, sunbeams, and your temple stands on a proper cloud.',
   'Coral Shallows, Saltmarsh Coast, Ember Springs and Corporate Pond: what stands under the buildings fades into the water instead of running to the bottom of the screen.',
-  '## New in this build · Weather and light',
+  '## Test build 2026.12.01-0304 · Weather and light',
   'The sun and the moon shine on every water as a shimmering path of light, longer and warmer when they are low.',
   'In rain the sun is nearly hidden, in a storm completely, and the clouds turn grey.',
   'The aurora is soft curtains of light instead of stripes.',
   'At dusk the lights of your home come on one after another, and go out one by one at dawn.',
-  '## New in this build · Smoother',
+  '## Test build 2026.12.01-0304 · Smoother',
   'Rain, and Midnight Deep’s and Brine Shelf’s waves, take less work to draw.',
   '## Test build 2026.11.30-2335 · Fishing fixes',
   'Rods: clearing an attachment slot no longer shifts the others; each one stays in its own slot.',

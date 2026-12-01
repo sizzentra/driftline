@@ -28,54 +28,6 @@ V3SCENES.river = {
     v3bushes(x,-W*.01,W*.36,hz+3,H*.022,P,71,{leaf:mix(P.leaf,P.front,.3)}); v3bushes(x,W*.77,W*1.01,hz+3,H*.02,P,73,{leaf:mix(P.leaf,P.front,.3)});
     v3reeds(x,-W*.01,W*.3,hz+4,H*.03,mix(P.leaf,P.front,.45),75,{heads:mix(P.cabin,"#5a3a1a",.4)}); v3reeds(x,W*.8,W*1.01,hz+4,H*.028,mix(P.leaf,P.front,.45),77);
     v3flowers(x,W*.0,W*.34,hz+H*.004,hz+H*.016,["#f4e06a","#ffffff","#f49ac0"],79,30);
-    // the stone arch bridge across the river (arches cut out so the far hills show through; reflections come from the mirror pass)
-    { const x0=W*.42, x1=W*.76, top=hz-rvH()*.085, dh=rvH()*.018, n=3, span=(x1-x0)/n, ar=Math.min(span*.42,(hz-top-dh*.6)/1.15), cyA=hz+1-ar*.15;
-      const arches=(p)=>{ for(let i=0;i<n;i++){ const ax=x0+span*(i+.5); p.moveTo(ax+ar,hz+1); p.arc(ax,cyA,ar,0,Math.PI,true); p.closePath(); } };
-      x.save(); x.beginPath(); arches(x); x.clip();
-      /* map redo (director, 2026-11-22: "the wrong background" and "a strange green" in the openings): no painted sky any more; the real hill
-         and village behind show through, with the river running on upstream along the bottom of each opening */
-      { const wy=hz-ar*.22, wg=x.createLinearGradient(0,wy,0,hz+1); wg.addColorStop(0,mix(P.wTop,P.farHaze,.45)); wg.addColorStop(1,P.wTop); x.fillStyle=wg; x.fillRect(x0,wy,x1-x0,hz-wy+2);
-        x.strokeStyle=v3rgba(P.rim,.35+P.d*.2); x.lineWidth=.8; x.beginPath(); for(let k=0;k<5;k++){ const yy=wy+(hz-wy)*(.2+k*.18); for(let xx=x0+((k*37)%23);xx<x1;xx+=W*.03){ x.moveTo(xx,yy); x.lineTo(xx+W*(.006+k*.002),yy); } } x.stroke(); }
-      x.restore();
-      x.save(); x.beginPath(); x.rect(x0,top,x1-x0,hz-top+1); arches(x); x.fillStyle=P.stone; x.fill('evenodd'); x.clip('evenodd');
-      x.strokeStyle=v3rgba(P.stoneD,.55); x.lineWidth=.8; const rowH=H*.011;
-      for(let yy=top+rowH,row=0;yy<hz;yy+=rowH,row++){ x.beginPath(); x.moveTo(x0,yy); x.lineTo(x1,yy); for(let xx=x0+(row%2)*W*.011;xx<x1;xx+=W*.022){ x.moveTo(xx,yy); x.lineTo(xx,yy+rowH); } x.stroke(); }
-      // light falls from the sun's side: a soft shadow across the far end, never a hard edge
-      const sh=x.createLinearGradient(x0,0,x1,0); sh.addColorStop(0,'rgba(10,8,25,.22)'); sh.addColorStop(.5,'rgba(10,8,25,.05)'); sh.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=sh; x.fillRect(x0,top,x1-x0,hz-top+1);
-      // wet, mossy stone at the waterline on every pier
-      const wl=x.createLinearGradient(0,hz-H*.016,0,hz); wl.addColorStop(0,v3rgba(P.leaf,0)); wl.addColorStop(.5,v3rgba(mix(P.leaf,'#000000',.3),.55)); wl.addColorStop(1,'rgba(10,15,25,.6)'); x.fillStyle=wl; x.fillRect(x0,hz-H*.016,x1-x0,H*.017);
-      // a ring of wedge stones around each arch, with a keystone at the crown
-      for(let i=0;i<n;i++){ const ax=x0+span*(i+.5), ro=ar*1.16; x.fillStyle=mix(P.stone,P.rim,.12); x.beginPath(); x.arc(ax,cyA,ro,Math.PI,0); x.arc(ax,cyA,ar,0,Math.PI,true); x.closePath(); x.fill();
-        x.strokeStyle=v3rgba(P.stoneD,.7); x.lineWidth=.9; x.beginPath(); for(let k=1;k<11;k++){ const a=Math.PI+k/11*Math.PI; x.moveTo(ax+Math.cos(a)*ar,cyA+Math.sin(a)*ar); x.lineTo(ax+Math.cos(a)*ro,cyA+Math.sin(a)*ro); } x.stroke();
-        x.fillStyle=mix(P.stone,P.rim,.25); x.beginPath(); x.moveTo(ax-ar*.09,cyA-ar); x.lineTo(ax-ar*.12,cyA-ro-ar*.05); x.lineTo(ax+ar*.12,cyA-ro-ar*.05); x.lineTo(ax+ar*.09,cyA-ar); x.closePath(); x.fill(); }
-      x.restore();
-      // the underside of each arch: the stone's thickness in shadow, deepest at the crown
-      for(let i=0;i<n;i++){ const ax=x0+span*(i+.5); x.save(); x.beginPath(); x.arc(ax,cyA,ar,Math.PI,0); x.closePath(); x.clip();
-        x.strokeStyle=v3rgba(P.stoneD,1); x.lineWidth=ar*.24; x.beginPath(); x.arc(ax,cyA+ar*.09,ar,Math.PI,0); x.stroke();
-        x.strokeStyle='rgba(10,8,20,.3)'; x.lineWidth=ar*.08; x.beginPath(); x.arc(ax,cyA+ar*.15,ar*.94,Math.PI,0); x.stroke(); x.restore(); }
-      // the deck with its lit edge, then a parapet with posts
-      x.fillStyle=P.stoneD; x.fillRect(x0-W*.006,top-dh,(x1-x0)+W*.012,dh); x.fillStyle=v3rgba(P.rim,.4+P.d*.3); x.fillRect(x0-W*.006,top-dh,(x1-x0)+W*.012,1.2);
-      x.fillStyle=P.stoneD; for(let i=0;i<=8;i++) x.fillRect(x0+i*(x1-x0)/8-1,top-dh*2,2.2,dh); x.fillRect(x0-W*.006,top-dh*2.2,(x1-x0)+W*.012,1.4);
-      /* overnight batch 2026-12-01 (ChatGPT's review: the bridge "ends abruptly", the arches "lack depth", no shadow or current at the piers):
-         1. the vault of each opening falls into shade toward its crown, so the arches read as tunnels through thick stone */
-      for(let i=0;i<n;i++){ const ax=x0+span*(i+.5); x.save(); x.beginPath(); x.arc(ax,cyA,ar*.97,Math.PI,0); x.closePath(); x.clip();
-        const vg=x.createLinearGradient(0,cyA-ar,0,hz); vg.addColorStop(0,'rgba(12,14,24,.55)'); vg.addColorStop(.55,'rgba(12,14,24,.18)'); vg.addColorStop(1,'rgba(12,14,24,0)'); x.fillStyle=vg; x.fillRect(ax-ar,cyA-ar,ar*2,hz-cyA+ar+1); x.restore(); }
-      // 2. the bridge comes down to each bank on a sloping stone approach with its parapet, set into the bank, never ending in the air
-      const ramp=(side)=>{ const e=side<0?x0-W*.006:x1+W*.006, far=e+side*W*.07, foot=hz+H*.004; x.fillStyle=mix(P.stone,P.stoneD,.25);
-        const e0=side<0?x0+1:x1-1; x.beginPath(); x.moveTo(e0,top-dh); x.lineTo(e,top-dh); x.quadraticCurveTo(e+side*W*.03,top-dh+(foot-top)*.15,far,foot-H*.006); x.lineTo(far,foot); x.lineTo(e0,foot); x.closePath(); x.fill();
-        x.strokeStyle=v3rgba(P.stoneD,.5); x.lineWidth=.8; x.beginPath(); for(let yy=top+rowH;yy<foot;yy+=rowH){ const k=(yy-top)/(foot-top), xe=e+side*W*.07*Math.min(1,Math.sqrt(Math.max(0,k))*1.05); x.moveTo(e,yy); x.lineTo(xe,yy); } x.stroke();
-        x.strokeStyle=P.stoneD; x.lineWidth=1.6; x.beginPath(); x.moveTo(e,top-dh*2.1); x.quadraticCurveTo(e+side*W*.03,top-dh*2.1+(foot-top)*.15,far,foot-H*.012); x.stroke();
-        x.strokeStyle=v3rgba(P.rim,.3+P.d*.3); x.lineWidth=1; x.beginPath(); x.moveTo(e,top-dh); x.quadraticCurveTo(e+side*W*.03,top-dh+(foot-top)*.15,far,foot-H*.006); x.stroke();
-        x.fillStyle=mix(P.leaf,P.front,.25); x.beginPath(); x.moveTo(far+side*W*.02,foot-H*.002); x.quadraticCurveTo(far,foot-H*.016,far-side*W*.015,foot-H*.008); x.lineTo(far-side*W*.015,foot+1); x.lineTo(far+side*W*.02,foot+1); x.closePath(); x.fill(); };
-      ramp(-1); ramp(1);
-      // 3. pointed cutwaters at the foot of every pier, splitting the current
-      for(let i=0;i<=n;i++){ const px=x0+span*i, pw=Math.max(4,span*(i===0||i===n?.07:.11)), ph=ar*.42; x.fillStyle=mix(P.stone,P.stoneD,.35);
-        x.beginPath(); x.moveTo(px-pw/2,hz+1); x.lineTo(px-pw/2,hz-ph); x.lineTo(px,hz-ph-pw*.75); x.lineTo(px+pw/2,hz-ph); x.lineTo(px+pw/2,hz+1); x.closePath(); x.fill();
-        x.fillStyle=v3rgba(P.rim,.25+P.d*.25); x.beginPath(); x.moveTo(px,hz-ph-pw*.75); x.lineTo(px+pw/2,hz-ph); x.lineTo(px+pw/2-1.2,hz-ph); x.lineTo(px,hz-ph-pw*.75+1.5); x.closePath(); x.fill();
-        x.fillStyle='rgba(10,12,20,.25)'; x.fillRect(px-pw/2,hz-ph,pw*.3,ph+1); }
-      // 4. shade on the water under each arch, and the current breaking white around the piers
-      for(let i=0;i<n;i++){ const ax=x0+span*(i+.5); x.fillStyle='rgba(8,14,24,.2)'; x.beginPath(); x.ellipse(ax,hz+H*.007,ar*.85,H*.008,0,0,7); x.fill(); }
-      x.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.7),.55); x.lineWidth=1; x.beginPath(); for(let i=0;i<=n;i++){ const px=x0+span*i; for(let k=0;k<3;k++){ const yy=hz+H*(.003+k*.004), hw=span*(.07+k*.035); x.moveTo(px-hw,yy); x.quadraticCurveTo(px,yy-H*.002,px+hw,yy); } } x.stroke(); }
     // the mill on the right bank: stone base, timber upper floor, roof
     { const mx=W*.88, mb=hz-H*.005, mw=rvH()*.13, mh=rvH()*.08;
       x.fillStyle=P.stone; x.fillRect(mx-mw/2,mb-mh*.45,mw,mh*.45); x.fillStyle=v3rgba(P.stoneD,.6); for(let i=0;i<4;i++) x.fillRect(mx-mw/2,mb-mh*.45+i*mh*.11,mw,1);
@@ -84,8 +36,10 @@ V3SCENES.river = {
       x.strokeStyle=v3rgba(P.rim,.35+P.d*.4); x.lineWidth=1; x.beginPath(); x.moveTo(mx+1,mb-mh*1.53); x.lineTo(mx+mw*.6,mb-mh); x.stroke();
       x.fillStyle=mix(P.cabin,'#000000',.5); x.fillRect(mx+mw*.12,mb-mh*.85,mw*.14,mh*.22); x.fillRect(mx-mw*.3,mb-mh*.85,mw*.14,mh*.22);
       x.fillStyle=mix(P.leaf,'#000000',.1); for(let i=0;i<6;i++){ x.beginPath(); x.arc(mx-mw/2+i*mw*.2,mb-mh*.45,H*.006,0,7); x.fill(); } }
+    riverMillWorks(x,P,hz); /* the wheel pit, its bearing post and the flume on its trestle (cc_river06.js) */
     v3water(x,P,hz,cnv);
     riverJetty(x,P,hz);
+    riverBridge(x,P,hz,cnv); /* drawn after the water and its shallows: its feet stand in the river in front of the far bank, with its own reflection */
   },
   live(P,t,hz,sun){ const FX=S.settings.effects, d=P.d, night=P.night;
     /* a fly fisher wading mid-river in chest waders (overnight, 2026-11-23: Stonebrook's own expansion, its fly-fishing culture): he false-casts,
@@ -106,7 +60,7 @@ V3SCENES.river = {
     // fast current lines flowing right to left at many depths
     g.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.55),.28); g.lineWidth=1;
     /* never across the jetty or the moored rowboat (director, 2026-11-22: "water running through them") */
-    const jx=W*.79, jl=rvH()*.034; g.save(); g.beginPath(); g.rect(0,hz,W,H); g.rect(jx-W*.026/2-rvH()*.0038*22,hz-2,W*.026+rvH()*.0038*22+4,jl+rvH()*.03); g.clip('evenodd');
+    const jx=W*.79, jl=rvH()*.034; g.save(); g.beginPath(); g.rect(0,hz,W,H); g.rect(jx-W*.026/2-rvH()*.0038*22,hz-2,W*.026+rvH()*.0038*22+4,jl+rvH()*.03); g.rect(W*.354,hz-2,W*.352,rvH()*.028+3) /* nor across the bridge's piers (riverBridge: W*.37 to W*.69 plus its abutments, feet at hz+rvH*.028; Codex DL-03) */; g.clip('evenodd');
     for(let r0=0;r0<12;r0++){ const y=hz+H*.025+Math.pow(r0/12,1.4)*(H-hz)*.95, sp=W*(.06+r0*.012), len=W*(.02+r0*.006), spd=W*(.05+r0*.01);
       g.beginPath(); for(let X=W+sp-((t*spd+r0*71)%sp);X>-len;X-=sp){ const yy=y+Math.sin(X*.03+r0)*1.2; g.moveTo(X,yy); g.lineTo(X+len,yy+.4); } g.stroke(); }
     g.restore();
@@ -168,3 +122,69 @@ m33wrap('river','live',function(P,t,hz){ const night=P.night, d=P.d, lit=clamp(n
       for(let k=0;k<4;k++){ const q=((t*.12+k/4+fx*7)%1); g.fillStyle=v3rgba(mix('#e8e8ee',P.farHaze,.3),.28*(1-q)*(1-night)); g.beginPath(); g.arc(sx-q*rvH()*.03,sy-q*rvH()*.035,rvH()*(.003+q*.006),0,7); g.fill(); } } }
 });
 depthMotesLayer('river');
+/* Stonebrook's stone road bridge (director's architecture note, 2026-12-01, phase 2). Designed around its three arches: the openings come
+   first, then the piers with their cutwaters, the spandrel wall, a cornice and a solid parapet; the road runs down to each bank on an
+   embankment with a stone wing wall and a grassy bank. Its feet stand in the river a little in front of the far bank (below the horizon),
+   so the river is seen running on upstream through every arch with the far bank above it. Drawn once into the stored scenery after the
+   water, with its own short reflection broken by the ripples (never the mirror pass's perfect circles). Nothing here runs per frame. */
+const RV_BR={cv:null};
+function riverBridge(x,P,hz,cnv){ const u=rvH(), dp=Math.max(1,cnv.width/W), xa=W*.37, xb=W*.69, pierW=Math.max(8,W*.024), n=3, o=(xb-xa-pierW*(n-1))/n, r=o/2,
+    fy=hz+u*.028, sy=fy-u*.008, crown=sy-r, road=crown-u*.018, pt=road-u*.02, appr=W*.06, bank=W*.085, haze=.1,
+    nt=P.night||0, St=c0=>mix(mix(c0,P.farHaze,haze),P.far,nt*.35) /* distant stone sinks into the night */, stone=St(P.stone), stoneD=St(P.stoneD), lite=mix(stone,P.rim,.18*(1-nt*.7)), wet=mix(stoneD,'#10201a',.35), grass=St(mix(P.leaf,P.front,.25)), grassD=St(mix(P.leaf,P.front,.55));
+  const ox=xa-bank-W*.03, oy=pt-u*.012, ow=(xb+bank+W*.03)-ox, oh=fy+u*.004-oy;
+  const c=RV_BR.cv||(RV_BR.cv=document.createElement('canvas')); c.width=Math.ceil(ow*dp); c.height=Math.ceil(oh*dp); const q=c.getContext('2d'); q.setTransform(dp,0,0,dp,-ox*dp,-oy*dp); q.clearRect(ox,oy,ow,oh);
+  const ax=i=>xa+r+i*(o+pierW), R=v3rng(4207), bankX=side=>side<0?xa-bank:xb+bank;
+  /* the road: level over the arches and abutments, then easing down to the top of each bank */
+  const rampY=(X,side)=>{ const e=side<0?xa-W*.022:xb+W*.022, t=clamp((X-e)*side/appr,0,1); return road+(hz-u*.012-road)*(t*t*(3-2*t)); };
+  const roadY=X=>X<xa?rampY(X,-1):X>xb?rampY(X,1):road, X0=bankX(-1)+W*.012, X1=bankX(1)-W*.012;
+  const arch=(p,i,dd,k)=>{ const cx=ax(i); p.moveTo(cx+r*k,fy+2); p.lineTo(cx+r*k,sy+dd); p.arc(cx,sy+dd,r*k,0,Math.PI,true); p.lineTo(cx-r*k,fy+2); p.closePath(); };
+  /* 1. the whole stone body: wing walls, abutments, piers and spandrels in one outline, the arches cut through it */
+  q.save(); q.beginPath(); q.moveTo(X0,hz-u*.004); for(let X=X0;X<=X1;X+=3) q.lineTo(X,roadY(X)); q.lineTo(X1,hz-u*.004); q.lineTo(xb+W*.016,fy+2); q.lineTo(xa-W*.016,fy+2); q.closePath(); /* down to the arches' own foot, so the even-odd cut leaves no strip of stone under them (Codex DL-02) */
+  for(let i=0;i<n;i++) arch(q,i,0,1); q.fillStyle=stone; q.fill('evenodd'); q.clip('evenodd');
+  { const rh=Math.max(3,u*.0105); for(let yy=pt,row=0;yy<fy+rh;yy+=rh,row++){ const low=clamp((yy-(fy-u*.03))/(u*.03),0,1); let X=ox+(row%2)*W*.006;
+      while(X<ox+ow){ const sw=W*(.01+R()*.016)*(row%3===1?1.25:1), k=R(); q.fillStyle=mix(k<.5?stone:k<.8?mix(stone,stoneD,.35):lite,wet,low*.8); q.fillRect(X+.6,yy+.6,sw-1.2,rh-1.2); X+=sw; } } } /* coursed stone, lengths and tones varied, darker toward the water */
+  const moss=q.createLinearGradient(0,fy-u*.016,0,fy); moss.addColorStop(0,v3rgba(mix(P.leaf,'#000000',.3),0)); moss.addColorStop(.6,v3rgba(mix(P.leaf,'#000000',.35),.45)); moss.addColorStop(1,v3rgba(wet,.85)); q.fillStyle=moss; q.fillRect(ox,fy-u*.016,ow,u*.017);
+  const sh=q.createLinearGradient(xa,0,xb,0); sh.addColorStop(0,'rgba(0,0,0,0)'); sh.addColorStop(1,'rgba(10,8,25,.14)'); q.fillStyle=sh; q.fillRect(ox,oy,ow,oh); /* the far end a touch darker, away from the sun */
+  q.restore();
+  /* 2. inside each arch: the underside of the vault as a shaded band (the stone is thick), and shade on the river under it */
+  for(let i=0;i<n;i++){ const cx=ax(i), dd=Math.max(3,u*.011); q.save(); q.beginPath(); arch(q,i,0,1); q.clip();
+    q.beginPath(); q.rect(cx-r-2,sy-r-2,r*2+4,fy-sy+r+4); arch(q,i,dd,.96); q.fillStyle=mix(stoneD,'#141420',.35); q.fill('evenodd');
+    const sg=q.createLinearGradient(0,sy-r*.3,0,fy+1); sg.addColorStop(0,'rgba(12,16,26,0)'); sg.addColorStop(1,'rgba(12,16,26,.22)'); q.fillStyle=sg; q.fillRect(cx-r,sy-r*.3,r*2,fy-sy+r*.3+2); q.restore(); }
+  /* 3. the ring of wedge stones round each arch, a keystone standing proud at the crown */
+  for(let i=0;i<n;i++){ const cx=ax(i), rt=Math.max(4,u*.017), ro=r+rt, m=Math.max(9,Math.round(r/6)|1);
+    for(let k=0;k<m;k++){ const a0=Math.PI+k/m*Math.PI, a1=Math.PI+(k+1)/m*Math.PI, key=k===(m-1)/2, ext=key?rt*.35:0; q.fillStyle=key?mix(lite,P.rim,.15):k%2?lite:mix(stone,lite,.5);
+      q.beginPath(); q.moveTo(cx+Math.cos(a0)*r,sy+Math.sin(a0)*r); q.lineTo(cx+Math.cos(a0)*(ro+ext),sy+Math.sin(a0)*(ro+ext)); q.lineTo(cx+Math.cos(a1)*(ro+ext),sy+Math.sin(a1)*(ro+ext)); q.lineTo(cx+Math.cos(a1)*r,sy+Math.sin(a1)*r); q.closePath(); q.fill();
+      q.strokeStyle=v3rgba(stoneD,.8); q.lineWidth=.8; q.stroke(); } }
+  /* 4. a cutwater on each pier, its pointed cap catching the light on the sun's side */
+  for(let i=0;i<n-1;i++){ const px=xa+o*(i+1)+pierW*(i+.5), cw=pierW*.78, top=sy-r*.18;
+    q.fillStyle=mix(stone,stoneD,.2); q.fillRect(px-cw/2,top,cw,fy-top+1); q.fillStyle=v3rgba(lite,.8); q.fillRect(px-cw/2,top,cw*.42,fy-top+1); q.fillStyle='rgba(10,10,20,.16)'; q.fillRect(px+cw*.18,top,cw*.32,fy-top+1);
+    q.fillStyle=mix(stone,stoneD,.3); q.beginPath(); q.moveTo(px-cw/2-1,top); q.lineTo(px,top-cw*.8); q.lineTo(px+cw/2+1,top); q.closePath(); q.fill(); q.fillStyle=v3rgba(P.rim,(.35+P.d*.2)*(1-nt*.75)); q.beginPath(); q.moveTo(px-cw/2-1,top); q.lineTo(px,top-cw*.8); q.lineTo(px-cw*.1,top); q.closePath(); q.fill();
+    q.strokeStyle=v3rgba(stoneD,.6); q.lineWidth=.7; q.beginPath(); for(let yy=top+u*.0105;yy<fy;yy+=u*.0105){ q.moveTo(px-cw/2,yy); q.lineTo(px+cw/2,yy); } q.stroke();
+    const wg=q.createLinearGradient(0,fy-u*.014,0,fy); wg.addColorStop(0,v3rgba(wet,0)); wg.addColorStop(1,v3rgba(wet,.8)); q.fillStyle=wg; q.fillRect(px-cw/2,fy-u*.014,cw,u*.014); }
+  /* 5. the cornice and its shadow, then the solid parapet with its coping, all following the road down the approaches */
+  const band=(dy0,dy1,col)=>{ q.fillStyle=col; q.beginPath(); for(let X=X0;X<=X1;X+=3) q.lineTo(X,roadY(X)+dy0); for(let X=X1;X>=X0;X-=3) q.lineTo(X,roadY(X)+dy1); q.closePath(); q.fill(); };
+  band(u*.003,u*.009,lite); band(u*.009,u*.012,v3rgba('#0a0a18',.22));
+  band(-u*.016,0,mix(stone,stoneD,.12)); band(-u*.019,-u*.014,lite); band(-u*.019,-u*.0175,v3rgba(P.rim,(.5+P.d*.3)*(1-nt*.6)));
+  q.strokeStyle=v3rgba(stoneD,.55); q.lineWidth=.7; q.beginPath(); for(let X=X0+W*.002;X<X1;X+=W*(.014+R()*.01)){ q.moveTo(X,roadY(X)-u*.014); q.lineTo(X,roadY(X)); } q.stroke();
+  for(const side of [-1,1]){ const X=side<0?X0+W*.002:X1-W*.002, Y=roadY(X), pw=Math.max(4,u*.008); q.fillStyle=mix(stone,stoneD,.15); q.fillRect(X-pw/2,Y-u*.03,pw,u*.03); q.fillStyle=lite; q.fillRect(X-pw*.7,Y-u*.033,pw*1.4,u*.004); } /* a stone post where each parapet ends */
+  /* 6. the banks: the far shore comes forward to meet each abutment as a grassy bank with stones at the water */
+  for(const side of [-1,1]){ const e=side<0?xa-W*.016:xb+W*.016, far=bankX(side)-side*W*.03, mid=e-side*W*.04;
+    q.fillStyle=St(mix(P.bank||P.leaf,'#4a3a2a',.3)); q.beginPath(); q.moveTo(far-side*W*.02,hz+1); q.quadraticCurveTo(mid-side*W*.01,hz+u*.004,e+side*W*.004,fy+1); q.lineTo(e+side*W*.004,fy-u*.01); q.quadraticCurveTo(mid,fy-u*.016,far,hz-u*.008); q.lineTo(far-side*W*.02,hz-u*.004); q.closePath(); q.fill();
+    q.fillStyle=grass; q.beginPath(); q.moveTo(far-side*W*.03,hz-u*.003); q.lineTo(far,hz-u*.01); q.quadraticCurveTo(mid,fy-u*.022,e+side*W*.004,fy-u*.014); q.lineTo(e+side*W*.004,fy-u*.008); q.quadraticCurveTo(mid,fy-u*.012,far,hz-u*.003); q.lineTo(far-side*W*.03,hz+1); q.closePath(); q.fill();
+    q.strokeStyle=grassD; q.lineWidth=1; q.beginPath(); for(let k=0;k<16;k++){ const t=k/15, X=far+(e-far)*t, Y=(hz-u*.01)+(fy-u*.014-(hz-u*.01))*t*t; q.moveTo(X,Y); q.lineTo(X+(R()-.5)*3,Y-u*(.006+R()*.008)); } q.stroke();
+    for(let k=0;k<4;k++){ const t=.3+k*.18, X=far+(e-far)*t, Y=hz+(fy-hz)*t*t+u*.003, rw=u*(.006+R()*.005); q.fillStyle=mix(stoneD,'#000000',.1); q.beginPath(); q.ellipse(X,Y,rw*1.3,rw*.7,0,Math.PI,0); q.fill(); q.fillStyle=v3rgba(lite,.5); q.beginPath(); q.ellipse(X-rw*.3,Y-rw*.35,rw*.6,rw*.2,0,0,7); q.fill(); } }
+  /* 7. behind it, seen through the arches: the river's far bank upstream, a low hazy bank of grass and reeds with a glint of water at its
+     foot, so the farmland ends at a bank and the river runs on beneath; then the bridge, then its reflection under its feet: flipped, in thin
+     strips shifted by the ripples, fading with depth */
+  { const fb=St(mix(P.bank||P.leaf,P.farHaze,.3)), y0=hz+u*.004; x.fillStyle=fb; x.beginPath(); x.moveTo(xa-W*.01,y0); for(let X=xa-W*.01;X<=xb+W*.01;X+=6) x.lineTo(X,hz-u*(.004+.003*Math.sin(X*.021)+.002*Math.sin(X*.07))); x.lineTo(xb+W*.01,y0); x.closePath(); x.fill();
+    x.strokeStyle=St(mix(P.leaf,P.front,.4)); x.lineWidth=1; x.beginPath(); for(let X=xa;X<xb;X+=W*.004){ const yb=hz-u*.002; x.moveTo(X,yb); x.lineTo(X+(R()-.5)*2,yb-u*(.006+R()*.008)); } x.stroke();
+    x.fillStyle=v3rgba(mix(P.wTop,'#ffffff',.5),.5); x.fillRect(xa,y0,xb-xa,1); }
+  x.drawImage(c,ox,oy,ow,oh);
+  { const st=Math.max(2,Math.round(u/360)), ht=(fy-pt)*.85; x.save(); x.beginPath(); x.rect(ox,fy,ow,ht); x.clip();
+    for(let yy=0;yy<ht;yy+=st){ const sy0=fy-yy-st, a=.34*Math.pow(1-yy/ht,1.4); if(a<.01) break; x.globalAlpha=a; const off=Math.sin(yy*.21)*(.6+yy*.035);
+      x.drawImage(c,0,Math.max(0,(sy0-oy)*dp),c.width,st*dp,ox+off,fy+yy,ow,st); }
+    x.restore(); }
+  /* 8. where the water meets the stone: a bright contact line, the current folding round each pier, shade under each arch */
+  const foam=mix(P.wTop,'#ffffff',.7); x.strokeStyle=v3rgba(foam,.6); x.lineWidth=1; x.beginPath(); x.moveTo(xa-W*.016,fy+.5); x.lineTo(xb+W*.016,fy+.5); x.stroke();
+  x.strokeStyle=v3rgba(foam,.45); x.beginPath(); for(let i=0;i<n-1;i++){ const px=xa+o*(i+1)+pierW*(i+.5); for(let k=0;k<3;k++){ const yy=fy+u*(.002+k*.0035), hw=pierW*(.55+k*.45); x.moveTo(px-hw,yy+u*.002); x.quadraticCurveTo(px,yy-u*.002,px+hw,yy+u*.002); } } x.stroke();
+  for(let i=0;i<n;i++){ x.fillStyle='rgba(10,16,26,.12)'; x.beginPath(); x.ellipse(ax(i),fy+u*.006,r*.8,u*.005,0,0,7); x.fill(); } }

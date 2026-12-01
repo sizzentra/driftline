@@ -1,0 +1,82 @@
+{
+  "verdict": "problems_found",
+  "summary": "The mill-house cache cuts off the bottom of the quay stairs at both requested sizes. The bridge draws stone and moving current across its openings or piers, and the mill’s night lighting paints over a foreground trestle leg. The new bridge and fixed mill works are drawn through the cached land pass. Other home definitions retain their existing ripple direction.",
+  "not_checked": "Static review only. No browser rendering, device testing, or frame-time measurements were performed. The scenery-cache caller and shared drawing helpers were outside the supplied files. No regression tests were included in the review materials.",
+  "findings": [
+    {
+      "id": "DL-01",
+      "kind": "confirmed_bug",
+      "severity": "important",
+      "category": "mobile",
+      "file": "src/cw_millhouse.js",
+      "line": 46,
+      "title": "The home cache cuts off the quay stairs",
+      "problem": "The new stairs extend beyond the right edge of the home bitmap.",
+      "evidence": "src/cw_millhouse.js:12 sets the quay end to `o.pw+W*.004`, and line 46 ends the five steps at `sx1=xq+W*.034`, or `.228W`. src/cv_homefmt.js:14 defines `HF.pw()` as `.19W`, and line 31 caps the bitmap at `HF.pw()*1.14`, or `.2166W`. The shortfall is 10.9 scene units at 956×440 and 16.4 at 1440×900. In both cases the bitmap ends 3.32 treads into the five-tread flight, before any backing-pixel rounding.",
+      "failure_scenario": "At both requested sizes, the fourth tread is cropped and the fifth tread disappears. The masonry ends at the bitmap edge before the intended foot of the steps.",
+      "suggestion": "Use the quay’s drawn right edge to set the river home’s cache bound, with a small margin for antialiasing. This addresses the cause while preserving the stair geometry.",
+      "regression_risk": "Keep the wider bound specific to the river home and check both the scene and close-up cache paths.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-02",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "bug",
+      "file": "src/w_river.js",
+      "line": 144,
+      "title": "The bridge’s arch cutouts add stone below the bridge",
+      "problem": "The even-odd fill treats the portion of each arch below the bridge body as a filled region.",
+      "evidence": "In src/w_river.js:141 the arch subpath closes along `fy+2`. The stone outline closes along `fy` at line 143, and line 144 fills both paths with `q.fill('evenodd')`. Between `fy` and `fy+2` at each arch center, the point lies inside the arch alone, so the fill adds stone there. The bitmap ends at `fy+u*.004` at line 135, leaving up to 1.76 scene units of the band at 956×440 and the full 2 units at 1440×900.",
+      "failure_scenario": "Each opening acquires a narrow stone sill across the water at its base, interrupting the view of the river through the arch.",
+      "suggestion": "End the arch subpaths used for the stone body at `fy`. Give the vault pass a separate bottom bound if its shading needs to extend lower.",
+      "regression_risk": "Check for a seam at the pier feet and preserve the vault shading inside the opening.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-03",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "bug",
+      "file": "src/w_river.js",
+      "line": 63,
+      "title": "Animated current lines cross the bridge piers",
+      "problem": "The live current pass excludes the jetty and rowboat but has no exclusion for the new solid bridge geometry.",
+      "evidence": "src/w_river.js:63 clips out only the jetty and boat. Lines 64–65 draw the first current row across the scene at `hz+H*.025` with up to 1.2 units of vertical wobble. The bridge pier feet reach `hz+u*.028` at lines 132–133. At 956×440 the current row starts 9.8–12.2 units below `hz` and the pier feet reach 12.32. At 1440×900 the row starts 21.3–23.7 units below `hz` and the feet reach 25.2.",
+      "failure_scenario": "At either size, the moving strokes periodically run across solid pier faces as they travel left.",
+      "suggestion": "Reuse the bridge’s pier geometry to mask the shallow current row where it crosses masonry, while keeping current visible through the openings.",
+      "regression_risk": "A single rectangular exclusion across the full bridge would also hide current in the arches. Keep the existing jetty and boat exclusion.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-04",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "bug",
+      "file": "src/w_river.js",
+      "line": 55,
+      "title": "The lit mill window cuts through the foreground trestle",
+      "problem": "The live pane is painted over the cached trestle where a leg passes in front of the window.",
+      "evidence": "src/w_river.js:37 draws the dark windows before `riverMillWorks` at line 39. In src/cc_river06.js, the trestle loop places its second leg at `mx-.0278*u` and extends it down to `mb`, where `u=rvH()`. The left pane at src/w_river.js:55 spans `mx-.039*u` to `mx-.0208*u`, so the leg passes through it. At 956×440, the leg is centered at x=829.05 and the pane spans x=824.12–832.13. When `lit>.05`, line 55 paints the entire pane over the cached leg.",
+      "failure_scenario": "The support is continuous in daylight. As the window lights at dusk, the pane paints through the middle of the leg and obscures that segment.",
+      "suggestion": "Exclude the foreground leg from the live pane fill using the same geometry that paints the cached trestle.",
+      "regression_risk": "Keep the glow around the window and avoid clipping parts of the pane outside the leg.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-05",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "calculation",
+      "file": "src/w_river.js",
+      "line": 185,
+      "title": "The bridge reflection reverses strip order but leaves each strip upright",
+      "problem": "The reflection restarts its vertical mapping at every strip boundary.",
+      "evidence": "src/w_river.js:184 samples at `sy0=fy-yy-st`, and line 185 draws the source with positive height into `fy+yy`. At both requested sizes `st=2`. The first two destination rows therefore sample `fy-2` and `fy-1` in that order. A mirror should put the source row nearest `fy` first. The next strip jumps back to `fy-4` and again reads forward.",
+      "failure_scenario": "Diagonal stone edges in the reflection reverse direction within each two-unit band, creating small discontinuities in addition to the intended horizontal ripple offsets.",
+      "suggestion": "Mirror the destination with a vertical canvas transform around `fy`, preserving each strip’s horizontal offset and alpha.",
+      "regression_risk": "Keep the reflection clip below the bridge foot and preserve the fade with depth.",
+      "confidence": "high"
+    }
+  ]
+}
