@@ -412,7 +412,7 @@ hfMake('corporate',{ name:'Glass pavilion', hname:'glass pavilion', glow:'230,24
     ['light',(o,s)=>HK.light(o,['desk','floor','sign'][s])]] });
 
 /* 18. The Nile: the reed boat (floats; its own drawing overnight 2026-11-23, src/cw_reedboat.js: a papyrus crescent hull with high ends and flower heads, lashings, a steering oar, a lotus-column cabin) */
-hfMake('nile',{ name:'Reed boat', hname:'reed boat', floats:true, seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
+hfMake('nile',{ fb:.042 /* a low reed boat: the deck sits close to the water */, name:'Reed boat', hname:'reed boat', floats:true, seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
   look:{hull:[0,'#c8b060'],sail:[0,'#f0e8d4'],cabin:[1,'#f0e8d4'],cargo:[1,'#c8803a'],light:[0,'#f0a8b8'],seat:[0,'#7a5a3a']}, light:'light',
   seat:'lionstool',
   order:[

@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1011';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1031';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -3253,7 +3253,7 @@ const fightUi = () => { const v=S&&S.settings&&S.settings.fightUi; return v==='o
    Temper; the middle shows how far out it is, with the line out as a thin bar. The warning and groove cues light the dial's rim. The words
    stay above the fish, the combo and pop-ups beside it (feelDraw). */
 function drawFightDial(t){ const ten=clamp(G.ten/100,0,1), danger=ten>.8, warn=ten>.55, dockY=HF.dockY(), r=clamp(H*.062,22,56), lw=Math.max(4,r*.18);
-  const cx=clamp(HF.pw()*.52,r+lw+8,W*.4), cy=Math.min(H-r-lw-10,HF.wl(dockY)+r+lw+H*.012), shake=ten>.85?Math.sin(t*60)*1.5:0, A0=-Math.PI/2;
+  const cx=clamp(HF.pw()*.52,r+lw+8,W*.4), cy=Math.min(H-r-lw-10,dockY+H*.075+r+lw+H*.012 /* the shared deck-to-water height, not one home's own waterline (HF.wl can differ per home) */), shake=ten>.85?Math.sin(t*60)*1.5:0, A0=-Math.PI/2;
   const tc=ten<.55?mix('#7fe3c4','#ffc94d',ten/.55):mix('#ffc94d','#ff5468',clamp((ten-.55)/.3,0,1));
   g.save(); g.translate(shake,0);
   g.fillStyle='rgba(5,14,20,.66)'; g.beginPath(); g.arc(cx,cy,r+lw*.9,0,7); g.fill();
@@ -17317,7 +17317,7 @@ wx3WaterLayer('olympus'); /* weather on the water (rain rings, storm chop, the r
 // =====================================================================
 const HOMEF={};
 /* the format, in the scene's own units (W, H): the same for every format home */
-const HF = { pw:()=>W*.19, x0:()=>-4 /* the deck starts at the left edge (no bank: director, 2026-11-21) */, dockY:()=>H*.6, wl:dockY=>dockY+H*.075, top:dockY=>dockY-H*.42 /* the stored picture reaches high enough for a lifted cover (HK.roof) */, lightX:()=>W*.19-W*.012,
+const HF = { pw:()=>W*.19, x0:()=>-4 /* the deck starts at the left edge (no bank: director, 2026-11-21) */, dockY:()=>H*.6, wl:(dockY,id)=>{ const k=id||(S&&S.loc); return dockY+H*((typeof HOMEF!=='undefined'&&k&&HOMEF[k]&&HOMEF[k].fb)||.075); } /* where this home meets the water: fb, the freeboard as a share of the screen height, lets a low boat sit low (the Nile reed boat; architecture note, 2026-12-01: "the hull ... resembles a large wooden bowl"); the water is everywhere below the horizon, so only the home's own drawing moves */, top:dockY=>dockY-H*.42 /* the stored picture reaches high enough for a lifted cover (HK.roof) */, lightX:()=>W*.19-W*.012,
   seatX:()=>{ const sp=typeof HOMEF!=='undefined'&&S&&HOMEF[S.loc]; return sp&&typeof sp.seatX==='function'?sp.seatX():W*(sp&&sp.seatX||.064); } /* a home can place its seat (the Rockies cabin: nearer the front of the dock, director) */ /* the seat: behind the angler (who stands at W*.12), under the canopy; resting sits the angler in it */, sc:()=>anglerSc() /* the angler's own scale (d_draw.js). It was a second copy, clamp(H/420,.7,1.25), left behind when the angler got smaller on phones (director, 2026-11-30, "B"): every home's doors, walls and seats were sized for an angler about 30% taller than the one standing there (director, 2026-12-01: "it looks sooooo tall ... everything doesn't look right on mobile size wise"). PC full screen is 1.25 either way */ };
 const hfSpec = id => HOMEF[id]||null;
 /* homes are fixed (director, 2026-11-24: customisation removed for now, the idea comes back later as something else): every home shows its
@@ -17339,19 +17339,19 @@ function hfPaintCache(L,P,night,dockY,dIn,slot){ const sp=hfSpec(L.id), d=dIn||M
   let c=HF_CACHE[id]; if(c&&c.key===key) return c;
   if(!c){ c={cv:document.createElement('canvas')}; HF_CACHE[id]=c; } c.key=key; c.x=x0; c.y=y0; c.w=x1-x0; c.h=y1-y0;
   c.cv.width=Math.max(1,Math.ceil(c.w*d)); c.cv.height=Math.max(1,Math.ceil(c.h*d)); const x=c.cv.getContext('2d'); x.setTransform(d,0,0,d,-x0*d,-y0*d); x.clearRect(x0,y0,c.w,c.h);
-  const N=col=>mix(col,'#0a1020',night*.55), ctx={x,P,night,dockY,N,id:L.id,pw:HF.pw(),wl:HF.wl(dockY),posts:[]};
-  sp.paint(ctx); c.posts=ctx.posts; c.refl=ctx.refl||null; c.top=ctx.top==null?dockY-H*.23:ctx.top; c.low=ctx.low; c.lights=ctx.lights||[]; return c; }
+  const N=col=>mix(col,'#0a1020',night*.55), ctx={x,P,night,dockY,N,id:L.id,pw:HF.pw(),wl:HF.wl(dockY,L.id) /* the home painted, not the water the player is at: a preview of another home keeps its own waterline (Codex HOME-01) */,posts:[]};
+  sp.paint(ctx); c.wl=ctx.wl; c.posts=ctx.posts; c.refl=ctx.refl||null; c.top=ctx.top==null?dockY-H*.23:ctx.top; c.low=ctx.low; c.lights=ctx.lights||[]; return c; }
 /* the water flowing past each support (director, 2026-11-21: subtle, like water going by, not rings that grow and shrink): a faint
    contact line where the support meets the water, and two short ripples drifting away downstream and fading. Drawn BEFORE the home,
    so the support covers the start of each line. */
-function hfRings(x,c,t,night,dockY,fl){ fl=fl||1; /* fl: the way the water runs past (1 to the right; -1 where the river runs left, Codex ARCH-07) */ const wl=HF.wl(dockY), a0=.26-night*.1; x.lineWidth=1;
+function hfRings(x,c,t,night,dockY,fl){ fl=fl||1; /* fl: the way the water runs past (1 to the right; -1 where the river runs left, Codex ARCH-07) */ const wl=c.wl||HF.wl(dockY), a0=.26-night*.1; x.lineWidth=1;
   for(const p of c.posts){ x.strokeStyle='rgba(255,255,255,'+a0+')'; x.beginPath(); x.moveTo(p.x-p.w*.62,wl); x.lineTo(p.x+p.w*.62,wl); x.stroke();
     for(let k=0;k<2;k++){ const u=((t*.32+k*.5+p.x*.0137)%1+1)%1, dx=p.w*.55+u*H*.045, len=H*(.012+.01*u), y=wl+H*(.002+.003*u);
       x.strokeStyle='rgba(255,255,255,'+(a0*(1-u)*.9)+')'; x.beginPath(); x.moveTo(p.x+dx*fl,y); x.quadraticCurveTo(p.x+(dx+len*.5)*fl,y+H*.0015,p.x+(dx+len)*fl,y); x.stroke(); } } }
 /* the light: glow and hot centre on any canvas; on the scene also its pool on the deck and its reflection; a firefly jar has its fireflies */
 function hfLights(x,L,c,t,night,dockY,b,P,scene){ const lit0=clamp(night*1.2+P.d*.9,0,1), rgb=hfGlow(L.id);
   for(const l of c.lights){ const lag=((Math.sin(l.x*12.9898+l.y*78.233)*43758.5453)%1+1)%1*.3, lit=clamp((lit0-lag)/(1-lag),0,1); /* each light comes on at its own moment at dusk and goes out at its own at dawn (overnight 2026-12-01, ChatGPT: day and night change piece by piece) */ const fl=.93+.07*Math.sin(t*7.1+l.x)*Math.sin(t*3.3+l.y);
-    if(lit>.05){ v3glow(x,l.x,l.y+b,H*(l.r||.2),'rgba('+rgb+',.85)',lit*(l.a||.6)*fl); if(scene&&!l.small){ v3lightPool(l.x-W*.01,dockY-1+b,W*.075,rgb,.28*lit); v3lanternReflect(l.x,HF.wl(dockY),lit,t,rgb); } }
+    if(lit>.05){ v3glow(x,l.x,l.y+b,H*(l.r||.2),'rgba('+rgb+',.85)',lit*(l.a||.6)*fl); if(scene&&!l.small){ v3lightPool(l.x-W*.01,dockY-1+b,W*.075,rgb,.28*lit); v3lanternReflect(l.x,HF.wl(dockY,L.id),lit,t,rgb); } }
     if(l.jar){ for(let i=0;i<3;i++){ const a=t*(1.1+i*.37)+i*2.1; x.fillStyle='rgba('+rgb+','+(.35+.55*lit)*(.6+.4*Math.sin(t*5+i))+')'; x.beginPath(); x.arc(l.x+Math.cos(a)*H*.004,l.y+b+Math.sin(a*1.3)*H*.006,Math.max(.8,H*.0016),0,7); x.fill(); } }
     else if(l.win){ const [ww,wh]=l.win; x.fillStyle=lit>.05?'rgba('+rgb+','+(.35+lit*.6)+')':'rgba(40,52,64,.9)'; x.fillRect(l.x-ww/2,l.y+b-wh/2,ww,wh); x.fillStyle='rgba(40,30,20,.85)'; x.fillRect(l.x-.5,l.y+b-wh/2,1,wh); x.fillRect(l.x-ww/2,l.y+b-.5,ww,1); } /* a lit window glows across the whole pane, its cross bars dark */
     /* the glass shows the chosen colour by day too (director, 2026-11-22: "changing the colour barely changes anything", on every home) */
@@ -19114,7 +19114,7 @@ hfMake('corporate',{ name:'Glass pavilion', hname:'glass pavilion', glow:'230,24
     ['light',(o,s)=>HK.light(o,['desk','floor','sign'][s])]] });
 
 /* 18. The Nile: the reed boat (floats; its own drawing overnight 2026-11-23, src/cw_reedboat.js: a papyrus crescent hull with high ends and flower heads, lashings, a steering oar, a lotus-column cabin) */
-hfMake('nile',{ name:'Reed boat', hname:'reed boat', floats:true, seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
+hfMake('nile',{ fb:.042 /* a low reed boat: the deck sits close to the water */, name:'Reed boat', hname:'reed boat', floats:true, seatX:()=>HF.pw()-W*.03, front:null, smoke:null,
   look:{hull:[0,'#c8b060'],sail:[0,'#f0e8d4'],cabin:[1,'#f0e8d4'],cargo:[1,'#c8803a'],light:[0,'#f0a8b8'],seat:[0,'#7a5a3a']}, light:'light',
   seat:'lionstool',
   order:[
@@ -19315,8 +19315,8 @@ depthMotesLayer('blossom');
 // ---------- the home: the treehouse in the giant maple ----------
 /* everything in the scene's units, placed from the angler (who stands at W*.12 on the deck at dockY): the trunk stands in the water behind
    the deck's left end, the cabin sits on a platform in the branches above the angler's head, the canopy runs off the top-left corner */
-const MLH = { trunk:()=>W*.045, plat:dockY=>dockY-H*.2, cab0:()=>W*.03, cab1:()=>W*.125 };
-function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=HF.pw(), tx=MLH.trunk(), py=MLH.plat(dockY), c0=MLH.cab0(), c1=MLH.cab1(), cw=c1-c0, ch=H*.085, bark=N('#5a3a26'), barkD=N('#3a2418'), wood=N('#b07a48'), woodD=N('#7a5030');
+const MLH = { trunk:()=>W*.045, plat:dockY=>dockY-H*.2, cab0:()=>W*.03, ch:()=>Math.max(H*.085,Math.min(anglerSc()*84*1.3,H*.17)) /* capped by the screen height so on a phone its roof stays clear of the leaves */ /* the cabin's wall height: one value for the painted cabin and its live window glow */, cab1:()=>W*.14 /* a little wider, and taller below (sized to the angler): the cabin read as a toy against the giant tree (architecture note, 2026-12-01) */ };
+function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=HF.pw(), tx=MLH.trunk(), py=MLH.plat(dockY), c0=MLH.cab0(), c1=MLH.cab1(), cw=c1-c0, ch=MLH.ch(), bark=N('#5a3a26'), barkD=N('#3a2418'), wood=N('#b07a48'), woodD=N('#7a5030');
   /* the trunk, from the water up into the crown, flaring at its foot, with bark lines and a rim of light */
   const tw=H*.05; x.fillStyle=bark; x.beginPath(); x.moveTo(tx-tw*.75,wl+H*.01); x.quadraticCurveTo(tx-tw*.45,dockY-H*.05,tx-tw*.4,py-H*.08); x.lineTo(tx-tw*.3,0); x.lineTo(tx+tw*.35,0); x.lineTo(tx+tw*.45,py-H*.08); x.quadraticCurveTo(tx+tw*.5,dockY-H*.05,tx+tw*.8,wl+H*.01); x.closePath(); x.fill();
   x.strokeStyle=barkD; x.lineWidth=1; for(let k=0;k<6;k++){ const X=tx-tw*.3+k*tw*.12; x.beginPath(); x.moveTo(X,wl); x.bezierCurveTo(X+2,dockY-H*.1,X-2,py,X+1,0); x.stroke(); }
@@ -19343,7 +19343,7 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   x.fillStyle=N('#5a2030'); x.beginPath(); x.moveTo(c0-W*.012,wy+H*.003); x.lineTo(c0+cw*.5,wy-H*.07); x.lineTo(c1+W*.012,wy+H*.003); x.closePath(); x.fill();
   x.fillStyle=N('#4a1826'); for(let k=1;k<5;k++){ const yy=wy-H*.07+k*H*.0146, half=(cw*.5+W*.012)*k/5; x.fillRect(c0+cw*.5-half,yy,half*2,1); }
   x.strokeStyle=v3rgba(P.rim,.35+P.d*.4); x.lineWidth=1; x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.07); x.lineTo(c1+W*.012,wy+H*.003); x.stroke();
-  x.fillStyle=woodD; x.fillRect(c1-cw*.3,py-ch*.62,cw*.2,ch*.62); x.fillStyle=N('#e8b04a'); x.fillRect(c1-cw*.14,py-ch*.32,2,2); /* the door and its knob */
+  { const dh=Math.min(ch*.9,anglerSc()*84*1.05) /* at least the angler's height where the wall allows (Codex MAPLE-02) */, dw=Math.min(dh*.42,(c1-cw*.08)-(c0+cw*.48+H*.016+H*.008)) /* never over the square window (Codex MAPLE-01) */; x.fillStyle=woodD; x.fillRect(c1-cw*.08-dw,py-dh,dw,dh); x.fillStyle=N('#e8b04a'); x.fillRect(c1-cw*.08-dw*.25,py-dh*.48,2,2); } /* the door and its knob, sized to the angler */
   x.strokeStyle=N('#8a6a42'); x.lineWidth=Math.max(1,H*.0025); x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.07); x.lineTo(c0+cw*.5,wy-H*.11); x.stroke(); x.fillStyle=N('#d9a23a'); x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.11); x.lineTo(c0+cw*.5+W*.016,wy-H*.1); x.lineTo(c0+cw*.5,wy-H*.09); x.closePath(); x.fill(); /* a pennant */
   /* the rope ladder from the platform down to the deck, beside the trunk */
   const lx=tx+tw*.75; x.strokeStyle=N('#c8a878'); x.lineWidth=Math.max(1,H*.002); x.beginPath(); x.moveTo(lx,py); x.lineTo(lx+W*.002,dockY); x.moveTo(lx+W*.012,py); x.lineTo(lx+W*.014,dockY); x.stroke();
@@ -19376,7 +19376,7 @@ function mlHomeDraw(t,night,dockY,P){ if(!P) return false; const DL=Math.min(DPR
   /* the canopy over the top-left: a stored picture (built with the home's light), swaying a little in the breeze */
   { const K=C.can, sw=V3PAR.rm.matches?0:(Math.sin(t*.8)+.35*Math.sin(t*.37+1.2))*H*.003; g.drawImage(K,sw,0,W*.3,K.height/(K.width/(W*.3))); }
   /* after dark: the windows and the carved pumpkin glow, smoke rises from the stovepipe */
-  const lit=clamp(night*1.2+P.d*.7,0,1), py=MLH.plat(dockY), c0=MLH.cab0(), c1=MLH.cab1(), cw=c1-c0, ch=H*.085, wy=py-ch;
+  const lit=clamp(night*1.2+P.d*.7,0,1), py=MLH.plat(dockY), c0=MLH.cab0(), c1=MLH.cab1(), cw=c1-c0, ch=MLH.ch(), wy=py-ch;
   const win=[[c0+cw*.22,wy+ch*.35,H*.012,true],[c0+cw*.48,wy+ch*.38,H*.016,false]];
   for(const [X,Y,s,round] of win){ g.fillStyle=lit>.05?v3rgba('#ffcf7a',.3+lit*.7):mix(P.wTop,'#3a2a22',.5); g.beginPath(); if(round) g.arc(X,Y,s,0,7); else g.rect(X-s,Y-s*.8,s*2,s*1.6); g.fill();
     g.strokeStyle=MLN(P,'#4a2a1a',.4); g.lineWidth=Math.max(1,H*.002); g.beginPath(); if(round) g.arc(X,Y,s,0,7); else g.rect(X-s,Y-s*.8,s*2,s*1.6); g.moveTo(X-s,Y); g.lineTo(X+s,Y); g.moveTo(X,Y-s*.8); g.lineTo(X,Y+s*.8); g.stroke();
@@ -23160,7 +23160,10 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Willow Pond boathouse',
+  '## New in this build · The last buildings',
+  'The Nile: the reed boat sits low in the water, like a real reed boat, instead of standing tall like a bowl.',
+  'Maplewoods: the treehouse cabin is bigger, with a door your height, so it no longer looks like a toy against the giant tree.',
+  '## Test build 2026.12.01-1011 · Willow Pond boathouse',
   'The boathouse’s red siding stops at the floor: it stands on timber piles at its corners over the open boat bay, so no red strip runs down into the water any more.',
   '## Test build 2026.12.01-1001 · Willow Pond',
   'The willow now changes light together with the rest of the scene: it no longer lights up as full day while the scene is still fading from night.',

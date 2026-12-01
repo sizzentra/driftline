@@ -155,8 +155,8 @@ depthMotesLayer('blossom');
 // ---------- the home: the treehouse in the giant maple ----------
 /* everything in the scene's units, placed from the angler (who stands at W*.12 on the deck at dockY): the trunk stands in the water behind
    the deck's left end, the cabin sits on a platform in the branches above the angler's head, the canopy runs off the top-left corner */
-const MLH = { trunk:()=>W*.045, plat:dockY=>dockY-H*.2, cab0:()=>W*.03, cab1:()=>W*.125 };
-function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=HF.pw(), tx=MLH.trunk(), py=MLH.plat(dockY), c0=MLH.cab0(), c1=MLH.cab1(), cw=c1-c0, ch=H*.085, bark=N('#5a3a26'), barkD=N('#3a2418'), wood=N('#b07a48'), woodD=N('#7a5030');
+const MLH = { trunk:()=>W*.045, plat:dockY=>dockY-H*.2, cab0:()=>W*.03, ch:()=>Math.max(H*.085,Math.min(anglerSc()*84*1.3,H*.17)) /* capped by the screen height so on a phone its roof stays clear of the leaves */ /* the cabin's wall height: one value for the painted cabin and its live window glow */, cab1:()=>W*.14 /* a little wider, and taller below (sized to the angler): the cabin read as a toy against the giant tree (architecture note, 2026-12-01) */ };
+function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=HF.pw(), tx=MLH.trunk(), py=MLH.plat(dockY), c0=MLH.cab0(), c1=MLH.cab1(), cw=c1-c0, ch=MLH.ch(), bark=N('#5a3a26'), barkD=N('#3a2418'), wood=N('#b07a48'), woodD=N('#7a5030');
   /* the trunk, from the water up into the crown, flaring at its foot, with bark lines and a rim of light */
   const tw=H*.05; x.fillStyle=bark; x.beginPath(); x.moveTo(tx-tw*.75,wl+H*.01); x.quadraticCurveTo(tx-tw*.45,dockY-H*.05,tx-tw*.4,py-H*.08); x.lineTo(tx-tw*.3,0); x.lineTo(tx+tw*.35,0); x.lineTo(tx+tw*.45,py-H*.08); x.quadraticCurveTo(tx+tw*.5,dockY-H*.05,tx+tw*.8,wl+H*.01); x.closePath(); x.fill();
   x.strokeStyle=barkD; x.lineWidth=1; for(let k=0;k<6;k++){ const X=tx-tw*.3+k*tw*.12; x.beginPath(); x.moveTo(X,wl); x.bezierCurveTo(X+2,dockY-H*.1,X-2,py,X+1,0); x.stroke(); }
@@ -183,7 +183,7 @@ function mlHomePaint(x,P,dockY){ const N=c0=>MLN(P,c0,.55), wl=HF.wl(dockY), pw=
   x.fillStyle=N('#5a2030'); x.beginPath(); x.moveTo(c0-W*.012,wy+H*.003); x.lineTo(c0+cw*.5,wy-H*.07); x.lineTo(c1+W*.012,wy+H*.003); x.closePath(); x.fill();
   x.fillStyle=N('#4a1826'); for(let k=1;k<5;k++){ const yy=wy-H*.07+k*H*.0146, half=(cw*.5+W*.012)*k/5; x.fillRect(c0+cw*.5-half,yy,half*2,1); }
   x.strokeStyle=v3rgba(P.rim,.35+P.d*.4); x.lineWidth=1; x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.07); x.lineTo(c1+W*.012,wy+H*.003); x.stroke();
-  x.fillStyle=woodD; x.fillRect(c1-cw*.3,py-ch*.62,cw*.2,ch*.62); x.fillStyle=N('#e8b04a'); x.fillRect(c1-cw*.14,py-ch*.32,2,2); /* the door and its knob */
+  { const dh=Math.min(ch*.9,anglerSc()*84*1.05) /* at least the angler's height where the wall allows (Codex MAPLE-02) */, dw=Math.min(dh*.42,(c1-cw*.08)-(c0+cw*.48+H*.016+H*.008)) /* never over the square window (Codex MAPLE-01) */; x.fillStyle=woodD; x.fillRect(c1-cw*.08-dw,py-dh,dw,dh); x.fillStyle=N('#e8b04a'); x.fillRect(c1-cw*.08-dw*.25,py-dh*.48,2,2); } /* the door and its knob, sized to the angler */
   x.strokeStyle=N('#8a6a42'); x.lineWidth=Math.max(1,H*.0025); x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.07); x.lineTo(c0+cw*.5,wy-H*.11); x.stroke(); x.fillStyle=N('#d9a23a'); x.beginPath(); x.moveTo(c0+cw*.5,wy-H*.11); x.lineTo(c0+cw*.5+W*.016,wy-H*.1); x.lineTo(c0+cw*.5,wy-H*.09); x.closePath(); x.fill(); /* a pennant */
   /* the rope ladder from the platform down to the deck, beside the trunk */
   const lx=tx+tw*.75; x.strokeStyle=N('#c8a878'); x.lineWidth=Math.max(1,H*.002); x.beginPath(); x.moveTo(lx,py); x.lineTo(lx+W*.002,dockY); x.moveTo(lx+W*.012,py); x.lineTo(lx+W*.014,dockY); x.stroke();
@@ -216,7 +216,7 @@ function mlHomeDraw(t,night,dockY,P){ if(!P) return false; const DL=Math.min(DPR
   /* the canopy over the top-left: a stored picture (built with the home's light), swaying a little in the breeze */
   { const K=C.can, sw=V3PAR.rm.matches?0:(Math.sin(t*.8)+.35*Math.sin(t*.37+1.2))*H*.003; g.drawImage(K,sw,0,W*.3,K.height/(K.width/(W*.3))); }
   /* after dark: the windows and the carved pumpkin glow, smoke rises from the stovepipe */
-  const lit=clamp(night*1.2+P.d*.7,0,1), py=MLH.plat(dockY), c0=MLH.cab0(), c1=MLH.cab1(), cw=c1-c0, ch=H*.085, wy=py-ch;
+  const lit=clamp(night*1.2+P.d*.7,0,1), py=MLH.plat(dockY), c0=MLH.cab0(), c1=MLH.cab1(), cw=c1-c0, ch=MLH.ch(), wy=py-ch;
   const win=[[c0+cw*.22,wy+ch*.35,H*.012,true],[c0+cw*.48,wy+ch*.38,H*.016,false]];
   for(const [X,Y,s,round] of win){ g.fillStyle=lit>.05?v3rgba('#ffcf7a',.3+lit*.7):mix(P.wTop,'#3a2a22',.5); g.beginPath(); if(round) g.arc(X,Y,s,0,7); else g.rect(X-s,Y-s*.8,s*2,s*1.6); g.fill();
     g.strokeStyle=MLN(P,'#4a2a1a',.4); g.lineWidth=Math.max(1,H*.002); g.beginPath(); if(round) g.arc(X,Y,s,0,7); else g.rect(X-s,Y-s*.8,s*2,s*1.6); g.moveTo(X-s,Y); g.lineTo(X+s,Y); g.moveTo(X,Y-s*.8); g.lineTo(X,Y+s*.8); g.stroke();

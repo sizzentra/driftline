@@ -459,7 +459,7 @@ const fightUi = () => { const v=S&&S.settings&&S.settings.fightUi; return v==='o
    Temper; the middle shows how far out it is, with the line out as a thin bar. The warning and groove cues light the dial's rim. The words
    stay above the fish, the combo and pop-ups beside it (feelDraw). */
 function drawFightDial(t){ const ten=clamp(G.ten/100,0,1), danger=ten>.8, warn=ten>.55, dockY=HF.dockY(), r=clamp(H*.062,22,56), lw=Math.max(4,r*.18);
-  const cx=clamp(HF.pw()*.52,r+lw+8,W*.4), cy=Math.min(H-r-lw-10,HF.wl(dockY)+r+lw+H*.012), shake=ten>.85?Math.sin(t*60)*1.5:0, A0=-Math.PI/2;
+  const cx=clamp(HF.pw()*.52,r+lw+8,W*.4), cy=Math.min(H-r-lw-10,dockY+H*.075+r+lw+H*.012 /* the shared deck-to-water height, not one home's own waterline (HF.wl can differ per home) */), shake=ten>.85?Math.sin(t*60)*1.5:0, A0=-Math.PI/2;
   const tc=ten<.55?mix('#7fe3c4','#ffc94d',ten/.55):mix('#ffc94d','#ff5468',clamp((ten-.55)/.3,0,1));
   g.save(); g.translate(shake,0);
   g.fillStyle='rgba(5,14,20,.66)'; g.beginPath(); g.arc(cx,cy,r+lw*.9,0,7); g.fill();

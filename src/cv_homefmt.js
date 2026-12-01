@@ -10,7 +10,7 @@
 // =====================================================================
 const HOMEF={};
 /* the format, in the scene's own units (W, H): the same for every format home */
-const HF = { pw:()=>W*.19, x0:()=>-4 /* the deck starts at the left edge (no bank: director, 2026-11-21) */, dockY:()=>H*.6, wl:dockY=>dockY+H*.075, top:dockY=>dockY-H*.42 /* the stored picture reaches high enough for a lifted cover (HK.roof) */, lightX:()=>W*.19-W*.012,
+const HF = { pw:()=>W*.19, x0:()=>-4 /* the deck starts at the left edge (no bank: director, 2026-11-21) */, dockY:()=>H*.6, wl:(dockY,id)=>{ const k=id||(S&&S.loc); return dockY+H*((typeof HOMEF!=='undefined'&&k&&HOMEF[k]&&HOMEF[k].fb)||.075); } /* where this home meets the water: fb, the freeboard as a share of the screen height, lets a low boat sit low (the Nile reed boat; architecture note, 2026-12-01: "the hull ... resembles a large wooden bowl"); the water is everywhere below the horizon, so only the home's own drawing moves */, top:dockY=>dockY-H*.42 /* the stored picture reaches high enough for a lifted cover (HK.roof) */, lightX:()=>W*.19-W*.012,
   seatX:()=>{ const sp=typeof HOMEF!=='undefined'&&S&&HOMEF[S.loc]; return sp&&typeof sp.seatX==='function'?sp.seatX():W*(sp&&sp.seatX||.064); } /* a home can place its seat (the Rockies cabin: nearer the front of the dock, director) */ /* the seat: behind the angler (who stands at W*.12), under the canopy; resting sits the angler in it */, sc:()=>anglerSc() /* the angler's own scale (d_draw.js). It was a second copy, clamp(H/420,.7,1.25), left behind when the angler got smaller on phones (director, 2026-11-30, "B"): every home's doors, walls and seats were sized for an angler about 30% taller than the one standing there (director, 2026-12-01: "it looks sooooo tall ... everything doesn't look right on mobile size wise"). PC full screen is 1.25 either way */ };
 const hfSpec = id => HOMEF[id]||null;
 /* homes are fixed (director, 2026-11-24: customisation removed for now, the idea comes back later as something else): every home shows its
@@ -32,19 +32,19 @@ function hfPaintCache(L,P,night,dockY,dIn,slot){ const sp=hfSpec(L.id), d=dIn||M
   let c=HF_CACHE[id]; if(c&&c.key===key) return c;
   if(!c){ c={cv:document.createElement('canvas')}; HF_CACHE[id]=c; } c.key=key; c.x=x0; c.y=y0; c.w=x1-x0; c.h=y1-y0;
   c.cv.width=Math.max(1,Math.ceil(c.w*d)); c.cv.height=Math.max(1,Math.ceil(c.h*d)); const x=c.cv.getContext('2d'); x.setTransform(d,0,0,d,-x0*d,-y0*d); x.clearRect(x0,y0,c.w,c.h);
-  const N=col=>mix(col,'#0a1020',night*.55), ctx={x,P,night,dockY,N,id:L.id,pw:HF.pw(),wl:HF.wl(dockY),posts:[]};
-  sp.paint(ctx); c.posts=ctx.posts; c.refl=ctx.refl||null; c.top=ctx.top==null?dockY-H*.23:ctx.top; c.low=ctx.low; c.lights=ctx.lights||[]; return c; }
+  const N=col=>mix(col,'#0a1020',night*.55), ctx={x,P,night,dockY,N,id:L.id,pw:HF.pw(),wl:HF.wl(dockY,L.id) /* the home painted, not the water the player is at: a preview of another home keeps its own waterline (Codex HOME-01) */,posts:[]};
+  sp.paint(ctx); c.wl=ctx.wl; c.posts=ctx.posts; c.refl=ctx.refl||null; c.top=ctx.top==null?dockY-H*.23:ctx.top; c.low=ctx.low; c.lights=ctx.lights||[]; return c; }
 /* the water flowing past each support (director, 2026-11-21: subtle, like water going by, not rings that grow and shrink): a faint
    contact line where the support meets the water, and two short ripples drifting away downstream and fading. Drawn BEFORE the home,
    so the support covers the start of each line. */
-function hfRings(x,c,t,night,dockY,fl){ fl=fl||1; /* fl: the way the water runs past (1 to the right; -1 where the river runs left, Codex ARCH-07) */ const wl=HF.wl(dockY), a0=.26-night*.1; x.lineWidth=1;
+function hfRings(x,c,t,night,dockY,fl){ fl=fl||1; /* fl: the way the water runs past (1 to the right; -1 where the river runs left, Codex ARCH-07) */ const wl=c.wl||HF.wl(dockY), a0=.26-night*.1; x.lineWidth=1;
   for(const p of c.posts){ x.strokeStyle='rgba(255,255,255,'+a0+')'; x.beginPath(); x.moveTo(p.x-p.w*.62,wl); x.lineTo(p.x+p.w*.62,wl); x.stroke();
     for(let k=0;k<2;k++){ const u=((t*.32+k*.5+p.x*.0137)%1+1)%1, dx=p.w*.55+u*H*.045, len=H*(.012+.01*u), y=wl+H*(.002+.003*u);
       x.strokeStyle='rgba(255,255,255,'+(a0*(1-u)*.9)+')'; x.beginPath(); x.moveTo(p.x+dx*fl,y); x.quadraticCurveTo(p.x+(dx+len*.5)*fl,y+H*.0015,p.x+(dx+len)*fl,y); x.stroke(); } } }
 /* the light: glow and hot centre on any canvas; on the scene also its pool on the deck and its reflection; a firefly jar has its fireflies */
 function hfLights(x,L,c,t,night,dockY,b,P,scene){ const lit0=clamp(night*1.2+P.d*.9,0,1), rgb=hfGlow(L.id);
   for(const l of c.lights){ const lag=((Math.sin(l.x*12.9898+l.y*78.233)*43758.5453)%1+1)%1*.3, lit=clamp((lit0-lag)/(1-lag),0,1); /* each light comes on at its own moment at dusk and goes out at its own at dawn (overnight 2026-12-01, ChatGPT: day and night change piece by piece) */ const fl=.93+.07*Math.sin(t*7.1+l.x)*Math.sin(t*3.3+l.y);
-    if(lit>.05){ v3glow(x,l.x,l.y+b,H*(l.r||.2),'rgba('+rgb+',.85)',lit*(l.a||.6)*fl); if(scene&&!l.small){ v3lightPool(l.x-W*.01,dockY-1+b,W*.075,rgb,.28*lit); v3lanternReflect(l.x,HF.wl(dockY),lit,t,rgb); } }
+    if(lit>.05){ v3glow(x,l.x,l.y+b,H*(l.r||.2),'rgba('+rgb+',.85)',lit*(l.a||.6)*fl); if(scene&&!l.small){ v3lightPool(l.x-W*.01,dockY-1+b,W*.075,rgb,.28*lit); v3lanternReflect(l.x,HF.wl(dockY,L.id),lit,t,rgb); } }
     if(l.jar){ for(let i=0;i<3;i++){ const a=t*(1.1+i*.37)+i*2.1; x.fillStyle='rgba('+rgb+','+(.35+.55*lit)*(.6+.4*Math.sin(t*5+i))+')'; x.beginPath(); x.arc(l.x+Math.cos(a)*H*.004,l.y+b+Math.sin(a*1.3)*H*.006,Math.max(.8,H*.0016),0,7); x.fill(); } }
     else if(l.win){ const [ww,wh]=l.win; x.fillStyle=lit>.05?'rgba('+rgb+','+(.35+lit*.6)+')':'rgba(40,52,64,.9)'; x.fillRect(l.x-ww/2,l.y+b-wh/2,ww,wh); x.fillStyle='rgba(40,30,20,.85)'; x.fillRect(l.x-.5,l.y+b-wh/2,1,wh); x.fillRect(l.x-ww/2,l.y+b-.5,ww,1); } /* a lit window glows across the whole pane, its cross bars dark */
     /* the glass shows the chosen colour by day too (director, 2026-11-22: "changing the colour barely changes anything", on every home) */

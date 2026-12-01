@@ -57,3 +57,9 @@ Checks: the quick check passed except C32 hair (the character work).
 - DL-02 (important), a second light change mid-fade could drop layers: **fixed.** The complete old set is kept until the fade ends.
 - DL-03, the old still layer moved in front of the curtains mid-fade: **fixed.** Each layer's old picture is laid over its new one in place.
 - DL-04, the old pictures stayed after leaving the pond: **fixed.** A new water clears them (`V3NEWSCENE`).
+
+## The last buildings, STANDARD round 1 (`2026-12-01_102500_d2c3f5_standard_r1.json`)
+- MAPLE-01, the wider door could overlap the square window: **fixed.** The door's width stops short of the window.
+- MAPLE-02, the door came out shorter than the angler on short screens: **fixed.** It is 0.9 of the wall, up to the angler's height.
+- MAPLE-03, the height cap does not guarantee the roof clears the canopy: **checked in pictures** on PC and at iPhone size, where the roof shows.
+- HOME-01, a home preview could take the current water's waterline: **fixed.** `HF.wl(dockY,id)`; the stored picture keeps its own `c.wl`.

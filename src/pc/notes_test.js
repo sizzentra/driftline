@@ -1,7 +1,10 @@
 // PC test notes (preview builds only; the live game never shows them). Grouped by test build, newest first: new lines go under '## New in this build',
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Willow Pond boathouse',
+  '## New in this build · The last buildings',
+  'The Nile: the reed boat sits low in the water, like a real reed boat, instead of standing tall like a bowl.',
+  'Maplewoods: the treehouse cabin is bigger, with a door your height, so it no longer looks like a toy against the giant tree.',
+  '## Test build 2026.12.01-1011 · Willow Pond boathouse',
   'The boathouse’s red siding stops at the floor: it stands on timber piles at its corners over the open boat bay, so no red strip runs down into the water any more.',
   '## Test build 2026.12.01-1001 · Willow Pond',
   'The willow now changes light together with the rest of the scene: it no longer lights up as full day while the scene is still fading from night.',

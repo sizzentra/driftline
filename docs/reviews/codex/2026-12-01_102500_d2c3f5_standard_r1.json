@@ -1,0 +1,67 @@
+{
+  "verdict": "minor_issues",
+  "summary": "Maplewoods’ resized door overlaps the square window at narrower scene ratios and falls below its own angler-height reference on short scenes. The painted cabin, live windows, and smoke share the same height, and the fight dial retains its previous vertical anchor.",
+  "not_checked": "Static review of the supplied files only. Artwork, actual PC and phone framing, the seeded canopy’s rendered coverage, and the implementations of waterY, castX, v3Platform, and the home close-up were not available for verification. No regression test for these changes was supplied.",
+  "findings": [
+    {
+      "id": "MAPLE-01",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "logic",
+      "file": "src/w_maple.js",
+      "line": 186,
+      "title": "The widened door can overlap the square window",
+      "problem": "The door width scales with its height while the door and window anchors scale with scene width. Their rectangles intersect at narrower landscape ratios.",
+      "evidence": "src/w_maple.js:186 sets `dw=dh*.42` and draws the door at `c1-cw*.08-dw`. Line 220 puts the square window at `c0+cw*.48` with horizontal half-width `H*.016`. At W=800 and H=600, `ch=102` and `dh=81.6`. The door spans x=70.69–104.96 and y=158.4–240. The square pane spans x=56.64–75.84 and y=169.08–184.44. Lines 215 and 221 composite the cabin first and the pane afterward, so the pane covers about 5.15 scene units of the door.",
+      "failure_scenario": "At an 800×600 scene size, the right edge of the square window cuts across the left edge of the door during the day and at night.",
+      "suggestion": "Derive the door’s available width from the square window’s right edge and preserve a trim gap between them.",
+      "regression_risk": "An unconditional width limit could narrow the door at wider sizes where the current proportions already fit.",
+      "confidence": "high"
+    },
+    {
+      "id": "MAPLE-02",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "calculation",
+      "file": "src/w_maple.js",
+      "line": 186,
+      "title": "The phone-height cap makes the door shorter than its angler reference",
+      "problem": "The door targets 105% of the nominal angler height, but its second cap reduces it below 100% on short scenes.",
+      "evidence": "src/w_maple.js:158 caps `ch` at `H*.17`, and line 186 uses `Math.min(ch*.8,anglerSc()*84*1.05)`. With H=390, `anglerSc()` gives 390/550, so the door calculation’s nominal angler height is 59.56 scene units. The wall cap gives `ch=66.3`, and the door is 53.04 units, about 89% of the reference height.",
+      "failure_scenario": "A short landscape scene draws a doorway below the nominal standing height used to size it. How much shorter it appears beside the equipped angler depends on the sprite.",
+      "suggestion": "Allow the door to use more of the capped wall height when needed to meet the existing angler-relative target, while retaining enough space above it for trim.",
+      "regression_risk": "A taller door also gets wider under `dw=dh*.42`, which can worsen the window overlap unless both dimensions are fitted together.",
+      "confidence": "high"
+    },
+    {
+      "id": "MAPLE-03",
+      "kind": "suspected_issue",
+      "severity": "minor",
+      "category": "logic",
+      "file": "src/w_maple.js",
+      "line": 217,
+      "title": "The cabin height cap does not guarantee roof clearance from the canopy",
+      "problem": "The height cap uses only screen height. The foreground canopy can extend into the enlarged roof’s footprint and is composited over it.",
+      "evidence": "src/w_maple.js:158 caps the wall at `H*.17`, placing the roof ridge at `H*.16` when the cap applies, using the `wy-H*.07` ridge in line 183. `mlCanopy` includes a cluster at `tx+W*.075,py-H*.22`, or `(.12W,.18H)`. At that x, the right roof slope is at about `.198H`, and the cluster’s leaf offsets and radii can reach below that slope. Lines 215–217 draw the canopy after the roof. Actual coverage depends on the seeded leaf positions and sway.",
+      "failure_scenario": "On a short landscape scene, foreground leaves may cover part of the enlarged roof despite the clearance intended by the cap.",
+      "suggestion": "Check the foreground leaf coverage at capped cabin heights. If it overlaps, reserve clearance in the foreground leaf pass using the cabin roof geometry.",
+      "regression_risk": "Clearing too much foliage could leave a visible gap around the roof, especially while the canopy sways.",
+      "confidence": "medium"
+    },
+    {
+      "id": "HOME-01",
+      "kind": "suspected_issue",
+      "severity": "minor",
+      "category": "state_sync",
+      "file": "src/cv_homefmt.js",
+      "line": 33,
+      "title": "A home preview can cache the active water’s freeboard",
+      "problem": "The cache selects the home from its explicit location argument, but the paint context selects freeboard from the active save location.",
+      "evidence": "src/cv_homefmt.js:28–30 resolves the spec and cache entry from `L.id`, including a separate slot for close-ups. Line 33 sets `wl:HF.wl(dockY)`, and line 13 reads `HOMEF[S.loc].fb`. If a close-up supplies `L.id='nile'` while another water is active, it paints the hull and reflection around `.675H` instead of `.642H`. At H=400 the difference is 13.2 scene units. The cache key does not include the active location, so the same slot can reuse that geometry after a location change.",
+      "failure_scenario": "If the close-up can show a home from a water other than the active one, the Nile preview can show the default taller hull and retain it on later opens. The supplied callers do not establish that this route is reachable.",
+      "suggestion": "Resolve freeboard from the home being rendered and use that same waterline for its cached geometry and live contact cues.",
+      "regression_risk": "Updating only the cached geometry could leave the live reflection or ripples on a different waterline.",
+      "confidence": "medium"
+    }
+  ]
+}
