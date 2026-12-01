@@ -130,3 +130,9 @@
 - Corporate: the skyline's reflection broken by slow ripple bands.
 - Saltmarsh: stouter piles, a heavy beam under the deck; piles end at wl+H*.08 so the banded water shows below.
 - Left on purpose: the Canadian Rockies (the director's quality reference) were not reshaped tonight; ChatGPT's notes for it stay open in PLAN.
+
+### 03:08 published (second round)
+- Codex round 3: 5 fixes (deer muzzle reaches the water, sheep topknot follows the head, Keys channel banks feathered, Corporate keeps the incoming opacity, the cow keeps its own canvas state); 1 suggestion left open.
+- Quick check on exactly the published tree (character work set aside): 20 checks, 0 failed.
+- Commit 2fc215d, test builds 2026.12.01-0304; character work restored afterwards (uncommitted).
+- Design System art page: environment rules and "animals read at a glance".
