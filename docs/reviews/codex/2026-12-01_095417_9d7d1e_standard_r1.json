@@ -1,0 +1,67 @@
+{
+  "verdict": "problems_found",
+  "summary": "The shared scenery cache now keeps the palette used to paint it, which fixes the willow changing light while a scenery repaint is still queued. The willow fade can brighten its reflection and change which branches appear in front. The PC fallback to the live palette can also discard layers during rapid palette changes.",
+  "not_checked": "Static review of the supplied files only. Visual appearance, frame time, canvas memory reclamation, and behavior on physical devices were unverified. The diff supplies no regression test for the clock-jump transition.",
+  "findings": [
+    {
+      "id": "DL-01",
+      "kind": "confirmed_bug",
+      "severity": "important",
+      "category": "calculation",
+      "file": "src/f3_foliage.js",
+      "line": 103,
+      "title": "The reflection gets stronger during a light fade",
+      "problem": "The fade composites the old reflection over a new reflection that already has its full strength. This changes the reflection's opacity as well as its color.",
+      "evidence": "src/f3_foliage.js:103 draws `all(V3WIL.c)` at `a0` and `all(pc)` at `a0*oldA` using source-over. Line 105 calls `both(.17)`. For an opaque trunk pixel present in both images, at `oldA=.5` the resulting opacity is `.085 + .17*(1-.085) = .24055`, versus `.17` before and after the fade. As `oldA` approaches 1, the resulting opacity approaches `.3111`.",
+      "failure_scenario": "When a scenery fade starts and the still layer is repainted, the reflected trunk becomes more pronounced, then weakens as the old picture fades out.",
+      "suggestion": "Blend the old and new reflected artwork before compositing it over the water at `.17`.",
+      "regression_risk": "A separate blend surface would add canvas work. Check the reflection clip and preserve the behavior of layers that are still waiting to repaint.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-02",
+      "kind": "suspected_issue",
+      "severity": "important",
+      "category": "state_sync",
+      "file": "src/f3_foliage.js",
+      "line": 90,
+      "title": "An interrupted repaint can drop willow layers",
+      "problem": "A new palette key replaces the fallback set with the current set even if the current set is only partly painted.",
+      "evidence": "src/f3_foliage.js:90 assigns `V3WIL.pc=V3WIL.c` and clears the current set. Line 91 paints at most one layer on that frame. If another key arrives on the next frame, line 90 makes that one-layer set the fallback. Line 100 can only get an unfinished layer from `pc[i]`, which is now missing for every curtain. The normal PC path at src/pc/scene_light.js:25–26 publishes a `V3CACHE` without `P`, so src/f3_foliage.js:85 uses the live palette on that path.",
+      "failure_scenario": "If the PC live palette crosses two key boundaries before the first willow repaint finishes, curtains that existed only in the first fallback disappear and return one per frame. The supplied code establishes the result for that sequence. Its frequency in normal play depends on frame rate and palette cadence.",
+      "suggestion": "Keep the last available canvas for each layer when a repaint is interrupted. When there is no scenery fade, repaint the existing layer canvases in place.",
+      "regression_risk": "In-place repainting during an active scenery fade would overwrite the old pixels that the fade needs.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-03",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "logic",
+      "file": "src/f3_foliage.js",
+      "line": 103,
+      "title": "The old still layer moves in front of the curtains during a fade",
+      "problem": "Drawing the old set as a second pass changes the tree's stacking order wherever its layers overlap.",
+      "evidence": "src/f3_foliage.js:101–102 draws the still layer before the curtains within each pass. Line 91 repaints index 0 first. At that point, lines 100–103 draw the new still layer and the old curtain fallbacks, then draw the old still layer over those curtains. Before the fade, the same old still layer was behind the curtains.",
+      "failure_scenario": "At the start of a light transition, old crown or limb pixels can cover hanging strands that drew in front of them on the preceding frame.",
+      "suggestion": "Draw each old and new layer pair in the existing back-to-front order. Use one draw for any layer that still has only its fallback image.",
+      "regression_risk": "Keep the same wind transform for both images in a curtain pair and account for reflection opacity when blending the pair.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-04",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "performance",
+      "file": "src/f3_foliage.js",
+      "line": 97,
+      "title": "Leaving Willow Pond during a fade retains the old canvas set",
+      "problem": "The extra canvases remain referenced after a player leaves the pond. Their cleanup requires a later willow draw.",
+      "evidence": "src/f3_foliage.js:90 retains the previous set in `V3WIL.pc`. Line 97 is the only cleanup shown, and it runs inside `v3willow`. CALLERS.md gives the sole caller as `src/w_pond.js:133`. The shared land cache clears `V3PREV` on a different water or size at src/f_v3scene.js:109, but that does not clear the willow's reference.",
+      "failure_scenario": "Switching waters during a willow fade leaves the old layer canvases referenced while the player fishes elsewhere, even after the fade would have expired. This retains at most one extra set.",
+      "suggestion": "Release the previous willow layers when leaving the pond, and clear them with the current layers when rebuilding the geometry.",
+      "regression_risk": "Keep the fallback set through ordinary same-pond light transitions so unfinished layers remain visible.",
+      "confidence": "high"
+    }
+  ]
+}

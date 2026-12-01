@@ -89,6 +89,7 @@ function v3play(J,ms){ const x=J.x, o=J.ops, t0=performance.now(), end=Math.min(
 function v3prep(c){ const DL=(typeof gfxHigh==="function"&&gfxHigh())?DPR:Math.min(DPR,2), cw=Math.round(W*DL), ch=Math.round(H*DL); if(c.width!==cw||c.height!==ch){ c.width=cw; c.height=ch; }
   const x=c.getContext('2d'); if(x.reset) x.reset(); else c.width=cw; /* a picture dropped half painted leaves its saves and cut-out shapes on the canvas (a range's outline then cut the next picture's skyline): start every reuse from a clean state */
   x.setTransform(DL,0,0,DL,0,0); x.clearRect(0,0,W,H); return x; } /* still scenery at most 2x: sharp on every phone, far less to repaint */
+const V3NEWSCENE=[]; /* steps run when the scenery picture starts over for a new water or size (f3_foliage.js adds the willow's) */
 function v3land(L,P,hz){
   const key=L.id+'|'+W+'|'+H+'|'+DPR+'|'+P.key, base=L.id+'|'+W+'|'+H+'|'+DPR;
   if(V3CACHE && V3CACHE.key===key){ v3land.job=null; return V3CACHE; } /* back to the light on screen: a half-painted next picture is dropped */
@@ -96,16 +97,16 @@ function v3land(L,P,hz){
   const same=V3CACHE && V3CACHE.base===base;
   // a light change is painted ahead in slices (above) while the current picture stays; a new water or a new size is drawn at once
   if(same&&!v3land.now){ const J=v3land.job;
-    if(J&&J.base===base){ if(v3play(J,4)){ v3land.job=null; V3PREV={c:V3CACHE.c,t0:performance.now()}; V3CACHE={key:J.key,base,c:J.c}; } return V3CACHE; }
+    if(J&&J.base===base){ if(v3play(J,4)){ v3land.job=null; V3PREV={c:V3CACHE.c,t0:performance.now()}; V3CACHE={key:J.key,base,c:J.c,P:J.P}; } return V3CACHE; }
     if(V3PREV&&V3PREV.t0>0) return V3CACHE; /* the last light level is still fading in: its picture is not free yet */
     const c=(V3PREV&&V3PREV.c)||document.createElement('canvas'), x=v3prep(c), R=v3rec(x); V3SCENES[L.id].land(R.ctx,P,hz,c);
-    v3land.job={key,base,c,x,ops:R.ops,i:0}; return V3CACHE; }
-  v3land.job=null;
+    v3land.job={key,base,c,x,ops:R.ops,i:0,P}; return V3CACHE; }
+  v3land.job=null; if(!same) for(const f of V3NEWSCENE) f(); /* a new water or size: live pieces let go of what they kept for a fade (the willow's old pictures, Codex DL-04) */
   const old=V3CACHE, c=(same?V3PREV&&V3PREV.c:(old&&old.c))||document.createElement('canvas'), x=v3prep(c);
   // v3land.rec (PC's look-ahead picture): record now, replay in slices by the caller (C.ops)
   const R=v3land.rec?v3rec(x):null; V3SCENES[L.id].land(R?R.ctx:x,P,hz,c);
   V3PREV=same?{c:old.c,t0:performance.now()}:null;
-  V3CACHE={key,base,c}; if(R){ V3CACHE.x=x; V3CACHE.ops=R.ops; V3CACHE.i=0; } return V3CACHE;
+  V3CACHE={key,base,c,P /* the light this picture was painted in: live pieces that must match it (the willow) read it */}; if(R){ V3CACHE.x=x; V3CACHE.ops=R.ops; V3CACHE.i=0; } return V3CACHE;
 }
 // the cached scenery, with the previous light level fading out on top while a new one comes in
 function v3landDraw(L,P,hz){ const C=v3land(L,P,hz); if(C.c.width&&C.c.height) g.drawImage(C.c,0,0,W,H); /* a scenery picture can still be 0 by 0 on the frame it is made (drawImage throws on that: the intermittent "every kind of catch can be fought" failure, 2026-11-30) */

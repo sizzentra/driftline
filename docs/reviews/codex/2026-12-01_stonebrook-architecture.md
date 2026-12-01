@@ -51,3 +51,9 @@ Checks: the quick check passed except C32 hair (the character work). The maps st
 - DL-05, Starfall's outline was computed twice: **fixed.**
 
 Checks: the quick check passed except C32 hair (the character work).
+
+## The willow's light, STANDARD round 1 (`2026-12-01_095417_9d7d1e_standard_r1.json`)
+- DL-01 (important), the reflection grew stronger during a fade: **fixed.** The reflection takes one picture per layer, with no overlay.
+- DL-02 (important), a second light change mid-fade could drop layers: **fixed.** The complete old set is kept until the fade ends.
+- DL-03, the old still layer moved in front of the curtains mid-fade: **fixed.** Each layer's old picture is laid over its new one in place.
+- DL-04, the old pictures stayed after leaving the pond: **fixed.** A new water clears them (`V3NEWSCENE`).

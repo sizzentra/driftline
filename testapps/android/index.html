@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test Android">
 <script>
-window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-0934';
+window.DL_BUILD='android'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1001';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -5608,6 +5608,7 @@ function v3play(J,ms){ const x=J.x, o=J.ops, t0=performance.now(), end=Math.min(
 function v3prep(c){ const DL=(typeof gfxHigh==="function"&&gfxHigh())?DPR:Math.min(DPR,2), cw=Math.round(W*DL), ch=Math.round(H*DL); if(c.width!==cw||c.height!==ch){ c.width=cw; c.height=ch; }
   const x=c.getContext('2d'); if(x.reset) x.reset(); else c.width=cw; /* a picture dropped half painted leaves its saves and cut-out shapes on the canvas (a range's outline then cut the next picture's skyline): start every reuse from a clean state */
   x.setTransform(DL,0,0,DL,0,0); x.clearRect(0,0,W,H); return x; } /* still scenery at most 2x: sharp on every phone, far less to repaint */
+const V3NEWSCENE=[]; /* steps run when the scenery picture starts over for a new water or size (f3_foliage.js adds the willow's) */
 function v3land(L,P,hz){
   const key=L.id+'|'+W+'|'+H+'|'+DPR+'|'+P.key, base=L.id+'|'+W+'|'+H+'|'+DPR;
   if(V3CACHE && V3CACHE.key===key){ v3land.job=null; return V3CACHE; } /* back to the light on screen: a half-painted next picture is dropped */
@@ -5615,16 +5616,16 @@ function v3land(L,P,hz){
   const same=V3CACHE && V3CACHE.base===base;
   // a light change is painted ahead in slices (above) while the current picture stays; a new water or a new size is drawn at once
   if(same&&!v3land.now){ const J=v3land.job;
-    if(J&&J.base===base){ if(v3play(J,4)){ v3land.job=null; V3PREV={c:V3CACHE.c,t0:performance.now()}; V3CACHE={key:J.key,base,c:J.c}; } return V3CACHE; }
+    if(J&&J.base===base){ if(v3play(J,4)){ v3land.job=null; V3PREV={c:V3CACHE.c,t0:performance.now()}; V3CACHE={key:J.key,base,c:J.c,P:J.P}; } return V3CACHE; }
     if(V3PREV&&V3PREV.t0>0) return V3CACHE; /* the last light level is still fading in: its picture is not free yet */
     const c=(V3PREV&&V3PREV.c)||document.createElement('canvas'), x=v3prep(c), R=v3rec(x); V3SCENES[L.id].land(R.ctx,P,hz,c);
-    v3land.job={key,base,c,x,ops:R.ops,i:0}; return V3CACHE; }
-  v3land.job=null;
+    v3land.job={key,base,c,x,ops:R.ops,i:0,P}; return V3CACHE; }
+  v3land.job=null; if(!same) for(const f of V3NEWSCENE) f(); /* a new water or size: live pieces let go of what they kept for a fade (the willow's old pictures, Codex DL-04) */
   const old=V3CACHE, c=(same?V3PREV&&V3PREV.c:(old&&old.c))||document.createElement('canvas'), x=v3prep(c);
   // v3land.rec (PC's look-ahead picture): record now, replay in slices by the caller (C.ops)
   const R=v3land.rec?v3rec(x):null; V3SCENES[L.id].land(R?R.ctx:x,P,hz,c);
   V3PREV=same?{c:old.c,t0:performance.now()}:null;
-  V3CACHE={key,base,c}; if(R){ V3CACHE.x=x; V3CACHE.ops=R.ops; V3CACHE.i=0; } return V3CACHE;
+  V3CACHE={key,base,c,P /* the light this picture was painted in: live pieces that must match it (the willow) read it */}; if(R){ V3CACHE.x=x; V3CACHE.ops=R.ops; V3CACHE.i=0; } return V3CACHE;
 }
 // the cached scenery, with the previous light level fading out on top while a new one comes in
 function v3landDraw(L,P,hz){ const C=v3land(L,P,hz); if(C.c.width&&C.c.height) g.drawImage(C.c,0,0,W,H); /* a scenery picture can still be 0 by 0 on the frame it is made (drawImage throws on that: the intermittent "every kind of catch can be fought" failure, 2026-11-30) */
@@ -6011,7 +6012,7 @@ function v3flowers(c,x0,x1,y0,y1,cols,seed,n){ const r=v3rng(seed); for(let i=0;
 // crown and the dark inner strands) and V3WIL_K curtain layers. Each frame only places them: every curtain sways by being bent from its top
 // (a skew anchored where it hangs from its limb), the outer curtains a little after the inner ones, more in rain and storms. A new light level
 // repaints one layer per frame (the old picture stays until its new one is ready), so no frame carries the whole tree.
-const V3WIL_K=12; const V3WIL={c:[],t:[],k:'',geo:null};
+const V3WIL_K=12; const V3WIL={c:[],t:[],k:'',geo:null}; V3NEWSCENE.push(()=>{ V3WIL.pc=null; });
 function v3willowGeo(hz){ /* the shape, in scene units, the same at every light level (rebuilt only for a new size) */
   const bx=W*.902, by=hz+H*.012, th=H*.15, fork={x:bx-H*.012,y:by-th};
   // limbs: [end dx, end dy, control dx, control dy] from the fork; the left side reaches further (most of the curtain hangs on the right)
@@ -6029,20 +6030,31 @@ function v3willowGeo(hz){ /* the shape, in scene units, the same at every light 
   return {bx,by,th,fork,limbs,curt:live,inner,still:{x0:fork.x-H*.36,x1:Math.min(W,bx+H*.2),y0:fork.y-H*.3,y1:hz+H*.06}}; }
 function v3willowPaint(c,P,hz,G2,part){ /* part -1: the still layer; 0..: that curtain */
   const nk=(P.night||0)*.7, u=H/500, wood=mix(P.cabin,'#000000',.32), woodD=mix(wood,'#000000',.35), woodL=mix(P.cabin,P.rim,.28);
-  const leafD=mix(mix(P.leaf,'#132212',.42),P.front,nk), leafM=mix(mix(P.leaf,'#000000',.08),P.front,nk), leafL=mix(mix(P.leaf,P.leafHi,.34+P.d*.15),P.front,nk*.9), edge=mix(mix(P.leaf,'#d8e6b0',.28),P.front,nk);
+  /* its greens come from the scene's own foliage at that distance (P.back and P.front, which carry the time of day), lifted toward the leaf
+     colour so a willow still reads lighter and more alive than the pines, and touched by the same haze as the bank it stands on; before, it
+     was painted in the bright leaf colour and a pale lime, and glowed against everything around it in any light (director, 2026-12-01) */
+  const hz0=c0=>mix(c0,P.farHaze,.1), leafD=hz0(mix(mix(P.front,'#0a120a',.2),P.back,nk*.3)), leafM=hz0(mix(P.back,P.leaf,.38*(1-nk))), leafL=hz0(mix(mix(P.back,P.leaf,.55),P.leafHi,(.12+P.d*.12)*(1-nk))), edge=hz0(mix(leafL,P.rim,.12+P.d*.15));
   const strand=(st,col,lw)=>{ c.strokeStyle=col; c.lineWidth=lw; c.beginPath(); for(let k=0;k<=1.001;k+=.055){ const y=st.py+st.len*Math.pow(k,1.18), x=st.px+st.lean*Math.sin(Math.min(1,k*2.4)*Math.PI/2)*H*.016+Math.sin(k*3.2+st.ph)*H*.0026, ll=u*(4.2-k*1.7), sd=((k*100|0)%2)?1:-1; c.moveTo(x,y); c.lineTo(x+sd*ll*.42,y+ll); } c.stroke(); };
   c.lineCap='round';
   if(part<0){ const {bx,by,th,fork,limbs,inner}=G2;
     // reflection of the trunk and crown on the pond (soft, short, broken by the surface)
     c.save(); c.globalAlpha=.16; c.fillStyle=mix(leafM,P.water||'#2a4a5a',.4); for(let i=0;i<5;i++){ c.fillRect(bx-H*(.2-i*.02),hz+H*(.008+i*.012),H*(.3-i*.045),H*.006); } c.restore();
     // roots: the trunk flares into the bank
-    c.fillStyle=woodD; c.beginPath(); c.moveTo(bx-H*.06,by+H*.004); c.quadraticCurveTo(bx-H*.03,by-H*.02,bx-H*.022,by-H*.05); c.lineTo(bx+H*.02,by-H*.05); c.quadraticCurveTo(bx+H*.03,by-H*.018,bx+H*.062,by+H*.004); c.closePath(); c.fill();
+    /* roots: a few uneven buttresses curving down into the bank, never one flat even triangle on the water (director, 2026-12-01: "the tree
+       stump doesn't look right") */
+    c.fillStyle=woodD; for(const [dx,len,k] of [[-1,.05,1],[-.4,.03,.8],[.5,.035,.85],[1,.045,.95]]){ const rx=bx+dx*H*.024, ex=bx+dx*H*(.024+len); c.beginPath(); c.moveTo(rx-H*.01*k,by-H*.045); c.quadraticCurveTo(rx+dx*H*.008,by-H*.012,ex,by+H*.002); c.lineTo(ex-dx*H*.012,by+H*.004); c.quadraticCurveTo(rx-dx*H*.004,by-H*.01,rx+H*.01*k,by-H*.045); c.closePath(); c.fill(); }
     // trunk: thick, leaning a little, wider toward the roots
     c.fillStyle=wood; c.beginPath(); c.moveTo(bx-H*.034,by); c.bezierCurveTo(bx-H*.02,by-th*.35,bx-H*.03,by-th*.75,fork.x-H*.022,fork.y+H*.004); c.lineTo(fork.x+H*.018,fork.y+H*.004); c.bezierCurveTo(bx+H*.016,by-th*.7,bx+H*.012,by-th*.3,bx+H*.036,by); c.closePath(); c.fill();
     c.strokeStyle=woodD; c.lineWidth=Math.max(.8,u*.9); c.beginPath(); for(const dx of [-.014,-.002,.01]){ c.moveTo(bx+H*dx,by-H*.012); c.bezierCurveTo(bx+H*(dx-.004),by-th*.4,bx+H*(dx-.008),by-th*.7,fork.x+H*dx*.6,fork.y+H*.01); } c.stroke();
     c.strokeStyle=v3rgba(P.rim,.22+P.d*.45); c.lineWidth=Math.max(1,u*1.1); c.beginPath(); c.moveTo(bx+H*.034,by); c.bezierCurveTo(bx+H*.012,by-th*.3,bx+H*.016,by-th*.7,fork.x+H*.017,fork.y+H*.006); c.stroke();
-    // limbs reaching out before they bend down
-    for(const lb of limbs){ c.strokeStyle=wood; c.lineWidth=Math.max(1.4,lb.w); c.beginPath(); c.moveTo(lb.x0,lb.y0); c.quadraticCurveTo(lb.mx,lb.my,lb.x1,lb.y1); c.stroke(); c.strokeStyle=v3rgba(P.rim,.12+P.d*.3); c.lineWidth=Math.max(.7,lb.w*.3); c.beginPath(); c.moveTo(lb.x0,lb.y0-lb.w*.3); c.quadraticCurveTo(lb.mx,lb.my-lb.w*.3,lb.x1,lb.y1-lb.w*.3); c.stroke(); }
+    /* the bank it grows from: a low grassy rise at the water's edge over the roots' feet, so the tree stands on ground */
+    { const gc=mix(mix(P.bank||P.back,P.front,.35),P.farHaze,.08), gl=mix(gc,P.leafHi||P.leaf,.18); c.fillStyle=gc; c.beginPath(); c.moveTo(bx-H*.1,by+H*.006); c.quadraticCurveTo(bx-H*.05,by-H*.016,bx,by-H*.014); c.quadraticCurveTo(bx+H*.055,by-H*.016,bx+H*.1,by+H*.006); c.closePath(); c.fill();
+      c.strokeStyle=gl; c.lineWidth=Math.max(.8,u*.9); c.beginPath(); for(let k=0;k<22;k++){ const X=bx-H*.09+k*H*.0085, Y=by-H*.012*Math.sin(Math.PI*(k/21))+H*.004; c.moveTo(X,Y); c.lineTo(X+((k%3)-1)*u,Y-H*(.006+(k%4)*.002)); } c.stroke(); }
+    // limbs reaching out before they bend down, thicker where they leave the trunk, and a solid crotch where they meet (no sky through the fork)
+    c.fillStyle=wood; c.beginPath(); c.ellipse(fork.x,fork.y-H*.006,H*.028,H*.022,0,0,7); c.fill();
+    for(const lb of limbs){ c.strokeStyle=wood; c.lineWidth=Math.max(1.4,lb.w); c.beginPath(); c.moveTo(lb.x0,lb.y0); c.quadraticCurveTo(lb.mx,lb.my,lb.x1,lb.y1); c.stroke();
+      c.lineWidth=Math.max(2,lb.w*1.9); c.beginPath(); c.moveTo(lb.x0,lb.y0); c.quadraticCurveTo(lb.x0+(lb.mx-lb.x0)*.3,lb.y0+(lb.my-lb.y0)*.3,lb.x0+(lb.mx-lb.x0)*.45,lb.y0+(lb.my-lb.y0)*.45); c.stroke();
+      c.strokeStyle=v3rgba(P.rim,.12+P.d*.3); c.lineWidth=Math.max(.7,lb.w*.3); c.beginPath(); c.moveTo(lb.x0,lb.y0-lb.w*.3); c.quadraticCurveTo(lb.mx,lb.my-lb.w*.3,lb.x1,lb.y1-lb.w*.3); c.stroke(); }
     // the dark inner curtain (still): depth inside the tree
     for(const st of inner) strand(st,leafD,Math.max(1.4,u*2.2));
     // crown: uneven tufts along the limbs, dark under, lit on top, never a dome
@@ -6055,22 +6067,32 @@ function v3willowPaint(c,P,hz,G2,part){ /* part -1: the still layer; 0..: that c
     for(const st of C.strands) if(st.tone===2) strand(st,leafL,Math.max(1.1,u*1.7));
     c.strokeStyle=v3rgba(edge,.55); c.lineWidth=Math.max(.8,u*1.1); c.beginPath(); for(const st of C.strands){ if(st.tone<2) continue; c.moveTo(st.px+st.lean*H*.012,st.py+st.len*.15); c.lineTo(st.px+st.lean*H*.016,st.py+st.len*.6); } c.stroke(); }
   c.lineCap='butt'; }
-function v3willow(P,t,hz){ if(!(W>8&&H>8&&hz>0)) return; /* never on a zero-size scene (Codex DL-02) */ const DP=Math.min(DPR||1,2), key=W+'|'+H+'|'+DP+'|'+P.key, /* the density is in the key, so a new one repaints (Codex DL-04) */ gkey=W+'|'+H+'|'+Math.round(hz);
+/* its light is the light of the scenery picture on screen (V3CACHE.P), never the live palette: a light change paints the scenery ahead over
+   a few frames and then fades it in over seconds, so after the clock jumped from night to day the willow was already lit as full day on a
+   still-dark scene (director, 2026-12-01, iPhone: "Willow ... has lighting issues and looks wierd"). When that light changes, its old
+   pictures (V3WIL.pc) stand in for layers not repainted yet and fade out on top exactly as the scenery's old picture does (V3PREV) */
+function v3willow(P0,t,hz){ if(!(W>8&&H>8&&hz>0)) return; /* never on a zero-size scene (Codex DL-02) */ const P=(V3CACHE&&V3CACHE.P)||P0, DP=Math.min(DPR||1,2), key=W+'|'+H+'|'+DP+'|'+P.key, /* the density is in the key, so a new one repaints (Codex DL-04) */ gkey=W+'|'+H+'|'+Math.round(hz);
   if(!V3WIL.geo||V3WIL.geo.key!==gkey){ V3WIL.geo=v3willowGeo(hz); V3WIL.geo.key=gkey; V3WIL.k=''; V3WIL.c=[]; V3WIL.t=[]; }
   const G2=V3WIL.geo, n=G2.curt.length+1, box=i=>i===0?G2.still:G2.curt[i-1];
   const paint=i=>{ const b=box(i), w=Math.max(1,Math.ceil((b.x1-b.x0)*DP)), h=Math.max(1,Math.ceil((b.y1-b.y0)*DP)); let C=V3WIL.c[i]; if(!C){ C=V3WIL.c[i]=document.createElement('canvas'); } if(C.width!==w||C.height!==h){ C.width=w; C.height=h; }
     const c=C.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,w,h); c.setTransform(DP,0,0,DP,-b.x0*DP,-b.y0*DP); v3willowPaint(c,P,hz,G2,i-1); V3WIL.t[i]=key; };
-  if(V3WIL.k!==key){ const first=!V3WIL.c.length; V3WIL.k=key; if(first){ for(let i=0;i<n;i++) paint(i); } } /* first picture: all at once; a new light level: one layer a frame */
+  if(V3WIL.k!==key){ const first=!V3WIL.c.length; V3WIL.k=key; if(first){ for(let i=0;i<n;i++) paint(i); } else { if(!V3WIL.pc) V3WIL.pc=V3WIL.c; V3WIL.c=[]; V3WIL.t=[]; } } /* first picture: all at once; a new light level: one layer a frame, the old pictures kept to fade from (a second change mid-fade keeps the complete old set, never a half-painted one: Codex DL-02) */
   for(let j=0;j<n;j++){ if(V3WIL.t[j]!==key){ paint(j); break; } }
   // wind: barely there when calm, more in rain, much more in a storm; gusts now and then move the whole tree together
   let wk='Clear'; try{ wk=weather().k; }catch(e){ oops('f3_foliage:weather',e); } const wa=typeof wx3A==='function'?wx3A():1, storm=wk==='Storm'?wa:0, rain=wk==='Rain'?wa:0;
   const gust=Math.pow(Math.max(0,Math.sin(t*.11)),6), amp=.012+.018*gust+.03*rain+.07*storm;
-  const S0=V3WIL.c[0], sks=[]; for(let i=0;i<G2.curt.length;i++){ const C=G2.curt[i], lag=C.outer*.7; sks.push(amp*(Math.sin(t*.55-lag+C.ph)*.8+Math.sin(t*1.25-lag*1.4+C.ph*1.7)*.2)); }
-  const all=()=>{ if(S0) g.drawImage(S0,G2.still.x0,G2.still.y0,G2.still.x1-G2.still.x0,G2.still.y1-G2.still.y0);
-    for(let i=0;i<G2.curt.length;i++){ const C=G2.curt[i], cv2=V3WIL.c[i+1]; if(!cv2) continue; g.save(); g.translate(C.ax,C.ay); g.transform(1,0,sks[i],1,0,0); g.drawImage(cv2,C.x0-C.ax,0,C.x1-C.x0,C.y1-C.y0); g.restore(); } };
+  const sks=[]; for(let i=0;i<G2.curt.length;i++){ const C=G2.curt[i], lag=C.outer*.7; sks.push(amp*(Math.sin(t*.55-lag+C.ph)*.8+Math.sin(t*1.25-lag*1.4+C.ph*1.7)*.2)); }
+  const pc=V3WIL.pc, done=V3WIL.t.length===n&&V3WIL.t.every(v=>v===key), fk=(pc&&V3PREV&&V3PREV.t0>0)?Math.min(1,(performance.now()-V3PREV.t0)/1000/v3fade()):1, oldA=pc?1-v3s(fk):0;
+  if(pc&&done&&oldA<=0) V3WIL.pc=null; /* the fade is over and every new layer is painted: the old pictures go */
+  /* every layer in its own place in the stack (Codex DL-03): its new picture once painted, else its old one; while the fade runs, the old
+     picture of a repainted layer is laid over it at once, so the order never changes. The faint reflection takes one picture per layer and
+     no overlay, so it never grows stronger mid-fade (Codex DL-01) */
+  const pic=i=>V3WIL.t[i]===key?V3WIL.c[i]:(pc&&pc[i]), over=i=>(pc&&oldA>0&&V3WIL.t[i]===key)?pc[i]:null;
+  const put=(cv,i)=>{ if(!cv) return; if(i===0){ g.drawImage(cv,G2.still.x0,G2.still.y0,G2.still.x1-G2.still.x0,G2.still.y1-G2.still.y0); return; } const C=G2.curt[i-1]; g.save(); g.translate(C.ax,C.ay); g.transform(1,0,sks[i-1],1,0,0); g.drawImage(cv,C.x0-C.ax,0,C.x1-C.x0,C.y1-C.y0); g.restore(); };
+  const draw=(a0,fade)=>{ for(let i=0;i<n;i++){ g.globalAlpha=a0; put(pic(i),i); const o=fade&&over(i); if(o){ g.globalAlpha=a0*oldA; put(o,i); } } g.globalAlpha=1; };
   // its reflection first: the whole tree upside down about the bank, faint and clipped to the water (overnight 2026-12-01: the pond reflected everything but the willow)
-  { const ry=G2.by; g.save(); g.beginPath(); g.rect(G2.still.x0-H*.05,hz,G2.still.x1-G2.still.x0+H*.1,H-hz); g.clip(); g.globalAlpha=.17; g.translate(0,ry); g.scale(1,-.5); g.translate(0,-ry); all(); g.restore(); }
-  all(); }
+  { const ry=G2.by; g.save(); g.beginPath(); g.rect(G2.still.x0-H*.05,hz,G2.still.x1-G2.still.x0+H*.1,H-hz); g.clip(); g.translate(0,ry); g.scale(1,-.5); g.translate(0,-ry); draw(.17,false); g.restore(); }
+  draw(1,true); }
 // =====================================================================
 // 0.3.3 map love: every water gets a signature of its own and no empty corners.
 // Each scene keeps what it had; the pieces below are layered on top:
@@ -23108,7 +23130,10 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Homes, round 3',
+  '## New in this build · Willow Pond',
+  'The willow now changes light together with the rest of the scene: it no longer lights up as full day while the scene is still fading from night.',
+  'Its greens match the trees around it in every light, and it stands on a low grassy bank with roots gripping it instead of a flat stump, with a solid fork where the limbs leave the trunk.',
+  '## Test build 2026.12.01-0934 · Homes, round 3',
   'Starfall Lake: your island is a broad, uneven mass of rock with a thick layer of soil on top, instead of a thin floor on a pointed cone.',
   'Canadian Rockies: the bank under the cabin is a rounded shoulder of ground that drops to the water at its rocky foot, instead of a straight wedge.',
   'Ember Springs: the platform stands on a natural outcrop of basalt columns of different widths, under a timber sill.',
