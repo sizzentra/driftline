@@ -1,7 +1,9 @@
 // PC test notes (preview builds only; the live game never shows them). Grouped by test build, newest first: new lines go under '## New in this build',
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Willow Pond',
+  '## New in this build · Willow Pond boathouse',
+  'The boathouse’s red siding stops at the floor: it stands on timber piles at its corners over the open boat bay, so no red strip runs down into the water any more.',
+  '## Test build 2026.12.01-1001 · Willow Pond',
   'The willow now changes light together with the rest of the scene: it no longer lights up as full day while the scene is still fading from night.',
   'Its greens match the trees around it in every light, and it stands on a low grassy bank with roots gripping it instead of a flat stump, with a solid fork where the limbs leave the trunk.',
   '## Test build 2026.12.01-0934 · Homes, round 3',

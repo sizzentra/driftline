@@ -21,9 +21,13 @@ const PH = {
     o.low=Math.max(o.low==null?-1e9:o.low,g.lo-H*.012); },
   /* the gable block: walls down to the water, the gable end, the rakes of the roof, the boat bay */
   block(o,g,wallK,wc,roofK,rc,bay,bc){ const q=o.x, y=o.dockY, wl=o.wl, lit=HK.lit(o), mid=(g.xa+g.xb)/2;
-    PH.mat(o,()=>{ q.beginPath(); q.moveTo(g.xa,wl); q.lineTo(g.xa,g.eave); q.lineTo(mid,g.ridge); q.lineTo(g.xb,g.eave); q.lineTo(g.xb,wl); q.closePath(); },wallK,wc,g.xa,g.xb,g.ridge,wl);
+    /* the siding stops at the floor: below it the boathouse stands on timber piles at its corners, the boat bay open between them (the
+       siding used to run on down to the water, and only a thin red strip of it showed beside the bay: director, 2026-12-01, "a red line
+       going through") */
+    const fl=y+HK.fh(); PH.mat(o,()=>{ q.beginPath(); q.moveTo(g.xa,fl); q.lineTo(g.xa,g.eave); q.lineTo(mid,g.ridge); q.lineTo(g.xb,g.eave); q.lineTo(g.xb,fl); q.closePath(); },wallK,wc,g.xa,g.xb,g.ridge,fl);
+    { const pw=Math.max(5,W*.006), pc='#5a4232', lit0=HK.lit(o); for(const px of [g.xa+pw/2,g.xb-pw/2]){ HK.rect(o,px-pw/2,fl,pw,wl+H*.12-fl,pc); HK.rect(o,px-pw/2,fl,1.5,wl-fl,v3rgba('#d8b080',.3*lit0+.08)); } HK.rect(o,g.xa,fl,g.xb-g.xa,Math.max(4,H*.009),HK.dk(pc,.1)); } /* corner piles and the sill beam the walls stand on */
     HK.rect(o,g.xa,g.eave,g.xb-g.xa,H*.005,HK.dk(wc,.3)); HK.rect(o,g.xa,y-H*.004,g.xb-g.xa,H*.006,HK.dk(wc,.35)); /* a band at the eave and one at the deck's level */
-    HK.rect(o,g.xb-W*.004,g.eave,W*.004,wl-g.eave,HK.lt(wc,.06)); HK.rect(o,g.xa,g.eave,W*.004,wl-g.eave,HK.lt(wc,.06)); /* corner boards */
+    HK.rect(o,g.xb-W*.004,g.eave,W*.004,fl-g.eave,HK.lt(wc,.06)); HK.rect(o,g.xa,g.eave,W*.004,fl-g.eave,HK.lt(wc,.06)); /* corner boards */
     const ww=g.gw*.26, wy=g.eave+(g.ridge-g.eave)*.05; HK.rect(o,mid-ww/2-3,wy-ww*.9-3,ww+6,ww*.9+6,HK.dk(wc,.35)); HK.rect(o,mid-ww/2,wy-ww*.9,ww,ww*.9,'#2a3440'); HK.line(o,[mid,wy-ww*.9,mid,wy],HK.dk(wc,.35),1.2); HK.line(o,[mid-ww/2,wy-ww*.45,mid+ww/2,wy-ww*.45],HK.dk(wc,.35),1.2); o.lights.push({x:mid,y:wy-ww*.45,r:.08,a:.45,small:1,win:[ww,ww*.9]}); /* the loft window in the gable */
     /* the boat bay at the waterline: open with a canoe inside, two doors closed, or a sliding door half open */
     const bw=g.gw*.68, bx=mid-bw/2, bt=y+HK.fh()+H*.004, bh=wl-bt+H*.02;
