@@ -76,8 +76,8 @@ const SO = {
       // rim light on the upper edge and the sunward side
       q.strokeStyle=v3rgba('#e0d0ff',.55); q.lineWidth=Math.max(1,H*.002); q.beginPath(); q.moveTo(xe-W*.002,top+H*.004); q.quadraticCurveTo(xe+W*.004,top+H*.026,xe-W*.006,top+H*.05); q.stroke();
     q.restore();
-    q.strokeStyle=N('#1e1238'); q.lineWidth=Math.max(1.5,H*.0025); q.beginPath(); body(q); q.stroke(); /* a dark edge, so the island stands clear of the purple water behind it */
-    q.save(); q.beginPath(); body(q); q.clip(); q.strokeStyle=v3rgba('#c8a8ff',.45); q.lineWidth=Math.max(2,H*.004); q.beginPath(); body(q); q.stroke(); q.restore(); /* and a lilac glow just inside it */
+    q.strokeStyle=v3rgba(N('#1e1238'),.4); q.lineWidth=Math.max(1,H*.0014); q.beginPath(); body(q); q.stroke(); /* a faint dark edge, so the island stands clear of the purple water behind it (director, 2026-12-01: the outline was "too obvious") */
+    q.save(); q.beginPath(); body(q); q.clip(); q.strokeStyle=v3rgba('#c8a8ff',.14); q.lineWidth=Math.max(2,H*.005); q.beginPath(); body(q); q.stroke(); q.restore(); /* and a soft lilac glow just inside it */
     // small crystal clusters growing out of the underside (different sizes and angles, never a row of identical spikes)
     for(const [fx,fy,l,a,col] of [[.3,.105,.028,-.25,'#b88aff'],[.47,.15,.04,.12,'#7ae0ff'],[.55,.18,.022,-.1,'#b88aff'],[.72,.12,.03,.3,'#7ae0ff'],[.62,.165,.016,.0,'#d0b0ff'] /* inside the new outline (Codex DL-02) */]){ const cx=x0+wd*fx, cy=top+H*fy, L2=H*l*1.35;
       { const gl=q.createRadialGradient(cx,cy+L2*.5,0,cx,cy+L2*.5,L2*1.2); gl.addColorStop(0,v3rgba(col,.35)); gl.addColorStop(1,v3rgba(col,0)); q.fillStyle=gl; q.beginPath(); q.arc(cx,cy+L2*.5,L2*1.2,0,7); q.fill(); } /* each cluster glows */

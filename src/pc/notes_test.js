@@ -2,7 +2,7 @@
 // which becomes '## Test build <stamp>' once published. Curly apostrophes only. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (newest first)', items:[
   '## New in this build · Starfall Lake and weather',
-  'Starfall Lake: the observatory and its floating island are colorful now: moonstone walls with a band of gold stars, a glowing round window and a flowering vine, amethyst rock with glowing seams, luminous moss and an underglow.',
+  'Starfall Lake: the observatory and its floating island are colorful now: moonstone walls with a band of gold stars, a glowing round window and a flowering vine, amethyst rock with glowing seams, luminous moss and an underglow; its edge is soft, not outlined.',
   'Saltmarsh Coast: the lobster shack keeps its shape on phone screens (it was tall and narrow, with a door taller than the angler).',
   'Starfall Lake: every crystal glows: the spires on the horizon, the ones on the floating islands and the cluster in the corner.',
   'Sprinkles fall only at The Buffet now. Starfall Lake and Mount Olympus get plain rain.',
