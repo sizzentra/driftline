@@ -6,8 +6,7 @@
 // =====================================================================
 { const _sw=showWhatsNew, _sp=showPatchNotes;
   const pc=()=>document.body.classList.contains('pch-on');
-  // short sections side by side; long ones (more than 5 points) full width below, their points flowing in columns
-  const body=p=>{ const d=document.createElement('div'); d.innerHTML=patchHTML(p); const g=d.querySelector('.pn-grid'); if(g){ g.classList.add('pnr-grid'); const secs=[...g.children]; secs.filter(s=>s.querySelectorAll('li').length>5).forEach(s=>{ s.classList.add('wide'); if(p.v!=='test') g.appendChild(s); }); } /* test notes keep newest first: a long section stays where it is (batch 1: the two newest test builds sank below the older ones) */ return d.innerHTML; };
+  const body=p=>patchHTML(p); /* organized once for every device (d3_update.js): one card per topic, in order (2026-11-30) */
   const open=(list,title,sub,after)=>{ list.forEach(p=>NOTES_SHOWN.add(p)); G.st='event'; let cur=0;
     const rail=list.length>1?`<nav class="pnr-rail">${list.map((p,i)=>`<button type="button" class="pnr-it" data-i="${i}" aria-pressed="${i===0}"><span class="pnr-v">${p.label?esc(p.label):'Update '+esc(p.v)}</span><b>${esc(p.name)}</b>${i===0?'<span class="pnr-new">Newest</span>':''}</button>`).join('')}</nav>`:'';
     $('evin').innerHTML=`<div class="pnr${list.length>1?'':' one'}"><header class="pnr-top"><div><div class="rar" style="color:var(--gold)">${title}</div><h3>${sub}</h3></div><button class="btn" data-ev="skip">Let’s fish!</button></header><div class="pnr-main">${rail}<article class="pnr-body">${body(list[0])}</article></div></div>`;
@@ -16,7 +15,7 @@
     $('evcard').hidden=false; if(after) setTimeout(()=>toast(after),400); };
   showWhatsNew=function(seen,after){ if(!pc()) return _sw.apply(this,arguments); const all=missedPatches(seen); if(all.length<=1) return showPatchNotes(PATCHES[0],after);
     const list=all.slice(0,20); open(list,`${all.length} updates since you last played`,'What’s new',after); };
-  showPatchNotes=function(p=PATCHES[0],after){ if(!pc()) return _sp.apply(this,arguments); open([p],p.label?esc(p.label):'Update '+esc(p.v),esc(p.name),after); }; }
+  showPatchNotes=function(p=PATCHES[0],after){ if(!pc()) return _sp.apply(this,arguments); open([p],p.label?esc(p.label):'Update '+esc(p.v),p.v==='test'?'New in this test build':esc(p.name),after); }; }
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pch-on #evin:has(.pnr){width:min(1180px,calc(94*var(--uvw,1vw)))!important;max-width:none!important;height:min(760px,calc(88*var(--uvh,1vh)))!important;max-height:none!important;padding:0!important;overflow:hidden!important;text-align:left;display:flex;flex-direction:column}
 body.pch-on #evin .pnr{display:flex;flex-direction:column;height:100%;min-height:0}
@@ -35,10 +34,7 @@ body.pch-on #evin .pnr-it .pnr-new{grid-column:2;grid-row:1 / 3;font-size:10px;f
 body.pch-on #evin .pnr-body{overflow:auto;min-height:0;padding:16px 22px 20px;scrollbar-width:thin}
 body.pch-on #evin .pnr-body .pn-head{text-align:left;margin:0 0 12px}
 body.pch-on #evin .pnr-body .pn-head h3{font-size:20px}
-body.pch-on #evin .pnr-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))!important;gap:14px!important;align-items:stretch!important}
-body.pch-on #evin .pnr-grid .pn-sec.wide{grid-column:1 / -1}
-body.pch-on #evin .pnr-grid .pn-sec.wide ul{columns:3 260px;column-gap:28px}
-body.pch-on #evin .pnr-grid .pn-sec li{font-size:14px;line-height:1.5;break-inside:avoid}
+body.pch-on #evin .pnr-body .pn-sec li{font-size:14px;line-height:1.5;break-inside:avoid}
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.pch-on #evin .pnr.one .pnr-body .pn-head{display:none}

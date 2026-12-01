@@ -8,7 +8,7 @@ const PATCHES = [
 {v:'0.4.7', name:'Full Screen Fix', items:['## PC','The PC layout now shows in full screen too: the one-row header, the clear water with its strip above, the new Fish Log, Feats, Settings and every other PC page. Full screen used to bring back the old layout with the bar at the bottom.']},
 {v:'0.4.6', name:'Hotfix', items:['## PC','Patch notes are a proper reader: the updates you missed are listed on the left, the one you pick on the right with its sections side by side, and Let’s fish! always at the top.','The header stays at the top in narrower windows and with browser zoom (it went back to the bottom under 900 pixels wide). In small windows it turns compact: icon tabs, short counters.','## Everywhere','The tip line no longer shows as an empty bubble, and it hides while a card is open over the water.']},
 {v:'0.4.5', name:'The Big Polish', items:['## PC','One clean header row: level and coins, the sections, your cooler, aquarium and Fish Log, then full screen, search and settings. It stays exactly in place when a menu opens.','The fishing scene is bigger and nothing sits on top of it any more: where you fish, the weather, your next goal, your streak and Rest run along a thin strip just above the water.','Day, night and weather now change continuously, frame by frame: no more steps or pops in the light, at any frame rate.','The Fish Log is one organized screen: every water with its progress on the left, the water’s fish in the middle sorted by rarity, and your hunts plus the picked fish’s records on the right. Start a hunt with the target in a card’s corner.','Feats are one organized board: every feat on one screen, grouped into Catching, Collection, Waters, Legends and myths, Pets, Aquarium and home, Style, Gear, Boardwalk and events, and Progress, each with its count. Finished ones are ticked.','Patch notes are made for a big screen: a wide, dimmed card with the notes sorted into sections side by side.','The count badges on the category tabs are no longer cut off at the top.','A full screen button sits beside search (it turns into Exit full screen while you are in it), and F does the same.','Settings has a PC page: sound, controls, display, gameplay and PC options together on one screen, with full screen, the frame rate counter and every keyboard shortcut.','Set sail again, Pets and Decorate fit on one screen now, and Set sail again is no longer squeezed into narrow columns.','## Everywhere','Weather fits the time of day: rainbows and golden Gilded light only by day, auroras and blood moons only at night. When one of them is due at the wrong hour, it waits for its time, and the forecast shows when it really comes.','Fog says what it does: it makes the water as dark as night, so night fish come out even by day.','Feats are grouped by kind, with the closest to finishing first in each group.','## Phones','Held upright, the goal keeps to one line so the water always fills its frame.','Pets: the filter for your own pets no longer shows on Find more.','## iPhone','Opening the Home Screen app sideways no longer pushes the game down below an empty band, and the game re-checks the notch area whenever you turn the phone.']},
-{v:'0.4.4', name:'PC Polish', items:['PC: clicking Back to fishing, the categories and the page tabs in the menu works again.','Tapping your next goal takes you to the right place: the Fish Log opens on the water the goal is about.','Phones: the top bar has a search button, and the Settings page no longer shows a second gear.','PC: the fishing screen now has the same top bar as the menu, in the same place. The categories sit at the top next to your coins, search and settings, your stats sit right under them, and the water reaches all the way down.','PC: opening and closing the menu is smoother: the top bar stays perfectly still and only the page below changes.','PC: the Dock preview is drawn at full sharpness on big screens.','Settings is labelled next to its gear on PC and on phones held sideways, so it is easy to spot.','PC: much smoother. Sunsets, sunrises and weather changes no longer cause hitches, the first minute after starting is smooth too, and very large or high-resolution screens keep up with fast monitors.','PC: dusk, dawn and weather changes flow smoothly, with many more, smaller steps.','PC: menu pages fit the screen at once: a page that is a little too tall scales itself down to fit, and the Dock and aquarium previews are sized for the screen.','The Dock preview is live: the time of day and every animation keep moving while you decorate.','New in Settings, Display: Frame rate shows how smoothly the game runs.']},
+{v:'0.4.4', name:'PC Polish', items:['## Everywhere','Tapping your next goal takes you to the right place: the Fish Log opens on the water the goal is about.','Settings is labelled next to its gear on PC and on phones held sideways, so it is easy to spot.','The Dock preview is live: the time of day and every animation keep moving while you decorate.','New in Settings, Display: Frame rate shows how smoothly the game runs.','## PC','PC: clicking Back to fishing, the categories and the page tabs in the menu works again.','PC: the fishing screen now has the same top bar as the menu, in the same place. The categories sit at the top next to your coins, search and settings, your stats sit right under them, and the water reaches all the way down.','PC: opening and closing the menu is smoother: the top bar stays perfectly still and only the page below changes.','PC: the Dock preview is drawn at full sharpness on big screens.','PC: much smoother. Sunsets, sunrises and weather changes no longer cause hitches, the first minute after starting is smooth too, and very large or high-resolution screens keep up with fast monitors.','PC: dusk, dawn and weather changes flow smoothly, with many more, smaller steps.','PC: menu pages fit the screen at once: a page that is a little too tall scales itself down to fit, and the Dock and aquarium previews are sized for the screen.','## Phones','Phones: the top bar has a search button, and the Settings page no longer shows a second gear.']},
 {v:'0.4.3', name:'Quick Links', items:['Tap Fishing at in the top bar to choose a water, and tap Cooler to open your cooler, just like Aquarium and Fish Log.','Bait has moved off the top bar: choose it on the Bait list in Tackle, which shows the bait you are using.','Settings has its own gear in the top bar on phones, held upright or sideways.','Fish Log stays in the top bar on every phone held sideways, including the Home Screen app.']},
 {v:'0.4.2', name:'iPhone Hotfix', items:['iPhone: holding your finger on the water to reel no longer brings up the magnifier bubble, in Safari and in the Home Screen app.']},
 {v:'0.4.1', name:'Catching Up', items:[  'Back after a while? The update notes now show everything that arrived while you were away, all in one place, newest first.',  'The 0.4 notes now start with the biggest additions: new fish, voyages, events and more.', ]},
@@ -116,10 +116,12 @@ const PATCHES = [
   'The numbers add up: each aquarium fish’s coins per hour add up exactly to the total, short amounts never round up (999,999 coins used to read 1000K), and weekly quests pay exactly what they show.',
  ]},
  {v:'0.3.5.1', name:'Made for Phones', items:[
+  '## On the water',
   'Phones held upright now show everything on one screen: the water stays in view, and only the page you have open scrolls, right above the section bar. No more scrolling the water away and back.',
   'New full-screen button on the water (phones held upright): one tap and the water fills the screen, one more and the menus come back. It shares its setting with the sideways menu button.',
   'Rest is now a proper button on the water, next to the full-screen button, and it glows while you rest.',
   'The tips line sits on the water instead of taking up its own row, and the top bar is slimmer.',
+  '## Menus',
   'Event cards such as patch notes and treasure choices fit on one screen on phones.',
   'The aquarium fits on phones again, held upright or sideways: a wide tank like on PC, with decorations sized to fit.',
   'Fish rows in the Cooler and Aquarium no longer squeeze the fish’s name and details when the menu is narrow: the buttons sit on their own line underneath.',
@@ -361,21 +363,26 @@ const PATCHES = [
   'Your code now stays valid for 3 hours, so there’s no rush to type it in.',
   'The Save tab explains the new way to move your progress.' ]},
  {v:'0.2.2', name:'Closer Together', items:[
+  '## Moving progress',
   'Moving progress between phone and PC is much easier, in both directions: tap Send on the device with your progress and type its 6-digit code on the other one. Phones can scan the code instead. Works for any amount of progress, no matter how far you’ve come.',
   'The old “progress is too big for a QR code” problem is gone.',
   'Links still work as a backup, under “Other ways” in the Save tab.',
+  '## Settings',
   'The Settings shortcut now opens moving progress and save codes.',
   'A gift code box in Settings, for when a friend has something special for you.' ]},
  {v:'0.2.1', name:'More of Everything', items:[
+  '## Fish and pets',
   '21 new fish across every water. A few of them are very chill. One is an absolute unit.',
   '10 new pets: some in the pet shop, some in crates, one at the Prize Counter.',
   'Two pets at once: pick a ★ favorite that is always with you and bonds faster, plus a companion that tags along. Pet either one on the dock.',
   'Petting in the Pets tab now has a little animation, and the bond hearts update right away.',
+  '## Gear and skills',
   '6 new rods. Not all of them can be bought.',
   '4 new attachments.',
   '5 new skills, each with its own mastery effect.',
   'A fifth Path opens at level 75.',
   '4 new baits, including some for the far waters.',
+  '## More to find',
   '6 new hats and 3 new outfits.',
   '5 new aquarium decorations and 5 new dock decorations.',
   '6 new pieces of junk to fish up.',
@@ -383,53 +390,65 @@ const PATCHES = [
   'A new game on the Boardwalk, and new prizes at the Prize Counter.',
   'A new rare weather.',
   '8 new feats.',
+  '## Menus and saving',
   'Send to my other device: one link (or a QR code) moves your progress between PC and phone. Find it in the Save tab.',
   'All tabs now fit on one screen as a tidy icon grid. No more sideways scrolling. The Encyclopedia is now called the Fish Log.',
   'Settings has a shortcut straight to your save codes.' ]},
  {v:'0.2', name:'Home Waters', items:[
+  '## Waters',
   'Two new waters at the far end of the map, for anglers who think they’ve seen it all.',
   '40 new fish live in them, including a few legends and something rarer still.',
+  'Every water got a visual makeover: distant mountains, reflections, fish leaping in the distance, wildlife, sunbeams, and warmer light at night.',
+  '## Things to do',
   'Home: your dock now goes with you everywhere. Choose its wood, add up to 8 decorations, and the cozier it gets, the better you fish.',
   'The Tide Pass: a 50-level reward track that fills up just by fishing, with special rewards along the way and bonus rewards after.',
   'Fishing derbies: four-minute contests against three rival anglers. Medals pay well.',
-  'Specialisations moved to their own Paths tab.',
-  'Every water got a visual makeover: distant mountains, reflections, fish leaping in the distance, wildlife, sunbeams, and warmer light at night.',
+  'New feats for all of the above.',
+  '## Gear and looks',
   'New hats, outfits and pet colors, some of them only from the Tide Pass.',
   'New gear upgrades for the toughest fish yet.',
+  '## Menus',
+  'Specialisations moved to their own Paths tab.',
   'Phones in landscape now get a side-by-side layout, with the water on the left and menus on the right.',
-  'Every tab has an icon now, and buttons, cards and panels got a polish.',
-  'New feats for all of the above.' ]},
+  'Every tab has an icon now, and buttons, cards and panels got a polish.' ]},
  {v:'0.1.7', name:'Try Before You Buy', items:[
   'Try things on before you buy them: clothes, hats, glasses and outfits on your angler, colors and accessories on your pet, water, floors and decorations in your tank.',
   'Prize Counter items now show a picture, and the wearable ones can be previewed.',
   '14 new shirt patterns are rotating into the clothing shop.',
   'The fishing vest, life jacket and captain’s coat can now be any color.' ]},
  {v:'0.1.6', name:'Choices & Skies', items:[
+  '## Progress',
   'Specialisations: four big choices on your angler’s path, each with a real trade-off. You can switch later, for a fee.',
   'Every skill now unlocks a special effect when fully learned. Some of them change how fishing feels.',
   'Wisdom Pearls can now be traded for permanent relics. Choose wisely.',
+  '## Also new',
   'Keep an eye on the sky. Some rare weather has been spotted, and it isn’t subtle.',
   'The harbourmaster has new kinds of bounties, and now pays in Scales too.',
   'The update banner now tells you which update is waiting.' ]},
  {v:'0.1.5', name:'Rods, Pals & the Big Boardwalk', items:[
+  '## Pets and looks',
   'Pets can now be named, dyed and dressed up. They also really like being petted. Try tapping yours.',
   'Pets you pet often grow closer to you, and their bonus grows with them.',
+  'New pets to meet, new hats, outfits, glasses, hairstyles and beards.',
+  '## Rods and bait',
   'A new Rods tab: a whole collection of rods, attachments and upgrades. Not every rod is for sale…',
   'Scales: a new material from rare catches, used for the finest gear.',
   'New baits on the shelf, some with very particular tastes.',
+  '## Fish',
   'Rarer fish now pay out much more: coins, XP, aquarium income, and sometimes a little extra.',
   'Fishermen whisper about something rarer than Legendary.',
   'More fish in every water. Some of them seem to have spent too long on the internet.',
-  'New pets to meet, new hats, outfits, glasses, hairstyles and beards.',
-  'The aquarium has far more room for decorations, and there are plenty of new ones.',
+  '## Boardwalk and rewards',
   'The Boardwalk got a makeover: new games, tickets, a Prize Counter, and free spins every hour.',
   'Daily tasks and a daily gift.',
+  '## Also new',
+  'The aquarium has far more room for decorations, and there are plenty of new ones.',
   'Bigger game window on large screens and in full screen.',
   'Resetting your progress now needs a typed confirmation, and keeps a backup you can restore.',
   'Patch notes! Hello.' ]},
- {v:'0.1.4', name:'The Boardwalk', items:['Settings with volume controls.','Cozy music and nature sounds.','Aquarium decorating and feeding.','Mastery stars and angler ranks.','Surprise mini-games.','The Boardwalk opens.','Lots of new pets.','A cleaner layout for phones.','A Windows desktop app.','The top bar no longer jumps around.']},
+ {v:'0.1.4', name:'The Boardwalk', items:['## Sound','Settings with volume controls.','Cozy music and nature sounds.','## Things to do','Aquarium decorating and feeding.','Mastery stars and angler ranks.','Surprise mini-games.','The Boardwalk opens.','Lots of new pets.','## Layout and apps','A cleaner layout for phones.','A Windows desktop app.','The top bar no longer jumps around.']},
  {v:'0.1.3', name:'Take It With You', items:['Install Driftline as an app.','Plays offline and updates itself.','Save codes to move your progress between devices.']},
- {v:'0.1.2', name:'The Big Catch', items:['Three new waters.','Many more fish, each with its own fighting style.','Junk, oddities and treasure.','Hotspots.','Aquarium boosts.','A wardrobe, hats and pets.','The encyclopedia.']},
+ {v:'0.1.2', name:'The Big Catch', items:['## Fishing','Three new waters.','Many more fish, each with its own fighting style.','Junk, oddities and treasure.','Hotspots.','## Collecting','Aquarium boosts.','A wardrobe, hats and pets.','The encyclopedia.']},
  {v:'0.1.1', name:'Deeper Waters', items:['Skills, the aquarium, weather, feats and voyages.']},
  {v:'0.1.0', name:'First Cast', items:['Driftline launches. Welcome to the water.']},
 ];
@@ -635,7 +654,20 @@ function dailyLogin(){ const k=dayKey(), y=dayKey(new Date(Date.now()-86400000))
 function actClick(a,i,k){ const P=document.getElementById('panel')||document.body, b=document.createElement('button'); b.type='button'; b.dataset.act=a; b.dataset.i=i; if(k!=null) b.dataset.k=k; b.hidden=true; P.appendChild(b); try{ b.click(); } finally{ b.remove(); } }
 
 // ---------- patch notes ----------
-function patchHTML(p){ return `<div class="rar" style="color:var(--gold)">${p.label?esc(p.label):"Update "+p.v}</div><h3>${esc(p.name)}</h3><ul style="text-align:left;margin:8px 0 0;padding-left:20px;line-height:1.55">${p.items.map(i=>i.startsWith("## ")?`<li class="pn-h">${esc(i.slice(3))}</li>`:`<li>${esc(i)}</li>`).join('')}</ul>`; }
+/* patch notes, organized the same way everywhere (director, 2026-11-30: "make sure all patch notes follow this new organized format"):
+   one card per topic in the written order; a list without headings is grouped by its device prefix ("PC:", "Phones:" ...) or shown
+   as one card; device-only cards come last. In the test notes the cards of this build are titled by topic only and every earlier
+   build folds into one closed section. Each device only styles .pn-head / .pn-grid / .pn-sec / .pn-older. */
+const NOTES_DEV=['PC','Phones','iPhone','Android','Tablets'], NOTES_PRE={'PC':'PC','Phones':'Phones','iPhone':'iPhone','Android':'Android','Menus on phones held sideways':'Phones','Menus':'Menus'};
+function notesGroups(p){ const out=[]; let cur=null;
+  if(p.items.some(i=>i.startsWith('## '))){ for(const i of p.items){ if(i.startsWith('## ')){ cur={t:i.slice(3),items:[]}; out.push(cur); } else { if(!cur){ cur={t:'What changed',items:[]}; out.push(cur); } cur.items.push(i); } } }
+  else { const by={}; for(const i of p.items){ const m=i.match(/^([A-Za-z ]+?):\s+(.*)$/); let g='What changed', txt=i; if(m&&NOTES_PRE[m[1]]){ g=NOTES_PRE[m[1]]; txt=m[2].charAt(0).toUpperCase()+m[2].slice(1); } if(!by[g]){ by[g]={t:g,items:[]}; out.push(by[g]); } by[g].items.push(txt); } }
+  const gs=out.filter(g=>g.items.length); return gs.filter(g=>!NOTES_DEV.includes(g.t)).concat(NOTES_DEV.flatMap(t=>gs.filter(g=>g.t===t))); }
+function patchHTML(p,o={}){ let gs=notesGroups(p), old=[]; const test=p.v==='test';
+  if(test){ const now=gs.filter(g=>/^New in this build/i.test(g.t)); if(now.length){ old=gs.filter(g=>!now.includes(g)); gs=now.map(g=>({t:g.t.replace(/^New in this build\s*[·:-]?\s*/i,'')||'This build', items:g.items})); } }
+  const sec=g=>`<section class="pn-sec"><h4>${esc(g.t)}</h4><ul>${g.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></section>`;
+  return (o.noHead?'':`<div class="pn-head"><div class="rar" style="color:var(--gold)">${p.label?esc(p.label):'Update '+esc(p.v)}</div><h3>${test&&old.length?'New in this test build':esc(p.name)}</h3></div>`)
+    +`<div class="pn-grid">${gs.map(sec).join('')}</div>`+(old.length?`<details class="pn-older"><summary>Earlier test builds (${old.length})</summary><div class="pn-grid">${old.map(sec).join('')}</div></details>`:''); }
 const NOTES_SHOWN=new Set(); /* notes shown since the game opened: the test notes card skips notes the What’s new card just showed (director, 2026-11-29, qc 280: on iPhone "Let’s fish" seemed to do nothing at start, because the same notes opened again right after) */
 function showPatchNotes(p=PATCHES[0], after){ NOTES_SHOWN.add(p); G.st='event'; $('evin').innerHTML=patchHTML(p)+`<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
   if(after) setTimeout(()=>toast(after),400); }
@@ -646,9 +678,9 @@ function verNewer(a,b){ const x=verParts(a), y=verParts(b); for(let i=0;i<Math.m
 function missedPatches(seen){ return PATCHES.filter(p=>!seen||verNewer(p.v,seen)); }
 function showWhatsNew(seen, after){ const all=missedPatches(seen); if(all.length<=1) return showPatchNotes(PATCHES[0],after); G.st='event';
   const list=all.slice(0,20), more=all.length-list.length; list.forEach(p=>NOTES_SHOWN.add(p)); // a very old save: the oldest notes stay in Settings, and the card says so
-  $('evin').innerHTML=`<div class="rar" style="color:var(--gold)">${all.length} updates since you last played</div><h3>What’s new</h3><p class="sub" style="margin:4px 0 0">Everything that arrived while you were away, newest first.${more?` The ${more} oldest are in Patch notes under Settings.`:''}</p>`+list.map((p,i)=>`<div style="margin-top:${i?18:12}px;${i?'padding-top:14px;border-top:1px solid var(--line)':''}">${patchHTML(p).replace('<ul style="','<ul style="max-height:none;overflow:visible;')}</div>`).join('')+`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
+  $('evin').innerHTML=`<div class="rar" style="color:var(--gold)">${all.length} updates since you last played</div><h3>What’s new</h3><p class="sub" style="margin:4px 0 0">Everything that arrived while you were away, newest first.${more?` The ${more} oldest are in Patch notes under Settings.`:''}</p>`+list.map((p,i)=>`<div style="margin-top:${i?18:12}px;${i?'padding-top:14px;border-top:1px solid var(--line)':''}">${patchHTML(p)}</div>`).join('')+`<div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-ev="skip">Let’s fish!</button></div>`; $('evcard').hidden=false;
   if(after) setTimeout(()=>toast(after),400); }
-function allPatchesHTML(){ return (S.owned.pets.includes("lily")?[LILY_PATCH]:[]).concat(S.owned.pets.includes("daxniko")?[PAIR_PATCH]:[]).concat(PATCHES).map(p=>`<details ${p===PATCHES[0]?'open':''} style="margin:6px 0"><summary style="cursor:pointer"><b>${p.label?esc(p.label):"Update "+p.v}</b> · ${esc(p.name)}</summary><ul style="margin:6px 0;padding-left:20px;line-height:1.5">${p.items.map(i=>i.startsWith("## ")?`<li class="pn-h">${esc(i.slice(3))}</li>`:`<li class="meta" style="color:var(--ink)">${esc(i)}</li>`).join('')}</ul></details>`).join(''); }
+function allPatchesHTML(){ return (S.owned.pets.includes("lily")?[LILY_PATCH]:[]).concat(S.owned.pets.includes("daxniko")?[PAIR_PATCH]:[]).concat(PATCHES).map(p=>`<details ${p===PATCHES[0]?'open':''} style="margin:6px 0"><summary style="cursor:pointer"><b>${p.label?esc(p.label):"Update "+p.v}</b> · ${esc(p.name)}</summary><div class="pn-in">${patchHTML(p,{noHead:true})}</div></details>`).join(''); }
 
 // ---------- safe reset ----------
 const BACKUP_KEY='driftline-backup';

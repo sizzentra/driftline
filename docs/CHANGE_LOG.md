@@ -715,3 +715,12 @@ From the Claude + Codex fishing audit (`docs/reviews/codex/2026-11-30_fishing_au
 |---|---|
 | Sections stay in their written order (long ones were moved to the end); one full-width card per topic with two columns of lines; in the test notes the cards are titled by topic only and every earlier test build folds into one closed section (qc 327) | `pc/ui_settings_notes.js` |
 | The test notes card waits until the player is free however long it takes (it gave up after 30 s; qc 328) | `bt_testnotes.js` |
+
+## Patch notes: one organized format on every device, old entries included (2026-11-30, test builds 2026.11.30-2157)
+| Change | Where |
+|---|---|
+| One shared organizer for every device: `notesGroups` (topic cards in written order; headless lists grouped by device prefix, device cards last) and `patchHTML(p,{noHead})` (cards, and in the test notes topic titles plus one closed "Earlier test builds" section) | `d3_update.js` |
+| Shared card styles for phones (`.pn-head`, `.pn-grid`, `.pn-sec`, `.pn-older`, `.pn-in`) | `z_stats.js` |
+| PC: its own re-sorting removed (the `patchHTML` wrap in `ui_patch_card.js`, the "wide to the end" moves in `ui_patch_reader.js` and `ui_settings_notes.js`, the dead `.pnr-grid` rules in `ui_header_narrow.js`); PC only widens the cards and flows lines into two columns; the test notes pop-up is titled "New in this test build" | `pc/` |
+| Phones held sideways flow long topic cards into two columns | `mobile/settings08.js` |
+| Every older entry with more than 4 lines and no headings got topic headings (38 in all; no wording changed) | `d3_update.js` PATCHES, `mobile/notes_release.js` |

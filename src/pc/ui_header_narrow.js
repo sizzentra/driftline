@@ -13,9 +13,6 @@ document.head.insertAdjacentHTML('beforeend',`<style>
   html body.pch-on #pchead .pch-stats > .st-log::before{content:"📖";font-size:13px}
   html body.pch-on #pchead [data-pch="settings"],html body.pch-on #menuov [data-mo="settings"]{width:42px!important;min-width:42px!important;padding:0!important;justify-content:center}
 }
-/* patch notes reader: a short update spreads across the card instead of sitting in one narrow box */
-body.pch-on #evin .pnr-grid{grid-template-columns:repeat(auto-fit,minmax(270px,1fr))!important}
-body.pch-on #evin .pnr-grid .pn-sec:only-child ul{columns:2 300px;column-gap:28px}
 </style>`);
 document.head.insertAdjacentHTML('beforeend',`<style>
 @media (max-width:1000px){

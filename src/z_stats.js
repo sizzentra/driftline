@@ -92,5 +92,14 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 .st-table tbody th{text-align:left;color:var(--ink);font-weight:600} .st-table td.z{color:#ffffff30} .st-table td.t{color:#ffd36a;font-weight:700}
 .st-test{margin-top:14px;border-color:#ff9a5c55} .st-test summary{cursor:pointer}
 </style>`);
-document.head.insertAdjacentHTML('beforeend',`<style>li.pn-h{list-style:none;margin:12px 0 4px -20px;font-weight:800;color:#ffd36a;font-size:13px;letter-spacing:.06em;text-transform:uppercase} li.pn-h:first-child{margin-top:4px}
-#evin ul{max-height:calc(58*var(--uvh,1vh));overflow:auto;padding-right:6px}</style>`);
+document.head.insertAdjacentHTML('beforeend',`<style>
+.pn-head{text-align:center;margin:2px 0 10px} .pn-head h3{margin:2px 0 0}
+.pn-grid{display:flex;flex-direction:column;gap:8px;text-align:left}
+.pn-sec{background:#0e1a2c;border:1px solid #ffffff14;border-radius:12px;padding:9px 12px 7px}
+.pn-sec h4{margin:0 0 5px;font-weight:800;color:#ffd36a;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.pn-sec ul{margin:0;padding-left:18px;line-height:1.5;text-align:left} .pn-sec li{margin:0 0 4px} .pn-sec li:last-child{margin-bottom:0}
+.pn-older{margin-top:12px;text-align:left} .pn-older>summary{cursor:pointer;font-weight:800;color:#9fb4cc;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;padding:6px 2px} .pn-older[open]>summary{margin-bottom:8px}
+.pn-in{margin:6px 0 10px}
+#evin ul{max-height:calc(58*var(--uvh,1vh));overflow:auto;padding-right:6px}
+#evin .pn-sec ul{max-height:none;overflow:visible;padding-right:0}
+#evin:has(.pn-grid){max-height:calc(88*var(--uvh,1vh));overflow-y:auto}</style>`); /* patch notes: one card per topic on every device (director, 2026-11-30); PC widens them in its own files */

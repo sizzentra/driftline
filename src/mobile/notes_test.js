@@ -44,7 +44,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'The Rods page fits one screen. The top bar always keeps Bounties; the water’s name gets shorter instead.',
   'Tackle fits on one screen: all five upgrades show without scrolling.',
   '## New in this build · Fixes',
-  'The test notes card now pops up even when you start fishing straight away.',
+  'Patch notes: every update, old ones too, shows one card per topic, newest notes first; older test builds fold away at the bottom. The test notes card also pops up when you start fishing straight away.',
   'Wardrobe on iPhone: the options sit right beside your angler again (a wide empty gap pushed them to the far right).',
   'Spelling: “favorite”, “meters”, “gray” and “harbor” are spelled the American way everywhere in the game.',
   'Line tension and fish temper never go past their limits (60% and 70%), also with a Feats bonus.',

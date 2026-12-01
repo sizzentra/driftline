@@ -96,4 +96,5 @@ body.phone-app #panel .pn9:not(.pn9-all) .pn9-old,body.phone-land #panel .pn9:no
 body.phone-app #panel .pn9-row,body.phone-land #panel .pn9-row{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#ffffff08;color:inherit;font:inherit;cursor:pointer}
 body.phone-app #panel .pn9-row .pn9-v,body.phone-land #panel .pn9-row .pn9-v{flex:0 0 auto;font-size:12px;color:var(--muted)}
 body.phone-app #panel .pn9-row b,body.phone-land #panel .pn9-row b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.phone-land #evin .pn-sec ul{columns:2 280px;column-gap:24px} body.phone-land #evin .pn-sec li{break-inside:avoid} /* a phone held sideways is wide: long topic cards flow into two columns (2026-11-30) */
 </style>`); }

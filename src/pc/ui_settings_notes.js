@@ -8,11 +8,7 @@
   /* sections stay in their written order (a long one spans the width where it is: moving long ones to the end hid the newest notes
      at the bottom, director 2026-11-30); in the test notes the cards of this build are titled by topic only, and the earlier test
      builds fold into one closed "Earlier test builds" section */
-  const body=p=>{ const d=document.createElement('div'); d.innerHTML=patchHTML(p); const g=d.querySelector('.pn-grid'); if(g){ g.classList.add('pnr-grid'); [...g.children].forEach(s=>{ if(s.querySelectorAll('li').length>5) s.classList.add('wide'); });
-      if(p.v==='test'){ const older=[]; [...g.children].forEach(s=>{ const h=s.querySelector('h4'), t=h?h.textContent:''; if(/^New in this build/i.test(t)){ const topic=t.replace(/^New in this build\s*[·:-]?\s*/i,''); h.textContent=topic||'This build'; } else older.push(s); });
-        const hd=d.querySelector('.pn-head h3'); if(hd) hd.textContent='New in this test build';
-        if(older.length){ const det=document.createElement('details'); det.className='pn-older'; det.innerHTML=`<summary>Earlier test builds and 0.4.9 summary (${older.length})</summary><div class="pnr-grid"></div>`; const og=det.querySelector('.pnr-grid'); older.forEach(s=>og.appendChild(s)); g.after(det); } } }
-    return d.innerHTML; };
+  const body=p=>patchHTML(p); /* organized once for every device in d3_update.js */
   renderSettings=function(P){ _rs(P); if(!document.body.classList.contains('pch-on')) return; try{
     const tile=[...P.querySelectorAll('.tile')].find(t=>/^Patch notes/.test((t.querySelector('h4')||{}).textContent||'')); if(!tile) return;
     const all=listAll(); if(!pick||!all.some(p=>p.v===pick)) pick=PATCHES[0].v;
@@ -33,15 +29,12 @@ body.pch-on #panel .pc-pn .pnr-new{grid-column:2;grid-row:1 / 3;font-size:10px;f
 body.pch-on #panel .pc-pn .pcpn-body{overflow:auto;min-height:0;padding:16px 22px 20px;scrollbar-width:thin}
 body.pch-on #panel .pc-pn .pn-head{text-align:left;margin:0 0 12px}
 body.pch-on #panel .pc-pn .pn-head h3{font-size:22px;margin:2px 0 0}
-body.pch-on #panel .pc-pn .pnr-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start} /* one full-width card per topic, in order, lines in two columns (director, 2026-11-30: side-by-side cards stretched and read out of order) */
-body.pch-on #panel .pc-pn .pnr-grid .pn-sec ul{columns:2 360px;column-gap:34px}
+body.pch-on #panel .pc-pn .pn-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start} /* one full-width card per topic, in order, lines in two columns (director, 2026-11-30: side-by-side cards stretched and read out of order) */
+body.pch-on #panel .pc-pn .pn-grid .pn-sec ul{columns:2 360px;column-gap:34px}
 body.pch-on #panel .pc-pn .pn-sec{background:#0e1a2c;border:1px solid #ffffff14;border-radius:14px;padding:12px 14px 10px}
 body.pch-on #panel .pc-pn .pn-sec h4{margin:0 0 6px;font:800 12.5px var(--display,system-ui);letter-spacing:.07em;text-transform:uppercase;color:var(--gold,#ffd36a)}
 body.pch-on #panel .pc-pn .pn-sec ul{margin:0;padding-left:18px}
 body.pch-on #panel .pc-pn .pn-sec li{font-size:14.5px;line-height:1.55;color:#dbe6f2;margin:0 0 6px;break-inside:avoid}
-body.pch-on #panel .pc-pn .pn-sec.wide{grid-column:1 / -1}
-body.pch-on #panel .pc-pn .pn-sec.wide ul{columns:2 320px;column-gap:30px}
-body.pch-on #panel .pc-pn .pn-sec:only-child ul{columns:2 320px;column-gap:30px}
 body.pch-on #panel .pc-pn .pn-older{margin-top:18px;border-top:1px solid #ffffff14;padding-top:12px}
 body.pch-on #panel .pc-pn .pn-older > summary{cursor:pointer;font:800 13px var(--display,system-ui);letter-spacing:.06em;text-transform:uppercase;color:#9fb4cc;padding:6px 2px;list-style-position:inside}
 body.pch-on #panel .pc-pn .pn-older[open] > summary{margin-bottom:10px}
