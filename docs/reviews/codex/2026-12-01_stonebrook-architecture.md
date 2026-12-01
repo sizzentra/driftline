@@ -36,3 +36,9 @@ Checks: the quick check passed except C32 hair (the uncommitted character work, 
 - ARCH-03, the Maplewoods trunk had two water passes: **fixed.** Its own `hfSink` is removed.
 
 Checks: the quick check passed except C32 hair (the character work). The maps step had only checked a water called `maple`; it now checks `blossom`.
+
+## iPhone feedback fixes, STANDARD round 1 (`2026-12-01_091939_40ca74_standard_r1.json`)
+- DL-01, the fly line snapped when the false cast ended: **fixed.** The line's end and the rod move in one continuous motion.
+- DL-02, the false cast could still rise above the bridge's feet: **fixed.** It is kept low.
+- DL-03, a single window could run past the wall: **fixed.** The margin covers the trim, and no window is drawn when none fits.
+- DL-04, the arch haze ended in a hard edge: **fixed.** It fades out.

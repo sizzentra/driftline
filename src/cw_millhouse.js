@@ -22,12 +22,12 @@ const MH = {
     for(const f of [.32,.78]) HK.rect(o,dx+1,y-dh*(1-f),dw*.62,Math.max(2,H*.004),'#2e2a28'); HK.circ(o,dx+dw*.8,y-dh*.45,Math.max(1.6,H*.003),'#c8a050'); HK.rect(o,dx-sw,y-H*.004,dw+sw*2,H*.004,HK.dk(st,.2)); },
   /* two casement windows sized to the angler, each under a flat arch of wedge stones on a stone sill; the glass is one rectangle so the
      whole pane lights up at night (Codex ARCH-08: a round head stayed dark); the first is returned as the home's light */
-  windows(o,g,c){ const w=g.x1-g.x0, ww=Math.min(g.a*.34,w*.15) /* a narrow phone wall keeps a pier of stone between them */, wh=ww*1.35, y=o.dockY, wy=y-g.a*.98, xs=[g.x0+w*.4,g.x0+w*.64], st=mix('#d0c8b6','#bab2a2',.3), out=[], lh=Math.max(4,g.a*.08);
+  windows(o,g,c){ const w=g.x1-g.x0, ww=Math.min(g.a*.34,w*.15) /* a narrow phone wall keeps a pier of stone between them */, wh=ww*1.35, y=o.dockY, wy=y-g.a*.98, doorR=g.vx+W*.014+g.a*.44+Math.max(3,W*.004)+Math.max(6,W*.008), gap=Math.max(8,ww*.6), xA=Math.max(g.x0+w*.4,doorR), xB=Math.max(g.x0+w*.64,xA+ww+gap), xs=xB+ww+Math.max(8,W*.008)<=g.x1?[xA,xB]:doorR+ww+6<=g.x1?[Math.max(doorR,(doorR+g.x1-ww)/2)]:[] /* the right margin covers the trim (Codex DL-03); no room for even one, no window */ /* never over the door (director, 2026-12-01, iPhone: "door blocked by windows"): they start past the door's surround, and a wall too narrow for two keeps one */, st=mix('#d0c8b6','#bab2a2',.3), out=[], lh=Math.max(4,g.a*.08);
     for(const wx of xs){ HK.rect(o,wx-3,wy-3,ww+6,wh+3,HK.dk(st,.1)); HK.rect(o,wx,wy,ww,wh,'#2a3440'); HK.rect(o,wx+ww/2-.7,wy,1.4,wh,c); HK.rect(o,wx,wy+wh*.5,ww,1.4,c); HK.rect(o,wx+1,wy+1,ww*.3,wh*.45,'rgba(255,255,255,.07)');
       for(let k=0;k<5;k++){ const a=wx-4+(ww+8)*k/5, b=wx-4+(ww+8)*(k+1)/5, sp=(k-2)*1.2; HK.poly(o,[a+sp-.6,wy-3-lh,b+sp+.6,wy-3-lh,b,wy-3,a,wy-3],k===2?HK.lt(st,.08):k%2?st:HK.dk(st,.06)); HK.line(o,[a,wy-3,a+sp-.6,wy-3-lh],HK.dk(st,.35),.8); }
       HK.rect(o,wx-5,wy+wh,ww+10,Math.max(3,H*.005),HK.lt(st,.06)); HK.rect(o,wx-5,wy+wh+Math.max(3,H*.005),ww+10,1,'rgba(0,0,0,.25)');
       out.push({x:wx+ww/2,y:wy+wh/2,r:.1,a:.5,small:1,win:[ww,wh]}); }
-    o.lights.push(out[1]); return out[0]; },
+    if(out[1]) o.lights.push(out[1]); return out[0]; },
   /* the steep roof's near slope above the wall, eaves overhanging */
   roof(o,g,kind,c){ BH.roof(o,{x0:g.x0,x1:g.x1,vx:g.vx,wallTop:g.wallTop,roofTop:g.roofTop},kind,c); },
   /* the loft dormer rising from the roof: a hoist beam with a pulley and a sack on its rope, a dormer window, or a pigeon loft */

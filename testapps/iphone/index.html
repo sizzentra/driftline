@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-0913';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-0924';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -6898,11 +6898,11 @@ V3SCENES.river = {
     /* a fly fisher wading mid-river in chest waders (overnight, 2026-11-23: Stonebrook's own expansion, its fly-fishing culture): he false-casts,
        the line rolling out in a loop behind and in front of him, and lays it on the water; his rings spread where he stands; at night he has
        gone home */
-    if(night<.6){ const fx=W*.64, fy=hz+H*.07, s=H*.0048, N=c0=>mix(c0,P.wMid,night*.6), cyc=(t%7)/7, rodA=cyc<.5?-1.1+Math.sin(cyc*2*Math.PI)*.8:-.35, a=1-night/.6; g.save(); g.globalAlpha=a;
+    if(night<.6){ const fx=W*.6, fy=Math.max(hz+H*.07,hz+rvH()*.028+H*.075) /* well out in front of the bridge's feet, so his false cast never loops up across the arches (director, 2026-12-01, iPhone: "fisherman in waters line glitched out") */, s=H*.0048, N=c0=>mix(c0,P.wMid,night*.6), cyc=(t%7)/7, rodA=cyc<.5?-1.1+Math.sin(cyc*2*Math.PI)*.8:-1.1+.75*Math.min(1,(cyc-.5)/.12) /* the rod lowers smoothly as the line settles */, a=1-night/.6; g.save(); g.globalAlpha=a;
       g.strokeStyle=v3rgba(mix(P.wTop,'#ffffff',.6),.45); g.lineWidth=1; for(let k=0;k<2;k++){ const q=((t*.5+k*.5)%1); g.beginPath(); g.ellipse(fx,fy,s*(3+q*6),s*(.6+q*1.2),0,0,7); g.stroke(); }
       g.fillStyle=N('#4a5a3a'); g.beginPath(); g.ellipse(fx,fy-s*1.6,s*1.5,s*2.2,0,0,7); g.fill(); g.fillStyle=N('#6a4a32'); g.fillRect(fx-s*1.4,fy-s*3.6,s*2.8,s*.6); g.fillStyle=N('#c8987a'); g.beginPath(); g.arc(fx,fy-s*4.6,s*.8,0,7); g.fill(); g.fillStyle=N('#5a5040'); g.fillRect(fx-s*1.3,fy-s*5.4,s*2.6,s*.5); g.fillRect(fx-s*.7,fy-s*6,s*1.4,s*.7); /* waders, vest, face, a felt hat */
       const hx=fx+s*.8, hy=fy-s*3, tx=hx+Math.cos(rodA)*s*9, ty=hy+Math.sin(rodA)*s*9; g.strokeStyle=N('#3a2a1a'); g.lineWidth=Math.max(1,s*.25); g.beginPath(); g.moveTo(hx,hy); g.lineTo(tx,ty); g.stroke(); /* the fly rod */
-      g.strokeStyle=v3rgba('#f4f0e0',.7); g.lineWidth=1; g.beginPath(); g.moveTo(tx,ty); if(cyc<.5){ const lx=tx+(cyc<.25?-1:1)*s*14*Math.sin(cyc*4*Math.PI), ly=ty-s*3; g.quadraticCurveTo((tx+lx)/2,ly-s*4,lx,ly); g.quadraticCurveTo(lx+s*2,ly+s*2,lx-s,ly+s*3); } else { g.quadraticCurveTo(tx+s*8,ty+s*3,tx+s*18,fy); } g.stroke(); g.restore(); } /* the loop of the false cast, then the line laid on the water */
+      g.strokeStyle=v3rgba('#f4f0e0',.7); g.lineWidth=1; g.beginPath(); g.moveTo(tx,ty); { const k=cyc<.5?0:Math.min(1,(cyc-.5)/.12), p=Math.min(cyc,.5)/.5; let ex=tx+s*16*Math.cos(p*Math.PI*2), ey=ty-s*2.5*Math.sin(p*Math.PI*2); ex+=(tx+s*18-ex)*k; ey+=(fy-ey)*k; g.quadraticCurveTo((tx+ex)/2,(ty+ey)/2-s*1.5*(1-k),ex,ey); } g.stroke(); g.restore(); } /* the line's end swings back and forth through the false cast and then settles onto the water, one continuous motion, kept low so it never loops up across the bridge (Codex DL-01, DL-02) */
     // the mill window glows after dusk
     const lit=clamp(night*1.2+d*.8,0,1), mx=W*.88, mb=hz-H*.005, mw=rvH()*.13, mh=rvH()*.08;
     if(lit>.05){ for(const wx of [mx+mw*.12,mx-mw*.3]){ v3glow(g,wx+mw*.07,mb-mh*.74,mh*.6,'rgba(255,200,110,.9)',lit*.45); g.fillStyle=v3rgba('#ffcf7a',.3+lit*.7); g.fillRect(wx,mb-mh*.85,mw*.14,mh*.22); } }
@@ -7031,7 +7031,11 @@ function riverBridge(x,P,hz,cnv){ const u=rvH(), dp=Math.max(1,cnv.width/W), xa=
      strips shifted by the ripples, fading with depth */
   { const fb=St(mix(P.bank||P.leaf,P.farHaze,.3)), y0=hz+u*.004; x.fillStyle=fb; x.beginPath(); x.moveTo(xa-W*.01,y0); for(let X=xa-W*.01;X<=xb+W*.01;X+=6) x.lineTo(X,hz-u*(.004+.003*Math.sin(X*.021)+.002*Math.sin(X*.07))); x.lineTo(xb+W*.01,y0); x.closePath(); x.fill();
     x.strokeStyle=St(mix(P.leaf,P.front,.4)); x.lineWidth=1; x.beginPath(); for(let X=xa;X<xb;X+=W*.004){ const yb=hz-u*.002; x.moveTo(X,yb); x.lineTo(X+(R()-.5)*2,yb-u*(.006+R()*.008)); } x.stroke();
-    x.fillStyle=v3rgba(mix(P.wTop,'#ffffff',.5),.5); x.fillRect(xa,y0,xb-xa,1); }
+    x.fillStyle=v3rgba(mix(P.wTop,'#ffffff',.5),.5); x.fillRect(xa,y0,xb-xa,1);
+    /* the far fields seen through each arch sit back in the distance haze, so their dark hedge lines never read as sticks inside the opening
+       (director, 2026-12-01, iPhone screenshot) */
+    for(let i=0;i<n;i++){ const cx=ax(i); x.save(); x.beginPath(); x.moveTo(cx+r,hz); x.lineTo(cx+r,sy); x.arc(cx,sy,r,0,Math.PI,true); x.lineTo(cx-r,hz); x.closePath(); x.clip();
+      const hg=x.createLinearGradient(0,crown,0,hz-u*.004); hg.addColorStop(0,v3rgba(P.farHaze,.62)); hg.addColorStop(.7,v3rgba(P.farHaze,.25)); hg.addColorStop(1,v3rgba(P.farHaze,0)); /* fading out toward the bank, no hard edge (Codex DL-04) */ x.fillStyle=hg; x.fillRect(cx-r,crown,r*2,hz-u*.004-crown); x.restore(); } }
   x.drawImage(c,ox,oy,ow,oh);
   { const st=Math.max(2,Math.round(u/360)), ht=(fy-pt)*.85; x.save(); x.beginPath(); x.rect(ox,fy,ow,ht); x.clip();
     for(let yy=0;yy<ht;yy+=st){ const sy0=fy-yy-st, a=.34*Math.pow(1-yy/ht,1.4); if(a<.01) break; x.globalAlpha=a; const off=Math.sin(yy*.21)*(.6+yy*.035);
@@ -17292,7 +17296,7 @@ wx3WaterLayer('olympus'); /* weather on the water (rain rings, storm chop, the r
 const HOMEF={};
 /* the format, in the scene's own units (W, H): the same for every format home */
 const HF = { pw:()=>W*.19, x0:()=>-4 /* the deck starts at the left edge (no bank: director, 2026-11-21) */, dockY:()=>H*.6, wl:dockY=>dockY+H*.075, top:dockY=>dockY-H*.42 /* the stored picture reaches high enough for a lifted cover (HK.roof) */, lightX:()=>W*.19-W*.012,
-  seatX:()=>{ const sp=typeof HOMEF!=='undefined'&&S&&HOMEF[S.loc]; return sp&&typeof sp.seatX==='function'?sp.seatX():W*(sp&&sp.seatX||.064); } /* a home can place its seat (the Rockies cabin: nearer the front of the dock, director) */ /* the seat: behind the angler (who stands at W*.12), under the canopy; resting sits the angler in it */, sc:()=>clamp(H/420,.7,1.25) /* the angler's scale */ };
+  seatX:()=>{ const sp=typeof HOMEF!=='undefined'&&S&&HOMEF[S.loc]; return sp&&typeof sp.seatX==='function'?sp.seatX():W*(sp&&sp.seatX||.064); } /* a home can place its seat (the Rockies cabin: nearer the front of the dock, director) */ /* the seat: behind the angler (who stands at W*.12), under the canopy; resting sits the angler in it */, sc:()=>anglerSc() /* the angler's own scale (d_draw.js). It was a second copy, clamp(H/420,.7,1.25), left behind when the angler got smaller on phones (director, 2026-11-30, "B"): every home's doors, walls and seats were sized for an angler about 30% taller than the one standing there (director, 2026-12-01: "it looks sooooo tall ... everything doesn't look right on mobile size wise"). PC full screen is 1.25 either way */ };
 const hfSpec = id => HOMEF[id]||null;
 /* homes are fixed (director, 2026-11-24: customisation removed for now, the idea comes back later as something else): every home shows its
    default look; the choices players made stay in their saves untouched (S.dock / S.docks) for that later idea */
@@ -17989,12 +17993,12 @@ const MH = {
     for(const f of [.32,.78]) HK.rect(o,dx+1,y-dh*(1-f),dw*.62,Math.max(2,H*.004),'#2e2a28'); HK.circ(o,dx+dw*.8,y-dh*.45,Math.max(1.6,H*.003),'#c8a050'); HK.rect(o,dx-sw,y-H*.004,dw+sw*2,H*.004,HK.dk(st,.2)); },
   /* two casement windows sized to the angler, each under a flat arch of wedge stones on a stone sill; the glass is one rectangle so the
      whole pane lights up at night (Codex ARCH-08: a round head stayed dark); the first is returned as the home's light */
-  windows(o,g,c){ const w=g.x1-g.x0, ww=Math.min(g.a*.34,w*.15) /* a narrow phone wall keeps a pier of stone between them */, wh=ww*1.35, y=o.dockY, wy=y-g.a*.98, xs=[g.x0+w*.4,g.x0+w*.64], st=mix('#d0c8b6','#bab2a2',.3), out=[], lh=Math.max(4,g.a*.08);
+  windows(o,g,c){ const w=g.x1-g.x0, ww=Math.min(g.a*.34,w*.15) /* a narrow phone wall keeps a pier of stone between them */, wh=ww*1.35, y=o.dockY, wy=y-g.a*.98, doorR=g.vx+W*.014+g.a*.44+Math.max(3,W*.004)+Math.max(6,W*.008), gap=Math.max(8,ww*.6), xA=Math.max(g.x0+w*.4,doorR), xB=Math.max(g.x0+w*.64,xA+ww+gap), xs=xB+ww+Math.max(8,W*.008)<=g.x1?[xA,xB]:doorR+ww+6<=g.x1?[Math.max(doorR,(doorR+g.x1-ww)/2)]:[] /* the right margin covers the trim (Codex DL-03); no room for even one, no window */ /* never over the door (director, 2026-12-01, iPhone: "door blocked by windows"): they start past the door's surround, and a wall too narrow for two keeps one */, st=mix('#d0c8b6','#bab2a2',.3), out=[], lh=Math.max(4,g.a*.08);
     for(const wx of xs){ HK.rect(o,wx-3,wy-3,ww+6,wh+3,HK.dk(st,.1)); HK.rect(o,wx,wy,ww,wh,'#2a3440'); HK.rect(o,wx+ww/2-.7,wy,1.4,wh,c); HK.rect(o,wx,wy+wh*.5,ww,1.4,c); HK.rect(o,wx+1,wy+1,ww*.3,wh*.45,'rgba(255,255,255,.07)');
       for(let k=0;k<5;k++){ const a=wx-4+(ww+8)*k/5, b=wx-4+(ww+8)*(k+1)/5, sp=(k-2)*1.2; HK.poly(o,[a+sp-.6,wy-3-lh,b+sp+.6,wy-3-lh,b,wy-3,a,wy-3],k===2?HK.lt(st,.08):k%2?st:HK.dk(st,.06)); HK.line(o,[a,wy-3,a+sp-.6,wy-3-lh],HK.dk(st,.35),.8); }
       HK.rect(o,wx-5,wy+wh,ww+10,Math.max(3,H*.005),HK.lt(st,.06)); HK.rect(o,wx-5,wy+wh+Math.max(3,H*.005),ww+10,1,'rgba(0,0,0,.25)');
       out.push({x:wx+ww/2,y:wy+wh/2,r:.1,a:.5,small:1,win:[ww,wh]}); }
-    o.lights.push(out[1]); return out[0]; },
+    if(out[1]) o.lights.push(out[1]); return out[0]; },
   /* the steep roof's near slope above the wall, eaves overhanging */
   roof(o,g,kind,c){ BH.roof(o,{x0:g.x0,x1:g.x1,vx:g.vx,wallTop:g.wallTop,roofTop:g.roofTop},kind,c); },
   /* the loft dormer rising from the roof: a hoist beam with a pulley and a sack on its rope, a dormer window, or a pigeon loft */
@@ -23115,7 +23119,10 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Homes, round 2',
+  '## New in this build · Homes on phones',
+  'On phones every home was sized for a bigger angler than the one standing there: doors, walls and seats now fit your angler, so the buildings no longer look too tall.',
+  'Stonebrook River: the mill house’s windows no longer cover the door, and the fly fisher in the river stands further out, his line swinging and settling smoothly instead of looping across the bridge.',
+  '## Test build 2026.12.01-0913 · Homes, round 2',
   'Maplewoods: the deck stands on three braced posts on a beam instead of five sticks into deep water; they fade under the water, and the treehouse shows in the reflection.',
   'Mount Olympus: your temple stands on a solid marble terrace with its foot in the clouds, instead of columns on cloud balls.',
   'Circuit Lake: you can see what keeps the pad up: a thruster under it at each glowing ring.',

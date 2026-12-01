@@ -2,7 +2,10 @@
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Homes, round 2',
+  '## New in this build · Homes on phones',
+  'On phones every home was sized for a bigger angler than the one standing there: doors, walls and seats now fit your angler, so the buildings no longer look too tall.',
+  'Stonebrook River: the mill house’s windows no longer cover the door, and the fly fisher in the river stands further out, his line swinging and settling smoothly instead of looping across the bridge.',
+  '## Test build 2026.12.01-0913 · Homes, round 2',
   'Maplewoods: the deck stands on three braced posts on a beam instead of five sticks into deep water; they fade under the water, and the treehouse shows in the reflection.',
   'Mount Olympus: your temple stands on a solid marble terrace with its foot in the clouds, instead of columns on cloud balls.',
   'Circuit Lake: you can see what keeps the pad up: a thruster under it at each glowing ring.',

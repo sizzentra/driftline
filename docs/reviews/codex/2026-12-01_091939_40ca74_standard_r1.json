@@ -1,0 +1,67 @@
+{
+  "verdict": "minor_issues",
+  "summary": "The shared home scale now matches the angler scale used by the supplied scene renderer. The single-window branch safely skips registering a second light. It can still draw past the wall, and the Stonebrook changes leave a snap in the fly line, a small overlap with a bridge pier, and an abrupt cutoff in the arch haze.",
+  "not_checked": "Static review of the supplied files only. No commands, tests, or device rendering were used. The supplied caller list covers only riverBridge. The seat geometry, restPose and drawPetScene implementations, home preview callers, and BH.cab geometry were unavailable, so seat alignment, pet placement, other homes’ lights, preview framing, and the viewport widths that trigger the mill-house overflow could not be verified. No regression tests were supplied. Artwork and real phone rendering were not assessed.",
+  "findings": [
+    {
+      "id": "DL-01",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "interaction",
+      "file": "src/w_river.js",
+      "line": 52,
+      "title": "The fly line still snaps when the false cast ends",
+      "problem": "Moving the fisher addresses his position relative to the bridge. The line animation still jumps at the change from false casting to laying the line on the water. The false-cast loop also stays on the same side of the rod tip through both halves of its motion.",
+      "evidence": "At src/w_river.js:48, `rodA=cyc<.5?-1.1+Math.sin(cyc*2*Math.PI)*.8:-.35` switches from nearly −1.1 to −.35 radians at `cyc=.5`. At :52, the false cast ends at `(lx-s,ly+s*3)` and the next branch ends at `(tx+s*18,fy)`. As `cyc` approaches .5 from below, `lx` approaches `tx` and `ly+s*3` equals `ty`. Including the rod-tip movement, the endpoint jumps right by `[19+9*(cos(.35)-cos(1.1))]*s`, about 44.9 scene units when `H=400`. The expression `(cyc<.25?-1:1)*Math.sin(cyc*4*Math.PI)` is nonpositive throughout the false cast, so `lx` never moves ahead of `tx`.",
+      "failure_scenario": "During daytime at the midpoint of the seven-second cycle, the line jumps from beside the rod tip to a point far out on the water in one frame. The supposed forward false cast also extends behind the rod tip.",
+      "suggestion": "Make the rod angle and line geometry continuous at the handoff and the cycle reset. Use a signed horizontal offset that changes sides during the false cast. Check the rendered poses immediately before and after each transition.",
+      "regression_risk": "Changing the trajectory can change the cast silhouette and bring the loop back over the bridge. Check bridge clearance across the revised cycle.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-02",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "calculation",
+      "file": "src/w_river.js",
+      "line": 48,
+      "title": "The false cast can still reach above the bridge’s feet",
+      "problem": "The new position allows .075H between the fisher’s feet and the bridge’s feet. The first quadratic curve rises about .07666H above the fisher’s feet at the middle of the false cast.",
+      "evidence": "At src/w_river.js:48 and :51–52, `s=H*.0048`, `hy=fy-s*3`, and at `cyc=.25` the rod angle is −1.9. The first quadratic curve has vertical coordinates `ty`, `ty-7*s`, and `ty-3*s`, so its highest point is `ty-(49/11)*s`. Including the rod, that point is about `15.971*s`, or `.07666H`, above the fisher’s feet. For `W=800` and `H=400`, the line reaches about 0.66 scene units above the bridge foot at x≈475.95. The bridge dimensions give a second pier from x≈460.27 to x≈479.47. The bridge is painted in `land` at :42 and the line is painted over it in `live` at :52.",
+      "failure_scenario": "At the quarter-cycle pose on a 2:1 scene, part of the bright fly line crosses the lower edge of the pier. The relocation substantially reduces the overlap.",
+      "suggestion": "Base the fisher’s offset on the full upward extent of the intended cast, with room for the stroke width. Recalculate that extent if the trajectory changes.",
+      "regression_risk": "Moving the fisher farther toward the foreground can bring him into other live water details on shorter scenes.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-03",
+      "kind": "suspected_issue",
+      "severity": "minor",
+      "category": "calculation",
+      "file": "src/cw_millhouse.js",
+      "line": 23,
+      "title": "The window fallback can extend beyond the mill-house wall",
+      "problem": "The fallback enforces the clearance on the door side but never checks whether one complete window fits. The two-window branch also checks a right margin that can be smaller than the trim.",
+      "evidence": "At src/cw_millhouse.js:23, the fallback starts at `Math.max(doorR,(doorR+g.x1-ww)/2)`. The sill at :26 extends to `wx+ww+5`, and the outermost arch stone at :25 reaches `wx+ww+7` before its stroke. For a local geometry example with `W=800`, `g.a=61.09`, `g.x0=g.vx=0`, and `g.x1=60`, the fallback gives `doorR≈47.68`, `ww=9`, and `wx≈49.34`. The sill ends at x≈63.34 and the arch stone at x≈65.34, both beyond the wall at x=60. The two-window test allows only `W*.006`, or 4.8 units at that width.",
+      "failure_scenario": "If BH.cab or a preview produces a wall with only a small amount of room past the door, the single window can project beyond the facade. Near the two-window cutoff, the second window’s trim can also overhang.",
+      "suggestion": "Use the outer trim dimensions in both fit checks. Fit one window into the remaining span when possible, and handle a span too small for one window explicitly, including its light registration.",
+      "regression_risk": "Including the full trim can trigger the single-window layout at wider sizes. Check the intended desktop layout and make sure each drawn pane still gets its night overlay.",
+      "confidence": "medium"
+    },
+    {
+      "id": "DL-04",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "bug",
+      "file": "src/w_river.js",
+      "line": 185,
+      "title": "The arch haze ends in a hard horizontal edge",
+      "problem": "The haze stops at 32% opacity inside the arch opening, creating a horizontal compositing boundary across the background.",
+      "evidence": "At src/w_river.js:184, the clip reaches `hz`. At :185, the gradient ends at `hz-u*.004` with `v3rgba(P.farHaze,.32)`, and the fill rectangle ends at that same height. Where the opening exposes the distant scenery, adjacent pixels on either side of the cutoff go from a .32 haze contribution to zero before the bridge is composited at :186.",
+      "failure_scenario": "Where the fields or upstream bank are visible through an arch, the haze introduces a straight tonal seam just above the horizon.",
+      "suggestion": "Fade the haze to transparent at the lower boundary of its fill while keeping the tint over the hedgerow higher in the arch.",
+      "regression_risk": "Starting the fade too high can bring back the contrast in the low hedge lines that prompted the change.",
+      "confidence": "high"
+    }
+  ]
+}
