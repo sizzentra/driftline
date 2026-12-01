@@ -467,7 +467,7 @@ const PERKS = {
   hybrid:   {name:'Odd Genes',      max:9,  per:'+0.1% hybrid chance', d:'Now and then a fish has the weight of another fish from the same waters. Up to 1%.'},
   dozer:    {name:'Lazy Days',      max:5,  per:'Rest mode bites come sooner', d:'While resting, a fish bites every 1 min 45 s at full rank (6 min 30 s to start).'},
   /* 0.4.9 [15] (director: "More skills. More ways to get skill points") */
-  grappler: {name:'Grappler',       max:5,  per:'Rare fish hold back 4% less while you reel', d:'Strong hands for the big ones.'},
+  grappler: {name:'Grappler',       max:5,  per:'Runs take 4% less line while you ease off (not the opening surge)', d:'Strong hands for the big ones.'},
   snagwise: {name:'Snag Sense',     max:5,  per:'Oddities strain the line 8% less', d:'Better at avoiding snags.'},
   gourmet:  {name:'Gourmet',        max:5,  per:'Favorite foods pull 6% harder; fish caught on them sell for 6% more', d:'You know exactly what every fish likes.'},
   nibbler:  {name:'Candy Maker',    max:10, per:'+4% chance that scrapping gives Nibbles; +1% chance they are a rarity higher', d:'Nothing goes to waste.'},
@@ -496,7 +496,7 @@ const OFFLINE_CAP_MIN = 8*60;
 // bonus keys shared by boosts, aquarium fish and pets
 const BK = {bite:'bite speed', rare:'rare fish chance', shiny:'shiny chance', tension:'line tension', reel:'reel speed', sell:'sale price', xp:'XP', treasure:'oddity chance', tank:'aquarium income', calm:'fish temper', trophy:'trophy chance', hot:'hotspots'};
 const STAT_SHEET = ['bite','rare','shiny','trophy','reel','tension','calm','sell','xp','treasure','tank','hot']; /* the stats on Stats › Bonuses, in its order; a Feats group gives one of them (__qa) */
-const BK2 = {snag:'snag strain', fav:'favorite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'rare fish hold-back', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance', mini:'minigame chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
+const BK2 = {snag:'snag strain', fav:'favorite food pull', hybrid:'hybrid chance', nib:'Nibble chance', grip:'line lost on runs', newsp:'new species chance', rest:'rest mode speed', scales:'Scales chance', mini:'minigame chance'}; /* the rod rework (2026-11-29): three stats only rods give */ /* 0.4.9: the newer attachments' stats (QC found "+50% undefined") */
 const fmtB = (k,v) => (k==='tension'||k==='calm'||k==='snag'||k==='grip'?'−':'+')+Math.round(v*100)+'% '+(BK[k]||BK2[k]||k);
 const AQ_KEYS = ['bite','rare','shiny','tension','reel','sell','xp','treasure','tank','calm','trophy','hot'];
 const AQ_MAG = [0,.02,.04,.06,.1,.18];

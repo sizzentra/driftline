@@ -15,7 +15,7 @@ const CATCHES_PER_MIN = 3.6; // a steady pace (about one landed fish every 16 se
 const SCHED=[
   {id:'shoal', name:'Shoal Run',   icon:'🐟', every:90,  len:8, off:0,  col:'#7fe3c4', fx:{bite:.6, rare:.15}, what:'Bites +60% and more rare fish', d:'A great shoal passes through every water: bites come 60% faster and rare fish are more common.'},
   {id:'gold',  name:'Golden Hour', icon:'✨', every:120, len:6, off:50, col:'#ffd36a', fx:{shiny:1},          what:'Shiny fish twice as common',  d:'The light turns gold over every water and shiny fish come out twice as often.'},
-  {id:'market',name:'Market Rush', icon:'💰', every:75,  len:6, off:25, col:'#ffb36a', fx:{sell:()=>.3*(sellBase()+_bonus_036('sell')+featCatBonus('sell'))}, /* a true +30% of your sale price, whatever your level */          what:'Fish sell for 30% more',      d:'Buyers crowd the harbor: the fishmonger pays 30% more for everything you sell.'},
+  {id:'market',name:'Market Rush', icon:'💰', every:75,  len:6, off:25, col:'#ffb36a', fx:{sell:marketRush}, /* a true +30% of your sale price, whatever your level */          what:'Fish sell for 30% more',      d:'Buyers crowd the harbor: the fishmonger pays 30% more for everything you sell.'},
 ];
 const schedLeft = e => { const p=e.every*MIN, t=(Date.now()-e.off*MIN)%p, tt=t<0?t+p:t; return tt<e.len*MIN ? e.len*MIN-tt : 0; };
 const schedNext = e => { const p=e.every*MIN, t=(Date.now()-e.off*MIN)%p, tt=t<0?t+p:t; return p-tt; };
@@ -36,7 +36,8 @@ const CHAL={
     setup:()=>({need:Math.max(1,Math.min(5,Math.round(6*CATCHES_PER_MIN*junkChance()*.85)))}), onJunk:(c)=>{ c.prog++; return true; } },
   weigh: {name:'Trophy Weigh-in', icon:'⚖️', mins:5, m:.35, rule:()=>'Weigh in your heaviest fish', hint:()=>'Only your heaviest fish counts. Spinners, Trophy Hunter and Feather Flies bring bigger fish.', ranked:true, slow:true,
     setup:()=>{ // rivals are set from what anglers really catch here: the best fish out of a five-minute session
-      const n=Math.round(5*CATCHES_PER_MIN), trials=[]; for(let t=0;t<80;t++){ let best=0; for(let i=0;i<n;i++){ const f=chooseCatch(); if(f.kind==='fish'&&!f.hy) best=Math.max(best,f.kg); } trials.push(best); } trials.sort((a,b)=>a-b);
+      const n=Math.round(5*CATCHES_PER_MIN), trials=[], live={inHot:G.inHot, hotShiny:G.hotShiny, hotMin:G.hotMin, simRoll:G.simRoll, missN:G.missN}; G.inHot=false; G.hotShiny=false; G.hotMin=0; G.simRoll=true; G.missN=0; /* nor a live missed strike's Second Bite boost (Codex review DL-13) */ /* rivals fish an ordinary spot: never the live cast's hotspot (fishing audit B2) nor the player's Lucky Charm guarantee (Codex review DL-03) */
+      try{ for(let t=0;t<80;t++){ let best=0; for(let i=0;i<n;i++){ const f=chooseCatch(); if(f.kind==='fish'&&!f.hy) best=Math.max(best,f.kg); } trials.push(best); } } finally{ Object.assign(G,live); } trials.sort((a,b)=>a-b);
       const q=k=>+trials[Math.floor(k*(trials.length-1))].toFixed(2), names=CHAL_RIVALS.slice().sort(()=>Math.random()-.5).slice(0,3);
       return {need:1, best:0, rivals:[[names[0],q(.62)],[names[1],q(.42)],[names[2],q(.2)]]}; },
     onCatch:(c,f)=>{ if(!f.hy&&f.kg>c.best){ c.best=+f.kg.toFixed(2); c.prog=1; return true; } } },
@@ -55,17 +56,21 @@ function chalEnd(won){ const c=S.chal; if(!c) return; const C=CHAL[c.id]; S.chal
   const show=()=>{ $('evin').innerHTML=`<div class="rar" style="color:var(--gold)">${C.icon} ${esc(C.name)}</div><h3>${esc(title)}</h3>${table}<p class="sub">${txt}</p><button class="btn" data-ev="skip">Back to fishing</button>`; G.st='event'; $('evcard').hidden=false; };
   if(G.st==='idle') show(); else setTimeout(()=>{ if(G.st==='idle') show(); else toast(C.name+': '+title+'. '+txt); },2500);
   checkFeats(); save(); if(S.tab==='events') renderPanel(); }
-function chalProgress(){ const c=S.chal, C=CHAL[c.id]; if(!C.ranked&&c.prog>=c.need) setTimeout(()=>chalEnd(true),900); else save(); if(S.tab==='events') renderPanel(); }
+function chalProgress(){ const c=S.chal, C=CHAL[c.id]; if(!C.ranked&&c.prog>=c.need) setTimeout(()=>{ if(S.chal===c) chalEnd(true); },900); /* only the challenge that earned it (Codex review DL-02: the expiry may have settled it and another may have started) */ save(); /* the progress is saved at once, also the step that completes it (Codex review DL-12) */ if(S.tab==='events') renderPanel(); }
 // progress from every landed fish (the fish, its hook and its cast are read before the catch is processed)
 stepOn('landFish', { before(){ return {f:G.fish, perfect:!!G.perfect, far:G.lastCast>farAt()}; }, after({f,perfect,far}){
   try{ const c=S.chal; if(c&&f&&f.kind==='fish'&&Date.now()<c.until&&S.loc===c.loc){ const C=CHAL[c.id]; if(C.onCatch&&C.onCatch(c,f,perfect,far)) chalProgress(); else if(S.tab==='events') renderPanel(); } }catch(e){ oops('bk_events036:Date.now',e); } } });
 const _landJunk_04=landJunk;
 landJunk=function(){ _landJunk_04.apply(this,arguments); try{ const c=S.chal; if(c&&Date.now()<c.until&&S.loc===c.loc){ const C=CHAL[c.id]; if(C.onJunk&&C.onJunk(c)) chalProgress(); } }catch(e){ oops('bk_events036:Date.now#2',e); } };
 // scheduled events lift their stat while they last (through the shared bonus, so cards and odds show it too)
-const BONUS_N_036=stepsOf('bonus').length, _bonus_036=k=>bonus(k,BONUS_N_036); /* the bonus as it stood before this file's step (Market Rush reads it) */
+/* Market Rush: 30% of the whole sale multiplier, every source and step included except the rush itself (fishing audit C3, 2026-11-30:
+   it used to add up the sources by hand and missed the Pets group, path ranks and Sea Glass, as qc 257 once missed the Feats groups) */
+let marketRushIn=false;
+function marketRush(){ if(marketRushIn) return 0; marketRushIn=true; try{ return .3*(sellBase()+bonus('sell')); } finally{ marketRushIn=false; } }
 stepOn('bonus', function(v,k){ for(const e of SCHED) if(e.fx[k]&&schedLeft(e)) v+=typeof e.fx[k]==='function'?e.fx[k]():e.fx[k]; return v; });
 const schedWas={}; SCHED.forEach(e=>schedWas[e.id]=!!schedLeft(e));
-setInterval(()=>{ const c=S.chal; if(c&&Date.now()>=c.until) chalEnd(false);
+function chalExpire(){ const c=S.chal; if(c&&Date.now()>=c.until) chalEnd(c.prog>=c.need); } /* a challenge reached in its last second is still a win (fishing audit F03, 2026-11-30: the 900 ms card delay let the expiry settle it as a loss) */
+setInterval(()=>{ chalExpire();
   let changed=false; for(const e of SCHED){ const on=!!schedLeft(e); if(on!==schedWas[e.id]){ changed=true; if(on){ try{ sfx.hot(); }catch(er){ oops('bk_events036:sfx.hot',er); } } /* no notice: the LIVE marker and badges show it (director, 2026-11-21) */ } schedWas[e.id]=on; }
   if(S.tab==='events'){ // a rest that just ended, or a scheduled event starting or ending, redraws the page so its buttons are right
     const stale=changed||[...document.querySelectorAll('[data-evleft]')].some(el=>{ const k=el.dataset.evleft; return CHAL[k]&&!((S.chalCd&&S.chalCd[k]||0)>Date.now()); });

@@ -108,8 +108,8 @@ function v3land(L,P,hz){
   V3CACHE={key,base,c}; if(R){ V3CACHE.x=x; V3CACHE.ops=R.ops; V3CACHE.i=0; } return V3CACHE;
 }
 // the cached scenery, with the previous light level fading out on top while a new one comes in
-function v3landDraw(L,P,hz){ const C=v3land(L,P,hz); g.drawImage(C.c,0,0,W,H);
-  if(V3PREV){ const k=(performance.now()-V3PREV.t0)/1000/v3fade(); if(k>=1) V3PREV.t0=-1e12; else { g.globalAlpha=1-v3s(k); g.drawImage(V3PREV.c,0,0,W,H); g.globalAlpha=1; } } }
+function v3landDraw(L,P,hz){ const C=v3land(L,P,hz); if(C.c.width&&C.c.height) g.drawImage(C.c,0,0,W,H); /* a scenery picture can still be 0 by 0 on the frame it is made (drawImage throws on that: the intermittent "every kind of catch can be fought" failure, 2026-11-30) */
+  if(V3PREV&&V3PREV.c.width&&V3PREV.c.height){ const k=(performance.now()-V3PREV.t0)/1000/v3fade(); if(k>=1) V3PREV.t0=-1e12; else { g.globalAlpha=1-v3s(k); g.drawImage(V3PREV.c,0,0,W,H); g.globalAlpha=1; } } }
 
 // =====================================================================
 // WILLOW POND

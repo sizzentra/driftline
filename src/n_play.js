@@ -72,7 +72,7 @@ function rollFishCore(sp,ctx){ const b=BAIT[S.baitSel], wx=weather(), dm=ctx.dis
   if(!ctx.noHybrid && (ctx.forceHybrid||Math.random()<hybridChance()*(G.inHot?HOT_HYBRID_K:1))){ const others=SP.filter(s=>s.loc===sp.loc && s.id!==sp.id && Math.abs(Math.log(((s.min+s.max)/2)/((sp.min+sp.max)/2)))>.4); if(others.length){ const o=pick(others); hy=o.id; kg=o.min+(o.max-o.min)*Math.pow(Math.random(),1.8/tb); } }
   const avg=(sp.min+sp.max)/2, R=kg/avg, rel=hy?clamp(R>1?1:0,0,1):(kg-sp.min)/(sp.max-sp.min);
   let str=sp.str*(.8+.4*clamp(rel,0,1))*(wx.str||1); if(hy) str*=clamp(Math.pow(R,.35),1,6); /* a small hybrid keeps its species' strength (Cam, round 4) */
-  const shRoll=(G.inHot&&G.hotShiny)||Math.random() < shinyChance(G.inHot); if(G.hotShiny) G.hotShiny=false; /* C29: a sparkling hotspot promises one shiny */
+  const shRoll=(G.inHot&&G.hotShiny&&!ctx.prey)||Math.random() < shinyChance(G.inHot); /* the promise is for the fish that bites, never the fish it swallowed (Codex review DL-01) */ /* C29: a sparkling hotspot promises one shiny; the promise is spent when a catch is hooked (hookIt), not here, so a missed bite keeps it (fishing audit B2, 2026-11-30) */
   const shiny = shRoll ? (Math.random()<PRISM_SHARE*pathMul('prism')*(G.inHot?HOT_PRISM_K:1)?2:1) : 0, pv = shiny===2 ? pick(PRISM_KEYS) : null;
   const trophy = !hy && rel > .9;
   // hybrids: the further from normal size, the bigger the multiplier, capped at ×25 so a lucky hybrid is a jackpot, not a broken economy
@@ -85,7 +85,7 @@ function rollFishCore(sp,ctx){ const b=BAIT[S.baitSel], wx=weather(), dm=ctx.dis
   const ab=rollAqBuff(sp,kg), ab2=hy?rollAqBuff(SPI[hy],kg,true):null;
   const f={kind:'fish', sp, kg, rel:clamp(rel,0,1), str, th:sp.th, beh:sp.beh, aggr:sp.aggr, value, shiny, pv, hy, hx, ab, ab2, trophy, storm: wx.k==='Storm', hot:G.inHot, prey:null};
   // a predator may already have a smaller fish in its belly
-  if(!ctx.noPrey && isPredator(sp) && Math.random()<.12+sp.aggr*.12){ const pp=preyPool(sp,SP.filter(s=>s.loc===sp.loc && timeOk(s,phase()))); if(pp.length){ f.prey=[]; const n=Math.random()<.15?2:1; for(let i=0;i<n;i++) f.prey.push(rollFish(pick(pp),{noHybrid:true,noPrey:true})); } }
+  if(!ctx.noPrey && isPredator(sp) && Math.random()<.12+sp.aggr*.12){ const pp=preyPool(sp,SP.filter(s=>s.loc===sp.loc && timeOk(s,phase()))); if(pp.length){ f.prey=[]; const n=Math.random()<.15?2:1; for(let i=0;i<n;i++) f.prey.push(rollFish(pick(pp),{noHybrid:true,noPrey:true,prey:true})); } }
   return f; }
 // the cooler entry for a landed fish
 function coolerEntry(f){ const e={id:f.sp.id, kg:+f.kg.toFixed(3), value:f.value, sh:f.shiny||0, tr:f.trophy?1:0}; if(f.pv) e.pv=f.pv; if(f.hy) e.hy=f.hy; if(f.hx) e.hx=f.hx; if(f.ab) e.ab=f.ab; if(f.ab2) e.ab2=f.ab2; const cu=waterCatchUp(f.sp.loc); if(cu>1) e.cu=+cu.toFixed(3); /* Cam, round 7: the catch-up already in its price, so the aquarium can follow today's catch-up instead */ return e; }
@@ -97,7 +97,7 @@ function journalAdd(f){ const sp=f.sp, j=S.journal[sp.id], kg=+f.kg.toFixed(3);
   S.journal[sp.id]=n; return n; }
 const aqCap = () => Math.ceil(S.tankSlots*1.5);
 if(/[?&]test\b/.test(location.search)) window.__forceCatch=(id,o={})=>{ const sp=SPI[id]; const f=rollFish(sp,{noPrey:!o.prey,noHybrid:!o.hy}); if(o.shiny){ f.shiny=o.shiny; f.pv=o.pv||(o.shiny===2?'rainbow':null); }
-  if(o.hy){ const oth=SPI[o.hy]; f.hy=o.hy; f.kg=oth.max*.8; f.ab2=rollAqBuff(oth,f.kg,true); f.str*=3; } if(o.prey){ f.prey=[rollFish(SPI[o.prey],{noPrey:true,noHybrid:true})]; } if(o.eat) G.forceEat=true; G.forced=f; return {kg:f.kg,value:f.value,shiny:f.shiny,hy:f.hy,prey:f.prey&&f.prey.length}; };
+  if(o.hy){ const oth=SPI[o.hy]; f.hy=o.hy; f.kg=oth.max*.8; f.ab2=rollAqBuff(oth,f.kg,true); f.str*=3; } if(o.prey){ f.prey=[rollFish(SPI[o.prey],{noPrey:true,noHybrid:true,prey:true})]; } if(o.eat) G.forceEat=true; G.forced=f; return {kg:f.kg,value:f.value,shiny:f.shiny,hy:f.hy,prey:f.prey&&f.prey.length}; };
 if(/[?&]test\b/.test(location.search)) window.__prismSheet=(ids)=>{ const o=document.createElement('canvas'); o.width=4*220; o.height=ids.length*110; const x=o.getContext('2d'); x.fillStyle='#1d3a44'; x.fillRect(0,0,o.width,o.height);
   ids.forEach((id,r)=>PRISM_KEYS.forEach((v,i)=>{ const c=document.createElement('canvas'); c.width=220; c.height=110; fishCanvas(c,SPI[id],true,2,v); x.drawImage(c,i*220,r*110); })); __post('prism',o.toDataURL()); };
 

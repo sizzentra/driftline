@@ -324,6 +324,7 @@ PATCHES.unshift({v:'0.4.9', name:'Work in progress', items:phoneNotes([
   'Every water has its own music, softer at night.',
   'Home decorations and the cozy bonus are gone. The Tide Pass gives aquarium decorations instead, and the Homebody path is now Pet Nap: rest, and your pets grow closer by themselves.',
   '## Fixes',
+  'Fishing fixes: attachments stay in their own Rods slot when one is cleared, the Abyssal Spire never pays fewer Scales than no rod, a missed bite keeps a sparkling hotspot’s shiny, hotspot oddities count for the hotspot feats, Second Hook works on predators, and the catch card shows the real bonuses.',
   'Aquarium boosts show what you really get: a titled shiny’s lift on the other fish now counts on the Aquarium page, in each fish’s line and on the catch card.',
   'Catch cards always show what you caught (after a shiny or mythic fish, the next card kept showing that fish), and the side panel stays on screen while one shows.',
   'Fish pictures in lists no longer blink as the scroll bar fades.',

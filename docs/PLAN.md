@@ -605,6 +605,7 @@ Their words, sorted by area. ⚑ = a number or look the list leaves open: Claude
 - Save size: keep codes compact.
 
 ## Ideas (nothing decided; moved from CLAUDE.md 2026-11-20)
+- **Fighter's Grip (attachment) and Grappler (skill):** the director thinks the concept is bad (2026-11-30: "i think fighters grip is just a bad conept honestly"), but both stay for now ("maybe we leave it for now, same with the skill. We need to get this update moving"). Their cards now say what they really do. A replacement attachment would be the team's idea; retiring Grip would refund its tiers. Fishing audit, `docs/reviews/codex/2026-11-30_fishing_remediation_plan.md`.
 - **Report a problem button** (parked 2026-11-21; revisit when there are more players than the two testers): at the top of Settings in the test apps; opens the Share menu (copy on PC) with the build stamp, device, screen size, page and water, recent errors and a typed line; nothing through an outside service.
 - **Cam's concepts:** per-water events with a gameplay hook on one shared event system; a backyard pond (breeding, after the trophy room).
 - **Friends without accounts:** visit a dock from a code, send gifts/fish by code, a weekly friends' derby leaderboard.

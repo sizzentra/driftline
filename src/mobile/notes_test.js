@@ -2,6 +2,17 @@
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
+  '## New in this build · Fishing fixes',
+  'Rods: clearing an attachment slot no longer shifts the others; each one stays in its own slot.',
+  'The Abyssal Spire never gives fewer Scales than having no rod.',
+  'A sparkling hotspot keeps its promised shiny when you miss a bite. A fish swallowed by a predator doesn’t take it.',
+  'Oddities and hats caught in a hotspot count for the hotspot feats.',
+  'Second Hook can give a twin of a predator that swallowed a fish.',
+  'The catch card shows the real bonus for swallowed fish, trophies and fishmonger orders.',
+  '“Personal record” only shows when your Fish Log really gets a new record.',
+  'A challenge you finish in its last second counts as a win. Trophy Weigh-in rivals no longer get your own catch bonuses.',
+  'Path ranks and Second Hook twins are saved right away with the catch. Loading another save no longer keeps the old save’s Feats group bonuses.',
+  'Fighter’s Grip and Grappler now say what they really do. Grappler at full rank makes legendary and mythic opening surges shorter.',
   '## New in this build · Angler size',
   'The angler, his pets and his shadow are smaller next to the buildings, so homes no longer look like dollhouses beside him.',
   '## New in this build · Weather',
@@ -36,7 +47,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Wardrobe on iPhone: the options sit right beside your angler again (a wide empty gap pushed them to the far right).',
   'Spelling: “favorite”, “meters”, “gray” and “harbor” are spelled the American way everywhere in the game.',
   'Line tension and fish temper never go past their limits (60% and 70%), also with a Feats bonus.',
-  'Market Rush really adds 30% to sale prices now.',
+  'Market Rush really adds 30% to sale prices now, counting every sale bonus you have.',
   'The notes no longer open twice when you start the game.',
   'Feats: finished feats always show a full bar, and the To do and Done tabs that mixed up the groups are gone.',
   ...(window.DL_BUILD==='ios'?['iPhone app: going full screen should no longer leave the game sitting too low with squeezed menus. Tell us if it still happens.']:[]),

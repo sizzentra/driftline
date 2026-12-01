@@ -485,7 +485,7 @@ const ATTS = [
  ['scentbead','Scent Bead','fav',[.1,.2,.35,.5,.65],'A fish’s favorite food pulls even harder.'],
  ['twinhook','Twin Hook','hybrid',[.15,.3,.5,.7,.9],'More hybrids bite.'],
  ['nibpouch','Nibble Pouch','nib',[.05,.1,.15,.2,.25],'Scrapping a fish gives Nibbles more often.'],
- ['grip','Fighter’s Grip','grip',[.08,.15,.25,.35,.45],'Rare fish hold back less while you reel.'],
+ ['grip','Fighter’s Grip','grip',[.08,.15,.25,.35,.45],'Runs take less line while you ease off (not the opening surge).'], /* the card says what the fight really does (fishing audit F07, 2026-11-30, the director's option A; what Grip should become is open) */
 ].map(a=>({id:a[0],name:a[1],k:a[2],v:a[3],d:a[4]}));
 const ATT_I = Object.fromEntries(ATTS.map(a=>[a.id,a]));
 const ATT_COST = [[5000,0],[25000,10],[125000,60],[625000,150],[3000000,300]]; /* Cam, 2026-11-23: five tiers at these coin prices (were three: 1,500, 12,000, 60,000); Scales for tiers 4 and 5 are a Feel call */
@@ -493,6 +493,9 @@ const ATT_MAX = ATT_COST.length;
 const rod = () => ROD_I[S.rods.eq] || ROD_I.bamboo;
 const rodLvl = (id=S.rods.eq) => S.rods.lvl[id]||0;
 function rodAtts(id=S.rods.eq){ return (S.rods.att[id]||[]).filter(a=>ATT_I[a] && S.atts[a]).slice(0,(ROD_I[id]||ROD_I.bamboo).slots); }
+/* what each slot holds, by position ('' = empty): the slot buttons edit stored positions, so the page must show stored positions too
+   (fishing audit F06, 2026-11-30: drawing the packed rodAtts() list showed attachments one slot early after a slot was cleared) */
+function rodSlots(id=S.rods.eq){ const n=(ROD_I[id]||ROD_I.bamboo).slots, L=S.rods.att[id]||[]; return Array.from({length:n},(_,i)=>{ const a=L[i]; return a&&ATT_I[a]&&S.atts[a]&&L.indexOf(a)===i ? a : ''; }); }
 function attVal(a){ const t=S.atts[a]||0; return t ? ATT_I[a].v[t-1] : 0; }
 /* Knowledge Rod, new species chance: a fish missing from your Fish Log bites more often, in the one weighting the catch roll and the on-screen
    odds share (as a hunt does, bl_hunts04.js), so it never makes a fish bite that could not, and it stacks with hunts */
@@ -514,7 +517,7 @@ const rodUpCost = id => { const L=Math.min(9,rodLvl(id)); return {coins:TACKLE_C
 const statTxt = (k,v) => k==='cast'?'+'+Math.round((v-1)*100)+'% cast distance': k==='hook'?'+'+v.toFixed(2)+' s hook window': k==='spool'?'+'+v+' m of line': k==='night'?'+'+Math.round(v*100)+'% rare fish chance at night': fmtB(k,v);
 function grantRod(id){ if(S.rods.owned.includes(id)) return null; S.rods.owned.push(id); return {title:'New rod: '+ROD_I[id].name+'!', kind:'rod', id}; }
 function rodSVG(col,lvl,id){ if(id==null&&col==="#2a4a55") return `<span style="display:inline-flex;align-items:center;justify-content:center;width:120px;height:40px;border-radius:20px;background:radial-gradient(closest-side,#5a82aa55,#1e344e33 70%,transparent);color:#cde1f5aa;font:700 26px system-ui">?</span>`; if(V3ON&&id&&ROD_I[id]) return rodImg3(id,lvl); return `<svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><path d="M8 34 Q60 30 112 6" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="24" cy="31" r="6" fill="#2a2a2a"/><circle cx="24" cy="31" r="2.5" fill="#8a8a8a"/>${lvl?`<text x="112" y="36" fill="#ffc94d" font-size="11" font-weight="700" text-anchor="end">Lv ${lvl}</text>`:''}</svg>`; }
-function renderRods(P){ const r=rod(), atts=rodAtts();
+function renderRods(P){ const r=rod(), atts=rodSlots();
   const stats=(r,lv)=>rodStatLine(r,lv);
   const slotRow=(i)=>{ const cur=atts[i]||''; const opts=ATTS.filter(a=>S.atts[a.id] && (a.id===cur || !atts.includes(a.id)));
     return `<div class="slotrow"><b>Slot ${i+1}</b>

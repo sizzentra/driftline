@@ -1,0 +1,91 @@
+{
+  "verdict": "problems_found",
+  "summary": "The review tool can send secrets and files outside its intended scope, misclassify CLI failures as usage limits, and return human-readable text where the task requires JSON.",
+  "not_checked": "Static review of the supplied files only. Windows PowerShell 5.1 execution, the installed Codex CLI's behavior, and repository contents outside the supplied files were not verified.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "critical",
+      "category": "security",
+      "file": "tools/codex_review.ps1",
+      "line": 0,
+      "title": "Several prompt inputs bypass redaction",
+      "problem": "The script sends -Task and -Previous verbatim and copies SYSTEMS_MAP.md without redaction. -Previous also accepts any readable file.",
+      "failure_scenario": "A previous-round log quotes the gift code that a reviewer asked the developer to remove. The next review sends the code to Codex in PREVIOUS.md even if the source and diff copies were redacted.",
+      "suggestion": "Restrict -Previous to the intended review logs and apply a single fail-closed content policy to every input before writing or sending the bundle.",
+      "confidence": "high"
+    },
+    {
+      "id": "F2",
+      "severity": "critical",
+      "category": "security",
+      "file": "tools/codex_review.ps1",
+      "line": 0,
+      "title": "Gift-code redaction depends on exact source formatting",
+      "problem": "Hide-Secrets recognizes a single-quoted base64 literal following a narrowly formatted btoa comparison on one line. It runs on both source text and formatted diff text, where line prefixes can interrupt an otherwise recognizable comparison.",
+      "failure_scenario": "A developer reformats a redeemGift comparison so the encoded code appears on its own line. The git diff prefixes prevent the pattern from matching that comparison, so the encoded gift code can be sent in changes.diff.",
+      "suggestion": "Exclude secret-bearing regions from source and diff output. Generate the diff from sanitized old and new content, and refuse the review if the sanitizer cannot safely identify the region.",
+      "confidence": "high"
+    },
+    {
+      "id": "F3",
+      "severity": "important",
+      "category": "security",
+      "file": "tools/codex_review.ps1",
+      "line": 0,
+      "title": "File exclusions can be bypassed with alternate paths",
+      "problem": "The source filter checks raw path prefixes before resolving the path and does not verify that the resolved source and destination stay inside their intended directories.",
+      "failure_scenario": "Passing -Files with ./site/next/index.html bypasses the site prefix check. If that file is under the size cap, the script includes generated output. A parent-relative path can also cause a read outside the repository and a write outside the bundle's files directory.",
+      "suggestion": "Canonicalize each input first, reject paths that resolve outside the repository, and apply the exclusions to the canonical repository-relative path. Verify that the destination stays under the bundle's files directory before writing.",
+      "confidence": "high"
+    },
+    {
+      "id": "F4",
+      "severity": "important",
+      "category": "logic",
+      "file": "tools/codex_review.ps1",
+      "line": 0,
+      "title": "Usage-limit detection matches unrelated log content",
+      "problem": "On failure, the script searches the entire combined CLI log for broad strings such as 429 and quota. The log can contain prompt content and ordinary output as well as CLI errors.",
+      "failure_scenario": "If the CLI echoes this script's review prompt and then fails because of a schema or configuration error, the echoed source already contains the phrase 'usage limit'. The wrapper can report exit 3 and hide the actual failure.",
+      "suggestion": "Classify usage limits from structured CLI error events or a narrowly parsed terminal error. Keep prompt and model output out of that classification.",
+      "confidence": "high"
+    },
+    {
+      "id": "F5",
+      "severity": "important",
+      "category": "bug",
+      "file": "tools/codex_review.ps1",
+      "line": 0,
+      "title": "Deleted source files disappear from the review",
+      "problem": "The file filter drops deleted paths before generating the diff despite marking them as shown in the diff. The diff only includes tracked paths that pass the filter.",
+      "failure_scenario": "A change deletes a required source file and edits another file. Codex sees the edit without the deletion. A deletion-only change can be refused as having no reviewable files.",
+      "suggestion": "Select eligible deleted paths from the Git change list for diff generation and skip only the step that copies their current file contents.",
+      "confidence": "high"
+    },
+    {
+      "id": "F6",
+      "severity": "important",
+      "category": "bug",
+      "file": "tools/codex_review.ps1",
+      "line": 0,
+      "title": "Successful stdout is not JSON",
+      "problem": "The wrapper saves the model's raw JSON to a file and prints status lines and a formatted report to stdout.",
+      "failure_scenario": "A caller captures stdout and passes it to a JSON parser. Parsing fails on the review-folder status line even though Codex successfully returned valid JSON.",
+      "suggestion": "Emit the validated result JSON as the only successful stdout payload and route progress and diagnostics to stderr.",
+      "confidence": "high"
+    },
+    {
+      "id": "F7",
+      "severity": "important",
+      "category": "interaction",
+      "file": "tools/codex_review.ps1",
+      "line": 0,
+      "title": "Concurrent reviews can share a bundle and result",
+      "problem": "The bundle and result paths use a timestamp with one-second precision. Directory creation with -Force reuses an existing bundle, and prompt assembly reads every file under its files directory.",
+      "failure_scenario": "Two reviews start within the same second with different -Files lists. Either can send files intended only for the other review, and both can write to the same result path.",
+      "suggestion": "Create a unique bundle for each invocation and use a unique identifier for each saved review result.",
+      "confidence": "high"
+    }
+  ]
+}

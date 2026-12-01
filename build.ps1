@@ -127,8 +127,8 @@ if ($LASTEXITCODE -ne 0) { throw ("ENCODING GATE: garbled characters (repair wit
 # A new label goes into the lists below on purpose (one place), never by typing a new spelling into the log.
 $bugLog = Join-Path $root 'docs\qc_incidents.csv'
 if (Test-Path $bugLog) {
-  $okBy = 'director','cam','claude','tester'
-  $okAt = 'live','local','me_auto','me_manual','qa','real_android','real_device','real_iphone','sweep','test_app'
+  $okBy = 'director','cam','claude','tester','codex'   # codex: found by the Codex review or audit (codex-review skill, 2026-11-30)
+  $okAt = 'live','local','me_auto','me_manual','qa','codex_review','real_android','real_device','real_iphone','sweep','test_app'
   $okSt = 'fixed','open','held'
   $okCat = 'art','balance','code-health','code-structure','content','crash','css-override','data','design','device','device-shape','duplicate-name','false-verified','layout','layout-cut','performance','process','release','safari-only','save','save-state','script-break','shared-state','start-up','tabs-state','test-bug','test-tool','text','tooling','touch-app','ui','ui-logic','wording'
   $logBad = @(); $ids = @{}

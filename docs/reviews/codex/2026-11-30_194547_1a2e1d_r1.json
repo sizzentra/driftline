@@ -1,0 +1,6 @@
+{
+  "verdict": "clean",
+  "summary": "The schema matches the requested review format. Both object levels require every declared field and reject extra fields, and an empty findings array is valid.",
+  "not_checked": "Codex CLI acceptance and end-to-end review tool behavior were not verified. Only the supplied schema was reviewed.",
+  "findings": []
+}

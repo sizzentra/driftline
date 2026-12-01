@@ -1,0 +1,33 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["verdict", "summary", "findings", "not_checked"],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["clean", "minor_issues", "problems_found"] },
+    "summary": { "type": "string" },
+    "not_checked": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "severity", "category", "file", "line", "title", "problem", "evidence", "failure_scenario", "suggestion", "regression_risk", "confidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "type": "string", "enum": ["confirmed_bug", "suspected_issue", "recommendation"] },
+          "severity": { "type": "string", "enum": ["critical", "important", "minor"] },
+          "category": { "type": "string", "enum": ["bug", "logic", "calculation", "performance", "mobile", "security", "save_data", "state_sync", "interaction", "progression", "validation", "complexity", "rule_violation", "other"] },
+          "file": { "type": "string" },
+          "line": { "type": "integer" },
+          "title": { "type": "string" },
+          "problem": { "type": "string" },
+          "evidence": { "type": "string" },
+          "failure_scenario": { "type": "string" },
+          "suggestion": { "type": "string" },
+          "regression_risk": { "type": "string" },
+          "confidence": { "type": "string", "enum": ["high", "medium", "low"] }
+        }
+      }
+    }
+  }
+}
