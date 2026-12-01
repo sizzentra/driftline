@@ -106,8 +106,3 @@ function hfBraces(o,xs,top,col,w,beam){ const x=o.x; x.save(); x.globalComposite
   for(let i=0;i+1<xs.length;i++){ const a=xs[i], b=xs[i+1], t=top+H*.008, bt=o.wl-H*.006; if(b-a<H*.03||bt-t<H*.02) continue; x.beginPath(); x.moveTo(a,t); x.lineTo(b,bt); x.moveTo(b,t); x.lineTo(a,bt); x.stroke(); }
   x.restore(); }
 
-/* hfSink: hides what stands under a home in the water the way the water itself would: the same colours the water has at each depth (v3water:
-   wTop at the horizon, wMid a third of the way down, wBot at the bottom), faint at the waterline and solid a little below it. A flat tint showed
-   as a box with a hard edge, lighter or darker than the water around it (overnight 2026-12-01) */
-function hfSink(x,P,wl,x0,x1,y1){ y1=y1||H; const hz=HZ(), span=Math.max(1,H-hz), col=p=>p<.32?mix(P.wTop,P.wMid,p/.32):mix(P.wMid,P.wBot,(p-.32)/.68), gr=x.createLinearGradient(0,wl,0,y1);
-  for(let k=0;k<=6;k++){ const u=k/6, y=wl+(y1-wl)*u; gr.addColorStop(u,v3rgba(col(clamp((y-hz)/span,0,1)),Math.min(1,.3+u*1.6))); } x.fillStyle=gr; x.fillRect(x0,wl,x1-x0,y1-wl); } /* y1: where the supports end (they stop a little under the surface, so the water carries on below them) */

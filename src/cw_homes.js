@@ -191,7 +191,7 @@ function rkCab(o){ const sc=HF.sc(), vx=Math.max(HF.x0(),0)+Math.max(W*.006,5*sc
    deck's end; spruces on it stand above the roof; granite, shrubs and a strip of wet shingle where the bank meets the water. Drawn first,
    so the cabin, the ledge and the deck stand in front of it, and the bank's foot reaches the water line with no gap */
 function rkShore(o){ const x=o.x, y=o.dockY, wl=o.wl, x0=HF.x0(), xe=o.pw+W*.022, N=c0=>HK.n(o,c0), r=v3rng(23), lit=HK.lit(o);
-  const top0=y-H*.27, topY=X=>{ const u=clamp((X-x0)/(xe-x0),0,1); return wl-(wl-top0)*Math.pow(1-u,1.1)+H*.004*Math.sin(X*.05)*(1-u); }; /* reaches the water line smoothly at its end: no edge */
+  const top0=y-H*.27, topY=X=>{ const u=clamp((X-x0)/(xe-x0),0,1); return wl-(wl-top0)*(1-Math.pow(u,1.7))*Math.pow(1-u,.35)+H*.004*Math.sin(X*.05)*(1-u); }; /* reaches the water line smoothly at its end: no edge. A rounded shoulder that holds its height and drops to the water at its rocky foot, not a straight wedge (architecture note, 2026-12-01) */
   { const shape=()=>{ x.beginPath(); x.moveTo(x0,wl); for(let X=x0;X<=xe;X+=4) x.lineTo(X,Math.min(wl,topY(X))); x.lineTo(xe,wl); x.closePath(); };
     const bg=x.createLinearGradient(0,top0,0,wl); bg.addColorStop(0,N('#2c4a32')); bg.addColorStop(.55,N('#2a4430')); bg.addColorStop(1,N('#1e3226')); x.fillStyle=bg; shape(); x.fill(); x.save(); shape(); x.clip(); /* one slope, lit at the top and darker toward the water (two flat layers looked pasted: director, 2026-11-23) */
     const rr=v3rng(29); x.fillStyle=N('#3a5a3a'); for(let i=0;i<26;i++){ const X=x0+(xe-x0)*rr(), Y=topY(X)+(wl-topY(X))*rr()*.8, s=H*(.004+rr()*.006); x.beginPath(); x.ellipse(X,Y,s*1.8,s*.7,0,0,7); x.fill(); } /* mossy hummocks */

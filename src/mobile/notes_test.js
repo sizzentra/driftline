@@ -2,7 +2,13 @@
 // Grouped by test build, newest first (director, 2026-11-20): new lines go under '## New in this build'; when that build is published the heading becomes '## Test build <stamp>' at the next round. Curly apostrophes only. The card opens once per device whenever the
 // text changes. Released notes live in notes_release.js.
 const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPhone':'Android'), name:'0.4.9 test build (newest first)', items:[
-  '## New in this build · Homes on phones',
+  '## New in this build · Homes, round 3',
+  'Starfall Lake: your island is a broad, uneven mass of rock with a thick layer of soil on top, instead of a thin floor on a pointed cone.',
+  'Canadian Rockies: the bank under the cabin is a rounded shoulder of ground that drops to the water at its rocky foot, instead of a straight wedge.',
+  'Ember Springs: the platform stands on a natural outcrop of basalt columns of different widths, under a timber sill.',
+  'Corporate Pond: the deck is a concrete pier on three wide columns with steel bracing, instead of six thin posts.',
+  'Midnight Deep and Florida Keys: the boats have shaped hulls, the trawler with a rising bow and a rounded stern, the skiff with a curved bottom and a raked stern.',
+  '## Test build 2026.12.01-0924 · Homes on phones',
   'On phones every home was sized for a bigger angler than the one standing there: doors, walls and seats now fit your angler, so the buildings no longer look too tall.',
   'Stonebrook River: the mill house’s windows no longer cover the door, and the fly fisher in the river stands further out, his line swinging and settling smoothly instead of looping across the bridge.',
   '## Test build 2026.12.01-0913 · Homes, round 2',

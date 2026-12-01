@@ -11,7 +11,7 @@ const FK = {
   /* the hull: sheer line, chine, bow; kind 0 flats skiff, 1 bay boat (taller bow), 2 jon boat (square, flat) */
   hull(o,kind,c){ const q=o.x, g=FK.geo(o), lit=HK.lit(o), y=g.y, wl=g.wl, rise=kind===1?H*.04:kind===2?H*.004:H*.024, bot=wl+H*(kind===2?.004:.008), fx=g.xb-(kind===2?W*.02:g.len*.22);
     const sheer=X=>y-rise*Math.pow(Math.max(0,(X-g.x0)/g.len),2.2);
-    q.save(); q.beginPath(); q.moveTo(g.x0,y); for(let X=g.x0;X<=g.xb;X+=4) q.lineTo(X,sheer(X)); if(kind===2){ q.lineTo(g.xb-W*.006,bot-H*.004); } else q.quadraticCurveTo(g.xb-W*.004,wl-H*.004,fx,bot); q.lineTo(g.x0+W*.004,bot); q.lineTo(g.x0,y); q.closePath();
+    q.save(); q.beginPath(); q.moveTo(g.x0,y); for(let X=g.x0;X<=g.xb;X+=4) q.lineTo(X,sheer(X)); if(kind===2){ q.lineTo(g.xb-W*.006,bot-H*.004); } else q.quadraticCurveTo(g.xb-W*.004,wl-H*.004,fx,bot); q.quadraticCurveTo(g.x0+g.len*.45,bot+H*.006,g.x0+W*.007,bot-H*.002); q.lineTo(g.x0,y); q.closePath(); /* a bottom with a little rocker and a raked transom, not a box (architecture note, 2026-12-01) */
     const hg=q.createLinearGradient(0,y,0,bot); hg.addColorStop(0,HK.n(o,HK.lt(c,.08))); hg.addColorStop(1,HK.n(o,HK.dk(c,.18))); q.fillStyle=hg; q.fill(); q.clip();
     q.fillStyle=HK.n(o,kind===2?HK.dk(c,.25):'#0a7090'); q.fillRect(g.x0,wl-H*.009,g.len+W*.01,H*.005); /* the boot stripe */
     if(kind===2){ q.strokeStyle=HK.n(o,HK.dk(c,.2)); q.lineWidth=1; q.beginPath(); for(let X=g.x0+W*.01;X<g.xb;X+=W*.012){ q.moveTo(X,y); q.lineTo(X,bot); } q.stroke(); } /* jon boat ribs */
@@ -24,7 +24,7 @@ const FK = {
     q.fillStyle=v3rgba(o.P.wMid||'#28c0c8',.55); q.fillRect(g.x0-2,wl,g.len+W*.02,H*.03); q.restore(); /* the sliver under the water, seen through it */
     /* where the hull sits in the water: its shadow on the flats, a darker line at the waterline, and a small bow wave curling off the stem */
     q.fillStyle=v3rgba('#04303a',.18); q.beginPath(); q.ellipse(g.x0+g.len*.5,wl+H*.022,g.len*.55,H*.012,0,0,7); q.fill();
-    q.fillStyle=v3rgba('#062a34',.35); q.fillRect(g.x0,wl-1,g.len*.86,2);
+    q.fillStyle=v3rgba('#062a34',.35); q.fillRect(g.x0+W*.007,wl-1,g.len*.86-W*.007,2); /* starts at the raked transom's foot (Codex DL-04) */
     q.strokeStyle=v3rgba('#ffffff',.6*(.5+.5*lit)); q.lineWidth=1.2; q.beginPath(); const bw=fx+W*.004; q.moveTo(bw-W*.012,wl+1); q.quadraticCurveTo(bw,wl-H*.004,bw+W*.008,wl+H*.001); q.moveTo(bw-W*.03,wl+H*.003); q.quadraticCurveTo(bw-W*.015,wl+H*.001,bw-W*.004,wl+H*.004); q.stroke();
     q.strokeStyle=HK.n(o,'#3a3a40'); q.lineWidth=Math.max(2.5,H*.005); q.beginPath(); q.moveTo(g.x0,y); for(let X=g.x0;X<=g.xb;X+=4) q.lineTo(X,sheer(X)); q.stroke(); HK.line(o,[g.x0,y+H*.004,g.xb-W*.01,sheer(g.xb-W*.01)+H*.004],v3rgba('#ffffff',.25*lit),1); /* rub rail and its highlight */
     q.fillStyle=HK.n(o,HK.dk(c,.45)); q.font=Math.round(H*.011)+'px sans-serif'; q.fillText('FL 7212 KY',g.x0+g.len*.68,y+(wl-y)*.55); /* registration */

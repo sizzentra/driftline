@@ -1,0 +1,82 @@
+{
+  "verdict": "problems_found",
+  "summary": "The Ember sill leaves gaps above several basalt columns, one Starfall crystal cluster is detached, and two boat details still use coordinates from before the hull changes. Saltmarsh, Ember, and Corporate now use the shared hfFinish pass for submerged geometry, which removes the duplicate treatment at its source. The supplied code shows no remaining hfSink calls or unbalanced canvas save and restore calls. The skiff’s outboard clamp still overlaps both the cowling and the raked transom.",
+  "not_checked": "Static review of the supplied files only. Artwork, actual phone rendering, trawler lettering width in the browser’s resolved font, and references outside the supplied files could not be verified. No regression tests were supplied.",
+  "findings": [
+    {
+      "id": "DL-01",
+      "kind": "confirmed_bug",
+      "severity": "important",
+      "category": "bug",
+      "file": "src/cw_bathhouse.js",
+      "line": 35,
+      "title": "The timber sill floats above several basalt columns",
+      "problem": "The new sill and the stepped column caps use independent heights. The sill leaves an open gap above the lower columns that are meant to carry it.",
+      "evidence": "src/cw_bathhouse.js:31 sets the column face at `y+HK.fh()+H*.006+((i*5)%4)*H*.006`. Line 33 raises its cap by `H*.004`. Line 35 draws the sill to `y+HK.fh()+Math.max(4,H*.008)` and adds a 1.5-unit shadow. For `i=3` at `H=1080`, the cap starts 21.6 units below the deck underside. Even counting the shadow, the sill ends 10.14 units below it, leaving an 11.46-unit gap.",
+      "failure_scenario": "On Ember Springs, every fourth column in the run has the lowest cap. At a scene height of 1080 the background shows through between those caps and the timber, breaking the intended contact between the sill and its supports.",
+      "suggestion": "Derive the tops of the load-bearing columns from the underside of the sill. Keep the stepped tops on the exposed outcrop beyond the deck.",
+      "regression_risk": "Extending every column to the sill would flatten the exposed outcrop. Limit the change to the columns that carry the deck.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-02",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "bug",
+      "file": "src/cw_observatory.js",
+      "line": 55,
+      "title": "One crystal cluster hangs clear of the new island outline",
+      "problem": "The pale cluster at 62% of the island’s width keeps its old base depth. The reshaped island ends above the entire base.",
+      "evidence": "src/cw_observatory.js:36–37 define the new underside. At `W=1920`, the quadratic around the cluster starts at normalized width `.585` and depth `.20H`, then moves right and upward toward `.6604` and `.17H`. Lines 55–56 set the cluster base at `.62` and `.20H`. Even its leftmost base corner is at about `.5994`, where the underside is already shallower than `.20H`. All three tips extend downward from that base.",
+      "failure_scenario": "At Starfall, the pale cluster just right of the island’s deepest section appears as a separate floating shard despite being drawn as a crystal growing from the rock.",
+      "suggestion": "Derive the cluster’s base from the underside curve and tuck it slightly into the rock. Preserve its existing color, length, and angle.",
+      "regression_risk": "A base placed too far inside the rock would hide the root or shorten the visible crystal.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-03",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "rule_violation",
+      "file": "src/cw_trawler.js",
+      "line": 20,
+      "title": "The forward fender hanger starts below the bulwark cap",
+      "problem": "The fender bodies still sit over the hull, but their hanger starts stayed at the old cap height after the sheer rose toward the bow.",
+      "evidence": "src/cw_trawler.js:18 draws the cap at `sy(X)-H*.002` with width `Math.max(3,H*.005)`. Line 20 still starts each hanger at `top-H*.008`. At `W=1920` and `H=1080`, the first hanger is exactly on a cap sample at `X=g.x0+96`. The cap center there is about `top-19.58`, and even its lower stroke edge is near `top-16.88`. The hanger begins at `top-8.64`, leaving about eight scene units between them.",
+      "failure_scenario": "On the Midnight Deep trawler, the forward tyre’s hanger starts partway down the bulwark with a visible gap to the rail.",
+      "suggestion": "Share the hull’s quadratic sheer geometry with the cap and hanger anchors. The cap and strake can use quadratic paths directly, which also removes the sampled approximation in `sy`.",
+      "regression_risk": "Keep the tyre centers and hanger endpoints at their current heights so the fenders retain their water clearance.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-04",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "bug",
+      "file": "src/cw_skiff.js",
+      "line": 25,
+      "title": "The skiff’s contact stripe extends behind the raked transom",
+      "problem": "The waterline stripe is painted outside the hull clip and still starts at the top of the transom. The new rake moves the actual stern edge farther forward at the waterline.",
+      "evidence": "src/cw_skiff.js:11–12 place the default hull’s transom between `(g.x0,y)` and `(g.x0+W*.007,wl+H*.006)`. With `wl=y+H*.075` from src/cv_homefmt.js:13, its edge at the waterline is `g.x0+W*.007*(.075/.081)`, about `g.x0+5.19` at `W=800`. src/cw_skiff.js:22 restores the clip, and line 25 then draws the stripe from `g.x0` across that gap.",
+      "failure_scenario": "The skiff shows a short dark line in open water behind the stern. The increased rake makes the overhang longer than it was with the previous outline.",
+      "suggestion": "Draw the hull contact stripe inside the existing hull clip and keep the independent shadow and bow wave outside it.",
+      "regression_risk": "Moving the stripe inside the clip changes its paint order relative to the shadow. Preserve its current opacity at the waterline.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-05",
+      "kind": "recommendation",
+      "severity": "minor",
+      "category": "complexity",
+      "file": "src/cw_observatory.js",
+      "line": 41,
+      "title": "Reuse the filled island path for its clip",
+      "problem": "Starfall allocates the same mapped points and constructs the same outline twice per cache repaint.",
+      "evidence": "src/cw_observatory.js:37 calls `UND.map` inside `body`. Lines 40–41 call `body(q)` before `q.fill()` and rebuild it immediately before `q.clip()`. Filling a Canvas 2D path leaves the current path available for clipping.",
+      "failure_scenario": "Each Starfall cache repaint repeats the point allocation and curve construction. The work is bounded to cache repaints.",
+      "suggestion": "Build and fill the path once, then call `q.save()` and `q.clip()` on that same path before painting the interior.",
+      "regression_risk": "Keep the clip immediately after the fill so another path operation cannot replace the current outline.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -42,3 +42,12 @@ Checks: the quick check passed except C32 hair (the character work). The maps st
 - DL-02, the false cast could still rise above the bridge's feet: **fixed.** It is kept low.
 - DL-03, a single window could run past the wall: **fixed.** The margin covers the trim, and no window is drawn when none fits.
 - DL-04, the arch haze ended in a hard edge: **fixed.** It fades out.
+
+## Round 3, STANDARD round 1 (`2026-12-01_093058_d8f36c_standard_r1.json`)
+- DL-01 (important), Ember's timber sill floated above the lower columns: **fixed.** Every column top sits flush under the sill.
+- DL-02, one Starfall crystal hung clear of the new outline: **fixed.**
+- DL-03, the trawler's forward fender hangers started below the risen sheer: **fixed.**
+- DL-04, the skiff's contact stripe ran behind the raked transom: **fixed.**
+- DL-05, Starfall's outline was computed twice: **fixed.**
+
+Checks: the quick check passed except C32 hair (the character work).

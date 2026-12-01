@@ -30,8 +30,11 @@ const SO = {
      sky"; it read as a dark wedge with a white slab on top and big identical spikes): an uneven top edge, layered rock that tapers unevenly to a
      rounded tip off centre, cracks and glowing mineral seams, small crystal clusters growing out of it, broken chunks drifting under it and hanging roots */
   ground(o){ const y=o.dockY, q=o.x, N=c0=>HK.n(o,c0), x0=HF.x0()-W*.012, xe=o.pw+W*.014, top=y+HK.fh()-H*.002, wd=xe-x0, mx=x0+wd*.6, tip=top+H*.21, r=v3rng(1414);
-    const body=p=>{ p.moveTo(x0,top); p.bezierCurveTo(x0-W*.008,top+H*.028,x0+wd*.05,top+H*.07,x0+wd*.18,top+H*.095); p.bezierCurveTo(x0+wd*.3,top+H*.12,x0+wd*.44,top+H*.16,mx-W*.014,tip-H*.012);
-      p.quadraticCurveTo(mx-W*.004,tip+H*.006,mx+W*.008,tip-H*.01); p.bezierCurveTo(x0+wd*.74,top+H*.16,x0+wd*.86,top+H*.1,xe-W*.004,top+H*.05); p.quadraticCurveTo(xe+W*.006,top+H*.024,xe,top); p.closePath(); };
+    /* the island's outline (architecture note, 2026-12-01: "the top surface looks too thin relative to the large angular underside. The
+       pointed rock shapes do not form a convincing continuous landmass"): a thick top that bulges out a little at both ends, then a broad,
+       lumpy, uneven underside, deepest off-centre, blunt rather than a cone */
+    const UND=[[0,.0],[-.012,.03],[.0,.06],[.07,.085],[.16,.105],[.27,.13],[.38,.165],[.47,.2],[.55,.21],[.62,.19],[.71,.15],[.8,.12],[.88,.095],[.95,.06],[1.012,.035],[1,0]];
+    const pts=UND.map(([u,d],i)=>[x0+wd*u+(i%3-1)*W*.002,top+H*d]) /* mapped once (Codex DL-05) */, body=p=>{ p.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length-1;i++){ const mxp=(pts[i][0]+pts[i+1][0])/2, myp=(pts[i][1]+pts[i+1][1])/2; p.quadraticCurveTo(pts[i][0],pts[i][1],mxp,myp); } p.lineTo(pts[pts.length-1][0],pts[pts.length-1][1]); p.closePath(); };
     // drifting broken chunks first (behind the island)
     for(const [fx,dy,s] of [[.42,.235,.012],[.66,.255,.008],[.52,.29,.006]]){ const cx=x0+wd*fx, cy=top+H*dy, sz=H*s; HK.poly(o,[cx-sz,cy-sz*.3,cx-sz*.2,cy-sz,cx+sz*.9,cy-sz*.5,cx+sz*.6,cy+sz*.8,cx-sz*.5,cy+sz*.6],N('#3a2e4c')); HK.line(o,[cx-sz*.2,cy-sz,cx+sz*.9,cy-sz*.5],v3rgba('#b8a8e0',.45),1); }
     q.fillStyle=N('#3a2d4c'); q.beginPath(); body(q); q.fill();
@@ -39,6 +42,9 @@ const SO = {
       // layered strata, curving down with the island, lighter toward the lit top
       const bands=['#5e4f76','#544468','#4a3c5e','#433655','#3c304d','#352a45'];
       for(let k=0;k<bands.length;k++){ const by=top+H*(.012+k*.03); q.fillStyle=N(bands[k]); q.beginPath(); q.moveTo(x0-W*.02,by); for(let i=0;i<=10;i++){ const xx=x0-W*.02+(wd+W*.04)*i/10; q.lineTo(xx,by+Math.sin(i*1.3+k*2.1)*H*.004+H*.012*Math.sin(i/10*Math.PI)); } q.lineTo(xe+W*.02,tip+H*.05); q.lineTo(x0-W*.02,tip+H*.05); q.closePath(); q.fill(); }
+      // a thick cap of dark soil under the floor, so the island has a real top and the observatory stands in it: its foot wavy where it meets the rock, a few roots running down
+      { const sb=X=>top+H*(.034+.006*Math.sin(X*.05)+.004*Math.sin(X*.13)); q.fillStyle=N('#4a3a3a'); q.beginPath(); q.moveTo(x0-W*.02,top-2); for(let X=x0-W*.02;X<=xe+W*.02;X+=4) q.lineTo(X,sb(X)); q.lineTo(xe+W*.02,top-2); q.closePath(); q.fill();
+        q.fillStyle=N('#5a4846'); q.fillRect(x0-W*.02,top,wd+W*.04,H*.008); q.strokeStyle=N('#3a2c2c'); q.lineWidth=Math.max(1,H*.0016); q.beginPath(); for(let i=0;i<9;i++){ const X=x0+wd*(.06+i*.11), Y=sb(X); q.moveTo(X,Y-H*.006); q.quadraticCurveTo(X+W*.004,Y+H*.01,X-W*.002,Y+H*.022); } q.stroke(); }
       // cracks and glowing mineral seams
       q.strokeStyle=N('#261d34'); q.lineWidth=Math.max(1,H*.0016); q.beginPath(); for(let i=0;i<5;i++){ let cx=x0+wd*(.15+i*.17), cy=top+H*(.03+r()*.02); q.moveTo(cx,cy); for(let s=0;s<4;s++){ cx+=(r()-.5)*W*.01; cy+=H*(.012+r()*.012); q.lineTo(cx,cy); } } q.stroke();
       q.strokeStyle=v3rgba('#9ae8ff',.55); q.lineWidth=Math.max(.8,H*.0012); q.beginPath(); for(let i=0;i<3;i++){ const sx=x0+wd*(.28+i*.2), sy=top+H*(.06+i*.025); q.moveTo(sx,sy); q.quadraticCurveTo(sx+W*.012,sy+H*.006,sx+W*.022,sy-H*.002); } q.stroke();
@@ -46,7 +52,7 @@ const SO = {
       q.strokeStyle=v3rgba('#c8b8f0',.35); q.lineWidth=Math.max(1,H*.002); q.beginPath(); q.moveTo(xe-W*.002,top+H*.004); q.quadraticCurveTo(xe+W*.004,top+H*.026,xe-W*.006,top+H*.05); q.stroke();
     q.restore();
     // small crystal clusters growing out of the underside (different sizes and angles, never a row of identical spikes)
-    for(const [fx,fy,l,a,col] of [[.3,.105,.028,-.25,'#b88aff'],[.47,.15,.04,.12,'#7ae0ff'],[.55,.18,.022,-.1,'#b88aff'],[.72,.12,.03,.3,'#7ae0ff'],[.62,.2,.016,.0,'#d0b0ff']]){ const cx=x0+wd*fx, cy=top+H*fy, L2=H*l;
+    for(const [fx,fy,l,a,col] of [[.3,.105,.028,-.25,'#b88aff'],[.47,.15,.04,.12,'#7ae0ff'],[.55,.18,.022,-.1,'#b88aff'],[.72,.12,.03,.3,'#7ae0ff'],[.62,.165,.016,.0,'#d0b0ff'] /* inside the new outline (Codex DL-02) */]){ const cx=x0+wd*fx, cy=top+H*fy, L2=H*l;
       for(let j=0;j<3;j++){ const aj=a+(j-1)*.35, len=L2*(j===1?1:.6), wb=W*(j===1?.0045:.003); const ex=cx+Math.sin(aj)*len, ey=cy+Math.cos(aj)*len; HK.poly(o,[cx-wb,cy,ex,ey,cx+wb,cy],v3rgba(col,.88)); HK.line(o,[cx-wb*.3,cy,ex,ey],v3rgba('#ffffff',.45),1); } }
     // roots hanging from the top edge, a little glow at their ends
     q.strokeStyle=N('#4a3a30'); q.lineWidth=Math.max(1,H*.0015); q.beginPath(); for(const [fx,len] of [[.06,.06],[.12,.09],[.9,.05],[.96,.07]]){ const rx=x0+wd*fx; q.moveTo(rx,top+H*.008); q.quadraticCurveTo(rx+W*.006,top+H*len*.6,rx-W*.002,top+H*len); } q.stroke();

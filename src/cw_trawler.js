@@ -8,14 +8,16 @@
 const MT = {
   geo(o){ const xs=o.pw+W*.008, x0=Math.min(HF.x0(),0)-W*.02, y=o.dockY, wl=o.wl, bw=H*.034; return {x0,xs,y,wl,bw,len:xs-x0,h0:Math.max(HF.x0(),0)+W*.006}; },
   hull(o,kind,c){ const q=o.x, g=MT.geo(o), lit=HK.lit(o), y=g.y, wl=g.wl, top=y-g.bw, bot=wl+H*.03;
-    q.save(); q.beginPath(); q.moveTo(g.x0,top-H*.01); q.lineTo(g.xs-W*.01,top); q.lineTo(g.xs,top+H*.01); q.lineTo(g.xs-W*.006,bot); q.lineTo(g.x0,bot+H*.01); q.closePath();
+    /* a sheer that rises toward the bow (off the left edge), a rounded counter stern, a bottom deepening forward; not a box (architecture note, 2026-12-01) */
+    q.save(); q.beginPath(); q.moveTo(g.x0,top-H*.03); q.quadraticCurveTo(g.x0+g.len*.55,top+H*.002,g.xs-W*.02,top); q.quadraticCurveTo(g.xs+W*.004,top+H*.004,g.xs+W*.002,(top+wl)/2); q.quadraticCurveTo(g.xs-W*.002,wl,g.xs-W*.03,bot); q.quadraticCurveTo(g.x0+g.len*.5,bot+H*.012,g.x0,bot+H*.03); q.closePath();
     q.fillStyle=HK.n(o,kind===2?'#5a4030':c); q.fill(); q.clip();
     if(kind===2){ q.strokeStyle=HK.n(o,'#3a2a1c'); q.lineWidth=1; q.beginPath(); for(let Y=top+H*.01;Y<y;Y+=H*.008){ q.moveTo(g.x0,Y); q.lineTo(g.xs,Y); } q.stroke(); q.fillStyle=HK.n(o,c); q.fillRect(g.x0,y,g.len,bot-y); } /* a wooden bulwark on a steel hull */
     q.fillStyle=HK.n(o,'#8a2a22'); q.fillRect(g.x0,wl-H*.006,g.len+W*.01,H*.04); q.fillStyle=HK.n(o,HK.lt(c,.1)); q.fillRect(g.x0,y-H*.003,g.len,H*.004); /* red antifouling, the deck line */
     const rs=kind===1?.55:.25; for(let X=g.x0+W*.02;X<g.xs-W*.01;X+=W*.03){ HK.rect(o,X,top+H*.012,W*.012,H*.01,'#1a1c20'); const rg=q.createLinearGradient(0,top+H*.022,0,wl); rg.addColorStop(0,v3rgba('#8a4a2a',rs+.15)); rg.addColorStop(1,v3rgba('#8a4a2a',0)); q.fillStyle=rg; q.fillRect(X+W*.003,top+H*.022,W*.005,wl-top-H*.03); } /* freeing ports and rust streaks */
     q.fillStyle=v3rgba(o.P.wMid||'#2a4256',.6); q.fillRect(g.x0-2,wl,g.len+W*.02,H*.05); q.restore();
-    HK.rect(o,g.x0,top-H*.012,g.len-W*.01,H*.005,HK.dk(c,.3)); /* bulwark cap */
-    for(let X=g.x0+W*.05;X<g.xs-W*.02;X+=W*.06){ HK.line(o,[X,top-H*.008,X,y+H*.012],'#2a2a2e',1); HK.ell(o,X,y+H*.026,W*.008,H*.014,'#1a1a1c'); HK.ell(o,X,y+H*.026,W*.004,H*.007,'#3a3a3e'); } /* old tyres hung as fenders */
+    { const sy=X=>{ const t=(X-g.x0)/(g.xs-W*.02-g.x0); return (1-t)*(1-t)*(top-H*.03)+2*t*(1-t)*(top+H*.002)+t*t*top; }; q.strokeStyle=HK.n(o,HK.dk(c,.3)); q.lineWidth=Math.max(3,H*.005); q.beginPath(); for(let X=g.x0;X<=g.xs-W*.02;X+=6) X===g.x0?q.moveTo(X,sy(X)-H*.002):q.lineTo(X,sy(X)-H*.002); q.stroke();
+      q.strokeStyle=HK.n(o,HK.dk(c,.4)); q.lineWidth=Math.max(2,H*.004); q.beginPath(); for(let X=g.x0;X<=g.xs-W*.02;X+=6){ const Y=sy(X)+(y-sy(X))*.55+H*.012; X===g.x0?q.moveTo(X,Y):q.lineTo(X,Y); } q.stroke(); } /* the bulwark cap along the sheer, and a rubbing strake */
+    for(let X=g.x0+W*.05;X<g.xs-W*.02;X+=W*.06){ HK.line(o,[X,(t=>(1-t)*(1-t)*(top-H*.03)+2*t*(1-t)*(top+H*.002)+t*t*top)((X-g.x0)/(g.xs-W*.02-g.x0))+H*.004,X,y+H*.012] /* hung from the cap where the sheer is (Codex DL-03) */,'#2a2a2e',1); HK.ell(o,X,y+H*.026,W*.008,H*.014,'#1a1a1c'); HK.ell(o,X,y+H*.026,W*.004,H*.007,'#3a3a3e'); } /* old tyres hung as fenders */
     q.fillStyle=HK.n(o,'#f4eccc'); q.font='bold '+Math.round(H*.012)+'px sans-serif'; q.fillText('NORTHERN STAR  KR-114',g.xs-W*.15,(y+wl)/2+H*.012);
     o.low=Math.max(o.low==null?-1e9:o.low,y-H*.004); },
   /* the wheelhouse forward: a towering boxy house with a row of dark raked windows, a low pilothouse, or an open helm with a spray screen */

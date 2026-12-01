@@ -26,8 +26,13 @@ const CO = {
     o.top=Math.min(o.top==null?o.dockY-H*.23:o.top,y0-H*.04); o.low=Math.max(o.low==null?-1e9:o.low,y0+t); },
   /* the plaza edge: a concrete coping and a planter with clipped shrubs, steel columns into the pool, a coffee cup left on the deck */
   ground(o){ const y=o.dockY, wl=o.wl, q=o.x, N=c0=>HK.n(o,c0), x0=HF.x0(), under=y+HK.fh();
-    for(let i=0;i<=5;i++){ const px=x0+(o.pw-x0)*(.04+.92*i/5); q.fillStyle=N('#5a6470'); q.fillRect(px-W*.003,under,W*.006,wl+H*.15-under); q.fillStyle=v3rgba('#ffffff',.2); q.fillRect(px-W*.003,under,1.5,wl+H*.15-under); }
-    for(let i=0;i<=5;i++){ const px=x0+(o.pw-x0)*(.04+.92*i/5); hfSink(q,o.P,wl,px-W*.003,px+W*.003,wl+H*.15); } /* post by post, never over the open water between them (Codex DL-01) */ /* fading out with depth like the water (overnight 2026-12-01) */ /* the columns under the water */
+    /* a concrete pier, not a slab on sticks (architecture note, 2026-12-01: "thin, rectangular ... supports are tall and regular"): a deep
+       concrete edge beam under the deck carried on three wide columns, under the pavilion's ends and the deck's end, with steel cross
+       bracing between them; under the water they fade with the rest of the home (hfFinish) */
+    { const g0=CO.geo(o), bh=Math.max(6,H*.02), cwid=Math.max(8,W*.013), xs=[Math.max(x0+cwid/2,g0.x0+W*.01),g0.x1-W*.004,o.pw-cwid/2-W*.002];
+      for(let i=0;i+1<xs.length;i++){ q.strokeStyle=N('#4a5260'); q.lineWidth=Math.max(1.5,H*.003); q.beginPath(); q.moveTo(xs[i],under+bh); q.lineTo(xs[i+1],wl-H*.01); q.moveTo(xs[i+1],under+bh); q.lineTo(xs[i],wl-H*.01); q.stroke(); }
+      for(const px of xs){ q.fillStyle=N('#9a9ea4'); q.fillRect(px-cwid/2,under,cwid,wl+H*.15-under); q.fillStyle=v3rgba('#ffffff',.25); q.fillRect(px-cwid/2,under,2,wl+H*.15-under); q.fillStyle=v3rgba('#000000',.18); q.fillRect(px+cwid*.2,under,cwid*.3,wl+H*.15-under); o.posts.push({x:px,w:cwid}); }
+      q.fillStyle=N('#b4b8bc'); q.fillRect(x0,under,o.pw-x0,bh); q.fillStyle=v3rgba('#ffffff',.3); q.fillRect(x0,under,o.pw-x0,1.5); q.fillStyle=v3rgba('#000000',.25); q.fillRect(x0,under+bh-1.5,o.pw-x0,1.5); for(let X=x0+W*.05;X<o.pw;X+=W*.05) q.fillRect(X,under,1,bh); } /* the edge beam with its formwork joints */
     const g=CO.geo(o), px=g.x1+W*.035; HK.rect(o,px,y-H*.022,W*.03,H*.022,'#9a9a98'); HK.rect(o,px,y-H*.022,W*.03,2,'#c8c8c4'); for(let k=0;k<3;k++) HK.ell(o,px+W*(.006+k*.009),y-H*.028,W*.006,H*.009,'#3a7a3a'); /* a planter with clipped box shrubs */
     HK.rect(o,o.pw-W*.012,y-H*.012,W*.006,H*.012,'#f4f6f8'); HK.rect(o,o.pw-W*.012,y-H*.009,W*.006,H*.004,'#8a5a3a'); /* a coffee cup */ }
 };

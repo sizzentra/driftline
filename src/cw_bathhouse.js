@@ -25,8 +25,15 @@ const EB = {
     HK.ell(o,x+w/2,y-H*.024,w*.42,H*.004,s===2?'#ffc04a':c); for(let i=0;i<4;i++) HK.circ(o,x+w*(.2+i*.2),y-H*.04-(i%2)*H*.012,H*.008,v3rgba('#f0e8e4',.2)); },
   /* under it: hexagonal basalt columns rising from the hot water, stepped tops, a mineral crust at the waterline */
   ground(o){ const y=o.dockY, wl=o.wl, q=o.x, N=c0=>HK.n(o,c0), x0=HF.x0(), xe=o.pw+W*.02, cw=W*.014, r=v3rng(29);
-    for(let X=x0,i=0;X<xe;X+=cw,i++){ const top=y+HK.fh()-(i%3)*H*.004; q.fillStyle=N(i%2?'#3a2e30':'#2a2024'); q.fillRect(X,top,cw-1,wl+H*.15-top); q.fillStyle=N("#4a3a3a"); q.fillRect(X,top,cw-1,H*.004); q.fillStyle=v3rgba("#000000",.25); q.fillRect(X+cw*.6,top,cw*.3,wl+H*.15-top); } /* the columns */
+    /* the columns: a natural outcrop of basalt, not a wall (architecture note, 2026-12-01: "a large dark vertical wall ... featureless"):
+       columns of varied width and tone, each a lit face and a shaded face, their tops stepping, a cap catching the light, horizontal
+       cooling cracks; the deck rests on a timber sill laid across them */
+    for(let X=x0,i=0;X<xe;i++){ const w0=cw*(.75+((i*7)%5)*.12), top=y+HK.fh()+Math.max(4,H*.008) /* every column carries the sill: tops flush under it (Codex DL-01); the stepping shows past the deck's end */, base=['#4a3c3e','#3e3234','#463a3a','#382c2e'][i%4];
+      q.fillStyle=N(base); q.fillRect(X,top,w0-1,wl+H*.15-top); q.fillStyle=N(mix(base,'#a08070',.18)); q.fillRect(X,top,w0*.38,wl+H*.15-top); q.fillStyle=v3rgba("#000000",.28); q.fillRect(X+w0*.7,top,w0*.3-1,wl+H*.15-top);
+      q.fillStyle=N(mix(base,'#c8a088',.3)); q.beginPath(); q.moveTo(X,top); q.lineTo(X+w0*.2,top-H*.004); q.lineTo(X+w0*.8,top-H*.004); q.lineTo(X+w0-1,top); q.closePath(); q.fill();
+      q.fillStyle=v3rgba('#000000',.3); for(let yy=top+H*(.02+((i*3)%4)*.008);yy<wl;yy+=H*(.028+((i*11)%3)*.01)) q.fillRect(X,yy,w0-1,1); X+=w0; }
+    q.fillStyle=N('#5a4434'); q.fillRect(x0,y+HK.fh(),xe-x0-W*.01,Math.max(4,H*.008)); q.fillStyle=v3rgba('#000000',.3); q.fillRect(x0,y+HK.fh()+Math.max(4,H*.008),xe-x0-W*.01,1.5); /* the timber sill the deck rests on */
     q.fillStyle=N('#c8b890'); for(let X=x0;X<xe;X+=W*.006) q.fillRect(X,wl-H*.004+r()*H*.003,W*.004,H*.003); /* mineral crust */
-    hfSink(q,o.P,wl,x0,xe,wl+H*.15); /* the columns stand shoulder to shoulder, so one cover up to the last of them (Codex DL-01) */ /* fading out with depth like the water (overnight 2026-12-01) */ /* the columns below the waterline seen through the water */
+    /* under the water the columns fade with the rest of the home (hfFinish) */ /* the columns stand shoulder to shoulder, so one cover up to the last of them (Codex DL-01) */ /* fading out with depth like the water (overnight 2026-12-01) */ /* the columns below the waterline seen through the water */
     for(let k=0;k<3;k++){ const sx=xe-W*.01+k*W*.006; q.fillStyle=N('#2a2024'); q.fillRect(sx,y+HK.fh()+k*H*.02,W*.006,Math.max(0,wl-y-HK.fh()-k*H*.02)); } /* columns stepping down past the deck's end */ }
 };
