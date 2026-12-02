@@ -1,0 +1,598 @@
+diff --git a/src/ak_side.js b/src/ak_side.js
+index b90f2a8..991b9d1 100644
+--- a/src/ak_side.js
++++ b/src/ak_side.js
+@@ -9,26 +9,26 @@
+ // ---------- body silhouettes ----------
+ // front edge of the torso at height y (used to place buttons, zips and ties on the chest)
+ function sideFront(y,f){ const bb=A3BELLY*2.0;
+-  if(f){ if(y<-42.4) return 3.4+(y+46.9)/4.5*3.0; if(y<-33.2) return 6.4+Math.sin((y+42.4)/9.2*Math.PI)*1.5-(y+42.4)/9.2*.8; return 5.6+bb*.6+(y+33.2)/9.6*(.6+bb*.4); }
++  if(f){ if(y<-42.4) return 3.4+(y+46.9)/4.5*3.0; if(y<-33.2) return 6.4+Math.sin((y+42.4)/9.2*Math.PI)*(1.5+(A3SHAPE.bu||0)*.9)-(y+42.4)/9.2*.8; return 5.6+bb*.6+(y+33.2)/9.6*(.6+bb*.4); }
+   if(y<-43) return 3.4+(y+46.9)/3.9*2.9; if(y<-35) return 6.3+A3SHAPE.ch*.85+(y+43)/8*.1+bb*.4*(y+43)/8; return 6.4+bb*.8+Math.sin((y+35)/11.4*Math.PI)*(.4+bb*1.2)-(y+35)/11.4*(.2+bb*.3); }
+ function sideTorsoPath(c,f){ const bb=A3BELLY*2.0; c.beginPath();
+   c.moveTo(-4.6,-46.9);
+-  c.bezierCurveTo(-6.6-A3SHAPE.bk*.5,-46.5,-7.3-A3SHAPE.bk,-43.6,-7.1-A3SHAPE.bk,-40.6);   // over the shoulder blade
+-  c.bezierCurveTo(-6.9-A3SHAPE.bk*.6,-36.6,-5.9+A3SHAPE.wa,-33.6,-6+A3SHAPE.wa,-30.2);     // in at the small of the back
+-  c.bezierCurveTo(-6.1-A3SHAPE.se*.5,-27.4,-7-A3SHAPE.se,-25.4,-6.9-A3SHAPE.se*.6,-23.6);     // out over the seat
++  c.bezierCurveTo(-6-A3SHAPE.bk*.5,-46.6,-6.45-A3SHAPE.bk*.8,-44.2,-6.4-A3SHAPE.bk*.8,-40.6);   // over the shoulder blade: a gentle round, not a hump (2026-11-30)
++  c.bezierCurveTo(-6.35-A3SHAPE.bk*.6,-37,-6.15+A3SHAPE.wa*.6,-33.6,-6.15+A3SHAPE.wa*.6,-30.2);     // only slightly in at the small of the back
++  c.bezierCurveTo(-6.2-A3SHAPE.se*.3,-27.6,-6.5-A3SHAPE.se*.6,-25.4,-6.5-A3SHAPE.se*.4,-23.6);     // down into the pelvis
+   c.lineTo(6.2+bb*.5,-23.6);
+-  if(f){ c.bezierCurveTo(6.6+bb*1.2,-26.5,6.3+bb*1.6,-30.5,5.6+bb*.6-A3SHAPE.wa*.4,-33.2); c.bezierCurveTo(7.9+A3SHAPE.ch*.7,-34.4,8.3+A3SHAPE.ch*.7,-39.6,6.4,-42.4); c.bezierCurveTo(5.4,-44.2,4.4,-46.2,3.4,-46.9); }
+-  else { c.bezierCurveTo(6.8+bb*1.5,-26.8,7+bb*2.1-A3SHAPE.wa*.4,-31.6,6.4+bb*.8-A3SHAPE.wa*.5,-35); c.bezierCurveTo(6.9+A3SHAPE.ch,-38.8,6.6+A3SHAPE.ch*.8,-43.2,3.4,-46.9); }
+-  c.quadraticCurveTo(-.6,-48.3,-4.6,-46.9); c.closePath(); }
++  if(f){ c.bezierCurveTo(6.6+bb*1.2,-26.5,6.3+bb*1.6,-30.5,5.6+bb*.6-A3SHAPE.wa*.4,-34); { const bu=A3SHAPE.bu||0, cx=8.4+A3SHAPE.ch*.7+bu*1.15+bb*.4, px=7.2+bu*.3; c.bezierCurveTo(7.2+A3SHAPE.ch*.5+bu*.8+bb*.55,-35.2,cx,-38.6,px,-41.6); c.bezierCurveTo(px+(px-cx)*.75,-41.6-3*.75,4.6,-46.4,3.4,-46.9); } /* smooth over the top of the bust: the curve leaves the bust point the way it came in, no corner (base bodies, 2026-12-01) */ /* the bust sits high on the chest, under the arm\x27s shoulder (2026-11-30) */ }
++  else { c.bezierCurveTo(6.8+bb*1.5,-26.8,7+bb*2.1-A3SHAPE.wa*.4,-31.6,6.4+bb*.8-A3SHAPE.wa*.5,-35); c.bezierCurveTo(6.9+A3SHAPE.ch+bb*.65,-38.8,6.6+A3SHAPE.ch*.8+bb*.35,-43.2,3.4,-46.9); } /* a fuller body carries its fullness up into the chest, so the belly is not a pouch on a flat front (2026-11-30) */
++  c.bezierCurveTo(2.2,-48.3,-2.2,-48.9,-4.6,-46.9); c.closePath(); }
+ function sideCoatPath(c,f,hemY){ const bb=A3BELLY*2.0; c.beginPath();
+   c.moveTo(-4.8,-47.1);
+-  c.bezierCurveTo(-6.9-A3SHAPE.bk*.5,-46.6,-7.6-A3SHAPE.bk,-43.6,-7.4-A3SHAPE.bk,-40.6);
+-  c.bezierCurveTo(-7.2-A3SHAPE.bk*.6,-36.6,-6.4+A3SHAPE.wa*.5,-33.6,-6.6+A3SHAPE.wa*.5,-30.2);
++  c.bezierCurveTo(-6.2-A3SHAPE.bk*.5,-46.8,-6.75-A3SHAPE.bk*.8,-44.2,-6.7-A3SHAPE.bk*.8,-40.6);
++  c.bezierCurveTo(-6.65-A3SHAPE.bk*.6,-37,-6.55+A3SHAPE.wa*.4,-33.6,-6.6+A3SHAPE.wa*.4,-30.2);
+   c.bezierCurveTo(-6.8-A3SHAPE.se*.5,-27,-7.6-A3SHAPE.se,-24,-8.3-A3SHAPE.se*.6,hemY);
+   c.quadraticCurveTo(0,hemY+1.4,7.7+bb*.8,hemY);
+-  if(f){ c.bezierCurveTo(7.1+bb*1.2,-24,6.7+bb*1.6,-30.5,6+bb*.6,-33.2); c.bezierCurveTo(8.2+A3SHAPE.ch*.7,-34.4,8.6+A3SHAPE.ch*.7,-39.6,6.7,-42.4); c.bezierCurveTo(5.6,-44.3,4.6,-46.3,3.6,-47.1); }
+-  else { c.bezierCurveTo(7.3+bb*1.5,-25,7.4+bb*2.1,-31.6,6.8+bb*.8,-35); c.bezierCurveTo(7.3+A3SHAPE.ch,-38.8,6.9+A3SHAPE.ch*.8,-43.4,3.6,-47.1); }
+-  c.quadraticCurveTo(-.6,-48.6,-4.8,-47.1); c.closePath(); }
++  if(f){ c.bezierCurveTo(7.1+bb*1.2,-24,6.7+bb*1.6,-30.5,6+bb*.6,-34); { const bu=A3SHAPE.bu||0, cx=8.7+A3SHAPE.ch*.7+bu*1.15, px=7.5+bu*.3; c.bezierCurveTo(7.5+A3SHAPE.ch*.5+bu*.8,-35.2,cx,-38.6,px,-41.6); c.bezierCurveTo(px+(px-cx)*.75,-41.6-3*.75,4.8,-46.4,3.6,-47.1); } }
++  else { c.bezierCurveTo(7.3+bb*1.5,-25,7.4+bb*2.1,-31.6,6.8+bb*.8,-35); c.bezierCurveTo(7.3+A3SHAPE.ch+bb*.65,-38.8,6.9+A3SHAPE.ch*.8+bb*.35,-43.4,3.6,-47.1); }
++  c.bezierCurveTo(2.3,-48.5,-2.3,-49.1,-4.8,-47.1); c.closePath(); }
+ a3TorsoPath=sideTorsoPath; a3CoatPath=sideCoatPath;
+ 
+ // ---------- outfits ----------
+@@ -46,21 +46,21 @@ const SIDE_OUT=(()=>{
+   const pocket=(c,x,y,w,h,cl,flap,btn)=>{ c.fillStyle=cl; c.beginPath(); c.roundRect?c.roundRect(x,y,w,h,.5):c.rect(x,y,w,h); c.fill(); c.fillStyle=flap; c.beginPath(); c.moveTo(x-.2,y-.3); c.lineTo(x+w+.2,y-.3); c.lineTo(x+w+.1,y+1.2); c.quadraticCurveTo(x+w/2,y+1.7,x-.1,y+1.2); c.closePath(); c.fill(); if(btn) dot(c,x+w/2,y+1,.3,btn); };
+   // a collar standing around the neck, seen from the side: higher at the back, dipping at the throat
+   const collar=(c,cl,edge,front)=>{ c.fillStyle=cl; c.beginPath(); c.moveTo(-4.8,-46.6); c.quadraticCurveTo(-4.4,-49.4,-2.4,-49.6); c.quadraticCurveTo(1.6,-48.6,front||3.8,-46.6); c.quadraticCurveTo(.4,-46.9,-4.8,-46.6); c.fill(); if(edge) line(c,[[-4.4,-48.9],[-2.4,-49.5],[1.6,-48.5],[(front||3.8)-.2,-46.7]],edge,.35); };
+-  const hemBand=(c,f,y,h,cl,rib)=>{ clipT(c,f,()=>{ c.fillStyle=cl; c.fillRect(-9,y,19,h); if(rib){ c.strokeStyle=rib; c.lineWidth=.28; for(let x=-8.6;x<9;x+=1.1){ c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+h); c.stroke(); } } }); };
++  const hemBand=(c,f,y,h,cl,rib)=>{ clipT(c,f,()=>{ c.fillStyle=cl; c.fillRect(-12,y,28,h); if(rib){ c.strokeStyle=rib; c.lineWidth=.28; for(let x=-8.6;x<9;x+=1.1){ c.beginPath(); c.moveTo(x,y); c.lineTo(x,y+h); c.stroke(); } } }); };
+   return {
+     vest(c,lk,D,f){ const col=D(H(lk,'#6a7a4a')), d2=D(sh(H(lk,'#6a7a4a'),.22)), d3=D(sh(H(lk,'#6a7a4a'),.38));
+       clipT(c,f,()=>{ c.fillStyle=col; c.beginPath(); c.moveTo(-9,-50); c.lineTo(2.6,-50); for(let y=-46;y<=-22;y+=2) c.lineTo(sideFront(y,f)-1.1,y); c.lineTo(-9,-22); c.closePath(); c.fill();
+         pocket(c,.6,-39,3.6,3.8,d2,d3,D('#d8c090')); pocket(c,-.4,-31.4,4.2,3.6,d2,d3,D('#d8c090'));
+         frontSeam(c,f,1.5,-45,-23,D('#e8d8a0'),.32,[.8,.7]); dot(c,-3.6,-41,.9,D('#c8c8d0')); dot(c,-3.6,-41,.45,D('#8a8a96')); }); },
+     lifejacket(c,lk,D,f){ const col=D(H(lk,'#ff7a2a')), d2=D(sh(H(lk,'#ff7a2a'),.25)), k=D('#262630');
+-      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-9,-50,19,28); c.fillStyle=d2; { const pz=[]; for(let y=-46;y<=-22;y+=1) pz.push([sideFront(y,f)-1.6,y]); c.lineWidth=2.2; c.strokeStyle=d2; c.beginPath(); pz.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke(); }
++      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-12,-50,28,28); c.fillStyle=d2; { const pz=[]; for(let y=-46;y<=-22;y+=1) pz.push([sideFront(y,f)-1.6,y]); c.lineWidth=2.2; c.strokeStyle=d2; c.beginPath(); pz.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y)); c.stroke(); }
+         for(const y of [-41,-35.4,-29.4]){ line(c,[[-7,y],[-4,y+.8],[-1.6,y]],d2,.45); line(c,[[1.2,y],[4,y+.8],[7.2,y]],d2,.45); }
+-        c.fillStyle=k; c.fillRect(-9,-34.6,19,1.8); c.fillRect(-9,-28.8,19,1.8);
++        c.fillStyle=k; c.fillRect(-12,-34.6,28,1.8); c.fillRect(-12,-28.8,28,1.8);
+         for(const y of [-35.2,-29.4]){ const x=sideFront(y+.9,f)-2.6; c.fillStyle=D('#c8c8d0'); c.fillRect(x,y,2,3); c.fillStyle=k; c.fillRect(x+.5,y+.8,1,1.4); }
+         c.fillStyle='rgba(255,255,255,.75)'; c.fillRect(-6.4,-44,2.6,.9); });
+       c.fillStyle=col; c.beginPath(); c.moveTo(-5,-46.4); c.quadraticCurveTo(-4.6,-50,-2,-50); c.quadraticCurveTo(2.4,-49.4,4.2,-46.6); c.quadraticCurveTo(0,-47.6,-5,-46.4); c.fill(); line(c,[[-4.6,-48],[-2,-49.6],[3.4,-47.4]],d2,.35); },
+     hoodie(c,lk,D,f){ const col=D(H(lk,'#d8a020')), d2=D(sh(H(lk,'#d8a020'),.22));
+-      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-9,-50,19,28);
++      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-12,-50,28,28);
+         c.fillStyle=d2; c.beginPath(); c.moveTo(1,-33.6); c.quadraticCurveTo(2.2,-28,1.2,-26.4); c.lineTo(9,-26.4); c.lineTo(9,-33.6); c.closePath(); c.fill(); line(c,[[1.2,-33.4],[2.4,-29.6],[1.4,-26.6]],D(sh(H(lk,'#d8a020'),.4)),.35); });
+       hemBand(c,f,-25,1.4,d2);
+       // the hood lies bunched at the back of the neck
+@@ -74,17 +74,17 @@ const SIDE_OUT=(()=>{
+         pocket(c,-1.2,-27.6,4.4,4.4,d2,d3); line(c,[[-7.2,-20],[7.4,-20]],d2,.3); });
+       collar(c,col,d3,4.2); },
+     overalls(c,lk,D,f){ const den=D(H(lk,'#3a6f9a')), d2=D(sh(H(lk,'#3a6f9a'),.22)), gold=D('#f2cf5a');
+-      clipT(c,f,()=>{ c.fillStyle=den; c.fillRect(-9,-26.4,19,4); c.beginPath(); c.moveTo(1.6,-38.6); for(let y=-38.6;y<=-23;y+=1.4) c.lineTo(sideFront(y,f)+.4,y); c.lineTo(-1,-23); c.quadraticCurveTo(.4,-31,1.6,-38.6); c.fill();
++      clipT(c,f,()=>{ c.fillStyle=den; c.fillRect(-12,-26.4,28,4); c.beginPath(); c.moveTo(1.6,-38.6); for(let y=-38.6;y<=-23;y+=1.4) c.lineTo(sideFront(y,f)+.4,y); c.lineTo(-1,-23); c.quadraticCurveTo(.4,-31,1.6,-38.6); c.fill();
+         c.fillStyle=d2; c.beginPath(); c.roundRect?c.roundRect(2.6,-35,3,3.4,.4):c.rect(2.6,-35,3,3.4); c.fill(); line(c,[[2.6,-35],[5.6,-35],[5.6,-31.6],[2.6,-31.6],[2.6,-35]],D('#e8c060'),.28,[.6,.5]);
+         // strap down the back to the waistband
+         line(c,[[-3.6,-46.8],[-5.4,-40],[-5,-33],[-4.2,-26.4]],den,1.7); dot(c,-4.2,-26.6,.6,gold); dot(c,-1.6,-25.2,.55,gold); });
+       dot(c,2.4,-38.3,.75,gold); },
+-    puffer(c,lk,D,f){ const col=D(H(lk,'#d8a020')), d2=D(sh(H(lk,'#d8a020'),.22)), path=()=>{ c.beginPath(); c.moveTo(-5.4,-47.6); c.bezierCurveTo(-8.6,-46.8,-8.8,-40,-8.2,-34); c.bezierCurveTo(-7.8,-29,-8.4,-24,-8,-21.6); c.quadraticCurveTo(0,-20.6,8.2+A3BELLY*2,-21.6); c.bezierCurveTo(8.8+A3BELLY*2.6,-28,8.6+A3BELLY*2,-38,4.6,-47.6); c.quadraticCurveTo(-.6,-49,-5.4,-47.6); c.closePath(); };
+-      c.fillStyle=col; path(); c.fill(); c.save(); path(); c.clip(); for(let y=-41.6;y<-22;y+=4.6) line(c,[[-9,y],[0,y+1.2],[9.6,y]],d2,.6); c.fillStyle='rgba(255,255,255,.12)'; for(let y=-45;y<-22;y+=4.6) c.fillRect(-9,y,19,1.4);
++    puffer(c,lk,D,f){ const col=D(H(lk,'#d8a020')), d2=D(sh(H(lk,'#d8a020'),.22)), path=()=>{ c.beginPath(); c.moveTo(-5.4,-47.6); c.bezierCurveTo(-8.6,-46.8,-8.8,-40,-8.2,-34); c.bezierCurveTo(-7.8,-29,-8.4,-24,-8,-21.6); c.quadraticCurveTo(0,-20.6,8.2+A3BELLY*2,-21.6); c.bezierCurveTo(8.8+A3BELLY*2.6,-28,8.6+A3BELLY*2+(A3SHAPE.bu||0)*1.3+Math.max(0,A3SHAPE.ch)*.8,-38,4.6,-47.6); c.quadraticCurveTo(-.6,-49,-5.4,-47.6); c.closePath(); };
++      c.fillStyle=col; path(); c.fill(); c.save(); path(); c.clip(); for(let y=-41.6;y<-22;y+=4.6) line(c,[[-9,y],[0,y+1.2],[9.6,y]],d2,.6); c.fillStyle='rgba(255,255,255,.12)'; for(let y=-45;y<-22;y+=4.6) c.fillRect(-12,y,28,1.4);
+         line(c,[[5.6,-46.6],[7.6+A3BELLY*2,-38],[7.8+A3BELLY*2.2,-30],[7.4+A3BELLY*1.6,-22]],D('#e8e8ee'),.7); c.restore();
+       c.fillStyle=col; c.beginPath(); c.moveTo(-5.6,-46.8); c.quadraticCurveTo(-5.2,-50.4,-2.4,-50.6); c.quadraticCurveTo(2.6,-49.8,4.8,-47); c.quadraticCurveTo(0,-47.8,-5.6,-46.8); c.fill(); line(c,[[-5.2,-48.4],[-2.4,-50.4],[4.2,-47.6]],d2,.4); },
+     wetsuit(c,lk,D,f){ const w=D('#1c1c26'), oc=D(H(lk,'#d8a020'));
+-      clipT(c,f,()=>{ c.fillStyle=w; c.fillRect(-9,-50,19,28); c.fillStyle=oc; c.beginPath(); c.moveTo(-9,-41.6); c.lineTo(9,-43.4); c.lineTo(9,-41.4); c.lineTo(-9,-39.8); c.closePath(); c.fill(); c.fillRect(-9,-26,19,1.4);
++      clipT(c,f,()=>{ c.fillStyle=w; c.fillRect(-12,-50,28,28); c.fillStyle=oc; c.beginPath(); c.moveTo(-9,-41.6); c.lineTo(9,-43.4); c.lineTo(9,-41.4); c.lineTo(-9,-39.8); c.closePath(); c.fill(); c.fillRect(-12,-26,28,1.4);
+         line(c,[[-6.2,-46.4],[-6.8,-40],[-6,-33]],D('#8a8a9a'),.55); dot(c,-6,-32.8,.5,D('#c8c8d0')); });
+       c.fillStyle=oc; c.fillRect(-1.6,-12.6,4.6,1.4); c.fillStyle=w; c.beginPath(); c.moveTo(-4.4,-46.6); c.quadraticCurveTo(-4,-49.4,-2,-49.4); c.quadraticCurveTo(1.6,-48.8,3.6,-46.6); c.closePath(); c.fill(); },
+     captain(c,lk,D,f){ const n=D(H(lk,'#1a2a4a')), gold=D('#f2c84a'), l2=D(li(H(lk,'#1a2a4a'),.15));
+@@ -93,18 +93,18 @@ const SIDE_OUT=(()=>{
+         c.fillStyle=gold; c.fillRect(-8,-18.6,16,.7); c.fillRect(-8,-20,16,.4); });
+       c.fillStyle=D('#f4f4f2'); c.beginPath(); c.moveTo(2.4,-47.2); c.lineTo(4.4,-46.8); c.lineTo(4.6,-44.2); c.closePath(); c.fill(); collar(c,n,gold,4); },
+     spacesuit(c,lk,D,f,t){ const s2=D('#e8ecf0'), s3=D('#c8d0d8'), on=Math.sin((t||0)*3.2)>0;
+-      clipT(c,f,()=>{ c.fillStyle=s2; c.fillRect(-9,-50,19,28); c.fillStyle=D('#d8603a'); c.fillRect(-9,-27,19,1.8); frontSeam(c,f,1.3,-46,-27,s3,.45); line(c,[[-6,-44],[-5.6,-30]],s3,.35); });
++      clipT(c,f,()=>{ c.fillStyle=s2; c.fillRect(-12,-50,28,28); c.fillStyle=D('#d8603a'); c.fillRect(-12,-27,28,1.8); frontSeam(c,f,1.3,-46,-27,s3,.45); line(c,[[-6,-44],[-5.6,-30]],s3,.35); });
+       // the chest control box stands out in front of the suit
+       const bx=sideFront(-38,f)-1.6; c.fillStyle=D('#5a6a7a'); c.beginPath(); c.roundRect?c.roundRect(bx,-41.4,4.2,6.2,.8):c.rect(bx,-41.4,4.2,6.2); c.fill(); c.fillStyle=D('#3a4652'); c.fillRect(bx+3.4,-41,.8,5.4);
+       dot(c,bx+1.2,-39.6,.55,D(on?'#ff5a4a':'#6a2622')); dot(c,bx+2.6,-39.6,.55,D(on?'#2a6a44':'#5aff9a')); /* the lights blink (round 6) */ c.fillStyle=D('#9ad8ff'); c.fillRect(bx+.6,-37.6,2.6,.7);
+       c.fillStyle=s3; c.beginPath(); c.moveTo(-5.2,-46.4); c.quadraticCurveTo(-4.8,-49.6,-2.4,-49.8); c.quadraticCurveTo(2,-49.4,4.2,-46.6); c.quadraticCurveTo(-.4,-47.4,-5.2,-46.4); c.fill(); },
+     cardigan(c,lk,D,f){ const col=D(H(lk,'#d8a020')), d2=D(sh(H(lk,'#d8a020'),.22));
+-      clipT(c,f,()=>{ c.fillStyle=col; c.beginPath(); c.moveTo(-9,-50); c.lineTo(2.2,-50); for(let y=-46.4;y<=-22;y+=1.2) c.lineTo(sideFront(y,f)-.9-(y<-40?(y+40)*-.12:0),y); c.lineTo(-9,-22); c.closePath(); c.fill(); c.fillStyle=d2; c.fillRect(-9,-24.8,19,2.4);
++      clipT(c,f,()=>{ c.fillStyle=col; c.beginPath(); c.moveTo(-9,-50); c.lineTo(2.2,-50); for(let y=-46.4;y<=-22;y+=1.2) c.lineTo(sideFront(y,f)-.9-(y<-40?(y+40)*-.12:0),y); c.lineTo(-9,-22); c.closePath(); c.fill(); c.fillStyle=d2; c.fillRect(-12,-24.8,28,2.4);
+         c.strokeStyle=sh(d2,.15); c.lineWidth=.28; for(let x=-8.6;x<9;x+=1.1){ c.beginPath(); c.moveTo(x,-24.8); c.lineTo(x,-22.4); c.stroke(); }
+         frontSeam(c,f,1.1,-40,-23,d2,.5); pocket(c,-.6,-31.6,3.8,3.4,d2,d2); });
+       buttons(c,f,1.5,[-38.6,-34,-29.4,-25.6],D('#f4ecd8'),.5); },
+     sweater(c,lk,D,f){ const col=D(H(lk,'#d8a020')), l3=D(li(H(lk,'#d8a020'),.3)), d2=D(sh(H(lk,'#d8a020'),.22));
+-      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-9,-50,19,28); c.fillStyle=l3; c.beginPath(); for(let x=-9;x<10;x+=3){ c.moveTo(x,-38.4); c.lineTo(x+1.5,-36.6); c.lineTo(x+3,-38.4); c.lineTo(x+1.5,-40.2); } c.fill();
++      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-12,-50,28,28); c.fillStyle=l3; c.beginPath(); for(let x=-9;x<10;x+=3){ c.moveTo(x,-38.4); c.lineTo(x+1.5,-36.6); c.lineTo(x+3,-38.4); c.lineTo(x+1.5,-40.2); } c.fill();
+         c.strokeStyle='rgba(0,0,0,.08)'; c.lineWidth=.35; for(let x=-8.4;x<9;x+=1.6){ c.beginPath(); c.moveTo(x,-48); c.lineTo(x,-41); c.moveTo(x,-35); c.lineTo(x,-25); c.stroke(); } });
+       hemBand(c,f,-24.9,2.6,d2,D(sh(H(lk,'#d8a020'),.32)));
+       c.fillStyle=d2; c.beginPath(); c.moveTo(-4.8,-46.6); c.quadraticCurveTo(-.6,-49,3.6,-46.8); c.lineTo(3.4,-45.6); c.quadraticCurveTo(-.6,-47.6,-4.8,-45.4); c.closePath(); c.fill(); },
+@@ -126,24 +126,24 @@ const SIDE_OUT=(()=>{
+       clipC(c,f,-12,()=>{ c.fillStyle='rgba(255,255,255,.25)'; for(let i=0;i<16;i++) dot(c,-8+((i*7)%16),-44+((i*11)%30),.5,'rgba(255,255,255,.25)');
+         // shawl collar: from the back of the neck down the front to the belt
+         c.fillStyle=d2; c.beginPath(); c.moveTo(-4.6,-46.6); c.quadraticCurveTo(-.6,-48.8,3.8,-46.8); for(let y=-45;y<=-29;y+=2) c.lineTo(sideFront(y,f)+.2,y); c.lineTo(sideFront(-29,f)-2.4,-29); for(let y=-31;y>=-44;y-=2) c.lineTo(sideFront(y,f)-2.2,y); c.quadraticCurveTo(-.4,-46.6,-4.6,-45.2); c.closePath(); c.fill();
+-        c.fillStyle=d2; c.fillRect(-9,-29.6,19,2.2); });
++        c.fillStyle=d2; c.fillRect(-12,-29.6,28,2.2); });
+       const kx=sideFront(-28.5,f); c.fillStyle=d2; c.beginPath(); c.ellipse(kx,-28.5,1.2,1,0,0,7); c.fill(); line(c,[[kx,-28],[kx+.6,-22.6]],d2,1); line(c,[[kx-.4,-28],[kx-.6,-23.4]],d2,1); },
+     pajamas(c,lk,D,f){ const col=D(H(lk,'#7a9ad8')), l3=D('#f4f0f8');
+-      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-9,-50,19,28); c.fillStyle=l3; for(let x=-8.6;x<10;x+=2.4) c.fillRect(x,-50,.9,28); frontSeam(c,f,1.4,-45,-23,D(sh(H(lk,'#7a9ad8'),.25)),.4); });
++      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-12,-50,28,28); c.fillStyle=l3; for(let x=-8.6;x<10;x+=2.4) c.fillRect(x,-50,.9,28); frontSeam(c,f,1.4,-45,-23,D(sh(H(lk,'#7a9ad8'),.25)),.4); });
+       buttons(c,f,2.2,[-42,-37,-32,-27],l3,.5); collar(c,col,D(sh(H(lk,'#7a9ad8'),.25)),4.2); },
+     lumberjack(c,lk,D,f){ const col=D(H(lk,'#b8342a')), d2=D('#1c1416');
+-      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-9,-50,19,28); c.fillStyle=d2; c.globalAlpha*=.75; for(let x=-9;x<10;x+=4.4) c.fillRect(x,-50,2,28); for(let y=-50;y<-22;y+=4.4) c.fillRect(-9,y,19,2); c.globalAlpha/=.75;
++      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-12,-50,28,28); c.fillStyle=d2; c.globalAlpha*=.75; for(let x=-9;x<10;x+=4.4) c.fillRect(x,-50,2,28); for(let y=-50;y<-22;y+=4.4) c.fillRect(-12,y,28,2); c.globalAlpha/=.75;
+         for(let x=-9;x<10;x+=4.4) for(let y=-50;y<-22;y+=4.4) c.fillRect(x,y,2,2); frontSeam(c,f,1.4,-45,-23,d2,.5); pocket(c,1,-41,3.6,3.4,col,d2,D('#d8c090')); });
+       buttons(c,f,2.1,[-41,-35.6,-30,-25.4],D('#e8d8b8'),.45); collar(c,col,d2,4.2); },
+     tracksuit(c,lk,D,f){ const col=D(H(lk,'#2a5ad8')), st=D('#f4f4f2'), d2=D(sh(H(lk,'#2a5ad8'),.3));
+-      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-9,-50,19,28); c.fillStyle=st; c.fillRect(-1.8,-48,.7,26); c.fillRect(-.8,-48,.7,26); line(c,[[sideFront(-46,f)-.6,-46],[sideFront(-40,f)-.6,-40],[sideFront(-34,f)-.6,-34],[sideFront(-28,f)-.6,-28],[sideFront(-23.6,f)-.6,-23.6]],d2,.7); });
++      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-12,-50,28,28); c.fillStyle=st; c.fillRect(-1.8,-48,.7,26); c.fillRect(-.8,-48,.7,26); line(c,[[sideFront(-46,f)-.6,-46],[sideFront(-40,f)-.6,-40],[sideFront(-34,f)-.6,-34],[sideFront(-28,f)-.6,-28],[sideFront(-23.6,f)-.6,-23.6]],d2,.7); });
+       hemBand(c,f,-24.8,1.6,d2); collar(c,col,d2,4); dot(c,sideFront(-46,f)-.6,-46.2,.45,D('#e8e8ee')); },
+     kimono(c,lk,D,f){ const col=D(H(lk,'#c8304a')), dk=D(sh(H(lk,'#c8304a'),.3));
+       c.fillStyle=col; sideCoatPath(c,f,-13); c.fill();
+       clipC(c,f,-13,()=>{ for(let i=0;i<11;i++){ const x=-8+((i*7)%16), y=-44+((i*11)%28); dot(c,x,y,1.1,'rgba(255,240,220,.25)'); dot(c,x+1.4,y+.4,.8,'rgba(255,240,220,.25)'); }
+         // the collar band (eri) crossing down the front into the sash
+         c.fillStyle=D('#f4ecd8'); c.beginPath(); c.moveTo(-4.4,-46.8); c.quadraticCurveTo(-.4,-48.6,3.8,-46.6); for(let y=-45;y<=-31;y+=2) c.lineTo(sideFront(y,f)-.4,y); c.lineTo(sideFront(-31,f)-1.8,-31); for(let y=-33;y>=-44;y-=2) c.lineTo(sideFront(y,f)-1.8,y); c.quadraticCurveTo(-.4,-46.6,-4.4,-45.4); c.closePath(); c.fill();
+-        c.fillStyle=dk; c.fillRect(-9,-31,19,3.6); c.fillStyle=D('#ffd23a'); c.fillRect(-9,-29.8,19,.8); });
++        c.fillStyle=dk; c.fillRect(-12,-31,28,3.6); c.fillStyle=D('#ffd23a'); c.fillRect(-12,-29.8,28,.8); });
+       // the sash bow at the back
+       // 0.3.6: a folded drum bow tied onto the back (it used to be a box floating behind it)
+       c.fillStyle=dk; c.beginPath(); c.moveTo(-6.2,-33.4); c.quadraticCurveTo(-10.4,-34.4,-11.4,-32); c.lineTo(-11.6,-27.4); c.quadraticCurveTo(-10.6,-25.4,-6.4,-26.2); c.closePath(); c.fill();
+@@ -151,12 +151,12 @@ const SIDE_OUT=(()=>{
+       c.strokeStyle='rgba(0,0,0,.25)'; c.lineWidth=.35; c.beginPath(); c.moveTo(-11.3,-29.6); c.quadraticCurveTo(-9,-29.2,-6.6,-29.8); c.stroke();
+       c.fillStyle=D('#ffd23a'); c.beginPath(); c.moveTo(-6.4,-30.2); c.quadraticCurveTo(-9,-29.6,-11.5,-30.1); c.lineTo(-11.5,-29.4); c.quadraticCurveTo(-9,-28.9,-6.4,-29.5); c.closePath(); c.fill(); },
+     denim(c,lk,D,f){ const col=D(H(lk,'#4a6a9a')), dk=D(sh(H(lk,'#4a6a9a'),.28)), st=D('#e8b060');
+-      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-9,-50,19,28); line(c,[[-7,-40.6],[sideFront(-40.6,f),-41]],st,.3,[.6,.5]); frontSeam(c,f,1.2,-46,-23,st,.3,[.6,.5]);
+-        pocket(c,.6,-40,3.8,3.6,dk,dk,D('#c8c8d0')); c.fillStyle=dk; c.fillRect(-9,-25,19,2.6); line(c,[[-9,-24.5],[9,-24.5]],st,.25,[.6,.5]); });
++      clipT(c,f,()=>{ c.fillStyle=col; c.fillRect(-12,-50,28,28); line(c,[[-7,-40.6],[sideFront(-40.6,f),-41]],st,.3,[.6,.5]); frontSeam(c,f,1.2,-46,-23,st,.3,[.6,.5]);
++        pocket(c,.6,-40,3.8,3.6,dk,dk,D('#c8c8d0')); c.fillStyle=dk; c.fillRect(-12,-25,28,2.6); line(c,[[-9,-24.5],[9,-24.5]],st,.25,[.6,.5]); });
+       buttons(c,f,2,[-37,-32,-27.2],D('#c8c8d0'),.5);
+       c.fillStyle=dk; c.beginPath(); c.moveTo(-5,-46.6); c.quadraticCurveTo(-4.4,-49.8,-2,-49.8); c.quadraticCurveTo(2.2,-49,4,-46.6); c.lineTo(3,-44.6); c.quadraticCurveTo(-.4,-46.4,-4.6,-45); c.closePath(); c.fill(); },
+     sailor(c,lk,D,f){ const w=D('#f4f4f2'), n=D('#1a2a5a');
+-      clipT(c,f,()=>{ c.fillStyle=w; c.fillRect(-9,-50,19,28); c.fillStyle=n; c.fillRect(-9,-24.6,19,1.2); });
++      clipT(c,f,()=>{ c.fillStyle=w; c.fillRect(-12,-50,28,28); c.fillStyle=n; c.fillRect(-12,-24.6,28,1.2); });
+       // the square sailor collar falls over the upper back, the knot sits at the front of the chest
+       c.fillStyle=n; c.beginPath(); c.moveTo(-1.6,-47.6); c.quadraticCurveTo(-5.4,-47.6,-7.6,-46.4); c.lineTo(-7.8,-39.6); c.lineTo(-3.4,-39.8); c.quadraticCurveTo(-2.2,-44,-1.6,-47.6); c.fill();
+       line(c,[[-2.6,-46.8],[-6.8,-45.8],[-7,-40.6],[-3.8,-40.6]],w,.35);
+@@ -191,7 +191,7 @@ const SIDE_OUT=(()=>{
+       c.fillStyle='rgba(255,240,210,.22)'; c.beginPath(); c.ellipse(4,-32,1.6,12,0,0,7); c.fill(); c.fillStyle='rgba(120,70,20,.18)'; c.beginPath(); c.ellipse(-6,-32,1.8,13,0,0,7); c.fill();
+       for(const [x,y] of [[-2,-38],[1.6,-33],[-3.4,-27],[2.2,-23],[-.6,-42]]){ c.fillStyle='rgba(250,240,200,.7)'; c.beginPath(); c.ellipse(x,y,.5,.3,.4,0,7); c.fill(); } },
+     tuxshirt(c,lk,D,f){ const w=D('#f4f4f2'), k=D('#1a1a20');
+-      clipT(c,f,()=>{ c.fillStyle=w; c.fillRect(-9,-50,19,28);
++      clipT(c,f,()=>{ c.fillStyle=w; c.fillRect(-12,-50,28,28);
+         // the printed jacket: lapel and coat down the front, buttons on the shirt line
+         c.fillStyle=k; c.beginPath(); c.moveTo(1.4,-47.2); for(let y=-46;y<=-23.6;y+=1.2) c.lineTo(sideFront(y,f)-1.3-(y<-36?(y+36)*-.08:0),y); for(let y=-23.6;y>=-46;y-=1.2) c.lineTo(sideFront(y,f)-4.4,y); c.closePath(); c.fill();
+         c.fillStyle='rgba(255,255,255,.18)'; c.beginPath(); c.moveTo(1.6,-46.8); c.lineTo(sideFront(-38,f)-1.6,-38); c.lineTo(sideFront(-38,f)-2.4,-38); c.closePath(); c.fill(); });
+@@ -394,11 +394,7 @@ a3Back = function(c,id,D,col,t,w,lean,st){ if(!['cape','royalcape','tatteredcape
+ // head centre (0,-56), radius 7.5, face to the right; the hairline sits above the brow and runs behind the ear
+ // ---------- side-view proportions: a narrower body front to back, and a real shoulder for the arm ----------
+ var SIDE_K=.84;
+-function a3Deltoid(c,sh,el,w,col,fabs){ const r=w*.6, cx=sh.x-.1, cy=sh.y-.15, a=Math.atan2(el.y-sh.y,el.x-sh.x);
+-  const path=()=>{ c.beginPath(); c.ellipse(cx,cy,r*1.08,r,a,0,7); };
+-  const gr=c.createLinearGradient(cx-r,cy-r,cx+r,cy+r); gr.addColorStop(0,mix(col,'#fff4e2',.16)); gr.addColorStop(.55,col); gr.addColorStop(1,mix(col,'#000000',.22)); c.fillStyle=gr; path(); c.fill();
+-  if(fabs&&fabs.length){ c.save(); path(); c.clip(); for(const f of fabs) drawFabric(c,f,null,cx-r*1.4,cy-r*1.4,r*2.8,r*2.8); c.restore(); }
+-  c.save(); path(); c.clip(); c.strokeStyle='rgba(255,244,226,.28)'; c.lineWidth=.6; c.beginPath(); c.arc(cx,cy,r*.82,Math.PI*1.1,Math.PI*1.7); c.stroke(); c.restore(); }
++// (2026-11-30: the separate round shoulder cap, a3Deltoid, was removed: each arm is one continuous shape, a3Arm in g_angler.js)
+ 
+ // (0.4.9: the old curly and spiky hair drawings were removed: every hairstyle draws through ct_hair.js now)
+ var A3HATON=false;
+diff --git a/src/bn_qa04.js b/src/bn_qa04.js
+index 5fb116a..deabd7f 100644
+--- a/src/bn_qa04.js
++++ b/src/bn_qa04.js
+@@ -211,7 +211,7 @@ ui(){ QA.sys='UI';
+   T('every kind of catch can be fought and drawn without an error: fish, oddity, hat (0.4.8.9: an oddity fight crashed every frame and the angler, dock and fight panel vanished)',()=>{ const e=[], sv=save, ts=toast; save=function(){}; toast=function(){}; const weak={str:5,th:.15,beh:'calm',aggr:.15,kg:1};
+     const hats=(typeof fishHatsLeft==='function'&&fishHatsLeft().length?fishHatsLeft():HATS).filter(Boolean);
+     const kinds={fish:()=>rollFish(SP.find(s=>s.loc===S.loc)||SP[0],{noHybrid:true,noPrey:true}), oddity:()=>Object.assign({kind:'junk',item:pickJunk()},weak), hat:()=>Object.assign({kind:'hat',hat:hats[0]},weak)};
+-    try{ for(const k in kinds){ try{ G.pend=kinds[k](); G.lastCast=.8; G.waitT=0; G.biteEnd=0; hookIt(); for(let i=0;i<20;i++) fight(1/60); draw(performance.now()); if(G.st==='reeling'||G.st==='landing') drawFightHUD(performance.now()); }catch(x){ e.push(k+': '+x.message); } G.st='idle'; G.fish=null; } }
++    try{ for(const k in kinds){ try{ G.pend=kinds[k](); G.lastCast=.8; G.waitT=0; G.biteEnd=0; hookIt(); for(let i=0;i<20;i++) fight(1/60); draw(performance.now()); if(G.st==='reeling'||G.st==='landing') drawFightHUD(performance.now()); }catch(x){ e.push(k+': '+x.message+' at '+String(x.stack||'').split(String.fromCharCode(10)).slice(1,3).join(' < ').slice(0,160)); /* where it failed, for the intermittent zero-size picture (2026-11-30) */ } G.st='idle'; G.fish=null; } }
+     finally{ save=sv; toast=ts; G.st='idle'; G.fish=null; } return e.length?{ok:false,detail:e.join(' | ')}:{ok:true,detail:'fish, oddity, hat'}; });
+   T('[16] the next water opens after 10 catches there, +10 each voyage, up to 50; the Unlock action itself checks it; old saves keep their progress',()=>{ const e=[]; const need=t=>{ S.tides=t; return unlockNeed(); }; if(need(0)!==10||need(1)!==20||need(4)!==50||need(9)!==50) e.push('needs '+[0,1,4,9].map(need).join('/')); S.tides=0;
+     S.unlocked=['pond']; S.loc='pond'; S.money=1e12; S.voyCatch={pond:9}; act('unlock',{k:'river'}); if(S.unlocked.includes('river')) e.push('opened with 9 catches');
+@@ -501,6 +501,12 @@ T('Cam 2026-11-23 (4): second winds by rarity, small hybrids fight full, spool 8
+     for(const s of SP){ for(const v of [s.name,s.note||'']){ const m=BR.exec(v); if(m) e.push(s.id+': British "'+m[0]+'" in "'+v.slice(0,50)+'"'); }
+       if(s.note){ if(seen[s.note]) e.push(s.id+' and '+seen[s.note]+' share a note'); else seen[s.note]=s.id; } }
+     return e.length?{ok:false,detail:e.join(" | ")}:{ok:true,detail:SP.length+" fish read"}; });
++  T('body types x every outfit and hat: no errors, no shirt showing through an outfit on a fuller body, no hat cut off at the top (2026-11-30)',()=>{ const e=[], cv=document.createElement('canvas'); cv.width=140; cv.height=340; const x=cv.getContext('2d',{willReadFrequently:true}); const builds=BUILDS.map(b=>b[0]), outs=OUTFITS.map(o=>o[0]||o.id), hats=HATS.map(h=>h[0]||h.id);
++    const draw=lk=>{ x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,140,340); drawAngler3(x,60,300,2,Object.assign({},S.look,{hat:'none',back:'none',neck:'none'},lk),{t:1.3,noShadow:true,hx:9,hy:-35}); return x.getImageData(0,0,140,340).data; };
++    const pink=d=>{ let n=0; for(let i=0;i<d.length;i+=4) if(d[i+3]>200&&d[i]>200&&d[i+1]<70&&d[i+2]>200) n++; return n; };
++    let n=0; for(const g of ['m','f']) for(const o of outs){ if(o==='none') continue; let base=null; for(const b of builds){ let d; try{ d=draw({g,build:b,outfit:o,shirt:'#ff00ff',shirt2:'#ff00ff',pat:'none'}); n++; }catch(er){ e.push(g+' '+b+' '+o+': '+er.message); continue; } const p=pink(d); if(b==='average') base=p; else if(base!=null&&p>base*1.8+40) e.push(g+' '+b+' '+o+': shirt shows ('+p+' px, average '+base+')'); } }
++    for(const g of ['m','f']) for(const b of ['tall','average','petite']) for(const h of hats){ let d; try{ d=draw({g,build:b,hat:h}); n++; }catch(er){ e.push(g+' '+b+' hat '+h+': '+er.message); continue; } const top=300-108*2; let cut=false; for(let X=0;X<140&&!cut;X++) if(d[(top*140+X)*4+3]>30) cut=true; if(cut) e.push(g+' '+b+' hat '+h+': cut off at the top'); }
++    return e.length?{ok:false,detail:e.slice(0,12).join(' | ')+(e.length>12?' ... '+e.length+' in all':'')}:{ok:true,detail:n+' combinations drawn'}; });
+   T('[2] oddities: 300 with unique ids and names, every new one drawn, water and night rules respected, gold from your best water (≥60% in earlier ones, +10% per repeat to ×3), rarity hidden until found',()=>{ const e=[]; if(JUNK.length!==300) e.push(JUNK.length+' oddities');
+     if(new Set(JUNK.map(j=>j.id)).size!==300) e.push('duplicate ids'); if(new Set(JUNK.map(j=>j.name.toLowerCase())).size!==300) e.push('duplicate names'); if(!JUNKI.singingbass) e.push('no singing bass');
+     const c=document.createElement('canvas').getContext('2d'); for(const j of JUNK.filter(j=>j.art)){ if(!ODD_ART[j.art]) e.push(j.id+' template '+j.art); try{ drawJunk(c,200,100,j.id); drawJunkAt(c,j.id,50,50,.3,'#06121a'); }catch(er){ e.push(j.id+': '+er.message); } }
+diff --git a/src/cl_faces.js b/src/cl_faces.js
+index a67d6f9..ad47e7f 100644
+--- a/src/cl_faces.js
++++ b/src/cl_faces.js
+@@ -12,7 +12,7 @@ var A3_EYESH={round:[1,1], almond:[1.12,.78], narrow:[1.05,.6], wide:[1.2,1.08],
+ NOSES.push(['soft','Soft'],['snub','Snub'],['broad','Broad'],['hooked','Hooked'],['petite','Petite'],['long','Long']);
+ MOUTHS.push(['neutral','Neutral'],['gentle','Gentle'],['pout','Pout'],['open','Open'],['tight','Tight']);
+ BROWS.push(['bushy','Bushy'],['flat','Flat'],['angled','Angled']);
+-HAIRSTYLES.push(['sidepart','Side part'],['bob','Bob'],['pixie','Pixie'],['wavy','Wavy'],['braid','Braid'],['topknot','Top knot'],['mullet','Mullet'],['undercut','Undercut'],['mohawk','Mohawk'],['afro','Afro']);
++HAIRSTYLES.push(['sidepart','Side part'],['bob','Bob'],['pixie','Pixie'],['wavy','Wavy'],['braid','Braid'],['topknot','Top knot'],['mullet','Mullet'],['undercut','Undercut'],['mohawk','Mohawk'],['afro','Afro'],['lob','Lob'],['curtain','Long with bangs'],['longcurly','Long curls'],['highpony','High ponytail'],['pigtails','Pigtails'],['spacebuns','Space buns']);
+ // noses (side view, the tip near x 7.5)
+ { const _n=a3Nose; a3Nose=function(c,id,sk,skD){ const hi='rgba(255,248,236,.45)'; c.fillStyle=sk; c.strokeStyle=skD; c.lineWidth=.38;
+   switch(id){
+diff --git a/src/ct_hair.js b/src/ct_hair.js
+index 5af85f8..a0148ce 100644
+--- a/src/ct_hair.js
++++ b/src/ct_hair.js
+@@ -17,12 +17,38 @@
+ // Head space: skull centre (0,-56), radius 7.5, face toward +x, eye (4.4,-57), ear (-1.8,-55.4). Under a hat everything above y -63.9 is
+ // clipped by the caller and extras above the brim are skipped.
+ // =====================================================================
+-var A3SHAPE0={bk:0,wa:0,se:0,ch:0}, A3SHAPE=A3SHAPE0;
+-const A3_SHAPES={average:[1,1,1,0,{bk:0,wa:0,se:0,ch:0}], slim:[.8,1.04,.8,0,{bk:-.3,wa:.5,se:-.3,ch:-.4}], athletic:[1.1,1,1.12,0,{bk:.5,wa:.9,se:.4,ch:1.1}],
+-  broad:[1.28,1,1.25,0,{bk:1,wa:0,se:.3,ch:1.2}], sturdy:[1.2,.94,1.18,1.5,{bk:.6,wa:-.6,se:.8,ch:.4}], tall:[.95,1.15,.95,0,{bk:0,wa:.3,se:0,ch:.2}], petite:[.86,.86,.86,0,{bk:-.2,wa:.4,se:.1,ch:-.2}]};
+-for(const b of BUILDS){ const v=A3_SHAPES[b[0]]; if(v) Object.assign(b[2],{w:v[0],l:v[1],lw:v[2],belly:v[3],shape:v[4]}); }
+-const A3_SHAPE_F=new Map();
+-function a3Shape(B,f){ const s=B.shape||A3SHAPE0; if(!f) return s; let o=A3_SHAPE_F.get(s); if(!o){ o={bk:s.bk-.2,wa:s.wa+.7,se:s.se+.6,ch:s.ch}; A3_SHAPE_F.set(s,o); } return o; }
++var A3SHAPE0={bk:0,wa:0,se:0,ch:0,bu:0}, A3SHAPE=A3SHAPE0;
++/* body types, rebuilt as named controls, one table per body (director, 2026-11-30: seven genuinely different silhouettes for both).
++   The angler is only ever seen from the side, so "wide" shows as depth: w = torso depth front to back, l = leg length, tl = torso (and arm)
++   length, aw = arm thickness, th = thigh, ca = calf, nk = neck thickness, belly = how far the belly carries forward; sh = the profile:
++   bk upper back / shoulder blade, wa waist (+ = narrower), se seat, ch chest, bu bust. Women have their own values, tuned on their own. */
++const A3BODY={
++  m:{ average:{sw:0,w:1,l:1,tl:1,aw:1,th:1,ca:1,nk:1,belly:0,sp:.45,sh:{bk:0,wa:0,se:0,ch:0}},
++      slim:{sw:-.5,w:.8,l:1,tl:1,aw:.78,th:.82,ca:.84,nk:.86,belly:0,sp:.2,sh:{bk:-.4,wa:.2,se:-.3,ch:-.6}},
++      athletic:{sw:1.1,w:1.04,l:1,tl:1.02,aw:1.3,th:1.26,ca:1.22,nk:1.15,belly:0,sp:.4,sh:{bk:1.1,wa:.9,se:0,ch:1.7}},
++      broad:{sw:2,w:1.3,l:1,tl:1.03,aw:1.32,th:1.2,ca:1.12,nk:1.4,belly:0,sp:.4,sh:{bk:1.9,wa:-.2,se:0,ch:1.9}},
++      sturdy:{sw:1,w:1.3,l:.95,tl:.98,aw:1.36,th:1.48,ca:1.32,nk:1.3,belly:.4,sp:.9,sh:{bk:1.1,wa:-1.8,se:.4,ch:1}},
++      tall:{sw:0,w:1,l:1.16,tl:1.08,aw:1,th:1,ca:1,nk:1,belly:0,sp:.4,sh:{bk:0,wa:.1,se:0,ch:.1}},
++      petite:{sw:-.1,w:.96,l:.86,tl:.92,aw:.94,th:.95,ca:.94,nk:.95,belly:0,sp:.35,sh:{bk:-.1,wa:.1,se:0,ch:-.1}} },
++  f:{ average:{sw:-.3,w:.96,l:1,tl:.98,aw:.9,th:1.1,ca:.98,nk:.88,belly:0,sp:1.05,sh:{bk:-.2,wa:.2,se:.2,ch:0,bu:1.5}},
++      slim:{sw:-.6,w:.78,l:1,tl:.98,aw:.74,th:.88,ca:.84,nk:.8,belly:0,sp:.45,sh:{bk:-.5,wa:.4,se:0,ch:-.5,bu:1.1}},
++      athletic:{sw:.9,w:1,l:1.01,tl:1,aw:1.2,th:1.3,ca:1.2,nk:1,belly:0,sp:.6,sh:{bk:1,wa:.9,se:.1,ch:.9,bu:1.2}},
++      broad:{sw:1.6,w:1.28,l:1,tl:1.02,aw:1.28,th:1.26,ca:1.1,nk:1.2,belly:0,sp:.8,sh:{bk:1.8,wa:0,se:.2,ch:1.4,bu:1.3}},
++      sturdy:{sw:.9,w:1.3,l:.95,tl:.97,aw:1.34,th:1.55,ca:1.32,nk:1.18,belly:.35,sp:1.2,sh:{bk:1,wa:-1.4,se:.4,ch:.9,bu:1.6}},
++      tall:{sw:-.3,w:.96,l:1.16,tl:1.06,aw:.9,th:1.1,ca:.98,nk:.88,belly:0,sp:.8,sh:{bk:-.2,wa:.4,se:.2,ch:0,bu:1.5}},
++      petite:{sw:-.4,w:.92,l:.86,tl:.92,aw:.86,th:1.06,ca:.94,nk:.86,belly:0,sp:.75,sh:{bk:-.2,wa:.4,se:.2,ch:0,bu:1.4}} } };
++for(const b of BUILDS){ const v=A3BODY.m[b[0]]; if(v) Object.assign(b[2],{w:v.w,l:v.l,lw:v.aw,belly:v.belly,shape:v.sh}); }
++/* the base bodies' own table (director and ChatGPT, round 1, 2026-12-01: "several body types still look like the same narrow body with
++   different chest and belly protrusions"): each build is fuller as a whole frame (back, waist, seat, thighs, arms) instead of only in front;
++   all arms about 8% thicker and the heavier builds 10 to 15% more; thighs 10% wider where they join the hip. The game's table is unchanged. */
++const A3BODYB=(()=>{ const T=JSON.parse(JSON.stringify(A3BODY)), set=(g,id,o)=>{ const b=T[g][id]; for(const k in o){ if(k==='sh') Object.assign(b.sh,o.sh); else b[k]=o[k]; } };
++  set('m','slim',{w:.75}); set('m','petite',{tl:.9,l:.88}); set('m','athletic',{th:1.56,aw:1.46,sh:{ch:1.45,bk:1.8}}); /* round 2: athletic 10-15% more arm and thigh, fuller shoulders and back */
++  set('m','broad',{w:1.36,th:1.3,sh:{bk:2.5,ch:1.4,wa:-.4,se:.3}}); set('m','sturdy',{belly:.3,th:1.74,sh:{wa:-2.6,se:.85}}); /* round 2: broad depth moved from the front to the back, pelvis and thighs; sturdy a smaller belly, wider waist and pelvis, fuller thighs */
++  set('f','slim',{w:.74}); set('f','petite',{tl:.9,l:.88}); set('f','athletic',{th:1.57,aw:1.34,sh:{bk:1.6}});
++  set('f','broad',{w:1.24,th:1.48,sh:{bu:1.05,bk:2.3,wa:-.4,se:.75}}); set('f','sturdy',{belly:.31,th:1.74,sh:{bu:1.3,wa:-2.3,se:.6}});
++  for(const g of ['m','f']) for(const id in T[g]){ const b=T[g][id]; b.aw*=1.08+Math.max(0,b.aw-1)*.4; b.th*=1.1; b.ca*=1.04; }
++  return T; })();
++function a3Build(id,f){ const T=(A3FLAT?A3BODYB:A3BODY)[f?'f':'m'], b=T[id]||T.average; return b.B||(b.B={sw:b.sw||0,sp:b.sp||0,w:b.w,l:b.l,tl:b.tl,al:b.tl,lw:b.aw,th:b.th,ca:b.ca,nk:b.nk,belly:b.belly,shape:(s=>{ s.bk+=b.belly*.35; s.se+=b.belly*.3; return s; })(Object.assign({bk:0,wa:0,se:0,ch:0,bu:0},b.sh))}); } /* fullness reaches the back and seat too */
+ // ---------- hair ----------
+ // vol: thickness above the skull at the crown; front: 'none' | 'fringe' | 'side' | 'spikes' | 'quiff'; back: y where the back hair ends
+ // (-52 nape, -50 jaw, -46 shoulder, -40 mid-back); bw: thickness of hanging back hair; curl: lobed edge; ear: hair covers the ear;
+@@ -34,7 +60,10 @@ const HAIR_P={
+   sidepart:{vol:1.4,front:'side',back:-52.5}, bob:{vol:1.5,front:'fringe',back:-50.2,bw:2.4,ear:1}, pixie:{vol:.9,front:'fringe',back:-53},
+   wavy:{vol:1.7,front:'side',back:-42,bw:3.6,wave:1}, braid:{vol:.8,front:'none',back:-53,x:'braid'}, topknot:{vol:.6,front:'none',back:-53,x:'knot'},
+   mullet:{vol:1,front:'quiff',back:-46,bw:2}, undercut:{vol:2,front:'quiff',back:-55,cap:'shave'}, mohawk:{vol:0,front:'none',back:-55,cap:'shave',x:'mohawk'},
+-  afro:{vol:4.4,front:'fringe',back:-50.5,curl:1.6,ear:1}
++  afro:{vol:4.4,front:'fringe',back:-50.5,curl:1.6,ear:1},
++  /* more styles for women (director, 2026-11-30: "we also need more woman options for stuff like hair") */
++  lob:{vol:1.4,front:'side',back:-46.5,bw:2.8}, curtain:{vol:1.3,front:'fringe',back:-40,bw:3.4}, longcurly:{vol:2,front:'fringe',back:-41,bw:4.2,wave:1,curl:.8,ear:1},
++  highpony:{vol:.7,front:'none',back:-53,x:'hpony'}, pigtails:{vol:.8,front:'fringe',back:-53,x:'pigs'}, spacebuns:{vol:.8,front:'fringe',back:-53,x:'buns2'}
+ };
+ const HC={x:0,y:-56,r:7.5}, HAIR_HAT_VOL=1.1; /* C32: the most volume hair keeps under a hat */
+ // volume around the skull by angle (0 = front, -π/2 = top, ±π = back): most at the crown, less at the hairline and nape
+@@ -71,6 +100,7 @@ drawHair3=(function(_old){ return function(c,hs,hair,hairC,D,t){ if(hs==='curly'
+   // extras on top of the head (hidden under a hat)
+   if(!A3HATON){
+     if(P.x==='bun'){ c.fillStyle=fill; c.beginPath(); c.arc(-3.4,-65.4,3.4,0,7); c.fill(); c.strokeStyle=dk; c.lineWidth=.35; c.beginPath(); c.arc(-3.4,-65.4,2,.4,3.4); c.stroke(); }
++    if(P.x==='buns2'){ c.fillStyle=fill; for(const [bx,by,br] of [[-4.9,-64.3,2.7],[1.2,-66.3,2.4]]){ c.beginPath(); c.arc(bx,by,br,0,7); c.fill(); c.strokeStyle=dk; c.lineWidth=.32; c.beginPath(); c.arc(bx,by,br*.6,.4,3.4); c.stroke(); } }
+     if(P.x==='knot'){ c.fillStyle=fill; c.beginPath(); c.arc(-1.2,-64.9,2.4,0,7); c.fill(); c.fillStyle=dk; c.fillRect(-2.6,-63,2.8,.6); }
+     if(P.x==='mohawk'){ c.fillStyle=fill; c.beginPath(); const a0=-2.4, a1=-1.05; c.moveTo(Math.cos(a0)*7.6,HC.y+Math.sin(a0)*7.6); for(let i=0;i<=8;i++){ const a=a0+(a1-a0)*i/8, R=7.6+(i%2?1.4:3.6); c.lineTo(Math.cos(a)*R,HC.y+Math.sin(a)*R); } c.lineTo(Math.cos(a1)*7.6,HC.y+Math.sin(a1)*7.6); c.closePath(); c.fill(); } }
+ }; })(drawHair3);
+@@ -118,6 +148,8 @@ function hairBack3(c,hs,hairF,hairC,D,t,lean,live){ const P=HAIR_P[hs]; if(!P) r
+     for(let i=0;i<4;i++) c.lineTo(-8.2+sw+i*(bw*.6),P.back+(i%2?-.8:.3)); c.bezierCurveTo(-5+sw*.5,P.back+4,-4.4,-48,-3.4,-53); c.lineTo(-3,-60); c.closePath(); c.fill();
+     c.strokeStyle=v3rgba(dk,.6); c.lineWidth=.35; for(let i=0;i<3;i++){ c.beginPath(); c.moveTo(-6-i*.8,-58); c.quadraticCurveTo(-7.6-i*.6,(P.back-58)/2,-7+sw-i*.5+i*bw*.4,P.back+.5); c.stroke(); } }
+   if(P.x==='pony'){ const s2=Math.sin(t*1.6)*.12+(live?-lean*.8:0); c.save(); c.translate(-7.4,-60); c.rotate(.45+s2);  c.fillStyle=fill; c.beginPath(); c.moveTo(0,-.6); c.quadraticCurveTo(3.4,4,1.6,11); c.quadraticCurveTo(.2,13,-1.2,11.4); c.quadraticCurveTo(-1.6,5,0,-.6); c.fill(); c.fillStyle=D('#c8553a'); c.fillRect(-.9,-.4,2.2,1.1); c.restore(); }
++  if(P.x==='hpony'){ const s2=Math.sin(t*1.6)*.12+(live?-lean*.8:0); c.save(); if(A3HATON){ c.translate(-7.4,-60); c.rotate(.45+s2); } else { c.translate(-4.6,-64.6); c.rotate(.5+s2); } /* under a hat a high ponytail drops to the nape, as it does under a real cap */ c.fillStyle=fill; c.beginPath(); c.moveTo(0,-.8); c.quadraticCurveTo(4.2,4.4,2.2,13.4); c.quadraticCurveTo(.4,15.6,-1.4,13.6); c.quadraticCurveTo(-2,6,0,-.8); c.fill(); c.strokeStyle=v3rgba(dk,.55); c.lineWidth=.3; c.beginPath(); c.moveTo(.4,1); c.quadraticCurveTo(2.2,6,1,12.6); c.stroke(); c.fillStyle=D('#c8553a'); c.fillRect(-1,-.6,2.4,1.2); c.restore(); }
++  if(P.x==='pigs'){ const s2=Math.sin(t*1.6)*.1+(live?-lean*.6:0); for(const [px,py,far] of [[-4.4,-56,1],[-7,-55.2,0]]){ c.save(); c.translate(px,py); c.rotate(.28+s2+(far?-.14:0)); c.scale(1.15,1.1); c.fillStyle=far?dk:fill; c.beginPath(); c.moveTo(0,-.6); c.quadraticCurveTo(2.6,3.6,1.3,9.6); c.quadraticCurveTo(.1,11.2,-1.1,9.8); c.quadraticCurveTo(-1.5,4.4,0,-.6); c.fill(); c.fillStyle=D('#c8553a'); c.fillRect(-.9,-.4,2,1); c.restore(); } }
+   if(P.x==='braid'){ c.fillStyle=fill; for(let i=0;i<8;i++){ const y=-55+i*2, x=-7-i*.2+(i%2?.4:-.4)+sw*i*.08; c.beginPath(); c.ellipse(x,y,1.15-i*.04,1.25,i%2?.45:-.45,0,7); c.fill(); c.strokeStyle=v3rgba(dk,.7); c.lineWidth=.25; c.stroke(); } c.fillStyle=D('#c8553a'); c.beginPath(); c.arc(-8.6+sw*.6,-39.6,.6,0,7); c.fill(); }
+   return true; }
+ // the Natural face keeps every nose smaller and closer to the face (the Classic face keeps the old big noses)
+diff --git a/src/g_angler.js b/src/g_angler.js
+index 2f76ca5..a36419e 100644
+--- a/src/g_angler.js
++++ b/src/g_angler.js
+@@ -41,7 +41,7 @@ function a3Limb(c,p0,p1,w0,w1,col,lightA){ const dx=p1.x-p0.x, dy=p1.y-p0.y, L=M
+     a3Weave(c,Math.min(p0.x,p1.x)-w0,Math.min(p0.y,p1.y)-w0,Math.max(p0.x,p1.x)+w0,Math.max(p0.y,p1.y)+w0,.11);
+     const ex=p1.x-dx/L*w1*.7, ey=p1.y-dy/L*w1*.7; c.strokeStyle='rgba(8,6,20,.14)'; c.lineWidth=Math.max(.3,w1*.12); c.lineCap='round'; c.beginPath(); c.moveTo(ex+nx*w1*.35,ey+ny*w1*.35); c.quadraticCurveTo(ex+dx/L*w1*.25,ey+dy/L*w1*.25,ex-nx*w1*.3,ey-ny*w1*.3); c.stroke(); c.restore(); } }
+ // soft volume over a clipped body part: darker back edge, lit front, a touch of light on top, shade at the bottom
+-function a3Vol(c,pathFn,x0,x1,y0,y1,k){ k=k==null?1:k; c.save(); pathFn(); c.clip();
++function a3Vol(c,pathFn,x0,x1,y0,y1,k){ if(A3FLAT) return; k=k==null?1:k; c.save(); pathFn(); c.clip();
+   const gx=c.createLinearGradient(x0,0,x1,0); gx.addColorStop(0,'rgba(8,6,20,'+(.36*k)+')'); gx.addColorStop(.32,'rgba(8,6,20,'+(.06*k)+')'); gx.addColorStop(.6,'rgba(255,240,215,0)'); gx.addColorStop(.86,'rgba(255,240,215,'+(.17*k)+')'); gx.addColorStop(1,'rgba(8,6,20,'+(.1*k)+')');
+   c.fillStyle=gx; c.fillRect(x0-2,y0-2,x1-x0+4,y1-y0+4);
+   const gy=c.createLinearGradient(0,y0,0,y1); gy.addColorStop(0,'rgba(255,246,230,'+(.13*k)+')'); gy.addColorStop(.22,'rgba(255,246,230,0)'); gy.addColorStop(.78,'rgba(8,6,20,0)'); gy.addColorStop(1,'rgba(8,6,20,'+(.24*k)+')');
+@@ -58,6 +58,10 @@ function a3Weave(c,x0,y0,x1,y1,a){ if(!A3WEAVE){ const n=6, cv=document.createEl
+   c.save(); c.globalAlpha*=a; c.fillStyle=p; c.fillRect(x0-2,y0-2,x1-x0+4,y1-y0+4); c.restore(); }
+ 
+ // the figure is painted into a small canvas of its own, then a rim light from the sky is laid along its back edge, then it is placed in the scene
++/* the base body (director, 2026-12-01: 'have base character models, nothing equipped, and build all customization items from there'):
++   look.base draws every part in one flat colour, with no per-part shading, folds, seams or weave, and drawAngler3 shades the whole figure
++   in one pass instead. Only the picture pages use it for now; the game is unchanged. */
++let A3FLAT=false; const A3BASE='#a9b0b8';
+ let A3HEAD=.9; // 0.3.6: adult proportions (was 1.1, a cartoon-sized head)
+ function drawAngler3(c,x,y,s,lk,o={}){
+   const live=o.t!=null && c===g && !o.forceSt;
+@@ -84,6 +88,11 @@ function drawAngler3(c,x,y,s,lk,o={}){
+   bx.globalCompositeOperation='copy'; bx.drawImage(O.a,0,0); bx.globalCompositeOperation='source-in'; bx.fillStyle=o.glow||'#fff6e0'; bx.fillRect(0,0,w,h);
+   bx.globalCompositeOperation='destination-out'; bx.drawImage(O.a,-d*.8,d*.3); bx.globalCompositeOperation='source-over';
+   ax.globalAlpha=.16; ax.drawImage(O.b,0,0); ax.globalAlpha=1;
++  /* the base body is drawn flat, so the whole figure is shaded here in one pass (director, 2026-12-01): a soft core shadow along the back and
++     underside of the silhouette (the figure minus itself moved toward the light, in three widths), so one body reads as one solid shape */
++  if(lk.base){ for(const [k,a] of [[1.4,.1],[2.6,.1],[4.2,.08]]){ bx.globalCompositeOperation='copy'; bx.drawImage(O.a,0,0); bx.globalCompositeOperation='source-in'; bx.fillStyle='#1a1428'; bx.fillRect(0,0,w,h);
++      bx.globalCompositeOperation='destination-out'; bx.drawImage(O.a,d*k,-d*k*.55); bx.globalCompositeOperation='source-over'; ax.globalCompositeOperation='source-atop'; ax.globalAlpha=a*(1+night*.4); ax.drawImage(O.b,0,0); }
++    ax.globalAlpha=1; ax.globalCompositeOperation='source-atop'; } /* the volume gradients below still paint only on the figure */
+   // 0.3.6 realism: soft volume (light from above, shade toward the feet) and the back side a touch darker
+   { const vg=ax.createLinearGradient(0,(BT-62)*ps,0,(BT+6)*ps); vg.addColorStop(0,'rgba(255,248,232,'+(.1*(1-night*.7))+')'); vg.addColorStop(.42,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(4,8,20,'+(.2+night*.12)+')'); ax.fillStyle=vg; ax.fillRect(0,0,w,h);
+     const hg=ax.createLinearGradient((BX-16)*ps,0,(BX+14)*ps,0); hg.addColorStop(0,'rgba(4,8,20,'+(.14+night*.08)+')'); hg.addColorStop(.6,'rgba(0,0,0,0)'); ax.fillStyle=hg; ax.fillRect(0,0,w,h); }
+@@ -97,6 +106,49 @@ function drawAngler3(c,x,y,s,lk,o={}){
+   const RL=res.reel?Object.assign(map(res.reel),{ca:res.reel.ca,r:res.reel.r/ps*s}):null; A3REEL=live?RL:null;
+   return {x:map(res.hand).x,y:map(res.hand).y,back:map(res.back),reel:RL,fingers:()=>a3Fingers(c,map(res.hand),map(res.back),res.ra,s,res.sk,res.skD)}; }
+ 
++// a hand (director, 2026-11-30: the hands read as floating balls): a wrist, a palm a little longer than wide pointing along the forearm with
++// the fingers curled under, and a thumb on top; lit from the upper front. p = the hand centre, a = the forearm direction, k = size.
++function a3Hand(c,p,a,k,sk,skD){ c.save(); c.translate(p.x,p.y); c.rotate(a); c.scale(k,k);
++  const gr=c.createLinearGradient(0,-2.2,0,2.2); gr.addColorStop(0,mix(sk,'#fff4e6',.2)); gr.addColorStop(.55,sk); gr.addColorStop(1,skD); c.fillStyle=gr;
++  c.beginPath(); c.moveTo(-2.6,-1.2); c.quadraticCurveTo(-1.2,-1.75,.2,-1.75); c.bezierCurveTo(1.7,-1.75,2.35,-.9,2.25,.25); c.bezierCurveTo(2.15,1.5,1.1,2,0,1.95); c.quadraticCurveTo(-1.4,1.9,-2.6,1.1); c.closePath(); c.fill();
++  c.strokeStyle='rgba(70,25,15,.32)'; c.lineWidth=.22; c.beginPath(); c.moveTo(.55,.35); c.quadraticCurveTo(1.55,.55,1.85,1.25); c.moveTo(-.2,.75); c.quadraticCurveTo(.8,1.05,1.05,1.75); c.stroke();
++  c.fillStyle=mix(sk,'#fff4e6',.1); c.beginPath(); c.ellipse(.75,-1.45,1.25,.62,-.35,0,7); c.fill();
++  c.restore(); }
++// ---------- the base body's construction (director and ChatGPT, round 2, 2026-12-01: "build the body from anatomically connected, code-generated
++// shapes ... shoulders, chest/ribcage, abdomen, waist, pelvis, seat, upper arms, forearms, thighs, knees and calves"). Each part is a smooth
++// outline through landmarks placed on the game's own joints (hip, knee, ankle, shoulder, elbow, wrist), so it bends the same in every pose.
++// A frame along a bone a->b: U along it, F its front side (facing right); a3Pt places a point u of the way along it and v out to the front.
++function a3Fr(a,b){ const dx=b.x-a.x, dy=b.y-a.y, L=Math.hypot(dx,dy)||1, ux=dx/L, uy=dy/L; return {o:a,L,ux,uy,fx:uy,fy:-ux}; }
++function a3Pt(F,u,v){ return {x:F.o.x+F.ux*F.L*u+F.fx*v, y:F.o.y+F.uy*F.L*u+F.fy*v}; }
++// a smooth closed outline through the points (Catmull-Rom as curves)
++function a3Curve(c,P){ const n=P.length; c.moveTo(P[0].x,P[0].y); for(let i=0;i<n;i++){ const p0=P[(i-1+n)%n], p1=P[i], p2=P[(i+1)%n], p3=P[(i+2)%n];
++  c.bezierCurveTo(p1.x+(p2.x-p0.x)/6,p1.y+(p2.y-p0.y)/6,p2.x-(p3.x-p1.x)/6,p2.y-(p3.y-p1.y)/6,p2.x,p2.y); } c.closePath(); }
++const A3REF={"m":{"j":{"neck":[1.51,48.89],"sh":[0.59,47.22],"el":[1.07,37.15],"wr":[2.25,28.8],"hip":[0,26.41],"kn":[1.02,16.86],"an":[0.86,3.46]},"tor":[[48.07,-2.48,4.05],[47.74,-2.7,4.37],[47.42,-2.91,4.7],[47.09,-3.02,4.92],[46.76,-3.24,5.24],[46.44,-3.35,5.46],[46.11,-3.57,5.68],[45.78,-3.68,5.89],[45.46,-3.78,6],[45.13,-3.89,6.22],[44.81,-3.89,6.44],[44.48,-4,6.55],[44.15,-4.11,6.66],[43.83,-4.11,6.66],[43.5,-4.11,6.76],[43.17,-4.11,6.76],[42.85,-4.11,6.76],[42.52,-4.11,6.76],[42.2,-4.11,6.66],[41.87,-4,6.55],[41.54,-4,6.33],[41.22,-3.89,6.33],[40.89,-3.89,6.44],[40.56,-3.78,6.44],[40.24,-3.68,6.55],[39.91,-3.57,6.55],[39.59,-3.57,6.55],[39.26,-3.46,6.55],[38.93,-3.35,6.55],[38.61,-3.24,6.55],[38.28,-3.13,6.55],[37.95,-3.02,6.44],[37.63,-2.91,6.44],[37.3,-2.91,6.44],[36.98,-2.81,6.44],[36.65,-2.81,6.33],[36.32,-2.7,6.33],[36,-2.7,6.33],[35.67,-2.7,6.33],[35.34,-2.7,6.22],[35.02,-2.7,6.22],[34.69,-2.7,6.22],[34.37,-2.7,6.22],[34.04,-2.7,6.22],[33.71,-2.7,6.22],[33.39,-2.81,6.22],[33.06,-2.91,6.11],[32.73,-3.13,6],[32.41,-3.24,6],[32.08,-3.35,5.89],[31.76,-3.57,5.79],[31.43,-3.68,5.68],[31.1,-3.78,5.79],[30.78,-3.89,5.79],[30.45,-4,5.89],[30.12,-4,5.89],[29.8,-4.11,5.89],[29.47,-4.11,6],[29.15,-4.11,6],[28.82,-4.11,6],[28.49,-4.11,6],[28.17,-4,6],[27.84,-4,5.89],[27.51,-3.89,4.7],[27.19,-3.68,6],[26.86,-3.57,6],[26.54,-3.35,6],[26.21,-3.02,5.89],[25.88,-2.81,5.89],[25.56,-2.81,5.89]],"leg":[[27.84,-4,6],[27.51,-3.89,6],[27.19,-3.68,6],[26.86,-3.57,6],[26.54,-3.35,6],[26.21,-3.02,5.89],[25.88,-2.81,5.89],[25.56,-2.81,5.89],[25.23,-2.81,5.79],[24.9,-2.81,5.79],[24.58,-2.81,5.79],[24.25,-2.81,5.68],[23.93,-2.81,5.68],[23.6,-2.81,5.57],[23.27,-2.81,5.57],[22.95,-2.81,5.46],[22.62,-2.7,5.35],[22.29,-2.7,5.35],[21.97,-2.7,5.24],[21.64,-2.59,5.13],[21.32,-2.59,5.02],[20.99,-2.48,5.02],[20.66,-2.48,4.92],[20.34,-2.37,4.81],[20.01,-2.37,4.7],[19.68,-2.26,4.48],[19.36,-2.15,4.37],[19.03,-2.04,4.26],[18.71,-2.04,4.15],[18.38,-1.94,4.05],[18.05,-1.83,3.94],[17.73,-1.72,3.94],[17.4,-1.72,3.94],[17.07,-1.72,3.94],[16.75,-1.72,3.83],[16.42,-1.94,3.72],[16.1,-2.04,3.61],[15.77,-2.26,3.5],[15.44,-2.37,3.28],[15.12,-2.59,3.07],[14.79,-2.7,3.18],[14.46,-2.81,3.18],[14.14,-2.91,3.07],[13.81,-3.02,3.07],[13.49,-3.13,2.96],[13.16,-3.24,2.96],[12.83,-3.24,2.85],[12.51,-3.24,2.85],[12.18,-3.24,2.74],[11.85,-3.35,2.74],[11.53,-3.35,2.63],[11.2,-3.24,2.63],[10.88,-3.24,2.52],[10.55,-3.24,2.41],[10.22,-3.13,2.41],[9.9,-3.13,2.31],[9.57,-3.02,2.31],[9.24,-2.91,2.2],[8.92,-2.91,2.2],[8.59,-2.81,2.09],[8.27,-2.81,1.98],[7.94,-2.7,1.98],[7.61,-2.7,1.87],[7.29,-2.59,1.87],[6.96,-2.59,1.76],[6.63,-2.48,1.76],[6.31,-2.48,1.65],[5.98,-2.48,1.65],[5.66,-2.37,1.54],[5.33,-2.37,1.54],[5,-2.37,1.44],[4.68,-2.37,1.44],[4.35,-2.37,1.44],[4.02,-2.37,1],[3.7,-1.94,0.46]],"arm":[[48.39,0.13,1.33],[48.07,-0.63,2.09],[47.74,-1.17,2.63],[47.42,-1.5,2.96],[47.09,-1.72,3.18],[46.76,-1.94,3.39],[46.44,-2.15,3.5],[46.11,-2.26,3.61],[45.78,-2.37,3.83],[45.46,-2.48,3.83],[45.13,-2.48,3.83],[44.81,-2.48,3.83],[44.48,-2.48,3.83],[44.15,-2.48,3.83],[43.83,-2.48,3.83],[43.5,-2.37,3.61],[43.17,-2.26,3.5],[42.85,-2.15,3.39],[42.52,-2.15,3.28],[42.2,-2.15,3.18],[41.87,-2.15,3.18],[41.54,-2.15,3.18],[41.22,-2.15,3.18],[40.89,-2.15,3.18],[40.56,-2.15,3.18],[40.24,-2.15,3.18],[39.91,-2.15,3.18],[39.59,-2.04,3.18],[39.26,-2.04,3.07],[38.93,-1.94,2.96],[38.61,-1.94,2.96],[38.28,-1.94,2.96],[37.95,-1.83,2.74],[37.63,-1.72,2.74],[37.3,-1.72,2.63],[36.98,-1.72,2.52],[36.65,-1.72,2.63],[36.32,-1.72,2.74],[36,-1.72,2.85],[35.67,-1.72,2.96],[35.34,-1.72,3.07],[35.02,-1.61,3.18],[34.69,-1.61,3.18],[34.37,-1.5,3.18],[34.04,-1.5,3.18],[33.71,-1.39,3.18],[33.39,-1.28,3.18],[33.06,-1.17,3.18],[32.73,-1.07,3.18],[32.41,-0.96,3.18],[32.08,-0.85,3.18],[31.76,-0.63,3.18],[31.43,-0.52,3.18],[31.1,-0.41,3.18],[30.78,-0.3,3.18],[30.45,-0.2,3.18],[30.12,0.02,3.28],[29.8,0.13,3.28],[29.47,0.24,3.28],[29.15,0.35,3.39],[28.82,0.46,0.78]]},"f":{"j":{"neck":[0.59,49.41],"sh":[0.22,47.67],"el":[1.51,38.43],"wr":[2.19,30.97],"hip":[0,28.4],"kn":[0.39,16.64],"an":[-1.26,3.53]},"tor":[[48.73,-2.61,-0.83],[48.4,-2.95,2.73],[48.06,-3.06,2.95],[47.73,-3.28,3.17],[47.4,-3.5,3.5],[47.06,-3.62,3.73],[46.73,-3.73,3.95],[46.39,-3.84,4.28],[46.06,-3.84,4.62],[45.73,-3.95,4.84],[45.39,-3.95,5.17],[45.06,-4.06,5.4],[44.73,-4.06,5.62],[44.39,-4.06,5.84],[44.06,-4.06,5.95],[43.72,-3.95,5.95],[43.39,-3.95,5.95],[43.06,-3.95,5.95],[42.72,-3.84,5.95],[42.39,-3.73,5.84],[42.06,-3.73,5.62],[41.72,-3.62,5.4],[41.39,-3.5,5.06],[41.05,-3.39,4.73],[40.72,-3.28,4.73],[40.39,-3.06,4.73],[40.05,-2.95,4.73],[39.72,-2.84,4.73],[39.39,-2.73,4.73],[39.05,-2.61,4.62],[38.72,-2.61,4.62],[38.38,-2.61,4.62],[38.05,-2.61,4.51],[37.72,-2.61,4.51],[37.38,-2.73,4.51],[37.05,-2.84,4.51],[36.72,-2.95,4.51],[36.38,-3.06,4.51],[36.05,-3.17,4.51],[35.71,-3.39,4.62],[35.38,-3.62,4.62],[35.05,-3.84,4.73],[34.71,-3.95,4.73],[34.38,-4.17,4.84],[34.05,-4.39,4.84],[33.71,-4.62,4.84],[33.38,-4.73,4.95],[33.04,-4.84,5.06],[32.71,-5.06,5.17],[32.38,-5.06,5.28],[32.04,-5.17,5.4],[31.71,-5.17,5.4],[31.38,-5.28,5.51],[31.04,-5.28,5.51],[30.71,-5.28,5.51],[30.37,-5.17,5.51],[30.04,-5.06,5.62],[29.71,-5.06,4.28],[29.37,-4.95,5.62],[29.04,-4.73,5.62],[28.7,-4.51,5.62],[28.37,-4.28,5.62],[28.04,-4.06,5.51],[27.7,-3.73,5.51],[27.37,-3.73,5.51]],"leg":[[29.71,-5.06,5.62],[29.37,-4.95,5.62],[29.04,-4.73,5.62],[28.7,-4.51,5.62],[28.37,-4.28,5.62],[28.04,-4.06,5.51],[27.7,-3.73,5.51],[27.37,-3.73,5.51],[27.04,-3.73,5.4],[26.7,-3.73,5.4],[26.37,-3.73,5.28],[26.03,-3.73,5.28],[25.7,-3.73,5.17],[25.37,-3.73,5.17],[25.03,-3.73,5.06],[24.7,-3.73,4.95],[24.37,-3.62,4.84],[24.03,-3.62,4.84],[23.7,-3.62,4.73],[23.36,-3.5,4.62],[23.03,-3.5,4.62],[22.7,-3.39,4.51],[22.36,-3.39,4.39],[22.03,-3.28,4.28],[21.7,-3.28,4.17],[21.36,-3.17,4.06],[21.03,-3.06,3.95],[20.69,-3.06,3.84],[20.36,-2.95,3.73],[20.03,-2.84,3.62],[19.69,-2.84,3.5],[19.36,-2.73,3.39],[19.03,-2.61,3.28],[18.69,-2.61,3.28],[18.36,-2.5,3.28],[18.02,-2.5,3.28],[17.69,-2.61,3.17],[17.36,-2.61,3.17],[17.02,-2.84,3.06],[16.69,-2.95,2.84],[16.36,-3.06,2.73],[16.02,-3.28,2.5],[15.69,-3.39,2.5],[15.35,-3.5,2.39],[15.02,-3.62,2.39],[14.69,-3.73,2.28],[14.35,-3.84,2.28],[14.02,-3.84,2.17],[13.68,-3.95,2.17],[13.35,-3.95,2.17],[13.02,-4.06,2.06],[12.68,-4.06,2.06],[12.35,-4.06,1.95],[12.02,-4.06,1.84],[11.68,-4.06,1.84],[11.35,-3.95,1.72],[11.01,-3.95,1.72],[10.68,-3.84,1.61],[10.35,-3.84,1.61],[10.01,-3.73,1.5],[9.68,-3.73,1.5],[9.35,-3.62,1.39],[9.01,-3.62,1.39],[8.68,-3.5,1.28],[8.34,-3.5,1.28],[8.01,-3.39,1.17],[7.68,-3.39,1.17],[7.34,-3.28,1.06],[7.01,-3.28,1.06],[6.68,-3.28,0.95],[6.34,-3.17,0.95],[6.01,-3.17,0.83],[5.67,-3.17,0.83],[5.34,-3.06,0.72],[5.01,-3.06,0.72],[4.67,-3.06,0.72],[4.34,-3.06,0.72],[4.01,-3.06,0.39],[3.67,-2.61,-0.28],[3.34,-1.5,-1.39]],"arm":[[48.73,-0.72,1.17],[48.4,-1.39,1.72],[48.06,-1.72,1.95],[47.73,-1.95,2.28],[47.4,-2.17,2.39],[47.06,-2.39,2.61],[46.73,-2.39,2.73],[46.39,-2.5,2.84],[46.06,-2.61,2.84],[45.73,-2.61,2.84],[45.39,-2.61,2.84],[45.06,-2.61,2.84],[44.73,-2.5,2.84],[44.39,-2.39,2.73],[44.06,-2.39,2.61],[43.72,-2.17,2.61],[43.39,-2.17,2.5],[43.06,-2.17,2.5],[42.72,-2.17,2.5],[42.39,-2.17,2.5],[42.06,-2.17,2.5],[41.72,-2.17,2.5],[41.39,-2.06,2.5],[41.05,-2.06,2.5],[40.72,-1.95,2.39],[40.39,-1.95,2.39],[40.05,-1.84,2.39],[39.72,-1.72,2.28],[39.39,-1.72,2.17],[39.05,-1.61,2.17],[38.72,-1.5,2.17],[38.38,-1.5,2.17],[38.05,-1.5,2.17],[37.72,-1.5,2.28],[37.38,-1.5,2.39],[37.05,-1.5,2.39],[36.72,-1.5,2.61],[36.38,-1.5,2.61],[36.05,-1.5,2.61],[35.71,-1.39,2.61],[35.38,-1.28,2.61],[35.05,-1.28,2.61],[34.71,-1.17,2.61],[34.38,-1.06,2.61],[34.05,-0.95,2.73],[33.71,-0.83,2.73],[33.38,-0.61,2.73],[33.04,-0.61,2.73],[32.71,-0.39,2.84],[32.38,-0.28,2.84],[32.04,-0.17,2.84],[31.71,-0.06,2.84],[31.38,0.06,2.84],[31.04,0.17,0.61]]}};
++// ---------- the base body, measured from the director's reference sheet (round 7, 2026-12-01: "create as base models, exactly 1:1"). The
++// reference's flat-colour layer maps were traced row by row and its joint dots read (tools/shots/ref_tables.json); A3REF holds, per body,
++// the joints [x, height] in game units (soles at 0, hip x at 0, the game's standing height) and the outline rows [height, back x, front x] of
++// the torso, the leg and the arm. a3RefSegs turns the limb rows into each segment's own frame (u along its bone, back and front distance
++// from it), so a segment can be drawn along its bone in any pose and still has the reference's exact shape when standing.
++let A3DIAG=false, A3VPATH=false, A3VREG=null, A3SKEL=null; /* A3DIAG: the check view; A3VPATH: shapes only added to the current path (one fill per limb); A3VREG: a region override (far limbs grey); A3SKEL: the last base body's joints, for the checks */
++const A3DIAGC={tor:'#0070c0',thigh:'#9b59b6',shin:'#16a6a6',uarm:'#00b050',farm:'#7ac943',far:'#8a8f98'};
++function a3VFill(c,col,region,fn){ if(A3VPATH){ fn(); return; } region=A3VREG||region; c.fillStyle=A3DIAG?v3rgba(A3DIAGC[region]||'#888888',.6):col; c.beginPath(); fn(); c.fill(); }
++const A3REFSEG={};
++function a3RefSmooth(rows,n){ const S=rows.slice().sort((a,b)=>b[0]-a[0]); return S.map((r,i)=>{ let s1=0,s2=0,k=0; for(let q=Math.max(0,i-n);q<=Math.min(S.length-1,i+n);q++){ s1+=S[q][1]; s2+=S[q][2]; k++; } return [r[0],s1/k,s2/k]; }).filter((r,i)=>i%2===0); } /* the traced rows are a pixel staircase: averaged over neighbours */
++function a3RefSegs(g){ if(A3REFSEG[g]) return A3REFSEG[g]; const R0=A3REF[g], j0=R0.j, kh=(j0.hip[1]+j0.an[1])/2+.5, j=Object.assign({},j0,{kn:[j0.hip[0]+(j0.an[0]-j0.hip[0])*(j0.hip[1]-kh)/(j0.hip[1]-j0.an[1]),kh]}), R={ /* the knee at the middle of the leg: the reference's knee dot sat high, so its own seated thigh was far longer than its standing one */tor:a3RefSmooth(R0.tor,3),leg:a3RefSmooth(R0.leg,3),arm:a3RefSmooth(R0.arm,3)};
++  const seg=(rows,A,B2,lo,hi)=>{ const L=A[1]-B2[1], out=[]; for(const [u,bx,fx] of rows){ if(u<lo||u>hi) continue; const t=(A[1]-u)/L, ax=A[0]+(B2[0]-A[0])*t; out.push([t,ax-bx,fx-ax]); } return out.sort((a,b)=>a[0]-b[0]); };
++  const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
++  return A3REFSEG[g]={ thigh:seg(R.leg,j.hip,j.kn,j.kn[1]-1.4,j.hip[1]-.9), shin:seg(R.leg,j.kn,j.an,j.an[1]-.2,j.kn[1]+1.4), uarm:seg(R.arm,j.sh,j.el,j.el[1]-1.2,j.sh[1]+.9), farm:seg(R.arm,j.el,j.wr,j.wr[1]-.4,j.el[1]+1.2),
++    tor:R.tor.filter(r=>r[0]>=j.hip[1]-1.6), band:R.leg.filter(r=>r[0]>=j.hip[1]-3.2&&r[0]<=j.hip[1]+1.2), J:j, L:{thigh:d(j.hip,j.kn),shin:d(j.kn,j.an),uarm:d(j.sh,j.el),farm:d(j.el,j.wr)} }; }
++// a segment along the bone a->b drawn from its measured rows (front side down the rows, then the back side up), closed smoothly
++function a3RefLimb(c,col,region,a,b,rows){ const F=a3Fr(a,b), r0=rows[0], r1=rows[rows.length-1], cap=(r,dt)=>a3Pt(F,r[0]+dt,(r[2]-r[1])/2); /* round ends: the curve would overshoot at a square corner */
++  const P=[cap(r0,-.05),...rows.map(([t,bk,fr])=>a3Pt(F,t,fr)),cap(r1,.05),...rows.slice().reverse().map(([t,bk,fr])=>a3Pt(F,t,-bk))]; a3VFill(c,col,region,()=>a3Curve(c,P));
++  let e=rows[0]; for(const r of rows) if(Math.abs(r[0]-1)<Math.abs(e[0]-1)) e=r; const m=a3Pt(F,1,(e[2]-e[1])/2), rr=(e[1]+e[2])/2*.97; a3VFill(c,col,region,()=>{ c.moveTo(m.x+rr,m.y); c.arc(m.x,m.y,rr,0,7); }); return F; }
++// the torso from its measured rows, in the upper body's space: Hu is the hip pivot there; the bottom closes in a rounded seat under the pivot
++function a3RefTorsoPts(g,Hu,kk){ const S=a3RefSegs(g), hu=A3REF[g].j.hip[1], P=([u,x])=>({x:Hu.x+x*kk,y:Hu.y-(u-hu)}), rows=S.tor, last=rows[rows.length-1];
++  return [...rows.map(r=>P([r[0],r[2]])),P([last[0]-.5,last[2]*.7+last[1]*.3]),P([last[0]-.5,last[2]*.3+last[1]*.7]),...rows.slice().reverse().map(r=>P([r[0],r[1]]))]; } /* the thighs cover the torso's lower edge */
++// the check view's skeleton: bones as lines, joints as dots
++function a3VBones(c,list){ c.save(); c.strokeStyle='rgba(20,20,30,.85)'; c.lineWidth=.35; c.fillStyle='#ffffff'; for(const [a,b] of list){ c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke(); }
++  for(const [a,b] of list) for(const p of [a,b]){ c.beginPath(); c.arc(p.x,p.y,.55,0,7); c.fill(); c.stroke(); } c.restore(); }
+ // fingers wrapped over the rod, drawn after the rod so the hands hold it
+ function a3Fingers(c,h1,h2,ra,s,sk,skD){ c.save();
+   for(const [p,k] of [[h2,.92],[h1,1]]){ c.save(); c.translate(p.x,p.y); c.rotate(ra); c.scale(s*k,s*k);
+@@ -107,8 +159,30 @@ function a3Fingers(c,h1,h2,ra,s,sk,skD){ c.save();
+     c.restore(); }
+   c.restore(); }
+ 
++// an arm as ONE continuous shape (director, 2026-11-30: the arm read as capsules joined at the elbow with a ball for a shoulder): a rounded
++// shoulder at a, a smooth bend through the elbow b, a rounded end at the wrist e, widths w0 > w1 > w2; lit across like the limbs; the
++// sleeve's fabric layers and a cuff band are clipped inside it.
++function a3Arm(c,a,b,e,w0,w1,w2,col,lightA,fabs,cuff,seam){
++  const nrm=(p,q)=>{ const dx=q.x-p.x, dy=q.y-p.y, L=Math.hypot(dx,dy)||1; return {x:-dy/L,y:dx/L,ux:dx/L,uy:dy/L}; };
++  const n0=nrm(a,b), n2=nrm(b,e), nb=(()=>{ const x=n0.x+n2.x, y=n0.y+n2.y, L=Math.hypot(x,y)||1; return {x:x/L,y:y/L}; })();
++  const P=(p,n,w,s)=>({x:p.x+n.x*w/2*s,y:p.y+n.y*w/2*s}), M=(p,q)=>({x:(p.x+q.x)/2,y:(p.y+q.y)/2});
++  const L0=P(a,n0,w0,1), R0=P(a,n0,w0,-1), L1=P(b,nb,w1,1), R1=P(b,nb,w1,-1), L2=P(e,n2,w2,1), R2=P(e,n2,w2,-1);
++  const path=()=>{ c.beginPath(); c.moveTo(L0.x,L0.y); const m1=M(L0,L1), m2=M(L1,L2); c.lineTo(m1.x,m1.y); c.quadraticCurveTo(L1.x,L1.y,m2.x,m2.y); c.lineTo(L2.x,L2.y);
++    c.quadraticCurveTo(e.x+n2.ux*w2*.75,e.y+n2.uy*w2*.75,R2.x,R2.y); const r2=M(R2,R1), r1=M(R1,R0); c.lineTo(r2.x,r2.y); c.quadraticCurveTo(R1.x,R1.y,r1.x,r1.y); c.lineTo(R0.x,R0.y);
++    c.quadraticCurveTo(a.x-n0.ux*w0*.7,a.y-n0.uy*w0*.7,L0.x,L0.y); c.closePath(); };
++  const lit=(nb.x*.55-nb.y*.83)>0?1:-1, wm=w1/2, gr=c.createLinearGradient(b.x-nb.x*wm*lit,b.y-nb.y*wm*lit,b.x+nb.x*wm*lit,b.y+nb.y*wm*lit);
++  gr.addColorStop(0,mix(col,'#0a0814',.34)); gr.addColorStop(.42,col); gr.addColorStop(.8,mix(col,'#fff2dc',.16*(lightA==null?1:lightA))); gr.addColorStop(1,mix(col,'#0a0814',.08));
++  c.fillStyle=gr; path(); c.fill();
++  c.save(); path(); c.clip(); const x0=Math.min(a.x,b.x,e.x)-w0, y0=Math.min(a.y,b.y,e.y)-w0, x1=Math.max(a.x,b.x,e.x)+w0, y1=Math.max(a.y,b.y,e.y)+w0;
++  if(lightA!==0) a3Weave(c,x0,y0,x1,y1,.11);
++  for(const sf of fabs||[]){ a3LimbFab(c,a,b,w0,w1,sf); a3LimbFab(c,b,e,w1,w2,sf); }
++  if(seam){ const sx=a.x+n0.ux*1.5, sy=a.y+n0.uy*1.5; c.strokeStyle=seam; c.lineWidth=.22; c.beginPath(); c.moveTo(sx+n0.x*w0*.6,sy+n0.y*w0*.6); c.quadraticCurveTo(sx+n0.ux*.7,sy+n0.uy*.7,sx-n0.x*w0*.6,sy-n0.y*w0*.6); c.stroke(); }
++  if(cuff){ const cx=e.x-n2.ux*2.6, cy=e.y-n2.uy*2.6; c.strokeStyle=cuff; c.lineWidth=.9; c.beginPath(); c.moveTo(cx+n2.x*w2,cy+n2.y*w2); c.lineTo(cx-n2.x*w2,cy-n2.y*w2); c.stroke(); }
++  /* a soft fold on the inside of the elbow, only when it bends */ const bend=Math.abs(n0.x*n2.y-n0.y*n2.x); if(bend>.08){ c.strokeStyle='rgba(8,6,20,.14)'; c.lineWidth=Math.max(.3,w1*.1); c.lineCap='round'; c.beginPath(); c.moveTo(b.x-nb.x*w1*.15,b.y-nb.y*w1*.15); c.quadraticCurveTo(b.x+n2.ux*w1*.3,b.y+n2.uy*w1*.3,b.x+nb.x*w1*.35,b.y+nb.y*w1*.35); c.stroke(); }
++  c.restore(); }
+ var A3FXP={}, A3REEL=null; /* A3REEL: where the live angler's reel and crank are this frame, for v3Rod */ // where the hat, chest and neck are this frame (read by cb_wearfx06.js)
+-function a3Body(c,x,y,s,lk,o,live){ A3FXP={};
++function a3Body(c,x,y,s,lk,o,live){ A3FXP={}; A3FLAT=!!lk.base; A3HEAD=A3FLAT?.86:.9; if(A3FLAT) lk=Object.assign({},lk,{mannequin:true,outfit:'none',pat:'none',tone:'none',outFab:'none',shoes:'barefoot',shirt:SKINS[lk.skin]||SKINS[1],pants:SKINS[lk.skin]||SKINS[1]}) /* the base body is all skin, the same colour as the face, hands and feet (director, 2026-12-01: no traces of clothing) */; try{ return a3BodyIn(c,x,y,s,lk,o,live); } finally{ A3FLAT=false; A3HEAD=.9; } }
++function a3BodyIn(c,x,y,s,lk,o,live){
+   const night=o.night||0, D=cl=>night?mix(cl,'#0a1018',night*.45):cl, t=o.t||0, f=lk.g==='f';
+   const skin=SKINS[lk.skin]||SKINS[1], sk=D(skin), skD=D(mix(skin,'#5a2a1a',.24)), hairC=HAIRS[lk.hair]||HAIRS[1], hair=D(hairC), shirt=D(lk.shirt);
+   const hs = !lk.hairStyle||lk.hairStyle==='auto' ? (f?'long':'short') : lk.hairStyle;
+@@ -121,31 +195,34 @@ function a3Body(c,x,y,s,lk,o,live){ A3FXP={};
+   let crouch = st==='charging'?2.8*pw : st==='reeling'?1.1+ten*1.5 : st==='bite'?.9 : st==='landing'?.7 : st==='flying'?.3 : 0;
+   let stance = st==='reeling'?1.5 : st==='charging'?1*pw : st==='flying'?.8 : 0;
+   let tilt = st==='waiting'?.07 : st==='bite'?-.04 : st==='flying'?-.07 : st==='reeling'?.04 : 0;
+-  if(st==='idle'||st==='waiting'){ lean+=Math.sin(t*.7)*.012; tilt+=Math.sin(t*.45+1)*.03; crouch+=Math.max(0,Math.sin(t*.7))*.25; }
++  if(st==='idle'||st==='waiting'){ lean+=Math.sin(t*.7)*.012; tilt+=Math.sin(t*.45+1)*.03; crouch+=Math.max(0,Math.sin(t*.7))*.06; }
+   if(o.sit){ lean=-.07+Math.sin(t*.5)*.012; crouch=0; stance=0; tilt=.07+Math.sin(t*.4)*.035; }
+   let hx=o.hx==null?9:o.hx, hy=o.hy==null?-35:o.hy;
+   if(live){ const dt=A3.lt<0?1:clamp(t-A3.lt,0,.1); A3.lt=t; const e=1-Math.exp(-dt*9), eh=1-Math.exp(-dt*24);
+     A3.lean+=(lean-A3.lean)*e; A3.crouch+=(crouch-A3.crouch)*e; A3.stance+=(stance-A3.stance)*e; A3.tilt+=(tilt-A3.tilt)*e; A3.hx+=(hx-A3.hx)*eh; A3.hy+=(hy-A3.hy)*eh;
+     lean=A3.lean; crouch=A3.crouch; stance=A3.stance; tilt=A3.tilt; hx=A3.hx; hy=A3.hy; }
+-  const B=BUILDI[lk.build]||BUILDI.average; A3BELLY=B.belly; A3LW=B.lw; A3SHAPE=typeof a3Shape==='function'?a3Shape(B,f):A3SHAPE0; A3SHOE=lk.shoes||"boots"; A3SHOECOL=lk.shoeCol||null; const lift=o.sit?24-o.sit.seat:crouch-24*(B.l-1);
++  const HB=A3FLAT?A3REF[f?"f":"m"].j.hip[1]:28, LS=(HB-4.88)/2, TK=(47.3-HB)/19.3, AL=A3FLAT?1.1:1; /* AL: the base body's arms are 10% longer, to match its longer legs */ /* HB: hip height, LS: thigh and shin length, TK: how much the torso shortens so the shoulders stay put (base bodies, 2026-12-01: legs about 6% of the height longer) */
++  const B=a3Build(lk.build,f), TD=A3FLAT?1.3:19.3*(B.tl-1); A3BELLY=B.belly; A3LW=B.lw; A3SHAPE=B.shape; /* TD: how far a longer or shorter torso lifts the shoulders, neck and head */ A3SHOE=lk.shoes||"boots"; A3SHOECOL=lk.shoeCol||null; const lift=o.sit?HB-o.sit.seat:crouch-(HB-4.9)*(B.l-1); /* the hip rises or drops by the change in leg length (2 x 11.56 from hip to ankle), not by 28: petite stood with bent knees, tall a little over-straight (base bodies, 2026-12-01) */ /* proportions (director, 2026-11-30): the hip sits at 28 (legs about 45% of the height), the torso between it and the shoulders */
+   const ra=o.rodA!=null?o.rodA:-.72; // the rod's angle at the hand (screen space)
+   // upper body space: crouch down, lean around the hips. Hands are given in final space so they meet the rod exactly.
+-  const lc=Math.cos(lean), ls=Math.sin(lean), hipY=-24+lift;
+-  const toUp=(px,py)=>{ const X=px, Y=py-lift+24; return {x:X*lc+Y*ls, y:-X*ls+Y*lc-24}; }; // world -> leaned upper-body coordinates
++  const lc=Math.cos(lean), ls=Math.sin(lean), hipY=-HB+lift;
++  const toUp=(px,py)=>{ const X=px, Y=py-lift+HB; return {x:X*lc+Y*ls, y:-X*ls+Y*lc-HB}; }; // world -> leaned upper-body coordinates
+   /* [10] (director): the second hand sits on the reel and turns its crank while you reel; the reel hangs just under the rod in front of
+      the rod hand. Left-handed (Settings) swaps the arms: the near arm cranks and the far arm holds the rod. */
+   const reeling=live&&st==='reeling'&&(G.hold||G.crank>0||G.padReel>0), ca=reeling?t*16:2.3+Math.sin(t*.6)*.08, nx=-Math.sin(ra), ny=Math.cos(ra);
+   const RC={x:hx+Math.cos(ra)*2.4+nx*4.4,y:hy+Math.sin(ra)*2.4+ny*4.4}, KN={x:RC.x+Math.cos(ca)*3.3,y:RC.y+Math.sin(ca)*3.3}, lefty=S&&S.settings&&S.settings.hand==='l';
+-  const HW={x:hx,y:hy}, BW=o.sit?{x:hx-Math.cos(ra)*6.6,y:hy-Math.sin(ra)*6.6}:KN;
++  if(o.relax&&o.hy==null){ hx=1.4; hy=-44.4-TD+18.4*B.al*AL*.975+lift; } /* relaxed arms hang at the body's own arm length (base bodies, 2026-12-01: one hand height for all bent the short arms) */
++  const HW={x:hx,y:hy}, BW=o.sit?{x:hx-Math.cos(ra)*6.6,y:hy-Math.sin(ra)*6.6}:o.relax?{x:hx-1.4,y:hy+.5}:KN; /* relaxed: both hands hang at the sides */
+   const HH=toUp((lefty&&!o.sit?BW:HW).x,(lefty&&!o.sit?BW:HW).y), BH=toUp((lefty&&!o.sit?HW:BW).x,(lefty&&!o.sit?HW:BW).y);
+   const legC=a3Legs(lk,D), legD=D(mix(a3Legs(lk,q=>q),'#000000',.22)), sleeve=a3Sleeve(lk,D,(lk.tone==="sleeves"&&lk.shirt2)?D(lk.shirt2):shirt), sleeveFab=a3SleeveLayers(lk,D), cuffC=D(mix(lk.pants||'#3a4a6a','#000000',.25));
+   c.save(); c.translate(x,y); c.scale(s,s); c.lineCap='round'; c.lineJoin='round';
+   // ---- legs: hip -> knee -> ankle, knees bend forward when the hips drop; boots stay planted
+-  const leg=(hipX,ankX,col,back)=>{ const hp={x:hipX+Math.sin(lean)*1.2,y:hipY}, an={x:ankX,y:-5}, kn=a3IK(hp.x,hp.y,an.x,an.y,9.58*B.l,9.58*B.l,-1);
+-    a3Limb(c,hp,kn,6.2*B.lw,5.2*B.lw,col,back?.5:1); a3Limb(c,kn,an,5.2*B.lw,4.4*B.lw,col,back?.5:1);
++  const leg=(hipX,ankX,col,back)=>{ const hp={x:hipX+Math.sin(lean)*1.2,y:hipY}, an={x:ankX,y:-5}, kn=a3IK(hp.x,hp.y,an.x,an.y,LS*B.l,LS*B.l,-1); /* standing, the leg is just short of straight: a soft knee, never a crouch (2026-11-30) */
++    a3Limb(c,hp,kn,7.3*B.th,5.8*(B.th+B.ca)/2,col,back?.5:1); a3Limb(c,kn,an,5.2*(B.th+B.ca)/2,4.3*B.ca,col,back?.5:1);
++    if(!back&&!lk.mannequin&&!['wetsuit','spacesuit','pajamas'].includes(lk.outfit)){ c.strokeStyle='rgba(0,0,0,.15)'; c.lineWidth=.32; c.beginPath(); c.moveTo(hp.x+.4,hp.y+2.4); c.lineTo(kn.x+.25,kn.y); c.lineTo(an.x+.1,an.y-1.4); c.stroke(); } /* the trousers' side seam */
+     if(lk.outfit==='pajamas'){ c.save(); c.globalAlpha*=.55; c.strokeStyle=D('#f4f0f8'); c.lineWidth=.8; for(const q of [-1.3,1.3]){ c.beginPath(); c.moveTo(hp.x+q,hp.y); c.lineTo(kn.x+q,kn.y); c.lineTo(an.x+q*.8,an.y); c.stroke(); } c.restore(); }
+-    c.strokeStyle='rgba(0,0,0,.16)'; c.lineWidth=.45; c.beginPath(); c.moveTo(kn.x-1.2,kn.y-1); c.quadraticCurveTo(kn.x+.4,kn.y+.6,kn.x+1.6,kn.y-.2); c.stroke();
+-    if(lk.outfit!=='wetsuit'&&lk.outfit!=='spacesuit'&&!SHOE_TALL.has(lk.shoes||'boots')){ c.fillStyle=back?D(mix(lk.pants||'#3a4a6a','#000000',.38)):cuffC; c.beginPath(); c.ellipse(an.x,-(SHOE_TOPY[lk.shoes||"boots"]||5)-.3,2.5*B.lw,.9,0,0,7); c.fill(); }
++    if(!A3FLAT){ c.strokeStyle='rgba(0,0,0,.16)'; c.lineWidth=.45; c.beginPath(); c.moveTo(kn.x-1.2,kn.y-1); c.quadraticCurveTo(kn.x+.4,kn.y+.6,kn.x+1.6,kn.y-.2); c.stroke(); }
++    if(!A3FLAT&&lk.outfit!=='wetsuit'&&lk.outfit!=='spacesuit'&&!SHOE_TALL.has(lk.shoes||'boots')){ c.fillStyle=back?D(mix(lk.pants||'#3a4a6a','#000000',.38)):cuffC; c.beginPath(); c.ellipse(an.x,-(SHOE_TOPY[lk.shoes||"boots"]||5)-.3,2.5*B.lw,.9,0,0,7); c.fill(); }
+     return an; };
+   const boot=(bx,dark)=>{ const bc=D(dark?'#24180f':'#33241a'), gr=c.createLinearGradient(0,-5.4,0,0); gr.addColorStop(0,mix(bc,'#fff0dc',.14)); gr.addColorStop(.6,bc); gr.addColorStop(1,mix(bc,'#000000',.35)); c.fillStyle=gr;
+     c.beginPath(); c.moveTo(bx-3,-5.4); c.quadraticCurveTo(bx+.4,-6,bx+1.8,-5.1); c.quadraticCurveTo(bx+6.4,-4,bx+6,-1.1); c.quadraticCurveTo(bx+5.8,-.2,bx+5,-.2); c.lineTo(bx-3.2,-.2); c.quadraticCurveTo(bx-3.8,-2.8,bx-3,-5.4); c.fill();
+@@ -153,56 +230,91 @@ function a3Body(c,x,y,s,lk,o,live){ A3FXP={};
+     c.fillStyle=D('#c9a070'); c.beginPath(); c.arc(bx-.2,-4.3,.38,0,7); c.arc(bx+1.3,-3.9,.38,0,7); c.fill();
+     c.fillStyle='rgba(255,236,210,'+(dark?.1:.24)+')'; c.beginPath(); c.ellipse(bx+3.6,-3.3,1.6,.6,-.35,0,7); c.fill(); };
+   // side view (director: "pants/legs still don't look side view"): both hips sit under the side-on body, one leg in front of the other
+-  const aB=-1.6-stance, aF=3.4+stance*.8, shoe=lk.shoes||'boots';
+-  c.save(); c.translate(0,lift); c.translate(0,-24); c.rotate(lean); c.translate(0,24); c.scale(SIDE_K,1); A3FXP.back=c.getTransform(); A3FXP.bw=B.w; a3Back(c,lk.back,D,lk.accCol,t,B.w,lean,st); c.restore();
++  const aB=(-1.3-stance)*B.l, aF=(.7+stance*.9)*B.l, /* foot spacing follows leg length, so short legs stand straight too */ shoe=lk.shoes||'boots';
++  c.save(); c.translate(0,lift); c.translate(0,-HB); c.rotate(lean); c.translate(0,HB); c.translate(0,-(HB-.4)); c.scale(1,.828*B.tl*TK); c.translate(0,23.6); c.scale(SIDE_K,1); A3FXP.back=c.getTransform(); A3FXP.bw=B.w; a3Back(c,lk.back,D,lk.accCol,t,B.w,lean,st); c.restore();
+   /* the left leg is the near one from this angle (director, 2026-11-18): the right leg is drawn first and darker, the left one last, in front */
+-  if(!o.sit){ A3FXP.feet={M:c.getTransform(),f:aF-.2,b:aB-.2}; leg(1.1*B.w,aF,legD,true); a3Shoe(c,shoe,aF-.2,true,D,sk,t);
+-    // the seat: a soft curve at the back of the hips, which is what makes a figure read as side-on
+-    { // the seat starts at the back of the torso (its real depth, ak_side.js sideTorsoPath) and rounds into the back of the thigh
+-      const ox=Math.sin(lean)*1.2, bx0=-5.6*B.w+ox; c.fillStyle=legC; c.beginPath(); c.moveTo(bx0+.3,hipY-1.6); c.bezierCurveTo(bx0-.7*B.lw,hipY+1.2,bx0-.3*B.lw,hipY+5.4,bx0+3.2,hipY+8.8); c.lineTo(.6*B.w+ox,hipY+8.8); c.lineTo(.6*B.w+ox,hipY-1.6); c.closePath(); c.fill();
+-      const sg=c.createLinearGradient(bx0-1,0,bx0+3.4,0); sg.addColorStop(0,'rgba(0,0,0,.18)'); sg.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=sg; c.beginPath(); c.moveTo(bx0+.3,hipY-1.6); c.bezierCurveTo(bx0-.7*B.lw,hipY+1.2,bx0-.3*B.lw,hipY+5.4,bx0+3.2,hipY+8.8); c.lineTo(bx0+5,hipY+8.8); c.lineTo(bx0+4,hipY-1.6); c.closePath(); c.fill(); }
+-    const an=leg(-.7*B.w,aB,legC,false); a3Shoe(c,shoe,aB-.2,false,D,sk,t);
++  /* the base body (look.base) is drawn by its own construction (a3Base*): far arm, far leg, torso with pelvis and seat, near leg; the near arm
++     comes after the head. Same joints as the game's figure, so poses work the same. */
++  let baseArm=null, baseM=null; const baseFar=mix(sk,'#2a1418',.16), baseUp=()=>{ c.save(); c.translate(0,lift); c.translate(0,-HB); c.rotate(lean); c.translate(0,HB); };
++  if(A3FLAT){ const g=f?'f':'m', SG=a3RefSegs(g), j=SG.J, L=SG.L, ox=Math.sin(lean)*1.2, hx0=-.3, rel=(p,o2)=>({x:o2.x+(p[0]-j.hip[0]),y:o2.y-(p[1]-j.hip[1])});
++    let nH,nK,nA,fH,fK,fA;
++    if(!o.sit){ nH={x:hx0+ox,y:hipY}; nA={x:hx0+(j.an[0]-j.hip[0])+(aB+1.3)*.4,y:-j.an[1]}; nK=a3IK(nH.x,nH.y,nA.x,nA.y,L.thigh,L.shin,-1); fH={x:nH.x+.9,y:hipY}; fA={x:hx0+.9+(j.an[0]-j.hip[0])+(aF-.7)*.4,y:-j.an[1]}; fK=a3IK(fH.x,fH.y,fA.x,fA.y,L.thigh,L.shin,-1); }
++    else { const ta=.17, ka=o.sit.hang?Math.PI/2-.04:Math.PI/2, sw=ph=>o.sit.hang?Math.sin(t*1.25+ph)*.06:0; /* seated: the thigh about 10 degrees below level, the knee about 100 degrees; the swing turns the shin about the knee */
++      nH={x:hx0,y:-o.sit.seat-1.2}; nK={x:nH.x+L.thigh*Math.cos(ta),y:nH.y+L.thigh*Math.sin(ta)}; nA={x:nK.x+L.shin*Math.cos(ka-sw(1.3)),y:nK.y+L.shin*Math.sin(ka-sw(1.3))};
++      fH={x:hx0+.9,y:nH.y}; fK={x:fH.x+L.thigh*Math.cos(ta),y:fH.y+L.thigh*Math.sin(ta)+.3}; fA={x:fK.x+L.shin*Math.cos(ka-sw(0)),y:fK.y+L.shin*Math.sin(ka-sw(0))}; }
++    const Hu=toUp(nH.x,nH.y), sh=rel(j.sh,Hu), shF2={x:sh.x+.3,y:sh.y+.2};
++    let el,wr,el2,wr2; if(o.relax){ el=rel(j.el,Hu); wr=rel(j.wr,Hu); el2={x:el.x+.3,y:el.y+.2}; wr2={x:wr.x+.3,y:wr.y+.2}; }
++    else { el=a3IK(sh.x,sh.y,HH.x,HH.y,L.uarm,L.farm,1); wr=HH; el2=a3IK(shF2.x,shF2.y,BH.x,BH.y,L.uarm,L.farm,1); wr2=BH; }
++    baseArm={sh,el,wr};
++    const foot=(an,back)=>{ const col=back?baseFar:sk; if(!o.sit) a3Shoe(c,shoe,an.x-.2,back,D,col,t); else { c.save(); c.translate(an.x,an.y+j.an[1]); c.rotate(o.sit.hang?.12:0); a3Shoe(c,shoe,-.2,back,D,col,t); c.restore(); } };
++    A3FXP.feet={M:c.getTransform(),f:aF-.2,b:aB-.2}; baseM=c.getTransform();
++    baseUp(); A3VREG='far'; a3RefLimb(c,baseFar,'uarm',shF2,el2,SG.uarm); a3RefLimb(c,baseFar,'farm',el2,wr2,SG.farm); A3VREG=null; const fd=a3Fr(el2,wr2); a3Hand(c,{x:wr2.x+fd.ux*1.6,y:wr2.y+fd.uy*1.6},Math.atan2(fd.uy,fd.ux),.95,baseFar,mix(baseFar,'#000000',.15)); c.restore();
++    A3VREG='far'; a3RefLimb(c,baseFar,'thigh',fH,fK,SG.thigh); a3RefLimb(c,baseFar,'shin',fK,fA,SG.shin); A3VREG=null; foot(fA,true);
++    const tp=a3RefTorsoPts(g,Hu,1); baseUp(); a3VFill(c,sk,'tor',()=>a3Curve(c,tp)); if(o.sit){ const sb=Math.min(...SG.tor.filter(r=>r[0]<j.hip[1]+3).map(r=>r[1])); a3VFill(c,sk,'tor',()=>{ const cx=Hu.x+sb*.42, cy=Hu.y+.9, rx=-sb*.62; c.moveTo(cx+rx,cy); c.ellipse(cx,cy,rx,3.1,.12,0,7); }); } if(A3DIAG) a3VBones(c,[[rel(j.neck,Hu),Hu]]); c.restore();
++    a3RefLimb(c,sk,'thigh',nH,nK,SG.thigh); a3RefLimb(c,sk,'shin',nK,nA,SG.shin);
++    if(!o.sit&&SG.band.length>2){ const B2=SG.band, P2=r=>(x)=>({x:nH.x+x,y:nH.y-(r[0]-j.hip[1])}); a3VFill(c,sk,'thigh',()=>{ const Q=[...B2.map(r=>P2(r)(r[2])),...B2.slice().reverse().map(r=>P2(r)(r[1]))]; c.moveTo(Q[0].x,Q[0].y); for(const q of Q) c.lineTo(q.x,q.y); c.closePath(); }); /* straight joins: a curve would overshoot at the band's square ends */ } /* standing: the hip band traced from the reference's body-and-leg outline, so the hip has no step */ foot(nA,false); if(A3DIAG) a3VBones(c,[[nH,nK],[nK,nA]]);
++    A3SKEL={H:nH,K:nK,A:nA,S:sh,E:el,W:wr}; }
++  else {
++  if(!o.sit){ A3FXP.feet={M:c.getTransform(),f:aF-.2,b:aB-.2}; leg(.1*B.w,aF,legD,true); a3Shoe(c,shoe,aF-.2,true,D,sk,t);
++    /* the pelvis (director, 2026-11-30: "the pelvis, hips, buttocks and thighs need to form one continuous structure"): one shape in the
++       trousers' color that starts exactly where the torso's back and front end, rounds out by the body type's seat amount (sp) and tucks
++       under the near thigh, which is drawn over it. It replaces the separate seat blob, which had its own curve and stuck out as a bump. */
++    { const ox=Math.sin(lean)*1.2, k=B.w*SIDE_K, bb=A3BELLY*2, bx=(-6.5-A3SHAPE.se*.4)*k+ox, fx=(6.2+bb*.5)*k+ox, P=B.sp, nh=-1.1*B.w+ox, tb=3.25*B.th, y0=hipY-1.4, y1=hipY+10;
++      const path=()=>{ c.beginPath(); c.moveTo(bx+.15,y0); c.bezierCurveTo(bx-P*.75,hipY+1.8,bx-P*.85,hipY+5.6,nh-tb*.84,y1); c.lineTo(nh+tb*.6,y1); c.lineTo(fx-.6-bb*.3,hipY+4); c.quadraticCurveTo(fx,hipY+1,fx-.2,y0); c.closePath(); };
++      c.fillStyle=legC; path(); c.fill();
++      c.save(); path(); c.clip(); const sg=c.createLinearGradient(bx-P,0,bx+4,0); sg.addColorStop(0,'rgba(0,0,0,.2)'); sg.addColorStop(1,'rgba(0,0,0,0)'); c.fillStyle=sg; c.fillRect(bx-P-1,y0,8,y1-y0); c.restore(); }
++    const an=leg(-1.1*B.w,aB,legC,false); a3Shoe(c,shoe,aB-.2,false,D,sk,t);
+   }
+   else { // sitting: thighs forward from the hips, shins hanging over the dock edge (kicking gently) or down to the floor in front of the chair
+-    const hy0=-o.sit.seat, L1=9.4*B.l, L2=9.6*B.l;
++    const hy0=-o.sit.seat, L1=11.3*B.l, L2=11.5*B.l;
+     for(const [hx0,col,back,ph] of [[.9*B.w,legD,true,0],[-.7*B.w,legC,false,1.3]]){ /* side-on: the hips sit together under the body (round 6) */ const hp={x:hx0,y:hy0-1.2}, kn={x:hx0+L1,y:hy0-1.5+(back?.4:0)};
+       const an=o.sit.hang?{x:kn.x+2+Math.sin(t*1.25+ph)*1.6,y:kn.y+L2}:{x:kn.x+1.2,y:-5};
+-      a3Limb(c,hp,kn,6.4*B.lw,5.4*B.lw,col,back?.5:1); a3Limb(c,kn,an,5.2*B.lw,4.4*B.lw,col,back?.5:1);
++      a3Limb(c,hp,kn,7.3*B.th,5.3*(B.th+B.ca)/2,col,back?.5:1); a3Limb(c,kn,an,5.2*(B.th+B.ca)/2,4.3*B.ca,col,back?.5:1);
+       c.save(); c.translate(an.x,an.y+5); c.rotate(o.sit.hang?.28+Math.sin(t*1.25+ph)*.08:0); a3Shoe(c,shoe,-.2,back,D,sk,t); c.restore(); } }
++  } /* (the game's legs) */
+   // ---- upper body
+-  c.save(); c.translate(0,lift); c.translate(0,-24); c.rotate(lean); c.translate(0,24);
++  c.save(); c.translate(0,lift); c.translate(0,-HB); c.rotate(lean); c.translate(0,HB);
+   const HD=(hairC2)=>{ const gr=c.createLinearGradient(-3,-66,4,-48); gr.addColorStop(0,D(mix(hairC2,'#ffffff',.28))); gr.addColorStop(.42,D(hairC2)); gr.addColorStop(1,D(mix(hairC2,'#000000',.34))); return gr; };
+   const hairF=HD(hairC);
+   // back hair (behind the upper body), follows the head tilt
+-  c.save(); c.translate(0,-50); c.rotate(tilt); c.scale(A3HEAD,A3HEAD); c.translate(0,50); { const hId=lk.hat||'none'; if(A3_HAT_FULL.has(hId)){ c.beginPath(); c.rect(0,0,0,0); c.clip(); } else if(!A3_HAT_OPEN.has(hId)){ const cy=hatClipY(hId); c.beginPath(); c.rect(-30,cy,60,-19.9-cy); c.clip(); /* C32: the same line as the hair on the head */ } }
+-  if(typeof hairBack3==='function') hairBack3(c,hs,hairF,hairC,D,t,lean,live); /* long, wavy, bob, mullet, ponytail and braid hair behind the body (ct_hair.js) */
++  c.save(); c.translate(0,-50-TD); c.rotate(tilt); c.scale(A3HEAD,A3HEAD); c.translate(0,50); { const hId=lk.hat||'none'; if(A3_HAT_FULL.has(hId)){ c.beginPath(); c.rect(0,0,0,0); c.clip(); } else if(!A3_HAT_OPEN.has(hId)){ const cy=hatClipY(hId); c.beginPath(); c.rect(-30,cy,60,-19.9-cy); c.clip(); /* C32: the same line as the hair on the head */ } }
++  if(typeof hairBack3==='function'){ const hId2=lk.hat||'none'; A3HATON=!A3_HAT_OPEN.has(hId2)&&!A3_HAT_FULL.has(hId2); hairBack3(c,hs,hairF,hairC,D,t,lean,live); A3HATON=false; } /* long, wavy, bob, mullet, ponytail and braid hair behind the body (ct_hair.js) */
+   c.restore();
+   // back arm: shoulder -> elbow -> hand on the grip behind the front hand
+-  const shB={x:-1.2*B.w,y:-45.4}, elB=a3IK(shB.x,shB.y,BH.x,BH.y,7.8,7.6,1), slD=D(mix(sleeve,'#000000',.2));
+-  a3Limb(c,shB,elB,4.6*B.lw,4*B.lw,slD,.5); a3Limb(c,elB,BH,4*B.lw,3.4*B.lw,slD,.5); for(const sf of sleeveFab){ a3LimbFab(c,shB,elB,4.6*B.lw,4*B.lw,sf); a3LimbFab(c,elB,BH,4*B.lw,3.4*B.lw,sf); }
+-  c.fillStyle=skD; c.beginPath(); c.arc(BH.x,BH.y,2.15,0,7); c.fill();
++  const sv=lk.outfit==='none'?1.07:lk.outfit==='tracksuit'?.95:1, cuffC2=lk.mannequin?null:lk.outfit==='none'?D(mix(sleeve,'#000000',.22)):lk.outfit==='tracksuit'?D(mix(sleeve,'#ffffff',.25)):null, seamC=!lk.mannequin&&lk.outfit==='none'?D(mix(sleeve,'#000000',.24)):null; /* a standard shirt's sleeve is a little fuller than a fitted top's */
++  const shB={x:-1.9*B.w-B.sw*1.3,y:-44.4-TD+B.sw*.15}, elB=a3IK(shB.x,shB.y,BH.x,BH.y,9.4*B.al,9*B.al,1), slD=D(mix(sleeve,'#000000',.2));
++  if(!A3FLAT){ a3Arm(c,shB,elB,BH,(4.9+Math.max(0,B.sw)*.5)*B.lw*sv,4*B.lw*sv,3.3*B.lw*sv,slD,.5,sleeveFab,cuffC2,seamC); /* one continuous arm; a wide frame's far shoulder shows behind the back */
++  a3Hand(c,BH,Math.atan2(BH.y-elB.y,BH.x-elB.x),.9,skD,mix(skD,"#000000",.15)); }
+   // torso (or coat), pattern clipped to the body, outfit, then volume
+   const coat=['raincoat','captain','tidecoat','bathrobe'].includes(lk.outfit), hem={raincoat:-16,captain:-14.5,tidecoat:-16,bathrobe:-12}[lk.outfit];
+-  c.save(); c.translate(0,br*.3); c.scale(B.w*SIDE_K,1); /* side view: the body is narrower front to back than it is wide */
+-  c.fillStyle=shirt; a3TorsoPath(c,f); c.fill();
++  c.save(); c.translate(0,br*.3); c.translate(0,-(HB-.4)); c.scale(1,.828*B.tl*TK); c.translate(0,23.6); c.scale(B.w*SIDE_K,1); /* side view: the body is narrower front to back than it is wide */
++  if(!A3FLAT){ c.fillStyle=shirt; a3TorsoPath(c,f); c.fill(); }
+   { c.save(); a3TorsoPath(c,f); c.clip(); drawTwoTone(c,lk,D,-10,-49,20,27); if(lk.pat&&lk.pat!=='none') drawPattern(c,lk.pat,shirt,-10,-49,20,27); c.restore(); }
+   A3FXP.torso=c.getTransform(); // anchors for cb_wearfx06.js
+   if(lk.outFab&&lk.outFab!=='none'&&outfitFabrics(lk.outfit).includes(lk.outFab)) a3FabricOutfit(c,lk,D,f,t); else drawOutfit3(c,lk,D,f,t);
++  if(!lk.mannequin&&lk.outfit==='tracksuit'){ const tc=D(a3OC(lk,'#2a5ad8')); c.save(); c.lineJoin='round'; c.strokeStyle=tc; c.lineWidth=.45; a3TorsoPath(c,f); c.stroke(); c.restore(); } /* snug, but fabric: a thin layer just outside the body */
++  if(!lk.mannequin&&(!lk.outfit||lk.outfit==='none')){ /* relaxed fit: the shirt's own outline sits a little outside the body, then a fold-down collar */ c.save(); c.lineJoin='round'; c.strokeStyle=shirt; c.lineWidth=.8; a3TorsoPath(c,f); c.stroke(); c.restore();
++    { const ce=D(mix(lk.shirt,'#000000',.25)); c.fillStyle=shirt; c.beginPath(); c.moveTo(-3.3,-47.2); c.quadraticCurveTo(-3,-49.6,-1.6,-49.6); c.lineTo(1.6,-49); c.quadraticCurveTo(3.2,-48.4,3.6,-46.2); c.lineTo(1.9,-46.9); c.quadraticCurveTo(-.4,-47.6,-3.3,-47.2); c.closePath(); c.fill(); c.strokeStyle=ce; c.lineWidth=.22; c.stroke(); }
++  }
++  if(!lk.mannequin&&(!lk.outfit||lk.outfit==='none')){ /* the standard shirt is a garment, not paint (director, 2026-11-30): a little fullness where it tucks in at the belt, and a button line */
++    c.save(); a3TorsoPath(c,f); c.rect(-20,-60,40,80); c.clip('evenodd'); const bg=c.createLinearGradient(0,-31.4,0,-27); bg.addColorStop(0,v3rgba(shirt,0)); bg.addColorStop(1,shirt); c.strokeStyle=bg; c.lineWidth=.8; c.beginPath(); c.rect(-1,-31.4,20,4.6); c.clip(); a3TorsoPath(c,f); c.stroke(); c.restore(); /* fullness only outside the body, fading in toward the belt, at the front where a tucked shirt gathers */
++    c.save(); a3TorsoPath(c,f); c.clip(); const pl=D(mix(lk.shirt,'#000000',.2)); c.strokeStyle=pl; c.lineWidth=.24; c.beginPath(); for(let y=-45.5;y<=-26.8;y+=.9){ const X=sideFront(y,f)-1.05; y<-45.4?c.moveTo(X,y):c.lineTo(X,y); } c.stroke(); c.fillStyle=pl; for(const y of [-42.5,-37.5,-32.5]){ c.beginPath(); c.arc(sideFront(y,f)-1.6,y,.3,0,7); c.fill(); } c.restore(); }
+   const bodyPath=()=>coat?a3CoatPath(c,f,hem):a3TorsoPath(c,f), out=lk.outfit;
+-  a3Vol(c,out==='puffer'?()=>{ c.beginPath(); c.moveTo(-5.4,-47.6); c.bezierCurveTo(-8.6,-46.8,-8.8,-40,-8.2,-34); c.bezierCurveTo(-7.8,-29,-8.4,-24,-8,-21.6); c.quadraticCurveTo(0,-20.6,8.2+A3BELLY*2,-21.6); c.bezierCurveTo(8.8+A3BELLY*2.6,-28,8.6+A3BELLY*2,-38,4.6,-47.6); c.quadraticCurveTo(-.6,-49,-5.4,-47.6); c.closePath(); }:bodyPath,-8.4,8.6,-48,coat?hem:-22.4,1);
++  a3Vol(c,out==='puffer'?()=>{ c.beginPath(); c.moveTo(-5.4,-47.6); c.bezierCurveTo(-8.6,-46.8,-8.8,-40,-8.2,-34); c.bezierCurveTo(-7.8,-29,-8.4,-24,-8,-21.6); c.quadraticCurveTo(0,-20.6,8.2+A3BELLY*2,-21.6); c.bezierCurveTo(8.8+A3BELLY*2.6,-28,8.6+A3BELLY*2+(A3SHAPE.bu||0)*1.3+Math.max(0,A3SHAPE.ch)*.8,-38,4.6,-47.6); c.quadraticCurveTo(-.6,-49,-5.4,-47.6); c.closePath(); }:bodyPath,-8.4,8.6,-48,coat?hem:-22.4,1);
+   // soft shadow under the chin and where the front arm crosses the chest
+-  c.save(); bodyPath(); c.clip(); c.fillStyle='rgba(20,10,20,.22)'; c.beginPath(); c.ellipse(1.2,-46.2,4.6,2.2,0,0,7); c.fill();
+-  const elF0=a3IK(.6,-45.4,HH.x/(B.w*SIDE_K),HH.y,7.8,7.6,1); c.strokeStyle='rgba(10,6,20,.16)'; c.lineWidth=5.4; c.beginPath(); c.moveTo(.8,-43); c.lineTo(elF0.x+.4,elF0.y+1.4); c.stroke(); c.restore();
++  if(!A3FLAT){ c.save(); bodyPath(); c.clip(); c.fillStyle='rgba(20,10,20,.22)'; c.beginPath(); c.ellipse(1.2,-46.2,4.6,2.2,0,0,7); c.fill();
++  const elF0=a3IK(.6,-45.4,HH.x/(B.w*SIDE_K),HH.y,7.8,7.6,1); c.strokeStyle='rgba(10,6,20,.16)'; c.lineWidth=5.4; c.beginPath(); c.moveTo(.8,-43); c.lineTo(elF0.x+.4,elF0.y+1.4); c.stroke(); c.restore(); }
+   // belt: only where the waist shows (shirt, vest, life jacket, tuxedo T-shirt); every jacket, sweater, coat or costume covers it
+-  if(['none','vest','lifejacket','tuxshirt'].includes(out||'none')){ const bg=c.createLinearGradient(0,-25.8,0,-23.2); bg.addColorStop(0,D('#5a4028')); bg.addColorStop(1,D('#2a1c10')); c.save(); a3TorsoPath(c,f); c.clip(); c.fillStyle=bg; c.beginPath(); c.moveTo(-9,-25.5); c.quadraticCurveTo(0,-26.1,9,-25.9); c.lineTo(9,-23.5); c.quadraticCurveTo(0,-23.8,-9,-23.2); c.closePath(); c.fill(); c.fillStyle=D('#3a2a1a'); c.fillRect(-3.6,-25.8,.7,2.6); c.restore();
++  if(!lk.mannequin&&['none','vest','lifejacket','tuxshirt'].includes(out||'none')){ const bg=c.createLinearGradient(0,-25.8,0,-23.2); bg.addColorStop(0,D('#5a4028')); bg.addColorStop(1,D('#2a1c10')); c.save(); a3TorsoPath(c,f); c.clip(); c.fillStyle=bg; c.beginPath(); c.moveTo(-9,-25.5); c.quadraticCurveTo(0,-26.1,9,-25.9); c.lineTo(9,-23.5); c.quadraticCurveTo(0,-23.8,-9,-23.2); c.closePath(); c.fill(); c.fillStyle=D('#3a2a1a'); c.fillRect(-3.6,-25.8,.7,2.6); c.restore();
+     /* side view: the buckle sits at the front of the waist, seen almost edge-on */ const fx=sideFront(-24.6,f); c.fillStyle=D('#e2bc6a'); c.beginPath(); c.roundRect?c.roundRect(fx-1.7,-26.2,2,3.1,.5):c.rect(fx-1.7,-26.2,2,3.1); c.fill(); c.fillStyle=D('#3a2a1a'); c.fillRect(fx-1.2,-25.3,.9,1.3); c.fillStyle='rgba(255,255,230,.5)'; c.fillRect(fx-1.5,-26,1.6,.45); }
+   c.restore();
++  c.save(); c.translate(A3FLAT?(f?.4:1.6):0,A3FLAT?(f?-.3:-.6):-TD); /* (the base body's head sits where the reference has it) the neck and head sit on top of the torso, however long it is */
+   // ---- neck and head (the head tilts on the neck: looks down at the float, up while the cast flies)
+-  { const ng=c.createLinearGradient(-2.2,0,2.2,0); ng.addColorStop(0,skD); ng.addColorStop(.7,sk); ng.addColorStop(1,mix(sk,'#fff2e0',.12)); c.fillStyle=ng; c.beginPath(); c.moveTo(-2.1,-51); c.lineTo(-2.3,-45.6); c.quadraticCurveTo(0,-44.6,2.4,-45.6); c.lineTo(2.2,-51); c.closePath(); c.fill(); }
++  { c.save(); c.scale(B.nk,1); const ng=c.createLinearGradient(-2.2,0,2.2,0); ng.addColorStop(0,skD); ng.addColorStop(.7,sk); ng.addColorStop(1,mix(sk,'#fff2e0',.12)); c.fillStyle=ng; c.beginPath(); c.moveTo(-2.1,-51); c.lineTo(-2.3,-45.6); c.quadraticCurveTo(0,-44.6,2.4,-45.6); c.lineTo(2.2,-51); c.closePath(); c.fill(); c.restore(); }
+   c.save(); c.scale(SIDE_K,1); A3FXP.neck=c.getTransform(); A3FXP.nw=B.w; a3Neck(c,lk.neck,D,lk.accCol,t,B.w,lean); c.restore();
+   const hatId=lk.hat||'none', hatFull=A3_HAT_FULL.has(hatId), hatCover=!hatFull&&!A3_HAT_OPEN.has(hatId);
+   c.save(); c.translate(0,br*.2); c.translate(0,-50); c.rotate(tilt); c.scale(A3HEAD,A3HEAD); c.translate(0,50);
+-  const NAT=lk.face==='natural'; A3NAT=NAT; const JW=NAT?[1.3,-52.3,4.7,3.25,.16]:[1.9,-51.9,5.4,3.5,.1]; /* [59] Natural face: a rounder head with a softer jaw */
++  const NAT=lk.face==='natural'; A3NAT=NAT; const JW=NAT?[1.3,-52.3,4.7,3.25,.16]:[2.3,-51.5,5.3,3.6,.2]; /* [59] Natural face: a rounder head with a softer jaw */
+   c.fillStyle=sk; c.beginPath(); c.arc(0,-56,7.5,0,7); c.fill(); c.beginPath(); c.ellipse(JW[0],JW[1],JW[2],JW[3],JW[4],0,7); c.fill();
+   // head volume: lit from the upper front, shade wrapping the back and under the jaw
+   c.save(); c.beginPath(); c.arc(0,-56,7.5,0,7); c.ellipse(JW[0],JW[1],JW[2],JW[3],JW[4],0,7); c.clip();
+@@ -250,12 +362,16 @@ function a3Body(c,x,y,s,lk,o,live){ A3FXP={};
+     if(hatId!=='none'&&typeof defineSprite==='function') defineSprite(HC,{d:Math.max(1,Math.round(s*.32)),ao:.1,dark:.3,light:.26}); /* 0.3.6: hats get real edges and texture */
+     c.save(); c.setTransform(1,0,0,1,0,0); c.drawImage(HC,0,0); c.restore(); }
+   c.restore();
++  c.restore();
+   // ---- front arm over the body: round shoulder, elbow that bends, hand on the rod
+-  const shF={x:.6*B.w,y:-45.4}, elF=a3IK(shF.x,shF.y,HH.x,HH.y,7.8,7.6,1);
+-  a3Deltoid(c,shF,elF,5*B.lw,sleeve,sleeveFab); /* a rounded shoulder cap, so the arm hangs from a real shoulder */
+-  a3Limb(c,shF,elF,5*B.lw,4.3*B.lw,sleeve,1); a3Limb(c,elF,HH,4.3*B.lw,3.6*B.lw,sleeve,1); for(const sf of sleeveFab){ a3LimbFab(c,shF,elF,5*B.lw,4.3*B.lw,sf); a3LimbFab(c,elF,HH,4.3*B.lw,3.6*B.lw,sf); } a3OverArm(c,lk,D,B,t); if(beardOn){ c.save(); c.setTransform(headM); drawFace(c,Object.assign({},lk,{glasses:'none'}),D,hair); c.restore(); }
+-  if(!['wetsuit','spacesuit'].includes(lk.outfit)){ const d2=Math.hypot(HH.x-elF.x,HH.y-elF.y)||1, ux=(HH.x-elF.x)/d2, uy=(HH.y-elF.y)/d2; c.fillStyle=D(mix(sleeve==shirt?lk.shirt:sleeve,'#000000',.18)); c.beginPath(); c.ellipse(HH.x-ux*2.6,HH.y-uy*2.6,1.1,2,Math.atan2(uy,ux),0,7); c.fill(); }
+-  { const gr=c.createRadialGradient(HH.x+.6,HH.y-.9,.3,HH.x,HH.y,2.8); gr.addColorStop(0,mix(sk,'#fff4e6',.2)); gr.addColorStop(1,skD); c.fillStyle=gr; c.beginPath(); c.arc(HH.x,HH.y,2.45,0,7); c.fill(); }
++  const shF={x:-.4*B.w,y:-44.4-TD}, elF=a3IK(shF.x,shF.y,HH.x,HH.y,9.4*B.al*AL,9*B.al*AL,1);
++  if(A3FLAT){ const g=f?'f':'m', SG=a3RefSegs(g), A=baseArm, armPath=()=>{ c.beginPath(); A3VPATH=true; a3RefLimb(c,null,'uarm',A.sh,A.el,SG.uarm); a3RefLimb(c,null,'farm',A.el,A.wr,SG.farm); A3VPATH=false; };
++    if(!A3DIAG){ c.save(); c.globalCompositeOperation='source-atop'; c.translate(-1.1,.6); armPath(); c.fillStyle='rgba(60,22,28,.24)'; c.fill(); c.restore(); } /* a soft shadow on the body behind the near arm, only where the body is */
++    if(A3DIAG){ a3RefLimb(c,sk,'uarm',A.sh,A.el,SG.uarm); a3RefLimb(c,sk,'farm',A.el,A.wr,SG.farm); } else { armPath(); c.fillStyle=sk; c.fill(); const Fa=a3Fr(A.sh,A.wr), mx=(A.sh.x+A.wr.x)/2, my=(A.sh.y+A.wr.y)/2, g2=c.createLinearGradient(mx+Fa.fx*2.8,my+Fa.fy*2.8,mx-Fa.fx*2.8,my-Fa.fy*2.8);
++      g2.addColorStop(0,'rgba(255,244,230,'+(.24*(1-night*.6))+')'); g2.addColorStop(.4,'rgba(255,244,230,0)'); g2.addColorStop(.62,'rgba(70,30,30,.07)'); g2.addColorStop(1,'rgba(70,30,30,.32)'); armPath(); c.fillStyle=g2; c.fill(); } /* shaded once across the whole arm */
++    if(A3DIAG) a3VBones(c,[[A.sh,A.el],[A.el,A.wr]]); } /* the base body's near arm, from the reference's measured rows, over a soft shadow */
++  else a3Arm(c,shF,elF,HH,5.3*B.lw*sv,4.3*B.lw*sv,3.5*B.lw*sv,sleeve,1,sleeveFab,cuffC2,seamC); /* one continuous arm from a rounded shoulder (2026-11-30) */ a3OverArm(c,lk,D,B,t); if(beardOn){ c.save(); c.setTransform(headM); drawFace(c,Object.assign({},lk,{glasses:'none'}),D,hair); c.restore(); }
++  if(A3FLAT){ const fd=a3Fr(baseArm.el,baseArm.wr); a3Hand(c,{x:baseArm.wr.x+fd.ux*1.6,y:baseArm.wr.y+fd.uy*1.6},Math.atan2(fd.uy,fd.ux),1.05,sk,skD); } else a3Hand(c,HH,Math.atan2(HH.y-elF.y,HH.x-elF.x),1,sk,skD);
+   c.restore(); c.restore();
+   // hand positions in this context's pixel space, for the rod and the finger overlay
+   return {hand:{x:x+HW.x*s,y:y+HW.y*s}, back:{x:x+BW.x*s,y:y+BW.y*s}, reel:o.sit?null:{x:x+RC.x*s,y:y+RC.y*s,ca,r:3.3*s}, ra, sk, skD}; }
