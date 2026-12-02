@@ -409,13 +409,20 @@ function draw(now){
          (down and with the wind, like the clouds), far drops fine, faint and slow, near ones longer, brighter and faster; dimmer at night */
       const wind=wx.k==='Storm'?.34:.14, hs=H/700, lw=Math.max(1,hs), nt=v3palette.v?(v3palette.v.night||0):0, rgb=nt>.5?'170,190,215':'210,225,238';
       /* each band's streak is drawn once into a small picture and stamped per drop (overnight 2026-12-01, measured: three screen-wide paths of
-         thin strokes cost the graphics card about 5 ms a frame at 2829x1431, the whole difference between rain and clear weather) */
-      const sk=W+'|'+H+'|'+DPR+'|'+wind+'|'+rgb; if(RAIN_SPR.k!==sk){ RAIN_SPR.k=sk; RAIN_SPR.c=[0,1,2].map(band=>{ const L=H*(.018+band*.014+.005), w2=lw*(.8+band*.45), pad=w2*1.5, cw=L*wind+pad*2, ch=L+pad*2, c=document.createElement('canvas'), dp=Math.min(2,DPR||1);
-          c.width=Math.max(1,Math.ceil(cw*dp)); c.height=Math.max(1,Math.ceil(ch*dp)); const x=c.getContext('2d'); x.scale(dp,dp); x.strokeStyle='rgb('+rgb+')'; x.lineWidth=w2; x.lineCap='round'; x.beginPath(); x.moveTo(pad,pad); x.lineTo(pad+L*wind,pad+L); x.stroke(); return {c,L,pad,cw:c.width/dp,ch:c.height/dp}; }); } /* the backing size over dp: rounding never bends the lean (Codex DL-05) */
-      for(let band=0;band<3;band++){ const sp=RAIN_SPR.c[band]; g.globalAlpha=(.1+band*.09)*(.45+.55*wa)*(1-nt*.25);
+         thin strokes cost the graphics card about 5 ms a frame at 2829x1431, the whole difference between rain and clear weather).
+         Where the platform asks for it (PLAT.rainPaths, phones) the streaks are stroked paths instead, two per band (short and long drops, as a
+         stamped streak's width follows its length; Codex DL-01). Measured 2026-12-02 (Cam's Android slowdown): ~200 stamped pictures a frame
+         cost the processor 8 to 10 times what the paths do, while a phone's screen is small enough that paths cost its graphics chip little.
+         One pass over the drops serves both (Codex DL-04) */
+      const PATHS=PLAT.rainPaths(), cap0=g.lineCap;
+      if(!PATHS){ const sk=W+'|'+H+'|'+DPR+'|'+wind+'|'+rgb; if(RAIN_SPR.k!==sk){ RAIN_SPR.k=sk; RAIN_SPR.c=[0,1,2].map(band=>{ const L=H*(.018+band*.014+.005), w2=lw*(.8+band*.45), pad=w2*1.5, cw=L*wind+pad*2, ch=L+pad*2, c=document.createElement('canvas'), dp=Math.min(2,DPR||1);
+          c.width=Math.max(1,Math.ceil(cw*dp)); c.height=Math.max(1,Math.ceil(ch*dp)); const x=c.getContext('2d'); x.scale(dp,dp); x.strokeStyle='rgb('+rgb+')'; x.lineWidth=w2; x.lineCap='round'; x.beginPath(); x.moveTo(pad,pad); x.lineTo(pad+L*wind,pad+L); x.stroke(); return {c,L,pad,cw:c.width/dp,ch:c.height/dp}; }); } } /* the backing size over dp: rounding never bends the lean (Codex DL-05) */
+      for(let band=0;band<3;band++){ const al=(.1+band*.09)*(.45+.55*wa)*(1-nt*.25), sp=PATHS?null:RAIN_SPR.c[band], P2=PATHS?[new Path2D(),new Path2D()]:null; if(!PATHS) g.globalAlpha=al;
         for(let i=band;i<n;i+=3){ const d=drops[i], k=(d[2]-.6)/.6, v=H*(1.05+band*.45+k*.3), len=H*(.018+band*.014+k*.01), x=(((d[0]*1.2-.1)*W + t*v*wind)%(W*1.2)+W*1.2)%(W*1.2)-W*.1, y=((d[1]*H + t*v)%(H*1.1))-H*.05;
-          if(y>H+lw*3||y+len<-lw*3||x>W+lw*3||x+len*wind<-lw*3) continue; /* wholly off screen: skipped (Codex audit P14) */ const s=len/sp.L; g.drawImage(sp.c,x-sp.pad*s,y-sp.pad*s,sp.cw*s,sp.ch*s); } }
-      g.globalAlpha=1;
+          if(y>H+lw*3||y+len<-lw*3||x>W+lw*3||x+len*wind<-lw*3) continue; /* wholly off screen: skipped (Codex audit P14) */
+          if(P2){ const p=P2[k<.5?0:1]; p.moveTo(x,y); p.lineTo(x+len*wind,y+len); } else { const s=len/sp.L; g.drawImage(sp.c,x-sp.pad*s,y-sp.pad*s,sp.cw*s,sp.ch*s); } }
+        if(P2){ g.globalAlpha=1; g.lineCap='round'; g.strokeStyle='rgba('+rgb+','+al+')'; const L0=.018+band*.014+.005; for(let j=0;j<2;j++){ g.lineWidth=lw*(.8+band*.45)*(.018+band*.014+(j?.0075:.0025))/L0; g.stroke(P2[j]); } } }
+      g.globalAlpha=1; g.lineCap=cap0; /* the drawing state as it came in (Codex DL-02) */
       /* the rain lands: tiny splashes jump off the dock or deck, each a short-lived pair of droplets */
       { const pw=HF.pw(), sy=H*.6, m=Math.round((wx.k==='Storm'?14:8)*wa); g.strokeStyle='rgba('+rgb+','+(.45*(1-nt*.3))+')'; g.lineWidth=lw; g.beginPath();
         for(let i=0;i<m;i++){ const per=.32+(i%4)*.05, ph=(t/per+i*.37)%1, cyc=Math.floor(t/per+i*.37), r=((Math.sin((cyc*7+i)*12.9898)*43758.5)%1+1)%1, x=W*.01+r*(pw-W*.02), u=H*.006*Math.sin(ph*Math.PI), s=H*.004*(.6+ph);

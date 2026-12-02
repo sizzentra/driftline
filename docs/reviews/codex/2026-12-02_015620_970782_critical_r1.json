@@ -1,0 +1,67 @@
+{
+  "verdict": "minor_issues",
+  "summary": "The phone path changes streak widths and can change opacity where streaks overlap or inherit canvas state. Wind lean, streak endpoints, offscreen culling, and round caps match. The PC setting defaults to false, and the snow, sprinkles, and splash code is unchanged.",
+  "not_checked": "Static review of the supplied files only. I could not verify visual quality, pixel differences, actual overlap frequency, canvas state set by helpers outside the supplied files, or performance on Android and iPhone. No regression test for renderer parity was included in the diff.",
+  "findings": [
+    {
+      "id": "DL-01",
+      "kind": "confirmed_bug",
+      "severity": "minor",
+      "category": "calculation",
+      "file": "src/d_draw.js",
+      "line": 417,
+      "title": "Phone paths lose per-drop width variation",
+      "problem": "The sprite scales its width and cap radius with each drop's length. The phone path uses one fixed width and cap radius for the entire band.",
+      "evidence": "src/d_draw.js:417 sets `g.lineWidth=lw*(.8+band*.45)`. Lines 421–422 bake that width into a sprite of nominal length `L`, and line 425 scales both sprite dimensions by `len/sp.L`. At H=400 in band 0, the nominal length is 9.2 px and the nominal width is 0.8 px. A drop with k=0.1 has length 7.6 px and sprite width 0.66 px. At k=0.9 the length is 10.8 px and the sprite width is 0.94 px. Both phone strokes are 0.8 px wide.",
+      "failure_scenario": "A short drop is thicker on the phone path than it was as a sprite, and a long drop is thinner. The ends stay rounded, but their radii also differ from the sprites.",
+      "suggestion": "Preserve the sprite's width ratio `len / nominalLength`. A filled path of rounded capsules can carry individual widths in one draw per band. Add a parity check with short and long drops from the same band, and measure the cost of the corrected geometry.",
+      "regression_risk": "Building capsule geometry adds CPU work and can change edge antialiasing. Verify the phone performance gain and retain the PC sprite branch.",
+      "confidence": "high"
+    },
+    {
+      "id": "DL-02",
+      "kind": "suspected_issue",
+      "severity": "minor",
+      "category": "state_sync",
+      "file": "src/d_draw.js",
+      "line": 416,
+      "title": "Phone rain and splashes can inherit different canvas state",
+      "problem": "The phone branch uses the incoming `globalAlpha` and leaves it in place. It also forces `lineCap` to `butt` after the streaks. The sprite branch sets its own opacity, leaves `globalAlpha` at 1, and preserves the main context's cap. The supplied code does not establish what every preceding renderer leaves behind.",
+      "evidence": "src/d_draw.js:416–420 sets round caps, puts opacity in `strokeStyle`, and ends with `g.lineCap='butt'`. Lines 423–426 explicitly set `g.globalAlpha` per band and reset it to 1. Lines 428–430 set the splash stroke color and width, then stroke without setting alpha or cap.",
+      "failure_scenario": "If a preceding draw leaves `globalAlpha=0.5`, a full-intensity daytime near streak is drawn at 0.14 opacity on the phone instead of 0.28, and the splash opacity drops from 0.45 to 0.225. If the incoming cap is round, the phone also draws flat splash ends where the sprite branch retains round ones.",
+      "suggestion": "Set `globalAlpha` to 1 before stroking the phone paths and restore the incoming cap before drawing splashes. A regression check can seed both properties and assert the state used by the streaks and splashes.",
+      "regression_risk": "Preserving the incoming cap matches the sprite branch. Keep the splash stroke color and width assignments in their existing order.",
+      "confidence": "medium"
+    },
+    {
+      "id": "DL-03",
+      "kind": "suspected_issue",
+      "severity": "minor",
+      "category": "calculation",
+      "file": "src/d_draw.js",
+      "line": 419,
+      "title": "Overlapping streaks in one band lose additive opacity",
+      "problem": "One canvas stroke paints the union of the band's subpaths. Separate sprite draws composite each overlapping drop in turn. The local opacity difference follows from the two operations, but the frequency of overlaps in actual frames was not verified.",
+      "evidence": "src/d_draw.js:417–419 begins one path per band, appends each accepted drop with `moveTo` and `lineTo`, then calls `g.stroke()` once. Lines 423–425 instead call `g.drawImage(...)` for each drop. In full daytime rain, band 2 has opacity 0.28. Where two fully covered cores overlap under source-over compositing, the sprite pair has effective opacity `1 - (1 - 0.28)^2 = 0.4816`, while the batched stroke stays at 0.28.",
+      "failure_scenario": "When two same-band streaks overlap, the contact area is less bright on the phone path than with sprites. A whole-frame mean can obscure the local difference.",
+      "suggestion": "Add a comparison frame with a forced same-band overlap. If overlap opacity must match, composite the overlapping streaks separately while keeping the other streaks batched.",
+      "regression_risk": "Overlap detection and extra draw calls can erode the performance gain. Measure the added cost before adopting a correction.",
+      "confidence": "medium"
+    },
+    {
+      "id": "DL-04",
+      "kind": "recommendation",
+      "severity": "minor",
+      "category": "complexity",
+      "file": "src/d_draw.js",
+      "line": 418,
+      "title": "Keep drop geometry and culling in one loop",
+      "problem": "The two renderers duplicate the parts that determine how rain moves and which drops are visible. A future change to wind, wrapping, length, or culling would have to be made twice.",
+      "evidence": "src/d_draw.js:418–419 and 424–425 repeat the calculations for `k`, `v`, `len`, `x`, and `y`, followed by the same four-part offscreen test. Lines 417 and 423 also repeat the band-opacity expression.",
+      "failure_scenario": "A later wind or culling fix applied to one copy can cause a PC and phone mismatch even though both renderers are meant to use the same drop positions.",
+      "suggestion": "Use one band and drop traversal for opacity, geometry, and culling. Keep only the renderer-specific setup, drop drawing, and final stroke conditional. Reuse scalar values in the hot loop.",
+      "regression_risk": "Preserve band order, sprite cache initialization, and the current number of draw calls. Recheck the phone timing after changing the loop.",
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "verdict": "minor_issues",
+  "summary": "The PC branch preserves sprite order, opacity, dimensions, and culling. The phone branch uses two width groups per depth band and shares drop geometry and culling with PC. It sets alpha to 1 before stroking and restores the incoming line cap before drawing dock splashes. The only finding is an outdated stroke count in two comments.",
+  "not_checked": "Visual appearance, pixel-level PC equivalence, and performance on real Android and iPhone hardware were not independently verified. No automated regression test for PC sprite parity or canvas state was included in the review materials.",
+  "findings": [
+    {
+      "id": "DL-05",
+      "kind": "recommendation",
+      "severity": "minor",
+      "category": "other",
+      "file": "src/mobile/perf_round6.js",
+      "line": 67,
+      "title": "Rain setting comments still describe three strokes",
+      "problem": "Two comments describe the previous single-width implementation, giving maintainers the wrong stroke count for performance comparisons.",
+      "evidence": "src/mobile/perf_round6.js:67 says \"rain as three stroked paths\" and src/a3_plat.js:49 says \"one stroked path per band\". src/d_draw.js:420 loops over three bands, and src/d_draw.js:424 calls `g.stroke(P2[j])` twice per band. That is six streak stroke calls per frame that reaches the path branch.",
+      "failure_scenario": "A maintainer profiling phone rain could expect three streak stroke calls and mistake the intended six for duplicated work. There is no player-facing impact.",
+      "suggestion": "Describe the flag as selecting batched rain strokes in both comments. Keep the width-group count with the renderer that implements it.",
+      "regression_risk": "None for a comment-only correction.",
+      "confidence": "high"
+    }
+  ]
+}

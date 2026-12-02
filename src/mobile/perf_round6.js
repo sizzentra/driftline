@@ -63,5 +63,6 @@ PLAT.rippleBands=MOB;                       /* storms: rain rings in 3 brightnes
 PLAT.anglerReuseMs=()=>MOB()?33:0;          /* the lit angler picture is redrawn ~30x a second, at once on any state change */
 PLAT.glowPx=()=>MOB()?128:256;              /* smaller glow dots */
 PLAT.quietTabSwitch=MOB;                    /* tab switches without the per-card animation or a forced layout */
+PLAT.rainPaths=MOB;                         /* rain as batched strokes (two per depth band): ~200 stamped pictures a frame cost a phone's processor several ms (2026-12-02, Cam's slowdown) */
 PLAT.touch=()=>true;                        /* phones are touch screens: hints and cards say Tap / Let go and never Space or click, even if a browser reports a mouse */
 PLAT.fpsText=fps=>(MOB()&&typeof mobFpsText==='function')?mobFpsText(fps):null;
