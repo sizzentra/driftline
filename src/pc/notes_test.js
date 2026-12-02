@@ -9,6 +9,7 @@ const TEST_NOTES={v:'test', label:'Test build · PC', name:'0.4.9 test build (ne
   'Circuit Lake: the screen-wide glitch flash every half minute is gone.',
   'Lightning lights up the sky only, instead of washing the whole screen white.',
   '## New in this build · Fixes',
+  'Drawing cost in Stats › Tester tools: shows how much of the screen the game paints each frame and which part paints it.',
   'Performance recorder in Stats › Tester tools: click Start, play normally for 3 minutes, then copy the box and send it.',
   'The top bar only redraws what changed, instead of everything every second.',
   'Behind the scenes: tidier code for page switching, the goal line, the water’s height, oddity pictures and map pictures. Nothing looks or plays differently.',
