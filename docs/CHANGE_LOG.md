@@ -813,3 +813,7 @@ Director: "Get to work, excited to see the progress tomorrow" (brief, ChatGPT's 
 - `e_ui.js` HUD refresh writes a field only when its text, title or colour changes (`tx`, `ti`, `co`); the countdowns no longer rewrite the water name, coins, level, cooler and buffs each second.
 - `mobile/header08.js`: the step-aside check runs only when the bar's content changes or a chip resizes (ResizeObserver), not every half second.
 - The cooler separator is `COOLER_SEP` (`c_logic.js`, phones set "/" in `mobile/ui_cooler_count.js`); its MutationObserver is gone (watchers 14 -> 13 on phones).
+
+## Test build 2026-12-01 · Android slowdown investigation (Cam, qc 357)
+- Not reproducible on the PC: Android build at 956x440 and a Pixel-like density, 2-minute idle and reeling runs, a full game day, a simulated slow phone with the adaptive resolution: frame work, memory, DOM and canvas counts stayed flat; no growing timers, listeners or animation loops.
+- `z_stats.js` performance recorder (test builds only, Tester tools): 3 minutes of 10-second rows (fps, frame gap avg/95%, game work avg/max, input delay avg/max, long stalls, memory, resolution, water, weather, share of fighting); `e_ui.js` frame measures its own work while it runs.

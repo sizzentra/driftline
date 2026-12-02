@@ -1,7 +1,7 @@
 
 // ---------- loop ----------
 let last=performance.now();
-function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; try{ update(dt); draw(now); if(S.tab==='aquarium') drawTank(now); }catch(e){ if(!frame.err){ frame.err=1; console.error(e); } } hud(); requestAnimationFrame(frame); } /* 0.4.8.9.1: one failing frame never stops the game loop */
+function frame(now){ const w0=performance.now(), dt=Math.min(.05,(now-last)/1000); last=now; try{ update(dt); draw(now); if(S.tab==="aquarium") drawTank(now); }catch(e){ if(!frame.err){ frame.err=1; console.error(e); } } hud(); if(PERFREC.on) perfRecFrame(now,performance.now()-w0); requestAnimationFrame(frame); } /* 0.4.8.9.1: one failing frame never stops the game loop */
 let lastBuffN=-1, lastShopSlot=Math.floor(Date.now()/1000/SHOP_LEN);
 setInterval(()=>{ accrue(); const el=$('tankbank'); if(el){ const t=fmtShort(S.tankBank); if(el.textContent!==t){ el.textContent=t; el.title=fmt(S.tankBank)+' coins'; } } /* short form like the top bar, so big numbers never overflow (2026-11-19) */ const cb=$('collectbtn'); if(cb) cb.disabled=S.tankBank<1;
   const dl=$('dmleft'); if(dl){ dl.textContent=mmss(wxLeft()); if(wxLeft()>=WX_LEN-1 && S.tab==='cooler' && !(document.activeElement&&document.activeElement.tagName==='SELECT')) renderPanel(); } /* never redraw under an open menu (bug: the Sell rarity menu closed by itself, director 2026-11-23) */
