@@ -267,6 +267,7 @@ const sfx = {
 const cv=$('cv'), g=cv.getContext('2d'); let W=800,H=400,DPR=1, UIZ=1; /* UIZ: the PC interface zoom (pc/ui_display.js); 1 everywhere else */
 // the water's height override (code tidy, 2026-12-01): a base, none by default (the phone layer has its own stageHBase), then value steps
 // stepOn('stageH', (v,W,H)=>...) in the order the files load; a later step that has a height for this screen wins, otherwise it hands on v
+var COOLER_SEP=' / '; /* the cooler count's separator in the top bar; phones set "/" so the biggest cooler fits its chip (mobile/ui_cooler_count.js) */
 function stageHBase(W,H){ return 0; }
 function stageHOverride(W,H){ return thenRun('stageH',stageHBase(W,H),W,H); }
 function resize(){ const r=cv.parentElement.getBoundingClientRect(); W=Math.max(280,cv.parentElement.clientWidth||r.width); /* the inside of the water frame, not its border: the picture is drawn at exactly the size it is shown, never rescaled (it was 2 px too wide, which blurred it a little and cost a rescale every frame) */ const portrait=(window.innerHeight/UIZ)>(window.innerWidth/UIZ)*1.15;

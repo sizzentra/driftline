@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="DL Test iPhone">
 <script>
-window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-1503';
+window.DL_BUILD='ios'; window.DL_PREVIEW=true; if(/[?&]sweep\b/.test(location.search)){ window.__bootErr=[]; addEventListener("error",function(e){ __bootErr.push(String(e.message||e)+(e.lineno?" (line "+e.lineno+")":"")); }); addEventListener("unhandledrejection",function(e){ __bootErr.push("promise: "+String(e.reason&&e.reason.message||e.reason)); }); window.requestAnimationFrame=function(f){ return setTimeout(function(){ f(performance.now()); },16); }; window.cancelAnimationFrame=function(i){ clearTimeout(i); }; } try{ window.__tOff=/[?&](test|sweep|frozen)\b/.test(location.search)?0:(+(localStorage.getItem("dl-test-toff")||0)||0); }catch(e){ window.__tOff=0; } (function(){ var rn=Date.now.bind(Date); Date.now=function(){ return rn()+window.__tOff; }; })(); if(/[?&]frozen\b/.test(location.search)){ var __fz=20261122; Math.random=function(){ __fz|=0; __fz=__fz+0x6D2B79F5|0; var t=Math.imul(__fz^__fz>>>15,1|__fz); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; var __fc=0, __pn=performance.now.bind(performance); performance.now=function(){ __fc+=0.01; return 100000+__fc; }; Date.now=function(){ return 1795300000000+Math.floor(__fc); }; window.__frozenClock=function(){ return __fc; }; window.requestAnimationFrame=function(){ return 0; }; window.cancelAnimationFrame=function(){}; } window.DL_VERSION='2026.12.01-2107';
 window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window.__dlInstallPrompt=e; });
 </script>
 </head>
@@ -1925,6 +1925,7 @@ try{ const c0=document.getElementById('cv'); if(c0) c0.getContext('2d',{alpha:fa
 const cv=$('cv'), g=cv.getContext('2d'); let W=800,H=400,DPR=1, UIZ=1; /* UIZ: the PC interface zoom (pc/ui_display.js); 1 everywhere else */
 // the water's height override (code tidy, 2026-12-01): a base, none by default (the phone layer has its own stageHBase), then value steps
 // stepOn('stageH', (v,W,H)=>...) in the order the files load; a later step that has a height for this screen wins, otherwise it hands on v
+var COOLER_SEP=' / '; /* the cooler count's separator in the top bar; phones set "/" so the biggest cooler fits its chip (mobile/ui_cooler_count.js) */
 function stageHBase(W,H){ return 0; }
 function stageHOverride(W,H){ return thenRun('stageH',stageHBase(W,H),W,H); }
 function resize(){ const r=cv.parentElement.getBoundingClientRect(); W=Math.max(280,cv.parentElement.clientWidth||r.width); /* the inside of the water frame, not its border: the picture is drawn at exactly the size it is shown, never rescaled (it was 2 px too wide, which blurred it a little and cost a rescale every frame) */ const portrait=(window.innerHeight/UIZ)>(window.innerWidth/UIZ)*1.15;
@@ -14533,8 +14534,9 @@ body.phone-app.dl-fish .hud > .stat{padding-left:6px!important;padding-right:4px
 body.phone-app.dl-fish .hud .coin::before{margin-right:3px}
 @media (max-width:379px){ body.phone-app.dl-fish .hud > .stat b{font-size:12px!important} body.phone-app.dl-fish .hud > .stat .lbl{font-size:8.5px!important} body.phone-app.dl-fish .hud > .stat{padding-left:5px!important;padding-right:3px!important} }
 </style>`);
-// phones: the cooler count without spaces ("140/140") so the biggest cooler still fits its chip
-{ const c=$('coolerct'); if(c&&window.MutationObserver){ const fix=()=>{ const bc=document.body.classList; if(!(bc.contains('phone-app')||bc.contains('phone-land'))) return; const t=c.textContent; if(/\s\/\s/.test(t)) c.textContent=t.replace(/\s*\/\s*/,'/'); }; new MutationObserver(fix).observe(c,{childList:true,characterData:true,subtree:true}); fix(); addEventListener('resize',()=>setTimeout(fix,60)); } }
+// phones: the cooler count without spaces ("140/140") so the biggest cooler still fits its chip; the top bar writes it that way itself
+// (it was rewritten by a watcher after every update, which fought the bar's own write each second: the director's iPhone, 2026-12-01)
+COOLER_SEP='/';
 
 document.head.insertAdjacentHTML('beforeend',`<style>
 body.phone-app.dl-fish .hud{grid-template-columns:minmax(0,1.06fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.16fr)!important}
@@ -22232,7 +22234,7 @@ html body.phone-app .hud > #mblive .lbl,html body.phone-land .hud > #mblive .lbl
   const tick=()=>{ if(!MOB()) return; const hud=document.querySelector('.hud'), lv=document.getElementById('mblive'); if(!hud||!lv) return;
     if(!T||!T.isConnected){ T=mk('mbtasks','bounties','Bounties'); Pz=mk('mbpass','pass','Tide Pass'); lv.after(T); T.after(Pz); last=''; }
     const a=tasks(), b=pass(), live=!lv.hidden, key=a.txt+'|'+a.ready+'|'+b.txt+'|'+live+'|'+document.body.classList.contains('phone-land');
-    if(key===last){ fit(); return; } last=key; T.querySelector('b').textContent=a.txt; T.classList.toggle('ready',a.ready>0); Pz.querySelector('b').textContent=b.txt; Pz.classList.toggle('ready',b.ready);
+    if(key===last) return; last=key; /* nothing new: no re-fit (director's iPhone, 2026-12-01: re-fitting every half second switched the bar's classes and the Live text back and forth, a visible twitch); a chip or the bar changing size re-fits through the ResizeObserver */ T.querySelector('b').textContent=a.txt; T.classList.toggle('ready',a.ready>0); Pz.querySelector('b').textContent=b.txt; Pz.classList.toggle('ready',b.ready);
     T.title=a.ready?a.ready+' bount'+(a.ready===1?'y':'ies')+' ready to claim. Tap for Bounties.':'Bounties at this water. Tap to open them.'; Pz.title='Tide Pass. Tap to open it.'; fit(); };
   setInterval(tick,500); setTimeout(tick,50); addEventListener('resize',()=>{ last=''; setTimeout(tick,200); }); }
 document.head.insertAdjacentHTML('beforeend',`<style>
@@ -23265,6 +23267,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Circuit Lake: the screen-wide glitch flash every half minute is gone.',
   'Lightning lights up the sky only, instead of washing the whole screen white.',
   '## New in this build · Fixes',
+  'The top bar no longer twitches every second (around Bounties and the water name).',
   'Behind the scenes: tidier code for page switching, the goal line, the water’s height, oddity pictures and map pictures. Nothing looks or plays differently.',
   'Very old or damaged saves load correctly: the right Pearl Legacy, no freeze on a broken voyage count, no Tide Pass reward paid twice. Your own save is not changed.',
   '## Test build 2026.12.01-1209 · Smoother, and storm clouds',
@@ -25118,12 +25121,14 @@ function hud(){
   const p=phase(), nf=nextFlip(), wx=weather(), wl=wxLeft(); const key=[S.money,S.scales,S.lvl,S.xp,S.loc,S.cooler.length,tod(p),nf.s,wx.k,wl,G.st,ptsFree(),lastBuffN].join('|');
   setHint();
   if(key===lastHud) return; lastHud=key;
-  $('money').textContent=fmtShort(S.money); $('money').title=fmt(S.money)+' coins'; { const sc=$('hudscales'); if(sc){ const t=fmt(S.scales|0); if(sc.textContent!==t) sc.textContent=t; } } /* director, 2026-11-29: Scales in the top bar beside coins */ $('lvl').textContent=S.lvl; { const xt=$('xptxt'); if(xt){ const n=v=>Math.floor(v).toLocaleString('en-US'), need=xpNeed(S.lvl), t=Math.min(99,Math.floor(S.xp/need*100))+'%', full=n(S.xp)+' / '+n(need)+' XP'; if(xt.textContent!==t){ xt.textContent=t; xt.title=full; const st=xt.closest('.stat'); if(st) st.dataset.xp=full; } } } /* director, 2026-11-29: a percentage, the numbers grow too long at high levels; the exact numbers on hover */ $('xpfill').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
-  $('locname').textContent=curLoc().name; $('tod').textContent=tod(p); $('todnext').textContent=nf.label+' '+mmss(nf.s);
-  $('wx').textContent=wxName(wx.k); $('wxnext').textContent='Changes in '+mmss(wl); $('wxchip').title=wx.note; $('wx').style.color = wx.k==='Gilded'?'var(--gold)':wx.k==='Storm'?'#9fb4ff':'';
+  /* write a field only when its text changes (director's iPhone, 2026-12-01: the top bar twitched every second; the countdowns change the key each second, and rewriting the water name restarted the phone's name-shrinking every time) */
+  const tx=(id,v)=>{ const e=$(id); if(e&&e.textContent!==v) e.textContent=v; }, ti=(id,v)=>{ const e=$(id); if(e&&e.title!==v) e.title=v; }, co=(id,v)=>{ const e=$(id); if(e&&e.style.color!==v) e.style.color=v; };
+  tx('money',fmtShort(S.money)); ti('money',fmt(S.money)+' coins'); { const sc=$('hudscales'); if(sc){ const t=fmt(S.scales|0); if(sc.textContent!==t) sc.textContent=t; } } /* director, 2026-11-29: Scales in the top bar beside coins */ tx('lvl',String(S.lvl)); { const xt=$('xptxt'); if(xt){ const n=v=>Math.floor(v).toLocaleString('en-US'), need=xpNeed(S.lvl), t=Math.min(99,Math.floor(S.xp/need*100))+'%', full=n(S.xp)+' / '+n(need)+' XP'; if(xt.textContent!==t){ xt.textContent=t; xt.title=full; const st=xt.closest('.stat'); if(st) st.dataset.xp=full; } } } /* director, 2026-11-29: a percentage, the numbers grow too long at high levels; the exact numbers on hover */ $('xpfill').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
+  tx('locname',curLoc().name); tx('tod',tod(p)); tx('todnext',nf.label+' '+mmss(nf.s));
+  tx('wx',wxName(wx.k)); tx('wxnext','Changes in '+mmss(wl)); ti('wxchip',wx.note); co('wx',wx.k==='Gilded'?'var(--gold)':wx.k==='Storm'?'rgb(159, 180, 255)':'');
   /* no weather notice on the fishing screen (director, 2026-11-21, TEXT_STANDARD: the scene chip and the badges already show it) */
-  $('coolerct').textContent=S.cooler.length+' / '+gv('cooler'); $('coolerct').style.color = S.cooler.length>=gv('cooler') ? 'var(--danger)' : '';
-  const ab=activeBuffs(); $('buffct').textContent=ab.length?ab.length+' active':'None'; $('buffct').style.color=ab.length?'var(--kelp)':'var(--muted)'; $('buffchip').title=ab.length?ab.map(b=>b.src+': '+fmtB(b.k,b.v)).join('\n'):'Fish up junk, spin the wheel or catch a falling star for boosts';
+  tx('coolerct',S.cooler.length+COOLER_SEP+gv('cooler')); co('coolerct',S.cooler.length>=gv('cooler') ? 'var(--danger)' : '');
+  const ab=activeBuffs(); tx('buffct',ab.length?ab.length+' active':'None'); co('buffct',ab.length?'var(--kelp)':'var(--muted)'); ti('buffchip',ab.length?ab.map(b=>b.src+': '+fmtB(b.k,b.v)).join('\n'):'Fish up junk, spin the wheel or catch a falling star for boosts');
   const T=$('tabs'); const dot=n=>n?'<span class="dot">'+n+'</span>':'';
   const lab=k=>T.querySelector('[data-tab="'+k+'"]'); const setT=(k,n)=>{ const b=lab(k); if(!b) return; const h=tabHTML(b.dataset.label)+dot(n); if(b._tabH!==h){ b._tabH=h; b.innerHTML=h; } }; // only touch the button when its badge changed
   setT('cooler',S.cooler.length); setT('bounties',bountyReady()); setT('skills',ptsFree());

@@ -10,6 +10,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Circuit Lake: the screen-wide glitch flash every half minute is gone.',
   'Lightning lights up the sky only, instead of washing the whole screen white.',
   '## New in this build · Fixes',
+  'The top bar no longer twitches every second (around Bounties and the water name).',
   'Behind the scenes: tidier code for page switching, the goal line, the water’s height, oddity pictures and map pictures. Nothing looks or plays differently.',
   'Very old or damaged saves load correctly: the right Pearl Legacy, no freeze on a broken voyage count, no Tide Pass reward paid twice. Your own save is not changed.',
   '## Test build 2026.12.01-1209 · Smoother, and storm clouds',

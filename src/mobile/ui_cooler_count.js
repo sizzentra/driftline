@@ -1,2 +1,3 @@
-// phones: the cooler count without spaces ("140/140") so the biggest cooler still fits its chip
-{ const c=$('coolerct'); if(c&&window.MutationObserver){ const fix=()=>{ const bc=document.body.classList; if(!(bc.contains('phone-app')||bc.contains('phone-land'))) return; const t=c.textContent; if(/\s\/\s/.test(t)) c.textContent=t.replace(/\s*\/\s*/,'/'); }; new MutationObserver(fix).observe(c,{childList:true,characterData:true,subtree:true}); fix(); addEventListener('resize',()=>setTimeout(fix,60)); } }
+// phones: the cooler count without spaces ("140/140") so the biggest cooler still fits its chip; the top bar writes it that way itself
+// (it was rewritten by a watcher after every update, which fought the bar's own write each second: the director's iPhone, 2026-12-01)
+COOLER_SEP='/';

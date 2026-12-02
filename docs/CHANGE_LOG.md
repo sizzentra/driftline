@@ -808,3 +808,8 @@ Director: "Get to work, excited to see the progress tomorrow" (brief, ChatGPT's 
 - `drawJunkZ` (d8_v21.js): later files add drawers with `JUNK_ART.push`, asked newest first.
 - `v3Thumb` (ar_ember033.js): its three save/restore wrappers folded in around `v3ThumbDraw`; it checks before touching the canvas.
 - Wrap layers PC 149 -> 130, phones 165 -> 146. Proven with the baseline, saveprobe and direct comparisons; Codex CRITICAL two rounds: `docs/reviews/codex/2026-12-01_code-tidy-1.md`. Rollback: `rollback/before-tidy-1205`.
+
+## Test build 2026-12-01 · Top bar twitch on phones (director's iPhone, qc 355)
+- `e_ui.js` HUD refresh writes a field only when its text, title or colour changes (`tx`, `ti`, `co`); the countdowns no longer rewrite the water name, coins, level, cooler and buffs each second.
+- `mobile/header08.js`: the step-aside check runs only when the bar's content changes or a chip resizes (ResizeObserver), not every half second.
+- The cooler separator is `COOLER_SEP` (`c_logic.js`, phones set "/" in `mobile/ui_cooler_count.js`); its MutationObserver is gone (watchers 14 -> 13 on phones).

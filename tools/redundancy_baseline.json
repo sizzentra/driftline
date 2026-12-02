@@ -10,14 +10,14 @@
                     "wraps":  146,
                     "hides":  72,
                     "timers":  30,
-                    "watchers":  14,
+                    "watchers":  13,
                     "quiet":  8
                 },
     "ios":  {
                 "wraps":  146,
                 "hides":  72,
                 "timers":  30,
-                "watchers":  14,
+                "watchers":  13,
                 "quiet":  8
             }
 }
