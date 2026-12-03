@@ -1,0 +1,22 @@
+{
+  "verdict": "minor_issues",
+  "summary": "Deferring the first chip update fixes the reported load-order error in the documented single-script build and preserves the 1.5-second refresh. The stylesheet guard prevents repeated errors for the reported cross-origin case, but it also skips cross-origin stylesheets whose rules are readable through CORS.",
+  "not_checked": "The supplied material did not include the generated pages, the Pearl Shop implementation, a stylesheet inventory, or regression tests for either fix. Actual startup behavior on Pixel and iPhone, touch interactions, and visual results were not verified.",
+  "findings": [
+    {
+      "id": "1",
+      "kind": "suspected_issue",
+      "severity": "minor",
+      "category": "interaction",
+      "file": "src/bm_ui04.js",
+      "line": 1115,
+      "title": "The hover stripper skips readable cross-origin stylesheets",
+      "problem": "A different URL origin does not by itself mean a stylesheet's rules are inaccessible. The new guard can leave hover rules active on touch screens for a stylesheet loaded successfully through CORS.",
+      "evidence": "At src/bm_ui04.js:1115, the new `if(s.href&&new URL(s.href,location.href).origin!==location.origin){ s._noHover=true; continue; }` branch marks the sheet and bypasses `strip(s)`. Previously, `strip(s)` attempted to read `cssRules` for every unmarked sheet, so cross-origin sheets loaded with CORS could still be processed.",
+      "failure_scenario": "If a touch build loads a CORS-enabled cross-origin stylesheet with a hover rule for a game button, the rule remains active and can still produce the hover effect on a tap. The supplied code does not establish whether Driftline loads such a sheet.",
+      "suggestion": "Keep the existing CSSOM access attempt and mark a sheet as skipped when its `cssRules` getter throws `SecurityError`. Keep reporting unexpected errors.",
+      "regression_risk": "Keep the exception handling specific to denied CSSOM access so an unrelated failure while editing a rule remains visible.",
+      "confidence": "medium"
+    }
+  ]
+}

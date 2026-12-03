@@ -752,7 +752,7 @@ document.head.insertAdjacentHTML('beforeend','<style>body #menuov #panel{overscr
   [aq,lg].forEach(b=>{ ['pointerdown','touchstart','mousedown'].forEach(ev=>b.addEventListener(ev,e=>e.stopPropagation(),{passive:true})); b.addEventListener('click',e=>{ e.stopPropagation(); try{ startAudio(); }catch(er){ oops('bm_ui04:startAudio#2',er); } openMenu(b.dataset.go); }); });
   const tick=()=>{ try{ const r=Math.floor(tankRate()*60), ready=S.tankBank>=1&&S.tank.length>0; const at=fmtShort(r)+'/h'; const av=aq.querySelector('b'); if(av.textContent!==at) av.textContent=at; aq.classList.toggle('ready',ready); aq.title=ready?'Aquarium: '+fmt(Math.floor(S.tankBank))+' coins waiting (tap to collect)':'Aquarium: '+fmt(r)+' coins per hour (tap to open)';
     const got=SP.filter(s=>S.journal[s.id]).length, lt=got+'/'+SP.length, lv=lg.querySelector('b'); if(lv.textContent!==lt) lv.textContent=lt; }catch(e){ oops('bm_ui04:Math.floor',e); } };
-  tick(); setInterval(tick,1500); })();
+  setTimeout(tick,0); setInterval(tick,1500); })(); /* first run after loading: the income reads the Pearl Shop (ch_voyage), defined further down (qc 356) */
 document.head.insertAdjacentHTML('beforeend',`<style>
 .hud > .hudx{font:inherit;color:inherit;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .hud > .hudx:hover{border-color:#5a7ea8aa}
@@ -1112,7 +1112,7 @@ let paintFish, paintDecor; // set just below (pictures drawn once and reused)
 if(matchMedia('(hover: none)').matches){ const strip=list=>{ for(let i=list.cssRules.length-1;i>=0;i--){ const r=list.cssRules[i];
       if(r.selectorText!==undefined){ if(!r.selectorText.includes(':hover')) continue; const keep=r.selectorText.split(',').filter(s=>!s.includes(':hover')); if(keep.length) r.selectorText=keep.join(','); else list.deleteRule(i); }
       else if(r.cssRules) strip(r); } };
-  const all=()=>{ for(const s of document.styleSheets){ if(s._noHover) continue; try{ strip(s); s._noHover=true; }catch(e){ oops('bm_ui04:strip',e); } } };
+  const all=()=>{ for(const s of document.styleSheets){ if(s._noHover) continue; if(s.href&&new URL(s.href,location.href).origin!==location.origin){ s._noHover=true; continue; } /* a sheet from another site is skipped: the only one is the Google Fonts sheet (a_head.html), font definitions only, no hover rules, and its rules cannot be read (Cam's Pixel, qc 359; Codex standard r1 checked) */ try{ strip(s); s._noHover=true; }catch(e){ oops('bm_ui04:strip',e); } } };
   all(); setTimeout(all,0); addEventListener('load',all);
   new MutationObserver(ms=>{ if(ms.some(m=>[...m.addedNodes].some(n=>n.tagName==='STYLE'||n.tagName==='LINK'))) all(); }).observe(document.head,{childList:true}); }
 // Menu navigation on touch screens acts when the finger lifts (if it stayed put), instead of waiting for the phone to decide

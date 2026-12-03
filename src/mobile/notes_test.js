@@ -10,6 +10,7 @@ const TEST_NOTES={v:'test', label:'Test build · '+(window.DL_BUILD==='ios'?'iPh
   'Circuit Lake: the screen-wide glitch flash every half minute is gone.',
   'Lightning lights up the sky only, instead of washing the whole screen white.',
   '## New in this build · Fixes',
+  'Two harmless errors at start-up are gone (they showed in Stats › Tester tools).',
   'Rain and storms run lighter: the rain takes about half the work it did, so the game should stay smoother in bad weather. It looks the same.',
   'Drawing cost in Stats › Tester tools: shows how much of the screen the game paints each frame and which part paints it. It counts only what lands on the screen, so storms no longer read about twice as costly as they are.',
   'Performance recorder in Stats › Tester tools: tap Start, play normally for 3 minutes, then copy the box and send it. It records how smooth the game runs on your phone, so slowdowns can be tracked down.',
